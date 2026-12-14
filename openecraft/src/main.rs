@@ -95,7 +95,7 @@ fn main() {
         // The texts of the language before anything is shown or generated in it.
         openecraft_ui::io::fetch_language(openecraft_i18n::chosen_lang()).await;
         let result = eframe::WebRunner::new()
-            .start(canvas, eframe::WebOptions::default(), Box::new(move |cc| Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, linked).start(wiring, false, None).open_shared(&cc.egui_ctx, shared.as_deref()).open_workspace_of_command_line(&cc.egui_ctx)))))
+            .start(canvas, eframe::WebOptions::default(), Box::new(move |cc| { let app = app::App::new(cc).link(&cc.egui_ctx, linked).start(wiring, false, None).open_shared(&cc.egui_ctx, shared.as_deref()).open_workspace_of_command_line(&cc.egui_ctx); install_product_preferences(&cc.egui_ctx); Ok(Box::new(app)) }))
             .await;
         if let Some(loading) = document.get_element_by_id("loading") {
             match result {
@@ -139,5 +139,57 @@ pub fn language_loaded(lang: &str) -> bool {
 pub fn install_language(lang: &str, catalog: String) {
     if let Some(lang) = openecraft_i18n::Lang::from_code(lang) {
         openecraft_i18n::install(lang, catalog);
+    }
+}
+
+/// Apply preferences chosen in this product's same-origin shell to the real egui
+/// application. No source project, user labels or engine settings are replaced.
+#[cfg(target_arch = "wasm32")]
+fn apply_product_preference(ctx: &egui::Context, key: &str, value: &str) {
+    let value = value.trim_matches('"');
+    let attribute = if key == openecraft_ui::language::STORAGE_KEY {
+        let Some(lang) = openecraft_i18n::Lang::from_code(value) else { return };
+        openecraft_i18n::set_lang(lang);
+        openecraft_ui::io::load_language(lang, ctx);
+        openecraft_ui::fonts::follow_language(ctx);
+        "lang"
+    } else if key == "AdigunElectPlan.theme" {
+        let theme = match value {
+            "light" => egui::ThemePreference::Light,
+            "dark" => egui::ThemePreference::Dark,
+            _ => return,
+        };
+        ctx.set_theme(theme);
+        "data-native-theme"
+    } else {
+        return;
+    };
+    if let Some(root) = web_sys::window().and_then(|w| w.document()).and_then(|d| d.document_element()) {
+        let _ = root.set_attribute(attribute, value);
+    }
+    ctx.request_repaint();
+}
+
+/// The storage event is sent only to other documents of this origin: the company
+/// shell can change preferences without reloading the mounted native editor.
+#[cfg(target_arch = "wasm32")]
+fn install_product_preferences(ctx: &egui::Context) {
+    use wasm_bindgen::JsCast;
+    let Some(window) = web_sys::window() else { return };
+    if let Some(storage) = window.local_storage().ok().flatten() {
+        for key in [openecraft_ui::language::STORAGE_KEY, "AdigunElectPlan.theme"] {
+            if let Some(value) = storage.get_item(key).ok().flatten() {
+                apply_product_preference(ctx, key, &value);
+            }
+        }
+    }
+    let ctx = ctx.clone();
+    let callback = wasm_bindgen::closure::Closure::<dyn FnMut(web_sys::StorageEvent)>::new(move |event: web_sys::StorageEvent| {
+        if let (Some(key), Some(value)) = (event.key(), event.new_value()) {
+            apply_product_preference(&ctx, &key, &value);
+        }
+    });
+    if window.add_event_listener_with_callback("storage", callback.as_ref().unchecked_ref()).is_ok() {
+        callback.forget();
     }
 }

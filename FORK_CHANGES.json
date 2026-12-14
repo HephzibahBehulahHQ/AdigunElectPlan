@@ -2,8 +2,8 @@
   "upstream_source": "10d038a154ef8fba2be48c95fdcb4b24cfd72364",
   "changes": {
     "openecraft/src/main.rs": {
-      "sha256": "13f17a6a009c318da32607f0ec2e5a430d00fc827cc815d76f740c1cdc5f02ee",
-      "reason": "Native product title, startup identity and official local icon; compatible canvas and binary names retained"
+      "sha256": "79cfe681799095a4b7ee22301c7ee9c6a19c07efc7add0e3a44cdbaef2ae2541",
+      "reason": "Keep native identity and synchronize real native language/theme state from own same-origin shell without reloading user projects"
     },
     "openecraft/src/app.rs": {
       "sha256": "dcca1be53807794083dbfd49a8e8348f1bbbba5576e233783075fb56797fa851",
@@ -38,8 +38,8 @@
       "reason": "Product text rendering module; unchanged translation keys and catalogs"
     },
     "crates/openecraft-i18n/src/translate.rs": {
-      "sha256": "fe6824eaaecfcb48b17ff089844bb0d530eb7a9da9a3a70c3cc5c744836e9b37",
-      "reason": "Brand only explicitly listed native application identity labels, before interpolation; never rewrite user text, formats, attribution or service/provider names"
+      "sha256": "6bce2783f12f39463df6ff85e8d84ca643d626914538ce8584dee95cd7814ec4",
+      "reason": "Add actual native Yoruba and Nigerian Pidgin language states while retaining all existing languages"
     },
     "crates/openecraft-ui/src/bug_report/tests.rs": {
       "sha256": "59fc51c4bc296ef7634975c8650596a12de476ade1067c6c8500c100a2e6417c",
@@ -52,6 +52,22 @@
     "openecraft/src/app/project_windows_ui/tests.rs": {
       "sha256": "8b218a48e1e03d640c42d87d54cb01d959aa5f7eaaa69e02d1c1d70e40c46674",
       "reason": "Detached window tests assert own native product identity"
+    },
+    "crates/openecraft-i18n/src/catalog.rs": {
+      "sha256": "0dd32b6740399f50f7bee59ed1529d8e19403ea5f67f6559923d1497d7bc149d",
+      "reason": "Native embedded and lazy catalogue support for Yoruba/Pidgin"
+    },
+    "crates/openecraft-i18n/src/hyphen.rs": {
+      "sha256": "9de6385f049d3c66371639f3ff0b646ce98a8cb8fd0bf032ff878ceee6f66c30",
+      "reason": "Do not apply unrelated language hyphenation rules to Yoruba/Pidgin"
+    },
+    "crates/openecraft-ui/src/language.rs": {
+      "sha256": "b59800c909bb040225d384a4813606f436ff43bb4a21b3cb7ffec7ed774cddeb",
+      "reason": "Use product-owned language namespace shared with company chrome"
+    },
+    "openecraft/Cargo.toml": {
+      "sha256": "5ebffa179d6a25c57d4db26cc9ba46f6dbeca652cc23a89dd558f17aea53422b",
+      "reason": "Use typed native browser storage events for own language/theme controls"
     }
   }
 }

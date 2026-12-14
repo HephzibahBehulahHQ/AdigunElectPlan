@@ -3,7 +3,7 @@
 use openecraft_i18n::{tr, lang, set_lang, Lang};
 
 /// Key under which the applications persist the language code.
-pub const STORAGE_KEY: &str = "language";
+pub const STORAGE_KEY: &str = "AdigunElectPlan.language";
 
 /// Menu with all languages (each in its own name); returns true if the language changed.
 pub fn menu(ui: &mut egui::Ui) -> bool {
