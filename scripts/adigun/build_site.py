@@ -13,6 +13,12 @@ for info in z.infolist():
  if not info.is_dir():
   target=native/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(z.read(info))
 assert (native/'index.html').is_file(),z.namelist()[:10]
+# The configured domain uses Cloudflare email obfuscation. Preserve every legal
+# notice verbatim inside its documented email_off block rather than letting the
+# edge replace licence email addresses and inject a decoding script.
+for legal in native.glob('*LICENSES.html'):
+ text=legal.read_text()
+ legal.write_text(text.replace('<body>', '<body><!--email_off-->').replace('</body>', '<!--/email_off--></body>'))
 # Preserve every native asset and licence. Only the HTML wrapper's title/loading
 # and operator configuration change; the original Wasm/JS engine is intact.
 p=native/'index.html';html=p.read_text();html=html.replace('Loading OpenECraft','Loading AdigunElectPlan').replace('<title>OpenECraft','<title>AdigunElectPlan');p.write_text(html)
