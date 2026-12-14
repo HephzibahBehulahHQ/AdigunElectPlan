@@ -12,6 +12,7 @@ dir="${TRUNK_STAGING_DIR:?run by trunk}"
 
 cp "$root/LICENSE-MIT" "$root/LICENSE-APACHE" "$dir/"
 cp "$root/crates/openecraft-fonts/fonts/OFL.txt" "$dir/OFL-NotoSans.txt"
+cp "$root/crates/openecraft-fonts/fonts/OFL-NotoSansLatin.txt" "$dir/"
 if [ "${TRUNK_PROFILE:-}" = release ]; then
     command -v cargo-about >/dev/null \
         || { echo "error: cargo-about not found (cargo install cargo-about@0.9.3 --locked --features cli)" >&2; exit 1; }

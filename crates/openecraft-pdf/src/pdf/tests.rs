@@ -680,3 +680,19 @@ fn free_drawings_are_pages_with_their_size_and_bookmark() {
     let none = drawings("Lighting", &[]);
     assert!(none.contains("/Type /Pages /Kids [] /Count 0") && none.contains("/Type /Outlines /Count 0"));
 }
+
+#[test]
+fn yoruba_glyphs_are_available_and_exported_with_unicode_mapping() {
+    let bundled = openecraft_fonts::ALL.iter().find(|f| f.lang == "yo").unwrap();
+    let font = Font::parse(bundled.data).unwrap();
+    for character in "ṢṣẸẹỌọ\u{0300}\u{0301}".chars() {
+        assert_ne!(font.glyph(character), 0, "missing Yoruba glyph: {character}");
+    }
+    let mut project = demo_project();
+    let id = project.new_id();
+    project.pages[1].texts.push(openecraft_core::model::TextItem { id, pos: openecraft_core::geom::p(50.0, 50.0), text: "Ẹ̀rọ iná".into(), size: 3.0, ..Default::default() });
+    let analysis = openecraft_analysis::checked_analysis(&project);
+    let pdf = openecraft_i18n::with_lang(openecraft_i18n::Lang::Yo, || document_with(&project, &analysis));
+    assert!(pdf.contains("/ToUnicode"));
+    assert!(pdf.contains("1EB8"), "Yoruba capital E with dot is preserved in PDF Unicode mapping");
+}

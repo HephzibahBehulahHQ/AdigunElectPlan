@@ -57,7 +57,7 @@ const FALLBACK_SLOT: u8 = 6;
 /// The bundled Chinese, Japanese and Korean fonts (F7, F8, F9).
 fn cjk_fonts() -> &'static [Option<Font<'static>>] {
     static FONTS: OnceLock<Vec<Option<Font<'static>>>> = OnceLock::new();
-    FONTS.get_or_init(|| openecraft_fonts::CJK.iter().map(|f| Font::parse(f.data)).collect())
+    FONTS.get_or_init(|| openecraft_fonts::ALL.iter().map(|f| Font::parse(f.data)).collect())
 }
 
 /// The fonts for characters the bundled Ubuntu font lacks with their numbers, in the
@@ -69,7 +69,7 @@ fn fallbacks() -> Vec<(u8, &'static Font<'static>)> {
         .filter_map(|f| match f {
             Fallback::System(s) => Some(s),
             Fallback::Bundled(b) => {
-                let i = openecraft_fonts::CJK.iter().position(|c| c == b)?;
+                let i = openecraft_fonts::ALL.iter().position(|c| c == b)?;
                 Some((FALLBACK_SLOT + 1 + i as u8, cjk_fonts()[i].as_ref()?))
             }
         })
@@ -628,7 +628,7 @@ fn embed_fallback_fonts(w: &mut Writer, next: &mut usize, pages: &[PdfDraw]) -> 
     for (slot, glyphs) in &fallback_glyphs {
         let (font, name) = match slot.checked_sub(FALLBACK_SLOT + 1) {
             None => (fallback_font(), "OECFBK+Fallback".to_string()),
-            Some(i) => (cjk_fonts()[i as usize].as_ref(), format!("OECCJK+{}", openecraft_fonts::CJK[i as usize].name)),
+            Some(i) => (cjk_fonts()[i as usize].as_ref(), format!("OECCJK+{}", openecraft_fonts::ALL[i as usize].name)),
         };
         if let Some(obj) = embed_font(w, next, font, glyphs, &name) {
             let _ = write!(refs, " /F{slot} {obj} 0 R");

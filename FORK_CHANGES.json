@@ -72,6 +72,38 @@
     "openecraft/Cargo.toml": {
       "sha256": "5ebffa179d6a25c57d4db26cc9ba46f6dbeca652cc23a89dd558f17aea53422b",
       "reason": "Use typed native browser storage events for own language/theme controls"
+    },
+    "crates/openecraft-fonts/src/lib.rs": {
+      "sha256": "9d9bdbb37d08580b6d1b32e652fe1a23010e249909dcd1e03d33e07b8c833cc5",
+      "reason": "Add a provenance-verified, unmodified OFL Yoruba-capable font while retaining the original CJK API"
+    },
+    "crates/openecraft-fonts/src/order.rs": {
+      "sha256": "b3d33e62fad735fe8d2278d17b79b7ce975ba0af7891e18ed300189b2e7f7441",
+      "reason": "Apply native language-aware fallback ordering to the Yoruba font and keep all existing CJK/system priorities"
+    },
+    "crates/openecraft-fonts/src/order/tests.rs": {
+      "sha256": "5602a52c48c72c4205b68cc82f08a18e45e1fa598628c507ab0400b373b90cfa",
+      "reason": "Verify all old fallback ordering plus Yoruba priority and all four TrueType binaries"
+    },
+    "crates/openecraft-ui/src/fonts/tests.rs": {
+      "sha256": "bcbe03a7e33a5c98d1b4917709608690d8b60062fbce8096e545a63eea6b4708",
+      "reason": "Retain UI font-family ordering assertions including the added Yoruba fallback"
+    },
+    "crates/openecraft-pdf/src/pdf.rs": {
+      "sha256": "76a82c7322475fb76a67c712206d2e3ffeaf215e78a552514b44985488c1a1c8",
+      "reason": "Use the same complete native font set in actual PDF exports, preserving existing PDF font slots"
+    },
+    "crates/openecraft-pdf/src/pdf/tests.rs": {
+      "sha256": "4578ad9e0c74d1d924ecdeb91f067d5961b1b462c29cbfd2a09d759fe9b8c7a6",
+      "reason": "Exercise exact missing Yoruba glyphs and genuine PDF text export rather than dropping tone marks or relaxing glyph checks"
+    },
+    "installer/web/licenses.sh": {
+      "sha256": "9c3e776bcb0222da50323678f7374fefe006641c6c63e2705747e9fe59a2718e",
+      "reason": "Ship the exact additional Noto font licence with browser distributions"
+    },
+    "installer/web/licenses.ps1": {
+      "sha256": "e437b6528a10f11715d4882ce95ff05544721e616f6ab153a9b90dc9bc732a4a",
+      "reason": "Ship the same additional font licence in Windows web builds"
     }
   }
 }
