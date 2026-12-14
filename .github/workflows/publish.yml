@@ -60,3 +60,16 @@ jobs:
           path: public
       - uses: actions/deploy-pages@v4
         id: deploy
+
+      - uses: actions/checkout@v4
+      - run: python3 scripts/adigun/verify_live.py
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/adigun/site.cjs
+        env:
+          SITE_URL: https://adigunelectplan.hephzibahbehulah.com/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-browser-evidence
+          path: evidence
