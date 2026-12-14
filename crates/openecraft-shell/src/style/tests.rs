@@ -95,3 +95,20 @@ fn text_contrast_is_applied_to_both_themes() {
     assert_eq!(dark, Color32::from_gray(STRONG_TEXT[0]));
     assert_eq!(light, Color32::from_gray(STRONG_TEXT[1]));
 }
+
+#[test]
+fn product_shell_keeps_readable_text_and_state_colours_in_both_themes() {
+    for dark in [false, true] {
+        let mut v = if dark { egui::Visuals::dark() } else { egui::Visuals::light() };
+        product_visuals(&mut v);
+        for amount in [0.0, 1.0] {
+            contrast_visuals(&mut v, amount);
+            assert!(contrast(v.text_color(), v.panel_fill) >= 4.5);
+            assert!(contrast(v.widgets.inactive.fg_stroke.color, v.window_fill) >= 4.5);
+        }
+        let c = colors(dark);
+        for state in [c.error, c.warning, c.ok, c.lock, c.snap] {
+            assert!(contrast(state, v.panel_fill) >= 4.5);
+        }
+    }
+}

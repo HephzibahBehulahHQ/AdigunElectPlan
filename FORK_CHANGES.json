@@ -220,6 +220,14 @@
     "openecraft/src/app/commands_ui/tests.rs": {
       "sha256": "8609269f398c06e069830e7648ceb5e46cbadaaac1380de46542fba02766cd4c",
       "reason": "Preserve docked layout acceptance and route page clipboard commands through the actual visible overlay navigator; add overlay open/closed regression coverage"
+    },
+    "crates/openecraft-shell/src/style.rs": {
+      "sha256": "eeddb762407c6f62ea3241a73c88f306b3baaa66624e56c924acf399ee680c37",
+      "reason": "Apply locally adopted HB navy/cyan and light shell palettes while retaining native drawing colours, themes, contrast settings and semantic states"
+    },
+    "crates/openecraft-shell/src/style/tests.rs": {
+      "sha256": "ff65f94638b887a9c081f146e3d63a9736e6f26a28d2c919bcc7364451eaba12",
+      "reason": "Apply locally adopted HB navy/cyan and light shell palettes while retaining native drawing colours, themes, contrast settings and semantic states"
     }
   }
 }
