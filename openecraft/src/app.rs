@@ -196,6 +196,7 @@ pub struct App {
     report_kind: ReportId,
     show_project: bool,
     parts_db: PartsDb,
+    bundled_ready: bool,
     parts_ui: PartsUi,
     workspace: Workspace,
     panel_ui: PanelUi,
@@ -548,8 +549,7 @@ impl App {
         shell.migrate_startup();
         openecraft_i18n::init(language.as_deref());
         openecraft_ui::fonts::follow_language(&cc.egui_ctx);
-        let mut parts_db = parts_db.unwrap_or_default();
-        parts::bundled::install_missing(&mut parts_db);
+        let parts_db = parts_db.unwrap_or_default();
         let mut autosave = crate::autosave::Autosave::start(stored::app_store(), &cc.egui_ctx, &parts_db);
         autosave.foreign_copy = foreign_copy;
         autosave.refused = refused.filter(|_| foreign_copy);
@@ -633,6 +633,7 @@ impl App {
             report_kind: ReportKind::DeviceList.into(),
             show_project: false,
             parts_db,
+            bundled_ready: false,
             parts_ui,
             workspace,
             panel_ui: PanelUi::default(),
@@ -839,6 +840,7 @@ impl App {
         }
         // On the desktop the stored values are there at once.
         app.autosave.poll(&mut app.session, &mut app.parts_db);
+        app.seed_local_catalogue();
         app.tell_refused_copy(&cc.egui_ctx);
         app
     }
@@ -1813,6 +1815,7 @@ impl eframe::App for App {
         });
         self.poll_update(&ctx);
         self.autosave.poll(&mut self.session, &mut self.parts_db);
+        self.seed_local_catalogue();
         self.tell_refused_copy(&ctx);
         let actions = self.parts_ui.poll_server(&ctx, &mut self.parts_db);
         self.parts_actions(&ctx, actions);
@@ -2082,6 +2085,17 @@ impl App {
             if !pane.is_document() {
                 self.shell.hidden.hide(&mut self.dock, pane);
             }
+        }
+    }
+}
+
+impl App {
+    /// Run once after the real stored database arrives. It is never rebuilt on each
+    /// animation frame and later user removals/edits are not undone by this bootstrap.
+    fn seed_local_catalogue(&mut self) {
+        if !self.bundled_ready && self.autosave.parts_ready() {
+            parts::bundled::install_missing(&mut self.parts_db);
+            self.bundled_ready = true;
         }
     }
 }

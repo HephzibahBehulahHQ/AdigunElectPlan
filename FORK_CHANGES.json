@@ -6,8 +6,8 @@
       "reason": "Keep native identity and synchronize real native language/theme state from own same-origin shell without reloading user projects"
     },
     "openecraft/src/app.rs": {
-      "sha256": "099872dfc5f91b210e5d5bb0fb4deb2bb631a4b4a2a8a04e1ebf4fe813196101",
-      "reason": "Use real floating native toolbar and reversible edge drawers, auto-open actual selected-instance inspector, and load bundled manufacturer parts without a server"
+      "sha256": "974884ed6ccbe5435a2ff34e75d7faaabefe345deadb9ae5caac2253a7ece36e",
+      "reason": "Seed missing bundled manufacturer records once after actual async stored-data recovery; preserve current and saved user edits and avoid per-frame model rebuilding"
     },
     "openecraft/src/app/pane_windows_ui.rs": {
       "sha256": "70a127e00597fe0e2511142c0b338b39d108a33b279a398834f4acf6c1711725",
@@ -204,6 +204,10 @@
     "openecraft/src/app/edge_tabs_ui.rs": {
       "sha256": "28a319ef36e232aff0cfc7b8317f19a772f34db556de2594747a0b6ad20608b4",
       "reason": "Position real overlay inspectors/drawers around the measured floating toolbar; never hide its buttons or shrink the native drawing canvas"
+    },
+    "crates/openecraft-panes/src/autosave.rs": {
+      "sha256": "d77c12e61a6ab5985c3696b30623543579bd3ec81ce519f99ec41c67af316725",
+      "reason": "Expose actual parts-restore readiness so an additive library migration runs after IndexedDB recovery, not before it"
     }
   }
 }
