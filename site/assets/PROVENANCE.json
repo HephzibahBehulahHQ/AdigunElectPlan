@@ -1,0 +1,15 @@
+{
+  "reference_repository": "https://github.com/HephzibahBehulahHQ/HephzibahBehulahHQ-Brand-Rules",
+  "files": {
+    "hb.jpg": {
+      "source": "hb-design-system/assets/corporate/hephzibah-behulah-official.jpg",
+      "git_blob": "f7b0e4a650d861fb9d52ed91ea894edec030e03b",
+      "sha256": "409c401be5189b80593797cbaf00a3a42a91ab8c0645e3648ff91205b47d4c95"
+    },
+    "navigation.json": {
+      "source": "global-navigation/navigation.config.json",
+      "adaptation": "Locally copied canonical company navigation; local logo path."
+    }
+  },
+  "runtime_dependency": false
+}
