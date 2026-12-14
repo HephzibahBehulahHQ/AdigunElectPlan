@@ -16,7 +16,7 @@ assert (native/'index.html').is_file(),z.namelist()[:10]
 # Preserve every native asset and licence. Only the HTML wrapper's title/loading
 # and operator configuration change; the original Wasm/JS engine is intact.
 p=native/'index.html';html=p.read_text();html=html.replace('Loading OpenECraft','Loading AdigunElectPlan').replace('<title>OpenECraft','<title>AdigunElectPlan');p.write_text(html)
-(native/'config.js').write_text('window.OPENECRAFT_SITE='+json.dumps({'partsServer':'https://hephzibahbehulahhq.github.io/AdigunElectPlan/parts','projectServer':'','legal':{'name':'Hephzibah Behulah','text':'AdigunElectPlan independently packages the OpenECraft editor. Upstream and third-party licences are preserved.','privacy':'Project files are handled in your browser. This release has no configured independent hosted parts or collaboration server.'}})+';\n')
+(native/'config.js').write_text('window.OPENECRAFT_SITE='+json.dumps({'partsServer':'https://adigunelectplan.hephzibahbehulah.com/parts','projectServer':'','legal':{'name':'Hephzibah Behulah','text':'AdigunElectPlan independently packages the OpenECraft editor. Upstream and third-party licences are preserved.','privacy':'Project files are handled in your browser. This release has no configured independent hosted parts or collaboration server.'}})+';\n')
 for p in (ROOT/'site').rglob('*'):
  if p.is_file():
   target=out/p.relative_to(ROOT/'site');target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,target)
@@ -27,6 +27,7 @@ for name in ['app.js','style.css']:
  versioned=asset.with_name(asset.stem+'.'+stamp+asset.suffix)
  asset.rename(versioned);markup=markup.replace(name,versioned.name)
 page.write_text(markup)
+shutil.copy2(ROOT/'CNAME',out/'CNAME')
 (out/'.nojekyll').write_text('')
 rev=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
 receipt={'product':'AdigunElectPlan','source_commit':rev,'native_release':'0.1.6','native_source_commit':'1534b6119ed3fc464086ffbf999977f2e9b9a760','native_archive_sha256':expected,'native_engine_modified':False,'scope':'First complete released upstream editor distribution with own landing. Full fork branding, native Yoruba/Pidgin and independent hosted server integration remain in progress.','files':{p.relative_to(out).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.rglob('*')) if p.is_file()}}
