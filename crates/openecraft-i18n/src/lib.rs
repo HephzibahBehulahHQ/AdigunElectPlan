@@ -8,6 +8,7 @@
 //! moves every text to the file of its area.
 
 mod catalog;
+mod product;
 pub mod hyphen;
 pub mod page;
 pub mod scan;

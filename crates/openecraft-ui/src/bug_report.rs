@@ -10,7 +10,7 @@ use std::fmt::Write as _;
 use std::sync::{Arc, Mutex};
 
 /// The form for a new issue of the project.
-pub const ISSUES_URL: &str = "https://github.com/nilres/OpenECraft/issues/new";
+pub const ISSUES_URL: &str = "https://github.com/HephzibahBehulahHQ/AdigunElectPlan/issues/new";
 /// The invitation to the Discord server of the project.
 pub const DISCORD_URL: &str = "https://discord.gg/hC4FRJt2fk";
 /// The most an answer keeps, in characters.

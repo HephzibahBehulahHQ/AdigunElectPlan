@@ -1894,9 +1894,9 @@ impl eframe::App for App {
         });
 
         let mut title = if self.closed {
-            "OpenECraft".to_string()
+            "AdigunElectPlan".to_string()
         } else {
-            format!("OpenECraft – {}", self.project_label(crate::projects::MAIN))
+            format!("AdigunElectPlan – {}", self.project_label(crate::projects::MAIN))
         };
         if let Some(stats) = self.frame_stats.text().filter(|_| self.shell.frame_stats) {
             title = format!("{title}   ({stats})");

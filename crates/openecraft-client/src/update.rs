@@ -12,7 +12,7 @@ use std::fmt;
 use std::time::Duration;
 
 /// The repository whose releases are looked at.
-pub const REPOSITORY: &str = "nilres/OpenECraft";
+pub const REPOSITORY: &str = "HephzibahBehulahHQ/AdigunElectPlan";
 
 /// The file of a release with the SHA-256 of all its other files.
 pub const SUMS: &str = "SHA256SUMS";

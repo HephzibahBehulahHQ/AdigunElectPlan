@@ -1,0 +1,57 @@
+{
+  "upstream_source": "10d038a154ef8fba2be48c95fdcb4b24cfd72364",
+  "changes": {
+    "openecraft/src/main.rs": {
+      "sha256": "13f17a6a009c318da32607f0ec2e5a430d00fc827cc815d76f740c1cdc5f02ee",
+      "reason": "Native product title, startup identity and official local icon; compatible canvas and binary names retained"
+    },
+    "openecraft/src/app.rs": {
+      "sha256": "dcca1be53807794083dbfd49a8e8348f1bbbba5576e233783075fb56797fa851",
+      "reason": "Native document title; project labels and formats unchanged"
+    },
+    "openecraft/src/app/pane_windows_ui.rs": {
+      "sha256": "70a127e00597fe0e2511142c0b338b39d108a33b279a398834f4acf6c1711725",
+      "reason": "Native detached window identity"
+    },
+    "openecraft/src/app/help_pane.rs": {
+      "sha256": "2a42b9ea9f116c4aeb61319080879c87aac97d36633db74bd6950a519dfe9950",
+      "reason": "Own product repository; upstream legal notices retained"
+    },
+    "crates/openecraft-ui/src/bug_report.rs": {
+      "sha256": "81a0f6e2ce6a9359772d1dd4d83dd5d85759d007b269f7f480ec29d6f3e63acc",
+      "reason": "Report issues to own product"
+    },
+    "crates/openecraft-client/src/update.rs": {
+      "sha256": "ed4a90f7ae12f5c0dc8b0e91b6ccf0d43900d9c92eeabb82af0f230906428ea5",
+      "reason": "Never offer upstream application releases as own product updates"
+    },
+    "crates/openecraft-core/src/share.rs": {
+      "sha256": "d2e48815d63fcc9984fc3cfe8094b253b9ffa28a7dceee0075f94360a6e769b8",
+      "reason": "Share links open own native editor; payload format unchanged"
+    },
+    "crates/openecraft-ui/src/logos.rs": {
+      "sha256": "4ca919a16e9a1a8de77eeee815f2d784a24974dc543e9113f62b1b7a672a21ef",
+      "reason": "Render locally approved official identity instead of upstream application icon; preserve upstream icon constant for source compatibility"
+    },
+    "crates/openecraft-i18n/src/lib.rs": {
+      "sha256": "bc72cafc6229dfc1ce0e401c56581566176e58291f5f1007a1f488f70cc0e35b",
+      "reason": "Product text rendering module; unchanged translation keys and catalogs"
+    },
+    "crates/openecraft-i18n/src/translate.rs": {
+      "sha256": "fe6824eaaecfcb48b17ff089844bb0d530eb7a9da9a3a70c3cc5c744836e9b37",
+      "reason": "Brand only explicitly listed native application identity labels, before interpolation; never rewrite user text, formats, attribution or service/provider names"
+    },
+    "crates/openecraft-ui/src/bug_report/tests.rs": {
+      "sha256": "59fc51c4bc296ef7634975c8650596a12de476ade1067c6c8500c100a2e6417c",
+      "reason": "Retain the native test with expected own product identity/issue destination"
+    },
+    "openecraft/src/app/pane_windows_ui/tests.rs": {
+      "sha256": "ce778003ce397eedc209e068d80bb091ea3d0205e072d65bf9a0f33571b3f241",
+      "reason": "Retain the native test with expected own product identity/issue destination"
+    },
+    "openecraft/src/app/project_windows_ui/tests.rs": {
+      "sha256": "8b218a48e1e03d640c42d87d54cb01d959aa5f7eaaa69e02d1c1d70e40c46674",
+      "reason": "Detached window tests assert own native product identity"
+    }
+  }
+}
