@@ -14,7 +14,7 @@ pub(crate) fn display(key: &'static str, text: &'static str) -> &'static str {
     }
     static CACHE: OnceLock<Mutex<HashMap<&'static str, &'static str>>> = OnceLock::new();
     let mut cache = CACHE.get_or_init(|| Mutex::new(HashMap::new())).lock().expect("product label cache");
-    *cache.entry(text).or_insert_with(|| Box::leak(text.replace("OpenECraft", "AdigunElectPlan").into_boxed_str()))
+    cache.entry(text).or_insert_with(|| Box::leak(text.replace("OpenECraft", "AdigunElectPlan").into_boxed_str()))
 }
 
 #[cfg(test)]
