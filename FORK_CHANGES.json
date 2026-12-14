@@ -46,8 +46,8 @@
       "reason": "Retain the native test with expected own product identity/issue destination"
     },
     "openecraft/src/app/pane_windows_ui/tests.rs": {
-      "sha256": "ce778003ce397eedc209e068d80bb091ea3d0205e072d65bf9a0f33571b3f241",
-      "reason": "Retain the native test with expected own product identity/issue destination"
+      "sha256": "1b9ffac01a0128fca59de003b48a51776ee7b93960e2205e37d456361058a7a9",
+      "reason": "Preserve docked layout acceptance and route page clipboard commands through the actual visible overlay navigator; add overlay open/closed regression coverage"
     },
     "openecraft/src/app/project_windows_ui/tests.rs": {
       "sha256": "8b218a48e1e03d640c42d87d54cb01d959aa5f7eaaa69e02d1c1d70e40c46674",
@@ -208,6 +208,18 @@
     "crates/openecraft-panes/src/autosave.rs": {
       "sha256": "d77c12e61a6ab5985c3696b30623543579bd3ec81ce519f99ec41c67af316725",
       "reason": "Expose actual parts-restore readiness so an additive library migration runs after IndexedDB recovery, not before it"
+    },
+    "openecraft/src/app/commands_ui.rs": {
+      "sha256": "0ccb8a4eeb9d3e742c08ff2092cc2eca42219c5a0d8a1aef67f43fbfbb805c01",
+      "reason": "Preserve docked layout acceptance and route page clipboard commands through the actual visible overlay navigator; add overlay open/closed regression coverage"
+    },
+    "openecraft/src/app/workspaces_ui/tests.rs": {
+      "sha256": "9a3396ba8636417ecc82669866ef0ea8c266d923b4dc44fab2e66e6549f45178",
+      "reason": "Preserve docked layout acceptance and route page clipboard commands through the actual visible overlay navigator; add overlay open/closed regression coverage"
+    },
+    "openecraft/src/app/commands_ui/tests.rs": {
+      "sha256": "8609269f398c06e069830e7648ceb5e46cbadaaac1380de46542fba02766cd4c",
+      "reason": "Preserve docked layout acceptance and route page clipboard commands through the actual visible overlay navigator; add overlay open/closed regression coverage"
     }
   }
 }

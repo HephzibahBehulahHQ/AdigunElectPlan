@@ -8,6 +8,9 @@ use eframe::Storage as _;
 fn app() -> (App, egui::Context) {
     let ctx = egui::Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    // These cases exercise the retained docked layout, rather than the default overlays.
+    app.shell.adigun_canvas = false;
+    app.reset_layout();
     app.own_windows = true;
     app.set_workspace(Workspace::Panel);
     (app, ctx)
