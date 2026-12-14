@@ -18,6 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python scripts/adigun/audit_source.py
       - run: python scripts/adigun/build_site.py
       - run: node --version
       - run: npm install --no-save --no-package-lock playwright@1.58.2
