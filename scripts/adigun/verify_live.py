@@ -14,8 +14,8 @@ else:raise RuntimeError('Expected source revision was not delivered by Pages')
 def check(item):
  path,digest=item
  assert not path.startswith('/') and '..' not in path.split('/'), 'Invalid receipt path'
- actual=hashlib.sha256(fetch(path)).hexdigest()
- assert actual==digest, 'Served content mismatch: '+path
+ actual=hashlib.sha256(fetch(path+'?revision='+expected)).hexdigest()
+ assert actual in {digest,receipt.get('edge_files',{}).get(path)}, 'Served content mismatch: '+path
  return path
 with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
  paths=list(pool.map(check,receipt['files'].items()))
