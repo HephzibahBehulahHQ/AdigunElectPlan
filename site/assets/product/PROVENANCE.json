@@ -1,0 +1,18 @@
+{
+  "kind": "Genuine native editor captures from the retained product source; static captures, not live simulation",
+  "upstream_source": "10d038a154ef8fba2be48c95fdcb4b24cfd72364",
+  "files": {
+    "panel.webp": {
+      "source": "website/images/panel-3d.webp",
+      "sha256": "09591cc6e34ae151c8f3dd343cb18d1ba5b46fa5cf4424d36cfc1ac823f3ecb7"
+    },
+    "heat.webp": {
+      "source": "website/images/heat-map.webp",
+      "sha256": "16ce1a1a665d77c4eb96eee599f218bdb0e79295ccdb2f0b4f88ed0fc3915914"
+    },
+    "wiring.webp": {
+      "source": "website/images/wiring-assistant.webp",
+      "sha256": "0fd34c00ffdba5dbab44ad2c670ccda584ec8030a2bbff366e3a31eb85924832"
+    }
+  }
+}
