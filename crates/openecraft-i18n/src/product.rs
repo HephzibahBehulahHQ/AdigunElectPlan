@@ -4,12 +4,7 @@ use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 
 pub(crate) fn display(key: &'static str, text: &'static str) -> &'static str {
-    const LABELS: &[&str] = &[
-        "OpenECraft", "Welcome to OpenECraft", "About OpenECraft", "Closing OpenECraft",
-        "OpenECraft {}", "What's new in OpenECraft {}",
-        "You use OpenECraft {}. Each version has a page with its changes.",
-    ];
-    if !LABELS.contains(&key) || !text.contains("OpenECraft") {
+    if !text.contains("OpenECraft") || key.to_ascii_lowercase().contains("copyright") {
         return text;
     }
     static CACHE: OnceLock<Mutex<HashMap<&'static str, &'static str>>> = OnceLock::new();

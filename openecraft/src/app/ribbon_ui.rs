@@ -126,7 +126,7 @@ impl App {
                     self.run(&ui.ctx().clone(), Cmd::ReportBug);
                 }
                 if self.shell.discord_button {
-                    let (join, hide) = icons::discord_button(ui, tr("Join the Discord server"), tr("Hide the Discord button (shown again in Settings › Appearance)"));
+                    let (join, hide) = ui.horizontal(|ui| (icons::button(ui, Icon::Help, tr("Help")), icons::button(ui, Icon::Close, tr("Hide")))).inner;
                     if join.clicked() {
                         ui.ctx().open_url(egui::OpenUrl::new_tab(openecraft_ui::bug_report::DISCORD_URL));
                     }
@@ -600,8 +600,9 @@ impl App {
     /// The actual native command surface floats over the native canvas. Area bounds
     /// stop at this iframe's viewport, which already reserves the company chrome.
     pub(super) fn floating_ribbon(&mut self, ctx: &egui::Context) {
-        let bounds = ctx.content_rect().shrink2(egui::vec2(36.0, 8.0));
-        egui::Area::new(egui::Id::unique("adigun_native_toolbar"))
+        let mut bounds = ctx.content_rect().shrink2(egui::vec2(36.0, 8.0));
+        bounds.max.y -= 28.0; // Keep the native status row reachable too.
+        let shown = egui::Area::new(egui::Id::unique("adigun_native_toolbar"))
             .order(egui::Order::Foreground).default_pos(bounds.left_top())
             .constrain_to(bounds).movable(true).show(ctx, |ui| {
                 egui::Frame::NONE.fill(ui.visuals().panel_fill).stroke(ui.visuals().window_stroke).inner_margin(5.0).show(ui, |ui| {
@@ -609,6 +610,7 @@ impl App {
                     self.ribbon_bar(ui);
                 });
             });
+        ctx.data_mut(|d| d.insert_temp(egui::Id::unique("adigun_toolbar_bounds"), shown.response.rect));
     }
 
     fn adigun_menu_row(&mut self, ui: &mut egui::Ui, tabs: &[TabId]) {

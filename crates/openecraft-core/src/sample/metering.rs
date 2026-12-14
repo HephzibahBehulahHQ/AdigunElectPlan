@@ -24,8 +24,8 @@ pub(super) fn project() -> Project {
     prj.info = ProjectInfo {
         name: "Transformer-rated metering with PV".into(),
         description: "Distribution cabinet of an apartment building\nwith consumption and generation metering and NA protection".into(),
-        company: "OpenECraft".into(),
-        creator: "OpenECraft".into(),
+        company: "AdigunElectPlan".into(),
+        creator: "AdigunElectPlan adaptation".into(),
         date: "2026-11-02".into(),
         revision: "A".into(),
         ..Default::default()
@@ -77,7 +77,7 @@ pub(super) fn project() -> Project {
     metering(&mut prj, generation, &GENERATION);
     inverter_feeders(&mut prj, generation);
     if let Some(issue) = coupling_switch_issue(&prj) {
-        crate::checks::accept(&mut prj, &issue, true, NOT_SELECTIVE, "OpenECraft", "2026-11-02");
+        crate::checks::accept(&mut prj, &issue, true, NOT_SELECTIVE, "Example reviewer", "2026-11-02");
     }
     for (n, desc, kind) in [
         ("1", "Bill of materials", ReportKind::BillOfMaterials),

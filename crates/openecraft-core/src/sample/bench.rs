@@ -28,7 +28,7 @@ impl Rng {
 /// All tags are unique; `seed` varies the number of branches.
 pub fn bench_project(pages: usize, seed: u64) -> Project {
     let mut prj = Project { pages: Vec::new(), ..Default::default() };
-    prj.info = ProjectInfo { name: format!("Benchmark {pages} pages"), company: "OpenECraft".into(), creator: "OpenECraft".into(), date: "2026-11-30".into(), revision: "A".into(), ..Default::default() };
+    prj.info = ProjectInfo { name: format!("Benchmark {pages} pages"), company: "AdigunElectPlan".into(), creator: "AdigunElectPlan adaptation".into(), date: "2026-11-30".into(), revision: "A".into(), ..Default::default() };
     prj.apply_preset(crate::potentials::Preset::Iec60204);
     prj.wire_colors = true;
     let db = PartsDb::default();
@@ -121,7 +121,7 @@ const BIG_CELLS: usize = 100;
 /// of [`BIG_CELLS`] × [`BIG_CELLS`] cells. `seed` varies the symbols.
 pub fn big_page_project(seed: u64) -> Project {
     let mut prj = Project { pages: Vec::new(), ..Default::default() };
-    prj.info = ProjectInfo { name: "Benchmark page of 100,000 entities".into(), company: "OpenECraft".into(), creator: "OpenECraft".into(), date: "2026-12-07".into(), revision: "A".into(), ..Default::default() };
+    prj.info = ProjectInfo { name: "Benchmark page of 100,000 entities".into(), company: "AdigunElectPlan".into(), creator: "AdigunElectPlan adaptation".into(), date: "2026-12-07".into(), revision: "A".into(), ..Default::default() };
     prj.apply_preset(crate::potentials::Preset::Iec60204);
     let page = add_page(&mut prj, "1", "Dense page", PageKind::Schematic);
     prj.pages[page].frame = "A0 landscape".into();

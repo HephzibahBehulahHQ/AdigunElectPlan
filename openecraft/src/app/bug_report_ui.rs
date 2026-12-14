@@ -50,7 +50,7 @@ impl App {
             .iter()
             .map(|m| (m.level, if m.detail.is_empty() { m.text.clone() } else { format!("{} ({})", m.text, m.detail) }))
             .collect();
-        let mut out = bug_report::environment(ctx, "OpenECraft", env!("CARGO_PKG_VERSION"));
+        let mut out = bug_report::environment(ctx, "AdigunElectPlan", env!("CARGO_PKG_VERSION"));
         out.push_str(&details(&facts, &shell, &plugins, &messages));
         out
     }

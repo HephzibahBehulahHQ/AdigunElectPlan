@@ -1,6 +1,6 @@
 # Getting started: from the first page to the bill of materials
 
-This tutorial walks through a small control circuit in OpenECraft: pages, symbols,
+This tutorial walks through a small control circuit in AdigunElectPlan: pages, symbols,
 wires, devices with parts, terminals, a PLC, the project check, reports, the panel
 layout and the output. Commands are written as *Tab › Command*: the tabs of the
 ribbon at the top hold the commands by topic, *File* opens the backstage view with

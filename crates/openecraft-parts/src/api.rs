@@ -129,7 +129,7 @@ fn batches<T>(items: impl Iterator<Item = (T, usize)>) -> Vec<Vec<T>> {
 pub const DEFAULT_PORT: u16 = 8090;
 /// The public parts server of the project: the server the editor, the parts manager
 /// and the command line connect to until another one is set.
-pub const PUBLIC_URL: &str = "https://parts-server.openecraft.org";
+pub const PUBLIC_URL: &str = "https://adigunelectplan.hephzibahbehulah.com/parts";
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

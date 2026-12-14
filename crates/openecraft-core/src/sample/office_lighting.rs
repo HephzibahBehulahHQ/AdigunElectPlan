@@ -85,8 +85,8 @@ pub(super) fn project() -> Project {
     prj.info = ProjectInfo {
         name: "Office lighting".into(),
         description: "Lighting of an office floor\nwith fields of luminaires and their report".into(),
-        company: "OpenECraft".into(),
-        creator: "OpenECraft".into(),
+        company: "AdigunElectPlan".into(),
+        creator: "AdigunElectPlan adaptation".into(),
         date: "2026-12-10".into(),
         revision: "A".into(),
         ..Default::default()

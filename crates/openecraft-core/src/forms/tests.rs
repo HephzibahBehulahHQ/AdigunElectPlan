@@ -28,7 +28,7 @@ fn placeholders_are_filled() {
     // Unknown placeholders and escaped braces stay readable.
     assert_eq!(fill("{nothing} {{x}} {", &prj, 0), "{nothing} {x} {");
     assert_eq!(fill("{page.type}", &prj, 0), "Cover");
-    assert_eq!(fill("ä {company} ö", &prj, 0), "ä OpenECraft ö");
+    assert_eq!(fill("ä {company} ö", &prj, 0), "ä AdigunElectPlan ö");
 }
 
 #[test]

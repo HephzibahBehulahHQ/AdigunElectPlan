@@ -9,8 +9,8 @@ pub(super) fn project() -> Project {
     prj.info = ProjectInfo {
         name: "Pneumatic press".into(),
         description: "Clamping and pressing cylinder\nwith electrical control".into(),
-        company: "OpenECraft".into(),
-        creator: "OpenECraft".into(),
+        company: "AdigunElectPlan".into(),
+        creator: "AdigunElectPlan adaptation".into(),
         date: "2026-10-27".into(),
         revision: "A".into(),
         ..Default::default()
