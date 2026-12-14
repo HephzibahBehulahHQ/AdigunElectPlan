@@ -1,0 +1,692 @@
+# English<TAB>Русский – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(renamed from {})	(переименовано из {})
+19-inch module technology	19-дюймовые конструктивы
+2D front view from the EPLAN macro: {} elements	Вид спереди 2D из макроса EPLAN: элементов: {}
+2D front view: {} elements	Вид спереди 2D: элементов: {}
+3D model: {} triangles, {} × {} × {} mm	3D-модель: треугольников: {}, {} × {} × {} мм
+A catalog id must not be empty or contain blanks	Идентификатор каталога не может быть пустым или содержать пробелы
+A directory id must not be empty or contain blanks or ':'	Id службы каталогов не может быть пустым или содержать пробелы или ':'
+A grant needs a user or a group	Назначению нужен пользователь или группа
+A group name must not be empty or contain ':'	Имя группы не может быть пустым или содержать ':'
+A manufacturer user needs a manufacturer	Пользователю-производителю нужен производитель
+A part number must not be empty or start or end with blanks	Номер изделия не может быть пустым, начинаться или заканчиваться пробелами
+A project names who changed it last.	В проекте указано, кто изменил его последним.
+A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Роль — это набор прав. Назначения дают пользователю или группе роль для проектов (* и ? как подстановочные знаки, * для всех); запрещающее назначение отнимает права роли, что бы ни давали другие назначения.
+A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Роль — это набор прав. Назначения дают пользователю или группе роль для изделий производителя (* и ? как подстановочные знаки, * для всех); запрещающее назначение отнимает права роли, что бы ни давали другие назначения.
+A user name must not be empty or contain blanks	Имя пользователя не может быть пустым или содержать пробелы
+A workspace named {} exists already	Рабочее пространство с именем {} уже существует
+A workspace needs a name	Рабочему пространству нужно имя
+Accept any certificate (test installations only)	Принимать любой сертификат (только тестовые установки)
+Access rights	Права доступа
+Access settings saved	Настройки доступа сохранены
+Accessories: {}	Принадлежности: {}
+Accumulator blocks	Блоки гидроаккумуляторов
+Accumulators	Гидроаккумуляторы
+Actuators, general	Исполнительные механизмы, общие
+Adapter	Адаптер
+Adapter plates	Переходные плиты
+Add grant	Добавить назначение
+Adds new parts and replaces existing ones on the server	Добавляет новые изделия и заменяет существующие на сервере
+Administration	Администрирование
+All manufacturers	Все производители
+All parts	Все изделия
+All parts with their data, for spreadsheets or to import them into another server. Their files are only in the database backup.	Все изделия с их данными — для электронных таблиц или импорта на другой сервер. Их файлы есть только в резервной копии базы данных.
+All projects	Все проекты
+Allowed groups	Разрешённые группы
+Also groups of groups (Active Directory)	Также группы групп (Active Directory)
+Amplifiers, controllers	Усилители, регуляторы
+Analog sensor	Аналоговый датчик
+Approval of new accounts	Одобрение новых учётных записей
+Approved user {}	Пользователь {} одобрен
+At least {} characters	Не менее {} символов
+Attachment nut	Насадка
+Auxiliary block	Блок вспомогательных контактов
+Auxiliary contact block	Блок вспомогательных контактов
+Auxiliary switch	Вспомогательный выключатель
+Awaiting approval	Ожидает одобрения
+Awaiting approval: {}	Ожидают одобрения: {}
+Back to the part	Назад к изделию
+Back to the results	Назад к результатам
+Ball valve pneumatic	Шаровой кран с пневмоприводом
+Ball valves	Шаровые краны
+Base	Цоколь
+Battery monitor	Монитор аккумулятора
+Better kept in an environment variable of the server	Лучше хранить в переменной среды сервера
+Bind name of a user without service account; {user} is replaced	Имя привязки пользователя без служебной учётной записи; {user} заменяется
+Block ball valves	Блочные шаровые краны
+Body	Каркас
+Brake motor	Двигатель с тормозом
+Built into the part	Встроено в изделие
+Built-in	Встроенная
+Bundled catalogs	Поставляемые каталоги
+Bunker	Бункер
+Busbar cover	Защитная крышка сборных шин
+Busbars	Сборные шины
+C horizontal rails	Горизонтальные C-профили
+CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV (с именами столбцов экспорта), JSON, BMEcat или EPLAN XML. Изделия с тем же номером заменяются; их файлы сохраняются.
+Cable / tubing clamp	Крепление кабелей / шлангов
+Cable / tubing protection	Защита кабелей / шлангов
+Cable / tubing tie	Стяжка для кабелей / шлангов
+Cable clamp rails	Рейки для крепления кабелей
+Cable ducts	Кабельные каналы
+Capacitors	Конденсаторы
+Catalog {} exists already. Change it?	Каталог {} уже существует. Изменить его?
+Catalogs	Каталоги
+Catalogs shipped with the server. Installing adds their parts and updates those nobody changed on this server.	Каталоги, поставляемые с сервером. Установка добавляет их изделия и обновляет те, которые никто не изменял на этом сервере.
+Central lubrication power units	Агрегаты централизованной смазки
+Centrifugal pumps	Центробежные насосы
+Centrifuge	Центрифуга
+Certificate	Сертификат
+Changed last	Изменены последними
+Changes allowed	Изменения разрешены
+Check control valve	Обратная арматура
+Check flap	Обратная заслонка
+Chimney	Дымовая труба
+Choose logo…	Выбрать логотип…
+Closed	Закрыт
+Cloudflare Access did not issue a token ({})	Cloudflare Access не выдал токен ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access не зарегистрировал OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access отклонил вход: {}
+Compact	Сжать
+Compact database	Сжать базу данных
+Compact database…	Сжать базу данных…
+Complete power units	Комплектные агрегаты
+Components: {}	Компоненты: {}
+Compressed air filters	Фильтры сжатого воздуха
+Compressors	Компрессоры
+Condensate drain	Конденсатоотводчик
+Connect to a parts server	Подключиться к серверу изделий
+Connection points: {}	Точки подключения: {}
+Connection splicer / line connector	Распределитель / соединитель линий
+Contact block	Контактный блок
+Contact insert	Контактная вставка
+Contactors	Контакторы
+Container	Ёмкость
+Container connection point	Штуцер ёмкости
+Container pipe coil	Змеевик ёмкости
+Container sheath	Рубашка ёмкости
+Control blocks	Блоки управления
+Control cable	Кабель управления
+Converters	Преобразователи
+Cooling units	Холодильные агрегаты
+Coupling motor pumps	Мотор-насосы с муфтой
+Couplings	Муфты
+Cover plates	Заглушающие плиты
+Create / update the part on the server (Ctrl+S)	Создать / обновить изделие на сервере (Ctrl+S)
+Create an account on this server	Создать учётную запись на этом сервере
+Created	Создано
+Crimp contact	Обжимной контакт
+Cross-connector	Поперечная перемычка
+Crusher	Дробилка
+Cylinders	Цилиндры
+DC motor	Двигатель постоянного тока
+DC-DC converter	Преобразователь DC-DC
+Dashboard	Панель
+Data recorder	Регистратор
+Database backup	Резервная копия базы данных
+Defined roles	Определённые роли
+Delete catalog {} from the server?	Удалить каталог {} с сервера?
+Delete catalog {}?	Удалить каталог {}?
+Delete directory {}? Its users can no longer sign in.	Удалить службу каталогов {}? Её пользователи больше не смогут войти.
+Delete group {}? The grants to it are removed.	Удалить группу {}? Её назначения будут удалены.
+Delete part {} from the server? This cannot be undone.	Удалить изделие {} с сервера? Это действие нельзя отменить.
+Delete part {}?	Удалить изделие {}?
+Delete parts	Удаление изделий
+Delete user {}? Their open projects are closed.	Удалить пользователя {}? Его открытые проекты будут закрыты.
+Delete user {}? Their sessions and favorites are removed.	Удалить пользователя {}? Его сеансы и избранное будут удалены.
+Deleted	Удалено
+Device description (GSD, ESI)	Описание устройства (GSD, ESI)
+Digital sensor, general	Дискретный датчик, общий
+Directional control valves	Распределители
+Directional control valves, coaxial	Распределители, коаксиальные
+Directories	Службы каталогов
+Directory	Служба каталогов
+Directory groups	Группы службы каталогов
+Directory {} exists already. Change it?	Служба каталогов {} уже существует. Изменить её?
+Dirt trap	Грязеуловитель
+Discard the changes	Отменить изменения
+Discard the unsaved changes of {}?	Отменить несохранённые изменения {}?
+Discontinued	Снято с производства
+Display device	Устройство индикации
+Document holder	Карман для документации
+Door handle	Дверная ручка
+Download page	Страница загрузок
+Drawings box	Карман для документации
+Drilling pattern: {} holes	Схема сверления: отверстий: {}
+Dryer	Сушилка
+Dummy plate	Глухая шайба
+Duplex switch filters	Сдвоенные переключаемые фильтры
+Duration	Длительность
+EDZ archive (7-Zip)	Архив EDZ (7-Zip)
+EDZ archive (ZIP)	Архив EDZ (ZIP)
+EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	Данные EPLAN (EDZ)
+EPLAN macro: {} representations, {} of them for the schematic	Макрос EPLAN: представлений: {}, из них для схемы: {}
+EPLAN parts XML	XML изделий EPLAN
+Edit catalog {}	Изменить каталог {}
+Edit catalogs	Редактирование каталогов
+Edit directory {}	Изменить службу каталогов {}
+Edit group {}	Изменить группу {}
+Edit part {}	Изменить изделие {}
+Edit parts	Редактирование изделий
+Edit user {}	Изменить пользователя {}
+Electrical engineering - special items	Электротехника – специальные изделия
+Electrically-operated mechanical devices	Электрически управляемые механические устройства
+Electrolysis cell	Электролизер
+Empty: the memberOf attribute of the user	Пусто: атрибут memberOf пользователя
+Empty: the search base	Пусто: база поиска
+Empty: the usual filter of the type	Пусто: обычный фильтр типа
+Enclosure cooling devices	Устройства охлаждения шкафов
+Enclosure heater	Обогреватель шкафа
+Encryption	Шифрование
+End clamp	Концевой стопор
+Ended	Завершён
+Ended by	Способ завершения
+Ends the session and forgets the token	Завершает сеанс и удаляет маркер доступа
+Engine	Приводная машина
+Enter the address of an openecraft-parts-server and click Connect.	Введите адрес openecraft-parts-server и нажмите «Подключиться».
+Environment variable with the password of the service account	Переменная среды с паролем служебной учётной записи
+Evaporator	Испаритель
+Every link needs a web address (http, https)	Каждой ссылке нужен веб-адрес (http, https)
+Everybody who may read the parts sees it.	Её видят все, кто может читать изделия.
+Excel	Excel
+Exhaust valves	Воздуховыпускные клапаны
+Expired	Истёк
+Export (CSV)	Экспорт (CSV)
+Export and backup	Экспорт и резервная копия
+Export the parts, catalogs and settings, or download a backup of the whole database.	Экспортируйте изделия, каталоги и настройки или скачайте резервную копию всей базы данных.
+Exported {} parts to {}	Экспортировано изделий: {} в {}
+Extraction hood	Вытяжной зонт
+Feed-through terminal	Проходная клемма
+Female insert	Вставка с гнездами
+Field distribution device	Полевой распределитель
+Files and history ({} files)	Файлы и история (файлов: {})
+Files larger than {} MB are not stored: {}	Файлы больше {} МБ не сохраняются: {}
+Filter fan	Фильтрующий вентилятор
+Filter projects…	Фильтр проектов…
+Filter sessions…	Фильтр сеансов…
+Filters	Фильтры
+Fixed displacement pumps	Нерегулируемые насосы
+Flange pair	Пара фланцев
+Flanges	Фланцы
+Flow control valves	Клапаны расхода
+Flow dividing valves	Делители потока
+Flow monitors	Реле протока
+Fluid Control Terminal	Пневмоостров
+Fluid motor	Гидропневмодвигатель
+Fluid power - special items	Гидропневматика – специальные изделия
+Fluid power components	Компоненты гидропневматики
+For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	Для учётной записи сервер хранит имя пользователя, роль, группы и пароль только в виде хеша. Для учётной записи из службы каталогов пароль проверяет и группы сообщает служба каталогов.
+Former	Формовочная машина
+Front view (2D)	Вид спереди (2D)
+Function templates: {}	Шаблоны функций: {}
+Funnel	Воронка
+Furnace	Печь
+Generator	Генератор
+Grants	Назначения
+Grants of the server's access settings can refer to them	На них могут ссылаться назначения в настройках доступа сервера
+Grants on catalog:<id> apply to one catalog and its parts (Catalogs › Permissions).	Назначения на catalog:<id> действуют для одного каталога и его изделий (Каталоги › Разрешения).
+Ground fault current circuit breaker	Выключатель дифференциального тока
+Ground fault voltage circuit-breaker	Защитный выключатель по напряжению повреждения
+Group filter	Фильтр групп
+Group search base	База поиска групп
+Group {} exists already. Change it?	Группа {} уже существует. Изменить её?
+Groups gather users, local ones and those of a directory. Grants to a group give its members the rights of a role, on the whole server, a manufacturer or a catalog.	Группы объединяют пользователей, локальных и из службы каталогов. Назначения группе дают её участникам права роли на всём сервере, для производителя или каталога.
+Groups of this server, next to those of the directory	Группы этого сервера, помимо групп службы каталогов
+Heat exchangers	Теплообменники
+High-pressure systems	Системы высокого давления
+High-pressure tanks	Баки высокого давления
+Hook-up	Обвязка
+Horn	Гудок
+Housing	Корпус
+Housing accessories, external extension	Принадлежности корпуса, наружная установка
+Housing accessories, internal extension	Принадлежности корпуса, внутренняя установка
+Hydraulic motors	Гидромоторы
+Hydraulic tanks	Гидробаки
+Images (PNG, JPEG, GIF, WebP, SVG)	Изображения (PNG, JPEG, GIF, WebP, SVG)
+Import / export	Импорт / экспорт
+Import parts	Импорт изделий
+Imported {} parts (revision {})	Импортировано изделий: {} (ревизия {})
+In use by	Используется
+In use by {}	Используется: {}
+Inductors	Катушки индуктивности
+Install	Установить
+Install again	Установить заново
+Intermediate plates	Промежуточные плиты
+Isolating valves	Запорные клапаны
+KNX actuator	Исполнительное устройство KNX
+KNX system device	Системное устройство KNX
+Key switch	Переключатель с ключом
+Kneader	Месильная машина
+Last activity	Последняя активность
+Last changes per month	Последние изменения по месяцам
+Last sign-in	Последний вход
+Legend plate	Табличка с надписью
+Level detector	Датчик предельного значения
+Level switches	Сигнализаторы уровня
+Lifter	Подъёмник
+Light barrier	Световой барьер
+Limit switch	Концевой выключатель
+Line filters	Линейные фильтры
+Line return filters	Сливные фильтры
+Lines / conduits	Линии / кабелепроводы
+Load all parts from the server again	Снова загрузить все изделия с сервера
+Local	Локальный
+Lock systems	Системы замков
+Locking couplings	Запорные муфты
+Logic item	Логический элемент
+Logic items	Логические элементы
+Logos	Логотипы
+Looks the users up; empty: users bind with their own name (below)	Ищет пользователей; пусто: пользователи привязываются своим именем (ниже)
+Male insert	Вставка со штырями
+Managers of a project give rights on it themselves (Permissions on the project).	Руководители проекта сами дают права на него (Разрешения проекта).
+Manufacturer: {}	Производитель: {}
+Measurement system	Измерительное устройство
+Measuring connection points	Точки подключения измерений
+Measuring couplings	Измерительные муфты
+Measuring instruments, test devices	Измерительные приборы, испытательное оборудование
+Mechanics	Механика
+Members	Участники
+Metering hopper	Дозатор
+Miscellaneous	Разное
+Mixer	Смеситель
+Mixing nozzle	Смесительное сопло
+Modulators	Модуляторы
+Motor overload switch	Автоматический выключатель защиты двигателя
+Mounting chassis	Монтажное шасси
+Mounting panels	Монтажные панели
+Name attribute	Атрибут имени
+New accounts need the approval of an administrator	Новым учётным записям нужно одобрение администратора
+New catalog	Новый каталог
+New directory	Новая служба каталогов
+New part	Новое изделие
+New part based on the open one	Новое изделие на основе открытого
+New password	Новый пароль
+New role	Новая роль
+New user	Новый пользователь
+Newer version	Более новая версия
+Next circuit	Следующая цепь
+No 2D front view: a plain rectangle is drawn	Нет вида спереди 2D: рисуется простой прямоугольник
+No 3D model: a box of the mounting dimensions is drawn	Нет 3D-модели: рисуется параллелепипед по монтажным размерам
+No devices found	Устройства не найдены
+No ended sessions	Нет завершённых сеансов
+No file for the system dictionary: set {}	Нет файла системного словаря: задайте {}
+No grants: the rights by manufacturer apply	Нет назначений: действуют права по производителю
+No grants: the roles of the users apply	Нет назначений: действуют роли пользователей
+No grants: users have the rights of their role	Нет назначений: у пользователей права их роли
+No groups	Нет групп
+No open sessions	Нет открытых сеансов
+No projects found	Проекты не найдены
+No settings file for the level {}	Нет файла настроек для уровня {}
+No users	Нет пользователей
+Nobody works on a project	Никто не работает над проектами
+Non-return valves	Обратные клапаны
+None (only grants)	Нет (только назначения)
+Not a workspace file: {}	Не файл рабочих пространств: {}
+Not mounted	Не монтируется
+Not saved	Не сохранено
+Nothing to save	Нечего сохранять
+Nut	Гайка
+On the front	Спереди
+On the left side	Слева
+On the right side	Справа
+On this server	На этом сервере
+One SQLite file with all parts, their history and files, the catalogs, the users and their favorites. It holds the password hashes of the users: keep it safe.	Один файл SQLite со всеми изделиями, их историей и файлами, каталогами, пользователями и их избранным. Он содержит хеши паролей пользователей: храните его в надёжном месте.
+One line per value, e.g. Coil voltage: 24 V DC	Одна строка на значение, напр. Напряжение катушки: 24 V DC
+Only catalogs without parts can be deleted	Удалять можно только каталоги без изделий
+Only empty catalogs can be deleted	Удалять можно только пустые каталоги
+Only local accounts	Только локальные учётные записи
+Only their members sign in; empty: all users	Входят только их участники; пусто: все пользователи
+Open sessions	Открытые сеансы
+Open sessions: {}	Открытые сеансы: {}
+OpenECraft data portal	Портал данных OpenECraft
+OpenECraft parts manager	Управление изделиями OpenECraft
+OpenECraft parts server	Сервер изделий OpenECraft
+OpenECraft project server	Сервер проектов OpenECraft
+Other file	Другой файл
+Other labels	Прочие маркеры
+Other link	Другая ссылка
+Others	Прочие
+Outlet	Выпуск
+Outlet filter	Выпускной фильтр
+Overload	Реле перегрузки
+PE busbar	Шина PE
+PLC input	Вход ПЛК
+PLC input card analog	Плата аналоговых входов ПЛК
+PLC input card digital	Плата дискретных входов ПЛК
+PLC output	Выход ПЛК
+PLC output card analog	Плата аналоговых выходов ПЛК
+PLC output card digital	Плата дискретных выходов ПЛК
+PV end clamp	Концевой зажим для ФЭМ
+PV middle clamp	Средний зажим для ФЭМ
+PV module	Фотоэлектрический модуль
+PV mounting base	Монтажное основание для ФЭМ
+PV mounting rail	Монтажная рейка для ФЭМ
+PV rail connector	Соединитель реек для ФЭМ
+Part (source)	Изделие (источник)
+Part (target)	Изделие (цель)
+Part files (documents, images, models, macros)	Файлы изделия (документы, изображения, модели, макросы)
+Part {} exists already	Изделие {} уже существует
+Part {} not found	Артикул {} не найден
+Parts import failed: {}	Ошибка импорта изделий: {}
+Parts per catalog	Изделия по каталогам
+Parts per manufacturer	Изделия по производителям
+Parts per product group	Изделия по группам продуктов
+Parts with …	Изделия с …
+Password variable	Переменная пароля
+Per page	На странице
+Permissions	Разрешения
+Permissions of catalog {}	Разрешения каталога {}
+Permissions of project {}	Разрешения проекта {}
+Phase-out	Снимается с производства
+Pipes	Трубы
+Piping part	Элемент трубопровода
+Piston distributors	Поршневые распределители
+Piston-type accumulators	Поршневые гидроаккумуляторы
+Pivoting frame	Поворотная рама
+Plug accessories	Принадлежности штекеров
+Plug connector	Штекерный разъём
+Plug housing	Корпус штекера
+Plug pin	Контакт штекера
+Position switch	Позиционный выключатель
+Power cable	Силовой кабель
+Power contactor	Силовой контактор
+Power switchgear	Силовые коммутационные аппараты
+Power units and plants	Агрегаты и установки
+Prefabricated	Предварительно собранный
+Pressure accumulators	Гидроаккумуляторы давления
+Pressure gauge protection valves	Клапаны защиты манометров
+Pressure gauge selector switches	Переключатели манометров
+Pressure gauges	Манометры
+Pressure intensifiers	Мультипликаторы давления
+Pressure switches	Реле давления
+Pressure valves	Клапаны давления
+Previous	Назад
+Product page	Страница продукта
+Progressive feeders	Прогрессивные распределители
+Project {} not found	Проект {} не найден
+Projects	Проекты
+Projects in use	Используемые проекты
+Protection devices	Защитные устройства
+Proximity switches	Бесконтактные выключатели
+Pump brackets	Кронштейны насосов
+Punched rail	Перфорированная рейка
+Pushbutton	Кнопка
+Rail standoff	Дистанционная стойка шины
+Rails	Рейки
+Reactor	Реактор
+Read only: sign in with a user who may change parts of this manufacturer	Только чтение: войдите как пользователь, которому разрешено изменять изделия этого производителя
+Read parts	Чтение изделий
+Reader	Читатель
+Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Читатели сохраняют избранное, производители ведут изделия и каталоги своего производителя, редакторы – все изделия, администраторы – также пользователей.
+Reading Vault items ({} of {})…	Чтение элементов Vault ({} из {})…
+Rear / side panel	Задняя / боковая стенка
+Reducer	Переход
+Reducing plates	Редукционные плиты
+Register	Зарегистрироваться
+Registered users become readers: they keep favorites and read the parts even when reading needs a sign-in. Give them more rights in Users.	Зарегистрированные пользователи становятся читателями: они сохраняют избранное и читают изделия, даже если для чтения нужен вход. Дополнительные права выдаются в разделе «Пользователи».
+Registration	Регистрация
+Reject the registration of {}? The account is deleted.	Отклонить регистрацию {}? Учётная запись будет удалена.
+Remove logo	Удалить логотип
+Remove the file from the part	Удалить файл из изделия
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Удалить записи истории сверх ограничений сервера и сжать базу данных? Удалённые версии нельзя восстановить; для большой базы данных это займёт несколько минут.
+Remove the logo	Удалить логотип
+Removed from the server	Удалено с сервера
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Удаляет записи истории сверх ограничений сервера и больше не используемые файлы и освобождает место
+Repeat password	Повторите пароль
+Replace the roles and grants with those of the file?	Заменить роли и назначения данными из файла?
+Replaced by {}	Заменено на {}
+Resistors	Резисторы
+Restore from a file	Восстановить из файла
+Return flushing filters, all-autom.	Фильтры с обратной промывкой, полностью автом.
+Revision {} on the server	Ревизия {} на сервере
+Ribbon cables	Плоские ленточные кабели
+Roles	Роли
+Roof hook	Кровельный крюк
+Routing accessories	Принадлежности для прокладки
+Routing path (topology)	Участок трассы (топология)
+Routing point (topology)	Точка прокладки (топология)
+Safety accumulators	Предохранительные гидроаккумуляторы
+Safety devices	Защитные устройства
+Safety fuse	Плавкий предохранитель
+Safety switch	Защитный выключатель
+Save the catalog first	Сначала сохраните каталог
+Save the part first	Сначала сохраните изделие
+Saved directory {}	Служба каталогов {} сохранена
+Saved group {}	Группа {} сохранена
+Saves	Сохранения
+Screw connections	Резьбовые соединения
+Screw pumps	Винтовые насосы
+Screw spindle compressors	Винтовые компрессоры
+Scroll compressors	Спиральные компрессоры
+Search base	База поиска
+Search users	Поиск пользователей
+Select a catalog or create a new one. Parts belong to a catalog through their catalog id (part editor, Data portal tab).	Выберите каталог или создайте новый. Изделия относятся к каталогу через ID каталога (редактор изделий, вкладка «Портал данных»).
+Select a user or create a new one.	Выберите пользователя или создайте нового.
+Selector switch	Переключатель
+Semiconductors	Полупроводники
+Sensor NC	Датчик, размыкающий
+Sensor, switch, and pushbutton	Датчики, выключатели и кнопки
+Sensors - pressure gauges	Датчики – манометры
+Serial sub-plates	Многосекционные монтажные плиты
+Service account	Служебная учётная запись
+Sessions	Сеансы
+Set by the start options of the server (--dashboard or OPENECRAFT_DASHBOARD).	Задано параметрами запуска сервера (--dashboard или OPENECRAFT_DASHBOARD).
+Set by the start options of the server (--registration or OPENECRAFT_REGISTRATION).	Задано параметрами запуска сервера (--registration или OPENECRAFT_REGISTRATION).
+Short name without blanks; qualifies the groups (id:group)	Короткое имя без пробелов; уточняет группы (id:группа)
+Show parts	Показать изделия
+Show the dashboard with graphs of the parts	Показывать панель с графиками изделий
+Shut-off accumulators	Запорные гидроаккумуляторы
+Shut-off control valve	Запорная арматура
+Shut-off flap	Запорная заслонка
+Side panel	Боковая стенка
+Sifter	Классификатор
+Sight glass	Смотровое стекло
+Sign in as an administrator to manage the server	Войдите как администратор, чтобы управлять сервером
+Sign in or connect with the access token to change parts	Войдите или подключитесь с токеном доступа, чтобы изменять изделия
+Sign in or name the inspector in the report data first.	Войдите или сначала укажите проверяющего в данных протокола.
+Sign in to keep favorites	Войдите, чтобы сохранять избранное
+Sign in to see the projects	Войдите, чтобы увидеть проекты
+Sign in with a user account	Войти с учётной записью
+Sign in with the access token of the server	Войти с маркером доступа сервера
+Sign out everywhere	Выйти везде
+Sign out {} on all devices?	Завершить сеансы {} на всех устройствах?
+Sign-in needed to read	Для чтения нужен вход
+Sign-in needed to view	Для просмотра нужен вход
+Sign-in with Cloudflare Access is not available on this system	Вход через Cloudflare Access недоступен в этой системе
+Signal device	Сигнальное устройство
+Signal device, acoustic	Сигнальное устройство, звуковое
+Signal device, optical	Сигнальное устройство, световое
+Signature	Подпись
+Signed in	Вошли
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Выполнен вход через Cloudflare Access. Можно закрыть это окно и вернуться в OpenECraft.
+Silencers	Глушители
+Silo	Силос
+Single-phase motor	Однофазный двигатель
+Single-stage filters	Одинарные фильтры
+Siphon	Сифон
+Size of the files	Размер файлов
+Size: {} × {} × {} mm	Размер: {} × {} × {} мм
+Solenoid valve	Электромагнитный клапан
+Someone saved this meanwhile. Check the values and save again.	Кто-то сохранил это тем временем. Проверьте значения и сохраните снова.
+Sorter	Сортировщик
+Start a server with:  openecraft-parts-server --token <secret>	Запустите сервер командой:  openecraft-parts-server --token <secret>
+Start openecraft-parts-server with --token to allow changes	Запустите openecraft-parts-server с параметром --token, чтобы разрешить изменения
+StartTLS (for ldap://)	StartTLS (для ldap://)
+Steam boiler	Паровой котел
+Stirrer	Мешалка
+Storage	Хранилище
+Strainer	Сетчатый фильтр
+Strip label	Маркер клеммной колодки
+Sub-plates	Монтажные плиты
+Support	Держатель
+Support rails	Направляющие рейки
+Suspension	Опора
+Switch / pushbutton	Выключатель / кнопка
+Switch NC	Выключатель, размыкающий
+Switch NO	Выключатель, замыкающий
+Switching jumper	Коммутационная перемычка
+Switching lock	Блокировка переключения
+Swivel drives	Поворотные приводы
+System monitoring	Мониторинг системы
+Temperature sensors	Датчики температуры
+Terminal label	Маркер клеммы
+Terminator	Торцевая пластина
+Terminators, filters	Оконечные устройства, фильтры
+Test	Проверить
+Test accessories	Принадлежности для испытаний
+The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal позволяет только искать и читать изделия
+The EPLAN macro {} of the part is not in the file	Макроса EPLAN {} изделия нет в файле
+The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP-архив не является пакетом корпуса: в нём нет спецификации (bill-of-material.csv)
+The access settings would leave nobody who manages users	С такими настройками доступа никто не сможет управлять пользователями
+The access token is only needed for changes; it is not stored.	Маркер доступа нужен только для изменений; он не сохраняется.
+The address must start with ldap:// or ldaps://	Адрес должен начинаться с ldap:// или ldaps://
+The answer does not belong to this sign-in	Ответ не относится к этому входу
+The answer of the sign-in has no code	В ответе на вход нет кода
+The bill of materials of the enclosure package lists no parts	Спецификация пакета корпуса не содержит изделий
+The catalogs with their manufacturer, version and description.	Каталоги с производителем, версией и описанием.
+The checksum of {} does not match: the download is damaged	Контрольная сумма {} не совпадает: загрузка повреждена
+The dashboard is hidden	Панель скрыта
+The dashboard is shown	Панель показывается
+The directory checks the password and sets the groups at every sign-in	Служба каталогов проверяет пароль и задаёт группы при каждом входе
+The favorites of a user are stored with the account.	Избранное пользователя хранится вместе с учётной записью.
+The file holds no access settings	Файл не содержит настроек доступа
+The groups would leave nobody who manages users	После изменения групп не останется никого, кто управляет пользователями
+The last administrator cannot lose the right to manage users	Последний администратор не может лишиться права управлять пользователями
+The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Логотип компании: PNG, JPEG, GIF, WebP или SVG, не более 512 кБ
+The macro {} was not read completely: {}	Макрос {} прочитан не полностью: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Страницы загрузок, онлайн-каталог и данные EPLAN производителя для изделий каталога
+The password needs at least {} characters	Пароль должен содержать не менее {} символов
+The passwords do not match	Пароли не совпадают
+The project has no devices	В проекте нет устройств
+The project has no pages	В проекте нет листов
+The project has no parts	В проекте нет изделий
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Сервер проектов ({}) принимает форматы файлов до {}; проект в формате {}. Обновите сервер.
+The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Проекты, для которых действует роль (* и ? как подстановочные знаки), через запятую; пусто: все
+The registration is closed	Регистрация закрыта
+The registration is open	Регистрация открыта
+The roles given here apply to this catalog and its parts, whatever their manufacturer; deny takes the rights of the role away. Reading is a right of the whole server.	Заданные здесь роли действуют для этого каталога и его изделий независимо от производителя; запрет отнимает права роли. Чтение — право всего сервера.
+The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Заданные здесь роли действуют для этого проекта; запрет отнимает права роли. Снять запрет могут только администраторы.
+The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Роли, назначения, группы и доступ без входа, с версией сервера. Восстановление заменяет роли и назначения и добавляет группы; службы каталогов остаются такими, как настроены на сервере.
+The server cannot be reached	Сервер недоступен
+The server keeps the last {} ended sessions.	Сервер хранит последние завершённые сеансы, не более {}.
+The server offers no sign-in with Cloudflare Access ({})	Сервер не предлагает вход через Cloudflare Access ({})
+The server records who changed a part and when (the history of the part).	Сервер записывает, кто и когда изменил изделие (история изделия).
+The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Сервер записывает, кто, когда и над каким проектом работает: открытые сеансы, заблокированные страницы и последние завершённые сеансы с их сохранениями. Другие пользователи проекта видят, кто заблокировал страницу; администраторы видят сеансы.
+The server sent no text	Сервер не отправил текст
+The sign-in in the web browser was not finished in time	Вход в веб-браузере не завершён вовремя
+The sign-in server of Cloudflare Access does not register clients	Сервер входа Cloudflare Access не регистрирует клиентов
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Сервер входа Cloudflare Access не поддерживает PKCE (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	Сервер входа Cloudflare Access указывает адрес не по https: {}
+The sign-in with Cloudflare Access cannot be saved for this server	Вход через Cloudflare Access нельзя сохранить для этого сервера
+The test failed	Проверка не удалась
+The test succeeded	Проверка прошла успешно
+The upload is finished	Выгрузка завершена
+The users with their role, manufacturer, groups and last sign-in, without passwords.	Пользователи с ролью, производителем, группами и последним входом, без паролей.
+Thermometers	Термометры
+Thermostat valves	Термостатические клапаны
+This user name cannot be used	Это имя пользователя нельзя использовать
+This user name is taken	Это имя пользователя занято
+Three-phase motor	Трёхфазный двигатель
+Three-way control valve	Трёхходовая арматура
+Three-way flap	Трёхходовая заслонка
+Three-way valve	Трёхходовой клапан
+Throttle plate	Дроссельная шайба
+Timeout (s)	Тайм-аут (с)
+Timer relay	Реле времени
+To restore it, start the server with --data <file>, or copy it into a new database with --migrate-from <file>.	Чтобы восстановить её, запустите сервер с --data <файл> или скопируйте её в новую базу данных с помощью --migrate-from <файл>.
+To slow down the guessing of passwords, the server remembers failed sign-ins for a short time; they are not written to disk.	Чтобы замедлить подбор паролей, сервер недолго помнит неудачные попытки входа; на диск они не записываются.
+Too many failed sign-ins, try again later	Слишком много неудачных попыток входа, повторите позже
+Too many registrations from this address, try again later	Слишком много регистраций с этого адреса, повторите попытку позже
+Top cover	Крыша
+Transformers	Трансформаторы
+Transmission paths	Линии передачи
+Transmitter	Измерительный преобразователь
+Transporter	Транспортер
+Undefined	Не определено
+Under the part (base)	Под изделием (основание)
+Unknown conflict rule: {} (refuse or rename)	Неизвестное правило конфликта: {} (refuse или rename)
+Unknown format	Неизвестный формат
+Unknown workspace template: {} ({})	Неизвестный шаблон рабочего пространства: {} ({})
+Uploading {} to Vault ({} %)…	Выгрузка {} в Vault ({} %)…
+Uploading {} to Vault…	Выгрузка {} в Vault…
+User account	Учётная запись
+User bind	Привязка пользователя
+User deleted	Пользователь удалён
+User filter	Фильтр пользователей
+User or group	Пользователь или группа
+User {} exists already. Change it?	Пользователь {} уже существует. Изменить его?
+User-defined rail	Пользовательская рейка
+Users may register themselves (as readers)	Пользователи могут регистрироваться сами (как читатели)
+Users of a directory too, by the name they sign in with	Также пользователи службы каталогов, по имени, с которым они входят
+Users per role	Пользователи по ролям
+Users sign in with the account of a directory (Active Directory, LDAP) when the server has no local account of their name. Grants refer to the groups of a directory as directory:group.	Пользователи входят с учётной записью службы каталогов (Active Directory, LDAP), если на сервере нет локальной учётной записи с их именем. Назначения ссылаются на группы службы каталогов как каталог:группа.
+Vacuum pump	Вакуумный насос
+Valve / distributor	Клапан / распределитель
+Valve coil	Катушка клапана
+Valves	Клапаны
+Variable displacement pumps	Регулируемые насосы
+Vault did not continue the upload	Vault не продолжил выгрузку
+Ventilation filters	Сапунные фильтры
+Ventilator	Вентилятор
+Viewers open projects read only, reviewers also save reviews, editors change and create projects, managers also delete them and give rights on them, administrators manage the server.	Наблюдатели открывают проекты только для чтения, рецензенты также сохраняют рецензии, редакторы изменяют и создают проекты, руководители проекта также удаляют их и дают права на них, администраторы управляют сервером.
+Voltage source	Источник напряжения
+Voltage source and generator	Источник напряжения и генератор
+Waiting accounts cannot sign in; approve or reject them in Users.	Ожидающие учётные записи не могут войти; одобрите или отклоните их в разделе «Пользователи».
+Washer	Шайба
+Water traps	Влагоотделители
+Wind deflector	Ветровой дефлектор
+Wiring material	Монтажные материалы
+Without a user: connects and binds with the service account. With a user: signs them in and shows their groups.	Без пользователя: подключается и привязывается служебной учётной записью. С пользователем: выполняет его вход и показывает его группы.
+Without catalog	Без каталога
+Without sign-in	Без входа
+Wrong access token	Неверный маркер доступа
+Wrong user name or password	Неверное имя пользователя или пароль
+You may not change parts of manufacturer {}	Вы не можете изменять изделия производителя {}
+You may not see any project	Вам не разрешено видеть ни один проект
+Your account awaits the approval of an administrator	Учётная запись ожидает одобрения администратора
+Your account was created. An administrator has to approve it before you can sign in.	Учётная запись создана. Администратор должен одобрить её, прежде чем вы сможете войти.
+Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Ваш браузер хранит выбранные вами язык и настройки страницы, а пока вы выполнили вход - ключ вашего сеанса. При выходе ключ удаляется; очистка данных сайта в браузере удаляет всё.
+Your rights	Ваши права
+ZIP package of an enclosure configurator	ZIP-пакет конфигуратора корпусов
+access denied – check the personal access token	доступ запрещён – проверьте персональный маркер доступа
+by file name	по имени файла
+changed, not saved	изменено, не сохранено
+connection failed: {}	ошибка подключения: {}
+directory:group	каталог:группа
+from the name	из имени
+ldap:// or ldaps://, with the port if it is not the usual one	ldap:// или ldaps://, с портом, если он не обычный
+needed for changes	нужен для изменений
+new part, not saved	новое изделие, не сохранено
+read-only server	сервер только для чтения
+saved	сохранено
+separated by commas	через запятую
+the address is not a valid URL (e.g. http://server:8090)	адрес не является допустимым URL (например http://server:8090)
+the server does not answer in time	сервер не отвечает вовремя
+the server name is unknown	имя сервера неизвестно
+the server refuses the connection (not started, or another port)	сервер отклоняет подключение (не запущен или другой порт)
+unchanged if empty	без изменений, если пусто
+unexpected answer: {}	непредвиденный ответ: {}
+you	вы
+{} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	В символах макроса EPLAN отсутствуют подключения: {}
+{} has no checksum in SHA256SUMS	Для {} нет контрольной суммы в SHA256SUMS
+{} parts in {} catalogs, revision {}	Изделий: {}, каталогов: {}, ревизия {}
+{} parts, {} catalogs, {}	Изделий: {}, каталогов: {}, {}
+{} projects	Проектов: {}
+{} – save to upload it	{} – сохраните, чтобы выгрузить
+{}: a logo has at most 512 kB	{}: логотип не больше 512 кБ
+{}: the catalog is no longer open	{}: каталог больше не открыт
+{}: the part is no longer open	{}: изделие больше не открыто
+{}: {} parts added, {} updated, {} kept	{}: добавлено изделий: {}, обновлено: {}, сохранено: {}
+⎘ Copy	⎘ Копировать
+✔ Save	✔ Сохранить
+➕ New	➕ Создать
+➕ New catalog	➕ Новый каталог
+➕ New user	➕ Новый пользователь
+➕ {} (not saved)	➕ {} (не сохранено)
+⟲ Revert	⟲ Вернуть
+⟳ Reload	⟳ Перезагрузить
+⬆ Upload file…	⬆ Выгрузить файл…
+⬆ Upload parts file (CSV / JSON)…	⬆ Выгрузить файл изделий (CSV / JSON)…
+🗑 Delete	🗑 Удалить

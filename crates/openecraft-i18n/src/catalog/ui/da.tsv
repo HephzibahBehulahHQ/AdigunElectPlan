@@ -1,0 +1,244 @@
+# English<TAB>Dansk – openecraft-ui: shared widgets and dialogs (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(no manufacturer)	(ingen producent)
+(no product group)	(ingen produktgruppe)
+(no supplier)	(ingen leverandør)
+2D front view	2D-frontvisning
+2D front view (SVG)	2D-frontvisning (SVG)
+3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D-model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
+A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	En separat model af monteringspladen (som CAD_MPL-filen i Rittals CAD-modeller): dens bredde og højde bliver pladens størrelse, centreret i kapslingen
+A short title for the problem (optional)	En kort titel på problemet (valgfrit)
+Accessories of this part	Tilbehør til denne artikel
+Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	Tilbehør virker kun sammen med de artikler, det passer til. En artikel angiver sit tilbehør, et tilbehør de artikler, det passer til; én side er nok.
+Accessory, mounted: {}	Tilbehør, monteret: {}
+Add connection point	Tilføj tilslutningspunkt
+Add cutout	Tilføj udskæring
+Add function	Tilføj funktion
+Add marked parts to the parts database ({})	Føj markerede artikler til artikeldatabasen ({})
+Add restricted area	Tilføj spærret område
+Add to the parts database	Føj til artikeldatabasen
+Adds the macros of the file to the macro library	Føjer filens makroer til makrobiblioteket
+All parts are up to date	Alle artikler er opdaterede
+Already in the parts database	Findes allerede i artikeldatabasen
+Apply {} updates	Anvend {} opdateringer
+Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	Områder i kapslingen fri for apparater (placering) eller for udskæringer og huller (udskæring); position og størrelse i fladens koordinater, som dens elementer har dem.
+Check the parts database for updates	Søg efter opdateringer til artikeldatabasen
+Checking for part updates…	Søger efter opdateringer af artikler…
+Clearance front	Afstand foran
+Clearance left	Afstand til venstre
+Clearance right	Afstand til højre
+Click a face, edge or corner to look from there; drag to orbit	Klik på en flade, kant eller et hjørne for at se derfra; træk for at rotere
+Compared with {} parts of the server	Sammenlignet med {} artikler på serveren
+Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Sammenligner de lokale artikler med artikelserveren: nyere versioner, udfasede, udgåede og fjernede artikler
+Connect to a parts server and search.	Opret forbindelse til en artikelserver, og søg.
+Connected: {} {} – {} parts, revision {}, {}	Forbundet: {} {} – {} artikler, revision {}, {}
+Connection designations	Forbindelsesbetegnelser
+Copy report	Kopiér rapporten
+Copy screenshot	Kopiér skærmbilledet
+Corner radius	Hjørneradius
+Could not save the screenshot: {}	Skærmbilledet kunne ikke gemmes: {}
+Cut-out	Udskæring
+Datasheet (URL)	Datablad (URL)
+Deleted catalog {}	Kataloget {} er slettet
+Deleted part {}	Artiklen {} er slettet
+Deleted user {}	Brugeren {} er slettet
+Deleting {}…	Sletter {}…
+Describe the problem you saw	Beskriv det problem, du så
+Describe what happened before continuing.	Beskriv, hvad der skete, før du fortsætter.
+Disclaimer	Ansvarsfraskrivelse
+Door cutouts	Dørudskæringer
+Downloaded {} ({} bytes)	{} er downloadet ({} byte)
+Downloading parts…	Downloader artikler…
+Drag it onto a schematic page to place it, an enclosure also into Enclosures and rooms	Træk til en diagramside for at placere, en kapsling også til Kabinetter og rum
+EPLAN numbers	EPLAN-numre
+EPLAN product groups	EPLAN-produktgrupper
+Expected result (optional)	Forventet resultat (valgfrit)
+FLOOR	GULV
+Faces	Flader
+Filter (number, type, manufacturer, text …)	Filter (nummer, type, producent, tekst …)
+Filter criteria	Filterkriterier
+Fits these parts	Passer til disse artikler
+Floor mounting	Gulvmontage
+Front cutout	Frontudskæring
+Front cutouts	Frontudskæringer
+Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funktioner, som artiklen leverer. Bruges til valg af enhed, kontaktbilledet (reservekontakter), projektkontrollen og til tildeling af tilslutningsbetegnelser. Betegnelser angives i symbolets tilslutningsrækkefølge, adskilt af mellemrum.
+Generate from function template	Generer fra funktionsskabelon
+Group by	Gruppér efter
+Hides this form and takes a screenshot of the window as it is now	Skjuler denne formular og tager et skærmbillede af vinduet, som det ser ud nu
+Identifying letter of devices using this part (K, Q, S …)	Kendebogstav for enheder, der bruger denne artikel (K, Q, S …)
+Import LDT / IES…	Importér LDT / IES…
+Import STL / OBJ / STEP / IGES / IFC / JT…	Importér STL / OBJ / STEP / IGES / IFC / JT…
+Import SVG…	Importér SVG…
+Import its model…	Importér dens model…
+In the door in front of the part when it is mounted on the mounting plate	I døren foran artiklen, når den er monteret på monteringspladen
+In the door, when they differ from the cutouts	I døren, når de afviger fra udskæringerne
+Internal values of the EPLAN part exchange (0: undefined)	Interne værdier for EPLAN-artikeludvekslingen (0: udefineret)
+Isometric view, everything shown	Isometrisk visning, alt vist
+It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Den opretter kun forbindelse til den artikelserver, du angiver, som modtager dine forespørgsler, dit login og de artikler, du gemmer. Dens operatør har sin egen privatlivsmeddelelse.
+It only works attached to one of the parts it fits; the project check reports it on a device without such a part	Det virker kun monteret på en af de artikler, det passer til; projektkontrollen melder det på en enhed uden en sådan artikel
+Largest conductor the clamp takes (0: not known)	Største leder, klemmen tager (0: ukendt)
+Light distribution (LDT, IES)	Lysfordeling (LDT, IES)
+Links of the catalog {}	Links i kataloget {}
+Loaded the library {}	Biblioteket {} er indlæst
+Loaded {} parts (revision {})	{} artikler indlæst (revision {})
+Loading catalogs…	Indlæser kataloger…
+Loading favorites…	Indlæser favoritter…
+Loading the history…	Indlæser historikken…
+Loading users…	Indlæser brugere…
+Loading {}…	Indlæser {}…
+Mark for adding to the parts database	Markér til tilføjelse i artikeldatabasen
+Max. mm²	Maks. mm²
+Min. mm²	Min. mm²
+Most wires the clamp takes (0: not known)	Flest ledninger, klemmen tager (0: ukendt)
+Mounted directly on the wall or ceiling of a room	Monteres direkte på væggen eller i loftet i et rum
+Moves lines such as Power loss: 3 W into the typed fields	Flytter linjer som Power loss: 3 W til de typede felter
+No own connection points – the generated ones are shown.	Ingen egne tilslutningspunkter – de genererede vises.
+No part of the database comes from the EPLAN Data Portal	Ingen artikler i databasen stammer fra EPLAN Data Portal
+No parts found.	Ingen artikler fundet.
+No screenshot could be taken of this window.	Der kunne ikke tages et skærmbillede af dette vindue.
+Offline, or GitHub does not open? Copy the report and submit it later.	Offline, eller åbner GitHub ikke? Kopiér rapporten, og indsend den senere.
+Only floor-standing parts	Kun gulvstående artikler
+Only parts for direct wall mounting	Kun artikler til direkte vægmontage
+Open GitHub issue form	Åbn GitHubs issue-formular
+Open datasheet	Åbn datablad
+Open in the browser	Åbn i browseren
+OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft bruger hverken sporing eller analyse. Dine projekter bliver, hvor du gemmer dem; intet sendes til udviklerne af OpenECraft.
+Opens your browser and copies the report for you to paste into the GitHub issue form.	Åbner browseren og kopierer rapporten, så du kan indsætte den i GitHubs issue-formular.
+Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	Åbner browseren med rapporten udfyldt og kopierer den. Gennemse og indsend den på GitHub.
+Outside the face	Uden for fladen
+Pan and zoom together	Panorer og zoom samtidig
+Pan only	Kun panorering
+Pans (trackpad)	Panorerer (pegefelt)
+Parts server: {}	Artikelserver: {}
+Parts this part is assembled from; the bill of materials lists them under it	Artikler, som denne artikel er sammensat af; styklisten viser dem under den
+Personal access token	Personligt adgangstoken
+Place by clicking into the view	Placer ved at klikke i visningen
+Placing	Placering
+Prices / other	Priser / andet
+Remember sign-in	Husk login
+Remove all	Fjern alle
+Remove picture	Fjern billede
+Remove screenshot	Fjern skærmbilledet
+Removing the file…	Fjerner filen…
+Replaces the connection points by the IEC convention: odd designations at the top, even ones at the bottom	Erstatter tilslutningspunkterne efter IEC-konventionen: ulige betegnelser øverst, lige nederst
+Report copied. Keep it to submit on GitHub when you are online.	Rapport kopieret. Gem den for at indsende den på GitHub, når du er online.
+Report copied. Paste it into the GitHub issue form and submit it there.	Rapport kopieret. Indsæt den i GitHubs issue-formular, og indsend den der.
+Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before.	Når du rapporterer en fejl, åbnes GitHub i din browser med de oplysninger, formularen viser; intet sendes inden da.
+Reports are public. A GitHub account is needed to submit them.	Rapporter er offentlige. Der kræves en GitHub-konto for at indsende dem.
+Reset filter	Nulstil filter
+Restricted areas: {}	Spærrede områder: {}
+Retake screenshot	Tag skærmbilledet igen
+Review your report on GitHub and submit it there.	Gennemse din rapport på GitHub, og indsend den der.
+Rotate 90°:	Roter 90°:
+Save screenshot…	Gem skærmbilledet…
+Save the file	Gem filen
+Saved part {}	Artiklen {} er gemt
+Saved the library {}	Biblioteket {} er gemt
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Gemmer login sikkert for denne Windows-bruger; OpenECraft, kommandolinjen og MCP bruger det. Log ud fjerner det.
+Saving favorites…	Gemmer favoritter…
+Saving {}…	Gemmer {}…
+Scale ×	Skala ×
+Screenshot (optional)	Skærmbillede (valgfrit)
+Screenshot copied. Paste it into the GitHub issue form.	Skærmbillede kopieret. Indsæt det i GitHubs issue-formular.
+Screenshot removed from this report.	Skærmbillede fjernet fra denne rapport.
+Screenshot saved. Attach the PNG file in the GitHub issue form.	Skærmbillede gemt. Vedhæft PNG-filen i GitHubs issue-formular.
+Select a part to see its details.	Vælg en artikel for at se dens detaljer.
+Select a row, then click into the view to place it.	Vælg en række, og klik derefter i visningen for at placere den.
+Server revision	Serverrevision
+Show everything (Home)	Vis alt (Home)
+Signing out…	Logger af…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Logger ind med Cloudflare Access i webbrowseren og gemmer login for denne Windows-bruger; OpenECraft, kommandolinjen og MCP bruger det. Log ud fjerner det.
+Smallest conductor the clamp takes (0: not known)	Mindste leder, klemmen tager (0: ukendt)
+Stands on the floor of a room	Står på gulvet i et rum
+Stands on the floor of a room, like pumps, tanks and compressors	Står på gulvet i et rum, som pumper, tanke og kompressorer
+Steps to reproduce (optional)	Trin til at genskabe det (valgfrit)
+Successor {}	Efterfølger {}
+Take {} values from the technical data	Overtag {} værdier fra de tekniske data
+Technical details	Tekniske oplysninger
+The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D-frontvisningen bruges i tavlens frontvisning og på monteringslayoutsider, 3D-modellen i 3D-tavlevisningen. Begge tilpasses monteringsdataene (bredde × højde × dybde).
+The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	Serverens adresse og dine indstillinger opbevares i din brugermappe på denne computer; adgangstokenet og din adgangskode gemmes ikke.
+The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	Editoren opretter kun forbindelse til de servere, du konfigurerer: artikelservere, projektservere, EPLAN Data Portal og Autodesk Vault modtager dine forespørgsler, dit login og det, du gemmer på dem. Deres operatører har deres egne privatlivsmeddelelser.
+The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	Producentens fil med det lys, et armatur sender i hver retning; lysberegningen bruger den
+The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	Modellen ({} × {} × {}) afviger fra monteringsdataene ({} × {} × {}); den strækkes til monteringsdataene.
+The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	Den eneste undtagelse er den forudindstillede komponentserver: OpenECraft-projektets offentlige komponentserver, https://parts-server.openecraft.org, modtager dine forespørgsler og din enheds IP-adresse, når programmet forbinder til den. Angiv adressen på en anden komponentserver for at bruge den i stedet.
+The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	Artikelstyringen sætter ingen cookies. Den opbevarer serverens adresse og dine indstillinger i din browsers lager; hvis du rydder browserens webstedsdata, fjernes de. Adgangstokenet og din adgangskode gemmes ikke.
+The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	Artikelstyringen bruger hverken sporing eller analyse; intet sendes til udviklerne af OpenECraft.
+The parts server has no library {} yet	Komponentserveren har endnu intet bibliotek {}
+The price refers to this many units	Prisen gælder for dette antal enheder
+The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	Rapporten indeholder versionen, systemet og antal af det, det åbne projekt indeholder, men intet projektindhold. Gennemse oplysningerne, før du deler dem.
+The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	Skærmbilledet vedhæftes ikke af sig selv: kopiér eller gem det, og tilføj det derefter i GitHubs issue-formular.
+The successor is not in this parts list	Efterfølgeren er ikke i denne artikelliste
+The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Webeditoren sætter ingen cookies. Den opbevarer dine indstillinger og de data, der bruges til at gendanne dit arbejde, i din browsers lager; hvis du rydder browserens webstedsdata, fjernes de.
+This part is an accessory	Denne artikel er tilbehør
+To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	For at finde opdateringer spørger OpenECraft GitHub om den nyeste version ved start, medmindre du slår det fra i indstillingerne; GitHub modtager din computers IP-adresse.
+Top group	Hovedgruppe
+Top group {}, product group {}, subgroup {}	Hovedgruppe {}, produktgruppe {}, undergruppe {}
+Turn the model so that its front faces the viewer (+Z) and its top is +Y	Drej modellen, så forsiden vender mod beskueren (+Z), og oversiden er +Y
+Turn the view 90° to the left	Drej visningen 90° til venstre
+Turn the view 90° to the right	Drej visningen 90° til højre
+Uploaded {} parts, server revision {}	{} artikler uploadet, serverrevision {}
+Uploading parts file…	Uploader artikelfil…
+Uploading {} parts…	Uploader {} artikler…
+Use generated connection points again	Brug genererede tilslutningspunkter igen
+Use macros	Brug makroer
+Use model size as mounting data	Brug modelstørrelsen som monteringsdata
+Voltage / current	Spænding / strøm
+WALL	VÆG
+Wall mounting	Vægmontage
+What did you do just before the problem? A short list is enough	Hvad gjorde du lige før problemet? En kort liste er nok
+What did you expect to see?	Hvad forventede du at se?
+What happened?	Hvad skete der?
+Where the accessory sits on the part it fits, in the panel layout and the 3D view	Hvor tilbehøret sidder på den artikel, det passer til, i tavlelayoutet og 3D-visningen
+Where the cutouts are: the centre from the middle of the front view (x to the right, y down), the turn counter-clockwise.	Hvor udskæringerne sidder: midtpunktet fra midten af forsiden (x til højre, y nedad), drejningen mod uret.
+Where the wires are connected in the panel layout: the designation as in the function template, the position in the front view (x from the left, y from the top, z above the mounting surface) and the direction the wire leaves in. Parts without own connection points get them from the function template.	Hvor ledningerne tilsluttes i tavlelayoutet: betegnelsen som i funktionsskabelonen, positionen i frontvisningen (x fra venstre, y fra toppen, z over monteringsfladen) og den retning, ledningen forlader i. Artikler uden egne tilslutningspunkter får dem fra funktionsskabelonen.
+Width / Ø	Bredde / Ø
+Wire connection	Ledningstilslutning
+Wire leaves	Ledningsudgang
+Your settings and the data to restore your work are kept in your user folder on this computer.	Dine indstillinger og de data, der bruges til at gendanne dit arbejde, opbevares i din brugermappe på denne computer.
+Zoom only	Kun zoom
+Zooms (mouse wheel)	Zoomer (musehjul)
+changes with token	ændringer med token
+created in your EPLAN account (ePulse)	oprettet i din EPLAN-konto (ePulse)
+down	ned
+e.g. 25.4 for models in inch, 1000 for models in metres	f.eks. 25,4 for modeller i tommer, 1000 for modeller i meter
+from {} mm²	fra {} mm²
+no 2D model	ingen 2D-model
+no mounting data	ingen monteringsdata
+no size given – the plate keeps 25 mm from the edges	ingen størrelse angivet – pladen holder 25 mm fra kanterne
+none – a box of the mounting dimensions is drawn	ingen – der tegnes en kasse med monteringsdimensionerne
+none – a luminaire is calculated from its luminous flux, shining evenly downwards	ingen – et armatur beregnes ud fra sin lysstrøm og lyser jævnt nedad
+none – a plain rectangle is drawn	ingen – der tegnes et simpelt rektangel
+none – the enclosure has no mounting plate	ingen – kapslingen har ingen monteringsplade
+only needed for uploads	kun nødvendigt for uploads
+read-only	skrivebeskyttet
+signed in as {} ({})	logget på som {} ({})
+to the front	fremad
+up	op
+up to {} mm²	op til {} mm²
+{} (changed {})	{} (ændret {})
+{} catalogs	{} kataloger
+{} changes of part {}	{} ændringer af artikel {}
+{} connection points	{} tilslutningspunkter
+{} favorites	{} favoritter
+{} lm, up to {} cd, {} planes × {} angles	{} lm, op til {} cd, {} planer × {} vinkler
+{} mm above	{} mm over
+{} mm below	{} mm under
+{} mm in front	{} mm foran
+{} mm left	{} mm til venstre
+{} mm right	{} mm til højre
+{} of {} parts	{} af {} artikler
+{} parts found	{} artikler fundet
+{} wires per connection point	{} ledninger pr. tilslutningspunkt
+{} × {} mm, {} elements	{} × {} mm, {} elementer
+{} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} elementer, fra artiklens EPLAN-makro
+{} × {} × {} mm, {} triangles	{} × {} × {} mm, {} trekanter
+{}, {} wires per connection point	{}, {} ledninger pr. tilslutningspunkt
+{}: 2D front view with {} elements assigned to {}	{}: 2D-frontvisning med {} elementer tildelt {}
+{}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: 3D-model med {} trekanter ({} × {} × {} mm) tildelt {}
+{}: light distribution with {} lm assigned to {}	{}: lysfordeling med {} lm tildelt {}
+{}: mounting plate of {} × {} mm for {}	{}: monteringsplade på {} × {} mm til {}
+{}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate	{}: modellen ({} × {} × {} mm) passer ikke ind i {} som dens monteringsplade
+★ Favorites	★ Favoritter
+★ Remove from favorites	★ Fjern fra favoritter
+☆ Add to favorites	☆ Føj til favoritter
+➕ Add component	➕ Tilføj komponent
+➕ Add part	➕ Tilføj artikel

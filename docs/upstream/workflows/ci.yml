@@ -1,0 +1,565 @@
+name: CI
+
+# Also called by release.yml for a tag; tags therefore do not start this workflow.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+# The jobs only read the repository; docker adds packages: write for its images.
+permissions:
+  contents: read
+# A push and the pull request of the same commit share one run: the later one cancels the
+# earlier one.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: true
+
+# Release builds are reproducible: the Rust version (dtolnay/rust-toolchain@<version>) and
+# the versions of cargo-about and trunk are pinned, cargo runs with --locked.
+#
+# The programs are compiled once per platform (build-windows, build-linux, build-macos)
+# and the web pages once (web), with the commit as their build ID (OPENECRAFT_BUILD_ID,
+# which keys the open cache of a project folder: crates/openecraft-core/src/store/cache.rs;
+# the tests and the benchmark run without one, as a build from source does); the packages
+# and the Docker images are made from those builds, while the tests run beside them (test).
+# docs/releasing.md shows the jobs.
+jobs:
+  # Tests and clippy in the debug profile, on every platform.
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # A fork's own branches skip macOS (its runners do not start there); master, release
+        # tags and the upstream repository test all three.
+        os: ${{ fromJSON((github.repository_owner == 'nilres' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/')) && '["windows-2025", "ubuntu-24.04", "macos-15"]' || '["windows-2025", "ubuntu-24.04"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          components: clippy
+      # Build cache of the dependencies and the workspace; never for a release tag, which
+      # builds from scratch.
+      - uses: Swatinem/rust-cache@v2
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
+      - run: cargo test --workspace --locked
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  # Speed limits (docs/architecture.md, "Benchmarks"): fails when open, edit + analysis refresh,
+  # drawing or switching a page or the full checks of the 1,000-page benchmark project, or a frame
+  # of the page editor on it, exceeds its limit. Not in a release (a tag calls this workflow); the 5,000-page project is in bench.yml.
+  bench:
+    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.97.0
+      # The page editor (frame benchmark, picture sweep) builds the window crates.
+      - name: Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
+      - run: cargo bench -p openecraft-analysis --bench speed --locked
+      # A frame of the page editor on a page of the 1,000-page project (crates/openecraft-canvas/benches/frame.rs).
+      - run: cargo bench -p openecraft-canvas --bench frame --locked
+
+  # The release programs with a static C runtime, for the setup and the MCP bundle.
+  build-windows:
+    runs-on: windows-2025
+    env:
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.97.0
+      - run: powershell -ExecutionPolicy Bypass -File installer\windows\build.ps1 -Programs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: programs-windows
+          path: |
+            target/x86_64-pc-windows-msvc/release/openecraft.exe
+            target/x86_64-pc-windows-msvc/release/openecraft-parts-manager.exe
+            target/x86_64-pc-windows-msvc/release/openecraft-cli.exe
+            target/x86_64-pc-windows-msvc/release/openecraft-parts-server.exe
+            target/x86_64-pc-windows-msvc/release/openecraft-project-server.exe
+
+  # Built on Debian 12, so the programs run on distributions with glibc 2.36 or newer:
+  # in every Linux package and in the images of the servers, which also take the
+  # third-party licenses from here.
+  build-linux:
+    runs-on: ubuntu-24.04
+    container: debian:bookworm
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
+    steps:
+      - name: Build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates curl git build-essential pkg-config \
+            libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.97.0
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about@0.9.3
+      - run: bash installer/linux/build.sh programs
+      - run: cargo about generate --fail -c installer/about.toml -o target/release/THIRD-PARTY-LICENSES.html installer/about.hbs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: programs-linux
+          path: |
+            target/release/openecraft
+            target/release/openecraft-parts-manager
+            target/release/openecraft-cli
+            target/release/openecraft-parts-server
+            target/release/openecraft-project-server
+            target/release/THIRD-PARTY-LICENSES.html
+
+  # Both architectures, joined into universal programs by the job macos-dmg.
+  build-macos:
+    if: ${{ github.repository_owner == 'nilres' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/') }}
+    runs-on: macos-15
+    env:
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          targets: aarch64-apple-darwin, x86_64-apple-darwin
+      - run: bash installer/macos/build.sh programs
+      # The artifact keeps <target>/release/<program>, as OPENECRAFT_BIN_DIR expects it.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: programs-macos
+          path: |
+            target/*-apple-darwin/release/openecraft
+            target/*-apple-darwin/release/openecraft-parts-manager
+            target/*-apple-darwin/release/openecraft-cli
+            target/*-apple-darwin/release/openecraft-parts-server
+            target/*-apple-darwin/release/openecraft-project-server
+
+  # Signed when the secrets WINDOWS_CERTIFICATE (base64 of a .pfx) and
+  # WINDOWS_CERTIFICATE_PASSWORD are set (docs/releasing.md).
+  windows-installer:
+    needs: build-windows
+    runs-on: windows-2025
+    env:
+      WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+    steps:
+      - uses: actions/checkout@v7
+      # cargo-about reads the licenses of the dependencies through cargo.
+      - uses: dtolnay/rust-toolchain@1.97.0
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about@0.9.3
+      - name: Inno Setup
+        run: choco install innosetup --no-progress -y
+      - uses: actions/download-artifact@v8
+        with:
+          name: programs-windows
+          path: programs
+      - name: Signing certificate
+        if: env.WINDOWS_CERTIFICATE != ''
+        shell: pwsh
+        run: |
+          $pfx = "$env:RUNNER_TEMP\sign.pfx"
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE))
+          "WINDOWS_SIGN_CERT=$pfx" >> $env:GITHUB_ENV
+      # Signs the programs in programs\ before it packs them.
+      - run: powershell -ExecutionPolicy Bypass -File installer\windows\build.ps1
+        env:
+          OPENECRAFT_BIN_DIR: programs
+          WINDOWS_SIGN_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+      # The MCP bundle with the program of the setup (installer/mcp/build.py).
+      - run: python installer/mcp/build.py bundle --binary programs/openecraft-cli.exe --notices target/installer/windows/THIRD-PARTY-LICENSES.html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openecraft-windows-installer
+          path: |
+            target/installer/*.exe
+            target/installer/*.mcpb
+
+  # In Debian 12 as the programs: dpkg-shlibdeps and the AppImage take its libraries.
+  linux-packages:
+    needs: build-linux
+    runs-on: ubuntu-24.04
+    container: debian:bookworm
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
+    steps:
+      - name: Build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates curl git build-essential pkg-config file dpkg-dev rpm \
+            libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev \
+            patchelf zsync libxkbcommon-x11-0 libxcursor1 libxi6 python3
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.97.0
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about@0.9.3
+      - uses: actions/download-artifact@v8
+        with:
+          name: programs-linux
+          path: programs
+      # Artifacts do not keep the permissions of their files.
+      - run: chmod 755 programs/openecraft*
+      - run: OPENECRAFT_BIN_DIR="$PWD/programs" bash installer/linux/build.sh tar.gz deb rpm appimage
+      - run: python3 installer/mcp/build.py bundle --binary programs/openecraft-cli --notices target/installer/THIRD-PARTY-LICENSES.html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openecraft-linux-packages
+          path: |
+            target/installer/*.mcpb
+            target/installer/*.tar.gz
+            target/installer/*.deb
+            target/installer/*.rpm
+            target/installer/*.AppImage
+            target/installer/*.AppImage.zsync
+            target/installer/THIRD-PARTY-LICENSES.html
+
+  flatpak:
+    needs: build-linux
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.97.0
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about@0.9.3
+      - name: Build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+      - uses: actions/download-artifact@v8
+        with:
+          name: programs-linux
+          path: programs
+      - run: OPENECRAFT_BIN_DIR="$PWD/programs" bash installer/linux/build.sh flatpak
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openecraft-flatpak
+          path: target/installer/*.flatpak
+
+  # core24 is Ubuntu 24.04, so snapcraft packs on the runner itself.
+  snap:
+    needs: build-linux
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.97.0
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about@0.9.3
+      - name: Build dependencies
+        run: sudo snap install snapcraft --classic
+      - uses: actions/download-artifact@v8
+        with:
+          name: programs-linux
+          path: programs
+      - run: OPENECRAFT_BIN_DIR="$PWD/programs" bash installer/linux/build.sh snap
+        env:
+          SNAPCRAFT: sudo snapcraft
+          SNAPCRAFT_ARGS: --destructive-mode
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openecraft-snap
+          path: target/installer/*.snap
+
+  # Signed with a Developer ID when the secrets MACOS_CERTIFICATE (base64 of a .p12),
+  # MACOS_CERTIFICATE_PASSWORD and MACOS_SIGN_IDENTITY are set, notarized when
+  # APPLE_ID, APPLE_TEAM_ID and APPLE_APP_PASSWORD are set too (docs/releasing.md).
+  macos-dmg:
+    needs: build-macos
+    runs-on: macos-15
+    env:
+      MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.97.0
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about@0.9.3
+      - uses: actions/download-artifact@v8
+        with:
+          name: programs-macos
+          path: programs
+      - name: Signing certificate
+        if: env.MACOS_CERTIFICATE != ''
+        env:
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/sign.keychain-db"
+          password="$(openssl rand -hex 16)"
+          echo "$MACOS_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/sign.p12"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security import "$RUNNER_TEMP/sign.p12" -k "$keychain" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -k "$password" "$keychain"
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/sign.p12"
+          echo "MACOS_SIGN_IDENTITY=$MACOS_SIGN_IDENTITY" >> "$GITHUB_ENV"
+          if [ -n "$APPLE_ID" ]; then
+            xcrun notarytool store-credentials openecraft --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" \
+              --password "$APPLE_APP_PASSWORD" --keychain "$keychain"
+            echo "MACOS_NOTARY_PROFILE=openecraft" >> "$GITHUB_ENV"
+            echo "MACOS_NOTARY_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
+          fi
+      - run: OPENECRAFT_BIN_DIR="$PWD/programs" bash installer/macos/build.sh
+      # The signed universal program of the app.
+      - run: python3 installer/mcp/build.py bundle --binary target/installer/macos/dmg/OpenECraft.app/Contents/MacOS/openecraft-cli --notices target/installer/macos/THIRD-PARTY-LICENSES.html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openecraft-macos-dmg
+          path: |
+            target/installer/*.dmg
+            target/installer/*.mcpb
+
+  # The web editor, the parts manager and the website, and the web editor once more with
+  # relative addresses for the folder /editor/ of the website's image.
+  web:
+    runs-on: ubuntu-24.04
+    env:
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.22.1,cargo-about@0.9.3
+      - run: cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --target wasm32-unknown-unknown --locked -- -D warnings
+      - run: trunk build --release
+        working-directory: openecraft
+      - run: trunk build --release --public-url ./ --dist "$GITHUB_WORKSPACE/target/website-editor"
+        working-directory: openecraft
+      - run: trunk build --release
+        working-directory: parts-manager
+      # The screen recording of the website: an asset of the release website-media. The
+      # days its pages last changed come from pages.tsv of the site that is online: the
+      # repository variable OPENECRAFT_SITE_URL (https://…/), else openecraft.org.
+      - run: |
+          sh installer/web/tour.sh
+          OPENECRAFT_PAGES_URL=${{ vars.OPENECRAFT_SITE_URL || 'https://openecraft.org/' }}pages.tsv sh installer/web/pages.sh
+      - run: trunk build --release
+        working-directory: website
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openecraft-web
+          path: openecraft/dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openecraft-parts-manager-web
+          path: parts-manager/dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openecraft-website
+          path: website/dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: website-editor
+          path: target/website-editor
+
+  # Images of the parts and project servers, of the web editor and of the website
+  # (installer/docker/Dockerfile) from the programs of build-linux and the pages of web,
+  # started once to see that they answer. Pushed to GitHub Container Registry on master
+  # and for a release tag (ghcr.io/<owner>/openecraft-parts-server, …-project-server,
+  # openecraft-web, openecraft-website); every other build only checks them.
+  docker:
+    needs: [build-linux, web]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    env:
+      PUSH: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v')) }}
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      # The folder that replaces the stages build, web-compressed and website-build of
+      # the Dockerfile (named build contexts), laid out as they leave their files.
+      - uses: actions/download-artifact@v8
+        with:
+          name: programs-linux
+          path: ${{ runner.temp }}/docker/out
+      - uses: actions/download-artifact@v8
+        with:
+          name: openecraft-web
+          path: ${{ runner.temp }}/docker/web/editor
+      - uses: actions/download-artifact@v8
+        with:
+          name: openecraft-website
+          path: ${{ runner.temp }}/docker/web/website
+      - uses: actions/download-artifact@v8
+        with:
+          name: website-editor
+          path: ${{ runner.temp }}/docker/web/website-editor
+      # Artifacts do not keep the permissions of their files; the pages get their
+      # compressed copies as in the stages of the Dockerfile.
+      - name: Programs and pages of the images
+        run: |
+          chmod 755 "$RUNNER_TEMP"/docker/out/openecraft*
+          command -v brotli > /dev/null || { sudo apt-get update && sudo apt-get install -y brotli; }
+          sh installer/docker/compress.sh "$RUNNER_TEMP/docker/web"
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        if: env.PUSH == 'true'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # The stars and the contributors of the repository the image of the website starts
+      # with; it asks GitHub itself while it runs (installer/docker/website-numbers.sh).
+      # Without an answer the image is built without them.
+      - name: Stars and contributors of the repository
+        id: numbers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          stars=$(gh api "repos/$REPOSITORY" --jq .stargazers_count) || stars=0
+          contributors=$(gh api --paginate "repos/$REPOSITORY/contributors?per_page=100&anon=true" --jq '.[].contributions' | wc -l) || contributors=0
+          echo "stars=$((stars))" >> "$GITHUB_OUTPUT"
+          echo "contributors=$((contributors))" >> "$GITHUB_OUTPUT"
+      - uses: docker/metadata-action@v6
+        id: parts-server
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/openecraft-parts-server
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=edge,branch=master
+            type=sha
+      - uses: docker/metadata-action@v6
+        id: project-server
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/openecraft-project-server
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=edge,branch=master
+            type=sha
+      - uses: docker/metadata-action@v6
+        id: editor-web
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/openecraft-web
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=edge,branch=master
+            type=sha
+      - uses: docker/metadata-action@v6
+        id: website
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/openecraft-website
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=edge,branch=master
+            type=sha
+      # Every image is built twice, loaded to be checked and then pushed; the second
+      # build takes the layers of the first from the builder.
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: installer/docker/Dockerfile
+          target: parts-server
+          build-contexts: build=${{ runner.temp }}/docker
+          load: true
+          tags: openecraft-parts-server:ci
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: installer/docker/Dockerfile
+          target: project-server
+          build-contexts: build=${{ runner.temp }}/docker
+          load: true
+          tags: openecraft-project-server:ci
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: installer/docker/Dockerfile
+          target: editor-web
+          build-contexts: web-compressed=${{ runner.temp }}/docker
+          load: true
+          tags: openecraft-web:ci
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: installer/docker/Dockerfile
+          target: website
+          build-contexts: website-build=${{ runner.temp }}/docker
+          load: true
+          tags: openecraft-website:ci
+          build-args: |
+            OPENECRAFT_STARS=${{ steps.numbers.outputs.stars }}
+            OPENECRAFT_CONTRIBUTORS=${{ steps.numbers.outputs.contributors }}
+      - name: Start the servers
+        run: |
+          bash installer/docker/check-server.sh parts openecraft-parts-server:ci
+          bash installer/docker/check-server.sh project openecraft-project-server:ci
+      - name: Start the web editor
+        run: bash installer/docker/check-editor-web.sh openecraft-web:ci 8080 "$OPENECRAFT_BUILD_ID"
+      - name: Start the website
+        run: bash installer/docker/check-website.sh openecraft-website:ci
+      - uses: docker/build-push-action@v7
+        if: env.PUSH == 'true'
+        with:
+          context: .
+          file: installer/docker/Dockerfile
+          target: parts-server
+          build-contexts: build=${{ runner.temp }}/docker
+          push: true
+          tags: ${{ steps.parts-server.outputs.tags }}
+          labels: ${{ steps.parts-server.outputs.labels }}
+      - uses: docker/build-push-action@v7
+        if: env.PUSH == 'true'
+        with:
+          context: .
+          file: installer/docker/Dockerfile
+          target: project-server
+          build-contexts: build=${{ runner.temp }}/docker
+          push: true
+          tags: ${{ steps.project-server.outputs.tags }}
+          labels: ${{ steps.project-server.outputs.labels }}
+      - uses: docker/build-push-action@v7
+        if: env.PUSH == 'true'
+        with:
+          context: .
+          file: installer/docker/Dockerfile
+          target: editor-web
+          build-contexts: web-compressed=${{ runner.temp }}/docker
+          push: true
+          tags: ${{ steps.editor-web.outputs.tags }}
+          labels: ${{ steps.editor-web.outputs.labels }}
+      - uses: docker/build-push-action@v7
+        if: env.PUSH == 'true'
+        with:
+          context: .
+          file: installer/docker/Dockerfile
+          target: website
+          build-contexts: website-build=${{ runner.temp }}/docker
+          push: true
+          tags: ${{ steps.website.outputs.tags }}
+          labels: ${{ steps.website.outputs.labels }}
+          build-args: |
+            OPENECRAFT_STARS=${{ steps.numbers.outputs.stars }}
+            OPENECRAFT_CONTRIBUTORS=${{ steps.numbers.outputs.contributors }}

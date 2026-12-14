@@ -1,0 +1,244 @@
+# English<TAB>한국어 – openecraft-ui: shared widgets and dialogs (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(no manufacturer)	(제조업체 없음)
+(no product group)	(제품 그룹 없음)
+(no supplier)	(공급업체 없음)
+2D front view	2D 정면도
+2D front view (SVG)	2D 정면도(SVG)
+3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D 모델(STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
+A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	장착 플레이트의 별도 모델(Rittal CAD 모델의 CAD_MPL 파일 등): 그 폭과 높이가 플레이트 크기가 되며 외함 중앙에 배치됨
+A short title for the problem (optional)	문제의 짧은 제목(선택 사항)
+Accessories of this part	이 부품의 액세서리
+Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	액세서리는 호환되는 부품과 함께일 때만 작동합니다. 부품은 액세서리를, 액세서리는 호환되는 부품을 나열하며, 어느 한쪽이면 충분합니다.
+Accessory, mounted: {}	액세서리, 장착: {}
+Add connection point	연결 지점 추가
+Add cutout	컷아웃 추가
+Add function	기능 추가
+Add marked parts to the parts database ({})	표시한 부품을 부품 데이터베이스에 추가({})
+Add restricted area	금지 영역 추가
+Add to the parts database	부품 데이터베이스에 추가
+Adds the macros of the file to the macro library	파일의 매크로를 매크로 라이브러리에 추가합니다
+All parts are up to date	모든 부품이 최신 상태입니다
+Already in the parts database	이미 부품 데이터베이스에 있음
+Apply {} updates	업데이트 {}개 적용
+Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	장치(배치) 또는 컷아웃과 구멍(컷아웃)을 두지 않는 외함 영역입니다. 위치와 크기는 해당 면의 좌표로, 면의 항목과 같습니다.
+Check the parts database for updates	부품 데이터베이스 업데이트 확인
+Checking for part updates…	부품 업데이트를 확인하는 중…
+Clearance front	앞쪽 이격 거리
+Clearance left	왼쪽 이격 거리
+Clearance right	오른쪽 이격 거리
+Click a face, edge or corner to look from there; drag to orbit	면, 모서리 또는 꼭짓점을 클릭하면 그 방향에서 보고, 드래그하면 회전합니다
+Compared with {} parts of the server	서버의 부품 {}개와 비교했습니다
+Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	로컬 부품을 부품 서버와 비교합니다: 최신 버전, 단종 예정, 단종 및 제거된 부품
+Connect to a parts server and search.	부품 서버에 연결하여 검색하세요.
+Connected: {} {} – {} parts, revision {}, {}	연결됨: {} {} – 부품 {}개, 개정 {}, {}
+Connection designations	연결 명칭
+Copy report	보고서 복사
+Copy screenshot	스크린샷 복사
+Corner radius	모서리 반경
+Could not save the screenshot: {}	스크린샷을 저장할 수 없습니다: {}
+Cut-out	컷아웃
+Datasheet (URL)	데이터시트(URL)
+Deleted catalog {}	카탈로그 {}을(를) 삭제했습니다
+Deleted part {}	부품 {} 삭제됨
+Deleted user {}	사용자 {}을(를) 삭제했습니다
+Deleting {}…	{} 삭제 중…
+Describe the problem you saw	본 문제를 설명하세요
+Describe what happened before continuing.	계속하기 전에 무슨 일이 있었는지 설명하세요.
+Disclaimer	면책 조항
+Door cutouts	도어 컷아웃
+Downloaded {} ({} bytes)	{}을(를) 다운로드했습니다({}바이트)
+Downloading parts…	부품 다운로드 중…
+Drag it onto a schematic page to place it, an enclosure also into Enclosures and rooms	회로도 페이지로 드래그하여 배치, 외함은 외함 및 실에도
+EPLAN numbers	EPLAN 번호
+EPLAN product groups	EPLAN 제품 그룹
+Expected result (optional)	예상 결과(선택 사항)
+FLOOR	바닥
+Faces	면
+Filter (number, type, manufacturer, text …)	필터(번호, 유형, 제조업체, 텍스트 …)
+Filter criteria	필터 조건
+Fits these parts	이 부품들과 호환
+Floor mounting	바닥 설치
+Front cutout	전면 컷아웃
+Front cutouts	전면 컷아웃
+Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	부품이 제공하는 기능입니다. 장치 선택, 접점 이미지(예비 접점), 프로젝트 검사 및 연결 명칭 지정에 사용됩니다. 명칭은 심볼의 연결 순서대로 공백으로 구분하여 나열됩니다.
+Generate from function template	기능 템플릿에서 생성
+Group by	그룹화 기준
+Hides this form and takes a screenshot of the window as it is now	이 양식을 숨기고 지금 상태의 창을 스크린샷으로 찍습니다
+Identifying letter of devices using this part (K, Q, S …)	이 부품을 사용하는 장치의 식별 문자(K, Q, S …)
+Import LDT / IES…	LDT / IES 가져오기…
+Import STL / OBJ / STEP / IGES / IFC / JT…	STL / OBJ / STEP / IGES / IFC / JT 가져오기…
+Import SVG…	SVG 가져오기…
+Import its model…	모델 가져오기…
+In the door in front of the part when it is mounted on the mounting plate	장착 플레이트에 장착될 때 그 앞의 도어에서
+In the door, when they differ from the cutouts	도어에서, 컷아웃과 다를 때
+Internal values of the EPLAN part exchange (0: undefined)	EPLAN 부품 교환의 내부 값(0: 정의되지 않음)
+Isometric view, everything shown	등각 뷰, 모두 표시
+It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	사용자가 지정한 부품 서버에만 연결하며, 이 서버는 사용자의 요청, 로그인 정보 및 저장하는 부품을 받습니다. 해당 운영자는 자체 개인정보 처리방침을 두고 있습니다.
+It only works attached to one of the parts it fits; the project check reports it on a device without such a part	호환되는 부품 중 하나에 장착된 경우에만 작동합니다. 해당 부품이 없는 장치에서는 프로젝트 검사가 보고합니다
+Largest conductor the clamp takes (0: not known)	단자가 받는 가장 큰 도체 (0: 알 수 없음)
+Light distribution (LDT, IES)	배광 (LDT, IES)
+Links of the catalog {}	카탈로그 {}의 링크
+Loaded the library {}	라이브러리 {}을(를) 불러왔습니다
+Loaded {} parts (revision {})	부품 {}개 로드됨(개정 {})
+Loading catalogs…	카탈로그를 로드하는 중…
+Loading favorites…	즐겨찾기를 로드하는 중…
+Loading the history…	기록을 로드하는 중…
+Loading users…	사용자를 로드하는 중…
+Loading {}…	{} 불러오는 중…
+Mark for adding to the parts database	부품 데이터베이스에 추가하도록 표시
+Max. mm²	최대 mm²
+Min. mm²	최소 mm²
+Most wires the clamp takes (0: not known)	단자가 받는 최대 전선 수 (0: 알 수 없음)
+Mounted directly on the wall or ceiling of a room	방의 벽이나 천장에 직접 설치
+Moves lines such as Power loss: 3 W into the typed fields	Power loss: 3 W 같은 줄을 형식이 지정된 필드로 이동합니다
+No own connection points – the generated ones are shown.	고유 연결 지점 없음 – 생성된 연결 지점이 표시됩니다.
+No part of the database comes from the EPLAN Data Portal	데이터베이스에 EPLAN Data Portal에서 가져온 부품이 없습니다
+No parts found.	부품을 찾을 수 없습니다.
+No screenshot could be taken of this window.	이 창의 스크린샷을 찍을 수 없습니다.
+Offline, or GitHub does not open? Copy the report and submit it later.	오프라인이거나 GitHub가 열리지 않나요? 보고서를 복사해 두었다가 나중에 제출하세요.
+Only floor-standing parts	바닥 설치형 부품만
+Only parts for direct wall mounting	직접 벽 설치 부품만
+Open GitHub issue form	GitHub 이슈 양식 열기
+Open datasheet	데이터시트 열기
+Open in the browser	브라우저에서 열기
+OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft는 추적이나 분석을 사용하지 않습니다. 프로젝트는 사용자가 저장한 위치에 그대로 있으며, OpenECraft 제작자에게는 아무것도 전송되지 않습니다.
+Opens your browser and copies the report for you to paste into the GitHub issue form.	브라우저를 열고 GitHub 이슈 양식에 붙여 넣을 수 있도록 보고서를 복사합니다.
+Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	보고서를 채운 상태로 브라우저를 열고 보고서를 복사합니다. GitHub에서 검토한 후 제출하세요.
+Outside the face	면 바깥
+Pan and zoom together	이동과 확대/축소를 함께
+Pan only	이동만
+Pans (trackpad)	이동(트랙패드)
+Parts server: {}	부품 서버: {}
+Parts this part is assembled from; the bill of materials lists them under it	이 부품을 구성하는 부품. 부품 목록에는 이 부품 아래에 나열됩니다
+Personal access token	개인 액세스 토큰
+Place by clicking into the view	보기를 클릭하여 배치
+Placing	배치
+Prices / other	가격 / 기타
+Remember sign-in	로그인 기억
+Remove all	모두 제거
+Remove picture	이미지 제거
+Remove screenshot	스크린샷 제거
+Removing the file…	파일을 제거하는 중…
+Replaces the connection points by the IEC convention: odd designations at the top, even ones at the bottom	IEC 규칙에 따라 연결 지점을 교체합니다: 홀수 명칭은 위쪽, 짝수 명칭은 아래쪽
+Report copied. Keep it to submit on GitHub when you are online.	보고서를 복사했습니다. 온라인 상태가 되면 GitHub에서 제출할 수 있도록 보관하세요.
+Report copied. Paste it into the GitHub issue form and submit it there.	보고서를 복사했습니다. GitHub 이슈 양식에 붙여 넣고 그곳에서 제출하세요.
+Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before.	버그를 신고하면 양식에 표시된 세부 정보와 함께 브라우저에서 GitHub가 열립니다. 그 전에는 아무것도 전송되지 않습니다.
+Reports are public. A GitHub account is needed to submit them.	보고서는 공개됩니다. 제출하려면 GitHub 계정이 필요합니다.
+Reset filter	필터 재설정
+Restricted areas: {}	금지 영역: {}
+Retake screenshot	스크린샷 다시 찍기
+Review your report on GitHub and submit it there.	GitHub에서 보고서를 검토하고 그곳에서 제출하세요.
+Rotate 90°:	90° 회전:
+Save screenshot…	스크린샷 저장…
+Save the file	파일 저장
+Saved part {}	부품 {} 저장됨
+Saved the library {}	라이브러리 {}을(를) 저장했습니다
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	이 Windows 사용자의 로그인을 안전하게 저장합니다. OpenECraft, 명령줄 및 MCP가 사용합니다. 로그아웃하면 삭제됩니다.
+Saving favorites…	즐겨찾기를 저장하는 중…
+Saving {}…	{} 저장 중…
+Scale ×	배율 ×
+Screenshot (optional)	스크린샷(선택 사항)
+Screenshot copied. Paste it into the GitHub issue form.	스크린샷을 복사했습니다. GitHub 이슈 양식에 붙여 넣으세요.
+Screenshot removed from this report.	이 보고서에서 스크린샷을 제거했습니다.
+Screenshot saved. Attach the PNG file in the GitHub issue form.	스크린샷을 저장했습니다. GitHub 이슈 양식에 PNG 파일을 첨부하세요.
+Select a part to see its details.	세부 정보를 보려면 부품을 선택하세요.
+Select a row, then click into the view to place it.	행을 선택한 후 보기를 클릭하여 배치하세요.
+Server revision	서버 개정
+Show everything (Home)	모두 표시 (Home)
+Signing out…	로그아웃 중…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	웹 브라우저에서 Cloudflare Access(으)로 로그인하고 이 Windows 사용자의 로그인을 저장합니다. OpenECraft, 명령줄, MCP가 이를 사용합니다. 로그아웃하면 삭제됩니다.
+Smallest conductor the clamp takes (0: not known)	단자가 받는 가장 작은 도체 (0: 알 수 없음)
+Stands on the floor of a room	방 바닥에 설치
+Stands on the floor of a room, like pumps, tanks and compressors	펌프, 탱크, 압축기처럼 방 바닥에 설치
+Steps to reproduce (optional)	재현 단계(선택 사항)
+Successor {}	후속 제품 {}
+Take {} values from the technical data	기술 데이터에서 값 {}개 가져오기
+Technical details	기술 정보
+The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D 정면도는 패널 정면도와 장착 레이아웃 페이지에서, 3D 모델은 3D 패널 보기에서 사용됩니다. 둘 다 장착 데이터(너비 × 높이 × 깊이)에 맞춰집니다.
+The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	서버 주소와 설정은 이 PC의 사용자 폴더에 보관됩니다. 액세스 토큰과 암호는 저장되지 않습니다.
+The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	편집기는 사용자가 설정한 서버에만 연결합니다. 부품 서버, 프로젝트 서버, EPLAN Data Portal 및 Autodesk Vault는 사용자의 요청, 로그인 정보 및 그곳에 저장하는 내용을 받습니다. 해당 운영자는 자체 개인정보 처리방침을 두고 있습니다.
+The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	조명기구가 모든 방향으로 보내는 빛에 대한 제조사의 파일. 조명 계산이 이를 사용합니다
+The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	모델({} × {} × {})이 장착 데이터({} × {} × {})와 다릅니다. 장착 데이터에 맞게 늘어납니다.
+The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	유일한 예외는 미리 설정된 부품 서버입니다. 프로그램이 OpenECraft 프로젝트의 공개 부품 서버 https://parts-server.openecraft.org에 연결하면 해당 서버는 요청과 기기의 IP 주소를 받습니다. 다른 부품 서버를 사용하려면 그 주소를 입력하세요.
+The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	부품 관리자는 쿠키를 설정하지 않습니다. 서버 주소와 설정은 브라우저의 저장소에 보관되며, 브라우저의 사이트 데이터를 지우면 삭제됩니다. 액세스 토큰과 암호는 저장되지 않습니다.
+The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	부품 관리자는 추적이나 분석을 사용하지 않으며, OpenECraft 제작자에게는 아무것도 전송되지 않습니다.
+The parts server has no library {} yet	부품 서버에 아직 라이브러리 {}이(가) 없습니다
+The price refers to this many units	가격 기준 단위 수량
+The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	보고서에는 버전, 시스템, 열린 프로젝트에 들어 있는 항목의 개수가 포함되지만 프로젝트 내용은 포함되지 않습니다. 공유하기 전에 세부 정보를 검토하세요.
+The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	스크린샷은 자동으로 첨부되지 않습니다. 복사하거나 저장한 다음 GitHub 이슈 양식에 추가하세요.
+The successor is not in this parts list	후속 제품이 이 부품 목록에 없습니다
+The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	웹 편집기는 쿠키를 설정하지 않습니다. 설정과 작업 복원을 위한 데이터는 브라우저의 저장소에 보관되며, 브라우저의 사이트 데이터를 지우면 삭제됩니다.
+This part is an accessory	이 부품은 액세서리입니다
+To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	업데이트를 찾기 위해 OpenECraft는 설정에서 끄지 않는 한 시작할 때 GitHub에 최신 릴리스를 문의합니다. 이때 GitHub는 PC의 IP 주소를 받습니다.
+Top group	상위 그룹
+Top group {}, product group {}, subgroup {}	상위 그룹 {}, 제품 그룹 {}, 하위 그룹 {}
+Turn the model so that its front faces the viewer (+Z) and its top is +Y	모델의 앞면이 보는 사람을 향하고(+Z) 윗면이 +Y가 되도록 모델을 회전하세요
+Turn the view 90° to the left	뷰를 왼쪽으로 90° 회전
+Turn the view 90° to the right	뷰를 오른쪽으로 90° 회전
+Uploaded {} parts, server revision {}	부품 {}개 업로드됨, 서버 개정 {}
+Uploading parts file…	부품 파일 업로드 중…
+Uploading {} parts…	부품 {}개 업로드 중…
+Use generated connection points again	생성된 연결 지점 다시 사용
+Use macros	매크로 사용
+Use model size as mounting data	모델 크기를 장착 데이터로 사용
+Voltage / current	전압 / 전류
+WALL	벽
+Wall mounting	벽 설치
+What did you do just before the problem? A short list is enough	문제 직전에 무엇을 했나요? 짧은 목록이면 충분합니다
+What did you expect to see?	무엇이 보일 것으로 예상했나요?
+What happened?	무슨 일이 있었나요?
+Where the accessory sits on the part it fits, in the panel layout and the 3D view	호환 부품에서 액세서리가 위치하는 곳(패널 레이아웃과 3D 보기)
+Where the cutouts are: the centre from the middle of the front view (x to the right, y down), the turn counter-clockwise.	컷아웃 위치: 정면도 가운데에서 중심 (x는 오른쪽, y는 아래), 회전은 시계 반대 방향.
+Where the wires are connected in the panel layout: the designation as in the function template, the position in the front view (x from the left, y from the top, z above the mounting surface) and the direction the wire leaves in. Parts without own connection points get them from the function template.	패널 레이아웃에서 전선이 연결되는 곳: 기능 템플릿과 같은 명칭, 정면도에서의 위치(x는 왼쪽부터, y는 위쪽부터, z는 장착면 위) 및 전선이 나가는 방향. 고유 연결 지점이 없는 부품은 기능 템플릿에서 연결 지점을 받습니다.
+Width / Ø	너비 / Ø
+Wire connection	전선 연결
+Wire leaves	전선 인출 방향
+Your settings and the data to restore your work are kept in your user folder on this computer.	설정과 작업 복원을 위한 데이터는 이 PC의 사용자 폴더에 보관됩니다.
+Zoom only	확대/축소만
+Zooms (mouse wheel)	확대/축소(마우스 휠)
+changes with token	토큰으로 변경
+created in your EPLAN account (ePulse)	EPLAN 계정(ePulse)에서 생성
+down	아래
+e.g. 25.4 for models in inch, 1000 for models in metres	예: 인치 단위 모델은 25.4, 미터 단위 모델은 1000
+from {} mm²	{} mm² 이상
+no 2D model	2D 모델 없음
+no mounting data	장착 데이터 없음
+no size given – the plate keeps 25 mm from the edges	크기 없음 – 플레이트는 가장자리에서 25 mm 떨어짐
+none – a box of the mounting dimensions is drawn	없음 – 장착 치수의 상자가 그려짐
+none – a luminaire is calculated from its luminous flux, shining evenly downwards	없음 – 조명기구는 광속으로 계산되며 아래쪽으로 고르게 비춥니다
+none – a plain rectangle is drawn	없음 – 단순한 사각형이 그려짐
+none – the enclosure has no mounting plate	없음 – 외함에 장착 플레이트가 없음
+only needed for uploads	업로드 시에만 필요
+read-only	읽기 전용
+signed in as {} ({})	{}({})(으)로 로그인됨
+to the front	앞쪽
+up	위
+up to {} mm²	최대 {} mm²
+{} (changed {})	{}({} 변경됨)
+{} catalogs	카탈로그 {}개
+{} changes of part {}	부품 {1}의 변경 {0}개
+{} connection points	연결 지점 {}개
+{} favorites	즐겨찾기 {}개
+{} lm, up to {} cd, {} planes × {} angles	{} lm, 최대 {} cd, {} 평면 × {} 각도
+{} mm above	위 {} mm
+{} mm below	아래 {} mm
+{} mm in front	앞 {} mm
+{} mm left	왼쪽 {} mm
+{} mm right	오른쪽 {} mm
+{} of {} parts	부품 {1}개 중 {0}개
+{} parts found	부품 {}개를 찾았습니다
+{} wires per connection point	연결 지점당 전선 {}개
+{} × {} mm, {} elements	{} × {} mm, 요소 {}개
+{} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, 요소 {}개, 부품의 EPLAN 매크로 사용
+{} × {} × {} mm, {} triangles	{} × {} × {} mm, 삼각형 {}개
+{}, {} wires per connection point	{}, 연결 지점당 전선 {}개
+{}: 2D front view with {} elements assigned to {}	{0}: 요소 {1}개의 2D 정면도가 {2}에 지정됨
+{}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{0}: 삼각형 {1}개({2} × {3} × {4} mm)의 3D 모델이 {5}에 지정됨
+{}: light distribution with {} lm assigned to {}	{}: {} lm의 배광이 {}에 지정됨
+{}: mounting plate of {} × {} mm for {}	{0}: {3}의 장착 플레이트 {1} × {2} mm
+{}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate	{0}: 모델({1} × {2} × {3} mm)이 장착 플레이트로 {4}에 맞지 않음
+★ Favorites	★ 즐겨찾기
+★ Remove from favorites	★ 즐겨찾기에서 제거
+☆ Add to favorites	☆ 즐겨찾기에 추가
+➕ Add component	➕ 구성품 추가
+➕ Add part	➕ 부품 추가

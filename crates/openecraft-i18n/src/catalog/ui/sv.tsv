@@ -1,0 +1,244 @@
+# English<TAB>Svenska – openecraft-ui: shared widgets and dialogs (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(no manufacturer)	(ingen tillverkare)
+(no product group)	(ingen produktgrupp)
+(no supplier)	(ingen leverantör)
+2D front view	2D-frontvy
+2D front view (SVG)	2D-frontvy (SVG)
+3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D-modell (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
+A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	En separat modell av monteringsplåten (som CAD_MPL-filen i Rittals CAD-modeller): dess bredd och höjd blir plåtens storlek, centrerad i kapslingen
+A short title for the problem (optional)	En kort rubrik för problemet (valfritt)
+Accessories of this part	Tillbehör till den här artikeln
+Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	Tillbehör fungerar bara tillsammans med de artiklar de passar till. En artikel listar sina tillbehör, ett tillbehör de artiklar det passar till; en sida räcker.
+Accessory, mounted: {}	Tillbehör, monterat: {}
+Add connection point	Lägg till anslutningspunkt
+Add cutout	Lägg till urtag
+Add function	Lägg till funktion
+Add marked parts to the parts database ({})	Lägg till markerade artiklar i artikeldatabasen ({})
+Add restricted area	Lägg till spärrat område
+Add to the parts database	Lägg till i artikeldatabasen
+Adds the macros of the file to the macro library	Lägger till filens makron i makrobiblioteket
+All parts are up to date	Alla artiklar är aktuella
+Already in the parts database	Finns redan i artikeldatabasen
+Apply {} updates	Tillämpa {} uppdateringar
+Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	Områden i kapslingen fria från apparater (placering) eller från urtag och hål (urtag); läge och storlek i ytans koordinater, som dess objekt har dem.
+Check the parts database for updates	Sök efter uppdateringar i artikeldatabasen
+Checking for part updates…	Söker efter artikeluppdateringar…
+Clearance front	Avstånd framåt
+Clearance left	Avstånd vänster
+Clearance right	Avstånd höger
+Click a face, edge or corner to look from there; drag to orbit	Klicka på en sida, kant eller ett hörn för att titta därifrån; dra för att rotera
+Compared with {} parts of the server	Jämfört med {} artiklar på servern
+Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Jämför de lokala artiklarna med artikelservern: nyare versioner, artiklar som fasas ut, har utgått eller har tagits bort
+Connect to a parts server and search.	Anslut till en artikelserver och sök.
+Connected: {} {} – {} parts, revision {}, {}	Ansluten: {} {} – {} artiklar, revision {}, {}
+Connection designations	Förbindelsebeteckningar
+Copy report	Kopiera rapporten
+Copy screenshot	Kopiera skärmbilden
+Corner radius	Hörnradie
+Could not save the screenshot: {}	Skärmbilden kunde inte sparas: {}
+Cut-out	Urtag
+Datasheet (URL)	Datablad (URL)
+Deleted catalog {}	Katalog {} borttagen
+Deleted part {}	Artikel {} borttagen
+Deleted user {}	Användare {} borttagen
+Deleting {}…	Tar bort {}…
+Describe the problem you saw	Beskriv problemet du såg
+Describe what happened before continuing.	Beskriv vad som hände innan du fortsätter.
+Disclaimer	Ansvarsfriskrivning
+Door cutouts	Dörrurtag
+Downloaded {} ({} bytes)	{} nedladdad ({} byte)
+Downloading parts…	Laddar ned artiklar…
+Drag it onto a schematic page to place it, an enclosure also into Enclosures and rooms	Dra till en schemasida för att placera, en kapsling även till Kapslingar och rum
+EPLAN numbers	EPLAN-nummer
+EPLAN product groups	EPLAN-produktgrupper
+Expected result (optional)	Förväntat resultat (valfritt)
+FLOOR	GOLV
+Faces	Ytor
+Filter (number, type, manufacturer, text …)	Filter (nummer, typ, tillverkare, text …)
+Filter criteria	Filtervillkor
+Fits these parts	Passar till dessa artiklar
+Floor mounting	Golvmontage
+Front cutout	Frontutskärning
+Front cutouts	Frontutskärningar
+Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funktioner som artikeln tillhandahåller. Används för apparatval, kontaktbilden (reservkontakter), projektkontrollen och för att tilldela anslutningsbeteckningar. Beteckningarna anges i symbolens anslutningsordning, åtskilda med blanksteg.
+Generate from function template	Generera från funktionsmall
+Group by	Gruppera efter
+Hides this form and takes a screenshot of the window as it is now	Döljer formuläret och tar en skärmbild av fönstret som det ser ut nu
+Identifying letter of devices using this part (K, Q, S …)	Kodbokstav för apparater som använder den här artikeln (K, Q, S …)
+Import LDT / IES…	Importera LDT / IES…
+Import STL / OBJ / STEP / IGES / IFC / JT…	Importera STL / OBJ / STEP / IGES / IFC / JT…
+Import SVG…	Importera SVG…
+Import its model…	Importera dess modell…
+In the door in front of the part when it is mounted on the mounting plate	I dörren framför artikeln när den är monterad på monteringsplåten
+In the door, when they differ from the cutouts	I dörren, när de skiljer sig från urtagen
+Internal values of the EPLAN part exchange (0: undefined)	Interna värden för EPLAN-artikelutbytet (0: odefinierat)
+Isometric view, everything shown	Isometrisk vy, allt visas
+It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Den ansluter endast till den artikelserver du anger, som tar emot dina förfrågningar, din inloggning och de artiklar du sparar. Dess operatör har ett eget integritetsmeddelande.
+It only works attached to one of the parts it fits; the project check reports it on a device without such a part	Det fungerar bara monterat på en av de artiklar det passar till; projektkontrollen rapporterar det på en enhet utan en sådan artikel
+Largest conductor the clamp takes (0: not known)	Största ledare som klämman tar (0: okänt)
+Light distribution (LDT, IES)	Ljusfördelning (LDT, IES)
+Links of the catalog {}	Länkar i katalogen {}
+Loaded the library {}	Biblioteket {} har lästs in
+Loaded {} parts (revision {})	{} artiklar inlästa (revision {})
+Loading catalogs…	Läser in kataloger…
+Loading favorites…	Läser in favoriter…
+Loading the history…	Läser in historiken…
+Loading users…	Läser in användare…
+Loading {}…	Läser in {}…
+Mark for adding to the parts database	Markera för att lägga till i artikeldatabasen
+Max. mm²	Max. mm²
+Min. mm²	Min. mm²
+Most wires the clamp takes (0: not known)	Flest ledningar som klämman tar (0: okänt)
+Mounted directly on the wall or ceiling of a room	Monteras direkt på väggen eller i taket i ett rum
+Moves lines such as Power loss: 3 W into the typed fields	Flyttar rader som Power loss: 3 W till de typade fälten
+No own connection points – the generated ones are shown.	Inga egna anslutningspunkter – de genererade visas.
+No part of the database comes from the EPLAN Data Portal	Ingen artikel i databasen kommer från EPLAN Data Portal
+No parts found.	Inga artiklar hittades.
+No screenshot could be taken of this window.	Ingen skärmbild kunde tas av det här fönstret.
+Offline, or GitHub does not open? Copy the report and submit it later.	Offline, eller öppnas inte GitHub? Kopiera rapporten och skicka den senare.
+Only floor-standing parts	Endast golvstående artiklar
+Only parts for direct wall mounting	Endast artiklar för direkt väggmontage
+Open GitHub issue form	Öppna GitHubs ärendeformulär
+Open datasheet	Öppna datablad
+Open in the browser	Öppna i webbläsaren
+OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft använder ingen spårning och ingen analys. Dina projekt stannar där du sparar dem; ingenting skickas till utvecklarna av OpenECraft.
+Opens your browser and copies the report for you to paste into the GitHub issue form.	Öppnar webbläsaren och kopierar rapporten så att du kan klistra in den i GitHubs ärendeformulär.
+Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	Öppnar webbläsaren med rapporten ifylld och kopierar den. Granska och skicka den på GitHub.
+Outside the face	Utanför ytan
+Pan and zoom together	Panorera och zooma samtidigt
+Pan only	Endast panorera
+Pans (trackpad)	Panorerar (styrplatta)
+Parts server: {}	Artikelserver: {}
+Parts this part is assembled from; the bill of materials lists them under it	Artiklar som den här artikeln är sammansatt av; stycklistan listar dem under den
+Personal access token	Personlig åtkomsttoken
+Place by clicking into the view	Placera genom att klicka i vyn
+Placing	Placering
+Prices / other	Priser / övrigt
+Remember sign-in	Kom ihåg inloggning
+Remove all	Ta bort alla
+Remove picture	Ta bort bild
+Remove screenshot	Ta bort skärmbilden
+Removing the file…	Tar bort filen…
+Replaces the connection points by the IEC convention: odd designations at the top, even ones at the bottom	Ersätter anslutningspunkterna enligt IEC-konventionen: udda beteckningar upptill, jämna nedtill
+Report copied. Keep it to submit on GitHub when you are online.	Rapporten har kopierats. Spara den för att skicka den på GitHub när du är online.
+Report copied. Paste it into the GitHub issue form and submit it there.	Rapporten har kopierats. Klistra in den i GitHubs ärendeformulär och skicka den där.
+Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before.	När du rapporterar ett fel öppnas GitHub i din webbläsare med de uppgifter som formuläret visar; ingenting skickas innan dess.
+Reports are public. A GitHub account is needed to submit them.	Rapporter är offentliga. Ett GitHub-konto krävs för att skicka dem.
+Reset filter	Återställ filter
+Restricted areas: {}	Spärrade områden: {}
+Retake screenshot	Ta om skärmbilden
+Review your report on GitHub and submit it there.	Granska rapporten på GitHub och skicka den där.
+Rotate 90°:	Rotera 90°:
+Save screenshot…	Spara skärmbilden…
+Save the file	Spara filen
+Saved part {}	Artikel {} sparad
+Saved the library {}	Biblioteket {} har sparats
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Sparar inloggningen säkert för den här Windows-användaren; OpenECraft, kommandoraden och MCP använder den. Utloggning tar bort den.
+Saving favorites…	Sparar favoriter…
+Saving {}…	Sparar {}…
+Scale ×	Skala ×
+Screenshot (optional)	Skärmbild (valfritt)
+Screenshot copied. Paste it into the GitHub issue form.	Skärmbilden har kopierats. Klistra in den i GitHubs ärendeformulär.
+Screenshot removed from this report.	Skärmbilden har tagits bort från rapporten.
+Screenshot saved. Attach the PNG file in the GitHub issue form.	Skärmbilden har sparats. Bifoga PNG-filen i GitHubs ärendeformulär.
+Select a part to see its details.	Välj en artikel för att se dess detaljer.
+Select a row, then click into the view to place it.	Välj en rad och klicka sedan i vyn för att placera den.
+Server revision	Serverrevision
+Show everything (Home)	Visa allt (Home)
+Signing out…	Loggar ut…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Loggar in med Cloudflare Access i webbläsaren och sparar inloggningen för den här Windows-användaren; OpenECraft, kommandoraden och MCP använder den. Utloggning tar bort den.
+Smallest conductor the clamp takes (0: not known)	Minsta ledare som klämman tar (0: okänt)
+Stands on the floor of a room	Står på golvet i ett rum
+Stands on the floor of a room, like pumps, tanks and compressors	Står på golvet i ett rum, som pumpar, tankar och kompressorer
+Steps to reproduce (optional)	Steg för att återskapa (valfritt)
+Successor {}	Efterföljare {}
+Take {} values from the technical data	Överför {} värden från de tekniska data
+Technical details	Tekniska uppgifter
+The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D-frontvyn används i skåpets frontvy och på monteringslayoutsidor, 3D-modellen i 3D-skåpvyn. Båda anpassas till monteringsdata (bredd × höjd × djup).
+The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	Serverns adress och dina inställningar lagras i din användarmapp på den här datorn; åtkomsttoken och ditt lösenord sparas inte.
+The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	Editorn ansluter endast till de servrar du konfigurerar: artikelservrar, projektservrar, EPLAN Data Portal och Autodesk Vault tar emot dina förfrågningar, din inloggning och det du sparar på dem. Deras operatörer har egna integritetsmeddelanden.
+The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	Tillverkarens fil med ljuset som en armatur sänder i varje riktning; ljusberäkningen använder den
+The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	Modellen ({} × {} × {}) avviker från monteringsdata ({} × {} × {}); den sträcks ut till monteringsdata.
+The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	Det enda undantaget är den förinställda komponentservern: OpenECraft-projektets offentliga komponentserver, https://parts-server.openecraft.org, tar emot dina förfrågningar och enhetens IP-adress när programmet ansluter till den. Ange adressen till en annan komponentserver för att använda den i stället.
+The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	Artikelhanteraren sätter inga cookies. Den lagrar serverns adress och dina inställningar i webbläsarens lagringsutrymme; om du rensar webbplatsdata i webbläsaren tas de bort. Åtkomsttoken och ditt lösenord sparas inte.
+The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	Artikelhanteraren använder ingen spårning och ingen analys; ingenting skickas till utvecklarna av OpenECraft.
+The parts server has no library {} yet	Artikelservern har inget bibliotek {} än
+The price refers to this many units	Priset avser så här många enheter
+The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	Rapporten innehåller versionen, systemet och antal av det som det öppna projektet innehåller, men inget projektinnehåll. Granska uppgifterna innan du delar dem.
+The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	Skärmbilden bifogas inte av sig själv: kopiera eller spara den och lägg sedan till den i GitHubs ärendeformulär.
+The successor is not in this parts list	Efterföljaren finns inte i den här artikellistan
+The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Webbeditorn sätter inga cookies. Den lagrar dina inställningar och de data som behövs för att återställa ditt arbete i webbläsarens lagringsutrymme; om du rensar webbplatsdata i webbläsaren tas de bort.
+This part is an accessory	Den här artikeln är ett tillbehör
+To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	För att hitta uppdateringar frågar OpenECraft GitHub efter den senaste versionen vid start, om du inte stänger av det i inställningarna; GitHub får din dators IP-adress.
+Top group	Huvudgrupp
+Top group {}, product group {}, subgroup {}	Huvudgrupp {}, produktgrupp {}, undergrupp {}
+Turn the model so that its front faces the viewer (+Z) and its top is +Y	Vrid modellen så att dess framsida är vänd mot betraktaren (+Z) och dess ovansida är +Y
+Turn the view 90° to the left	Vrid vyn 90° åt vänster
+Turn the view 90° to the right	Vrid vyn 90° åt höger
+Uploaded {} parts, server revision {}	{} artiklar uppladdade, serverrevision {}
+Uploading parts file…	Laddar upp artikelfil…
+Uploading {} parts…	Laddar upp {} artiklar…
+Use generated connection points again	Använd genererade anslutningspunkter igen
+Use macros	Använd makron
+Use model size as mounting data	Använd modellens storlek som monteringsdata
+Voltage / current	Spänning / ström
+WALL	VÄGG
+Wall mounting	Väggmontage
+What did you do just before the problem? A short list is enough	Vad gjorde du strax före problemet? En kort lista räcker
+What did you expect to see?	Vad förväntade du dig att se?
+What happened?	Vad hände?
+Where the accessory sits on the part it fits, in the panel layout and the 3D view	Var tillbehöret sitter på artikeln det passar till, i kapslingslayouten och 3D-vyn
+Where the cutouts are: the centre from the middle of the front view (x to the right, y down), the turn counter-clockwise.	Var urtagen sitter: mittpunkten från mitten av frontvyn (x åt höger, y nedåt), vridningen moturs.
+Where the wires are connected in the panel layout: the designation as in the function template, the position in the front view (x from the left, y from the top, z above the mounting surface) and the direction the wire leaves in. Parts without own connection points get them from the function template.	Var ledningarna ansluts i skåplayouten: beteckningen som i funktionsmallen, positionen i frontvyn (x från vänster, y uppifrån, z ovanför monteringsytan) och riktningen som ledningen lämnar i. Artiklar utan egna anslutningspunkter får dem från funktionsmallen.
+Width / Ø	Bredd / Ø
+Wire connection	Ledningsanslutning
+Wire leaves	Ledningsutgång
+Your settings and the data to restore your work are kept in your user folder on this computer.	Dina inställningar och de data som behövs för att återställa ditt arbete lagras i din användarmapp på den här datorn.
+Zoom only	Endast zooma
+Zooms (mouse wheel)	Zoomar (mushjul)
+changes with token	ändringar med token
+created in your EPLAN account (ePulse)	skapad i ditt EPLAN-konto (ePulse)
+down	nedåt
+e.g. 25.4 for models in inch, 1000 for models in metres	t.ex. 25.4 för modeller i tum, 1000 för modeller i meter
+from {} mm²	från {} mm²
+no 2D model	ingen 2D-modell
+no mounting data	inga monteringsdata
+no size given – the plate keeps 25 mm from the edges	ingen storlek angiven – plåten håller 25 mm från kanterna
+none – a box of the mounting dimensions is drawn	ingen – en låda med monteringsmåtten ritas
+none – a luminaire is calculated from its luminous flux, shining evenly downwards	ingen – en armatur beräknas från sitt ljusflöde och lyser jämnt nedåt
+none – a plain rectangle is drawn	ingen – en enkel rektangel ritas
+none – the enclosure has no mounting plate	ingen – kapslingen har ingen monteringsplåt
+only needed for uploads	behövs bara för uppladdningar
+read-only	skrivskyddad
+signed in as {} ({})	inloggad som {} ({})
+to the front	framåt
+up	uppåt
+up to {} mm²	upp till {} mm²
+{} (changed {})	{} (ändrad {})
+{} catalogs	{} kataloger
+{} changes of part {}	{} ändringar av artikel {}
+{} connection points	{} anslutningspunkter
+{} favorites	{} favoriter
+{} lm, up to {} cd, {} planes × {} angles	{} lm, upp till {} cd, {} plan × {} vinklar
+{} mm above	{} mm ovanför
+{} mm below	{} mm nedanför
+{} mm in front	{} mm framför
+{} mm left	{} mm till vänster
+{} mm right	{} mm till höger
+{} of {} parts	{} av {} artiklar
+{} parts found	{} artiklar hittades
+{} wires per connection point	{} ledningar per anslutningspunkt
+{} × {} mm, {} elements	{} × {} mm, {} element
+{} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} element, från artikelns EPLAN-makro
+{} × {} × {} mm, {} triangles	{} × {} × {} mm, {} trianglar
+{}, {} wires per connection point	{}, {} ledningar per anslutningspunkt
+{}: 2D front view with {} elements assigned to {}	{}: 2D-frontvy med {} element tilldelad {}
+{}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: 3D-modell med {} trianglar ({} × {} × {} mm) tilldelad {}
+{}: light distribution with {} lm assigned to {}	{}: ljusfördelning med {} lm tilldelad {}
+{}: mounting plate of {} × {} mm for {}	{}: monteringsplåt på {} × {} mm för {}
+{}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate	{}: modellen ({} × {} × {} mm) får inte plats i {} som dess monteringsplåt
+★ Favorites	★ Favoriter
+★ Remove from favorites	★ Ta bort från favoriter
+☆ Add to favorites	☆ Lägg till i favoriter
+➕ Add component	➕ Lägg till beståndsdel
+➕ Add part	➕ Lägg till artikel

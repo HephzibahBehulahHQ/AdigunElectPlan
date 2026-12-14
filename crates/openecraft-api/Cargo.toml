@@ -1,0 +1,19 @@
+[package]
+name = "openecraft-api"
+version.workspace = true
+edition = "2021"
+description = "Extension API of OpenECraft: plugins add commands, checks, reports and exports to the editor, the command line and the MCP server"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+openecraft-core = { path = "../openecraft-core" }
+openecraft-analysis = { path = "../openecraft-analysis" }
+openecraft-formats = { path = "../openecraft-formats" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-kicad = { path = "../openecraft-kicad" }
+openecraft-aml = { path = "../openecraft-aml" }
+openecraft-dxf = { path = "../openecraft-dxf" }
+openecraft-harness-formats = { path = "../openecraft-harness-formats" }
+openecraft-integration = { path = "../openecraft-integration" }

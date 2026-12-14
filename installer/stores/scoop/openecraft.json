@@ -1,0 +1,36 @@
+{
+    "version": "0.1.3",
+    "description": "Open source electrical CAE editor for schematics, reports and panel layout in 3D",
+    "homepage": "https://openecraft.org/",
+    "license": "MIT|Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nilres/OpenECraft/releases/download/v0.1.3/OpenECraft-0.1.3-setup.exe",
+            "hash": "b1165d6ee1ce08d1c58fba11c14460a2b503ae1462237f5579cbc9a89ef6817d"
+        }
+    },
+    "innosetup": true,
+    "bin": [
+        "openecraft-cli.exe",
+        "openecraft-parts-server.exe",
+        "openecraft-project-server.exe"
+    ],
+    "shortcuts": [
+        [
+            "openecraft.exe",
+            "OpenECraft"
+        ],
+        [
+            "openecraft-parts-manager.exe",
+            "OpenECraft parts manager"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/nilres/OpenECraft/releases/download/v$version/OpenECraft-$version-setup.exe"
+            }
+        }
+    }
+}

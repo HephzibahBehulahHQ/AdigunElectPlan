@@ -1,0 +1,244 @@
+# English<TAB>日本語 – openecraft-ui: shared widgets and dialogs (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(no manufacturer)	(メーカーなし)
+(no product group)	(製品グループなし)
+(no supplier)	(仕入先なし)
+2D front view	2D 正面図
+2D front view (SVG)	2D 正面図 (SVG)
+3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D モデル (STL、OBJ、STEP、IGES、Parasolid、IFC、JT、SolidCraft)
+A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	取付板の個別モデル (Rittal の CAD モデルの CAD_MPL ファイルなど): その幅と高さが板のサイズになり、エンクロージャーの中央に配置されます
+A short title for the problem (optional)	問題の短いタイトル（任意）
+Accessories of this part	この部品のアクセサリ
+Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	アクセサリは適合する部品と組み合わせた場合にのみ機能します。部品はそのアクセサリを、アクセサリは適合する部品を示します。どちらか一方だけで足ります。
+Accessory, mounted: {}	アクセサリ、取付: {}
+Add connection point	接続ポイントを追加
+Add cutout	切り欠きを追加
+Add function	機能を追加
+Add marked parts to the parts database ({})	マークした部品を部品データベースに追加 ({})
+Add restricted area	禁止領域を追加
+Add to the parts database	部品データベースに追加
+Adds the macros of the file to the macro library	ファイル内のマクロをマクロライブラリに追加します
+All parts are up to date	すべての部品は最新です
+Already in the parts database	部品データベースに登録済み
+Apply {} updates	{} 件の更新を適用
+Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	機器（配置）または切り欠きと穴（切り欠き）を置かないエンクロージャーの領域。位置とサイズは面の座標で、その面の部品と同じです。
+Check the parts database for updates	部品データベースの更新を確認
+Checking for part updates…	部品の更新を確認しています…
+Clearance front	前のクリアランス
+Clearance left	左のクリアランス
+Clearance right	右のクリアランス
+Click a face, edge or corner to look from there; drag to orbit	面、エッジ、コーナーをクリックするとその方向から表示、ドラッグで回転
+Compared with {} parts of the server	サーバーの部品 {} 個と比較しました
+Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	ローカルの部品を部品サーバーと比較します: 新しいバージョン、生産終了予定、生産終了、削除された部品
+Connect to a parts server and search.	部品サーバーに接続して検索してください。
+Connected: {} {} – {} parts, revision {}, {}	接続済み: {} {} – 部品 {} 個、リビジョン {}、{}
+Connection designations	接続名称
+Copy report	報告をコピー
+Copy screenshot	スクリーンショットをコピー
+Corner radius	角の半径
+Could not save the screenshot: {}	スクリーンショットを保存できませんでした: {}
+Cut-out	切り欠き
+Datasheet (URL)	データシート (URL)
+Deleted catalog {}	カタログ {} を削除しました
+Deleted part {}	部品 {} を削除しました
+Deleted user {}	ユーザー {} を削除しました
+Deleting {}…	{} を削除中…
+Describe the problem you saw	見た問題を説明してください
+Describe what happened before continuing.	続行する前に、何が起きたかを説明してください。
+Disclaimer	免責事項
+Door cutouts	扉の切り欠き
+Downloaded {} ({} bytes)	{} をダウンロードしました ({} バイト)
+Downloading parts…	部品をダウンロード中…
+Drag it onto a schematic page to place it, an enclosure also into Enclosures and rooms	回路図ページにドラッグして配置、エンクロージャーは筐体と部屋にも
+EPLAN numbers	EPLAN 番号
+EPLAN product groups	EPLAN 製品グループ
+Expected result (optional)	期待した結果（任意）
+FLOOR	床
+Faces	面
+Filter (number, type, manufacturer, text …)	フィルター (番号、タイプ、メーカー、テキスト …)
+Filter criteria	フィルター条件
+Fits these parts	これらの部品に適合
+Floor mounting	床置き
+Front cutout	前面の切り欠き
+Front cutouts	前面の切り欠き
+Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	部品が提供する機能。デバイスの選択、接点イメージ (予備接点)、プロジェクトチェック、接続名称の割り当てに使用されます。名称はシンボルの接続順にスペース区切りで記載します。
+Generate from function template	機能テンプレートから生成
+Group by	グループ化
+Hides this form and takes a screenshot of the window as it is now	このフォームを隠し、現在のウィンドウのスクリーンショットを撮ります
+Identifying letter of devices using this part (K, Q, S …)	この部品を使用するデバイスの識別文字 (K、Q、S …)
+Import LDT / IES…	LDT / IES を読み込み…
+Import STL / OBJ / STEP / IGES / IFC / JT…	STL / OBJ / STEP / IGES / IFC / JT をインポート…
+Import SVG…	SVG をインポート…
+Import its model…	モデルをインポート…
+In the door in front of the part when it is mounted on the mounting plate	取付板に取り付けたとき、その前の扉に
+In the door, when they differ from the cutouts	扉で、切り欠きと異なる場合
+Internal values of the EPLAN part exchange (0: undefined)	EPLAN 部品交換の内部値 (0: 未定義)
+Isometric view, everything shown	等角ビュー、すべて表示
+It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	ご自身が指定した部品サーバーにのみ接続し、そのサーバーはリクエスト、サインイン情報、および保存した部品を受け取ります。その運営者には独自のプライバシーに関する通知があります。
+It only works attached to one of the parts it fits; the project check reports it on a device without such a part	適合する部品のいずれかに取り付けた場合にのみ機能します。そのような部品のない機器ではプロジェクトチェックが報告します
+Largest conductor the clamp takes (0: not known)	端子が接続できる最大の導体（0：不明）
+Light distribution (LDT, IES)	配光 (LDT、IES)
+Links of the catalog {}	カタログ {} のリンク
+Loaded the library {}	ライブラリ {} を読み込みました
+Loaded {} parts (revision {})	{} 個の部品を読み込みました (リビジョン {})
+Loading catalogs…	カタログを読み込んでいます…
+Loading favorites…	お気に入りを読み込んでいます…
+Loading the history…	履歴を読み込んでいます…
+Loading users…	ユーザーを読み込んでいます…
+Loading {}…	{} を読み込み中…
+Mark for adding to the parts database	部品データベースへの追加対象としてマーク
+Max. mm²	最大 mm²
+Min. mm²	最小 mm²
+Most wires the clamp takes (0: not known)	端子が接続できる電線の最大数（0：不明）
+Mounted directly on the wall or ceiling of a room	部屋の壁または天井に直接取り付け
+Moves lines such as Power loss: 3 W into the typed fields	Power loss: 3 W のような行を型付きフィールドに移動します
+No own connection points – the generated ones are shown.	独自の接続ポイントはありません – 生成された接続ポイントを表示しています。
+No part of the database comes from the EPLAN Data Portal	データベースに EPLAN Data Portal 由来の部品はありません
+No parts found.	部品が見つかりません。
+No screenshot could be taken of this window.	このウィンドウのスクリーンショットを撮れませんでした。
+Offline, or GitHub does not open? Copy the report and submit it later.	オフラインですか、または GitHub が開きませんか？報告をコピーして後で送信してください。
+Only floor-standing parts	床置き部品のみ
+Only parts for direct wall mounting	直接壁取付できる部品のみ
+Open GitHub issue form	GitHub の Issue フォームを開く
+Open datasheet	データシートを開く
+Open in the browser	ブラウザーで開く
+OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft はトラッキングもアクセス解析も使用しません。プロジェクトはご自身が保存した場所にとどまり、OpenECraft の開発者には何も送信されません。
+Opens your browser and copies the report for you to paste into the GitHub issue form.	ブラウザーを開き、GitHub の Issue フォームに貼り付けられるよう報告をコピーします。
+Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	報告を記入した状態でブラウザーを開き、報告をコピーします。GitHub で確認して送信してください。
+Outside the face	面の外側
+Pan and zoom together	パンとズームを同時に
+Pan only	パンのみ
+Pans (trackpad)	パン（トラックパッド）
+Parts server: {}	部品サーバー: {}
+Parts this part is assembled from; the bill of materials lists them under it	この部品を構成する部品。部品表ではその下に表示されます
+Personal access token	個人用アクセストークン
+Place by clicking into the view	ビュー内をクリックして配置
+Placing	配置
+Prices / other	価格 / その他
+Remember sign-in	サインインを保存
+Remove all	すべて削除
+Remove picture	画像を削除
+Remove screenshot	スクリーンショットを削除
+Removing the file…	ファイルを削除しています…
+Replaces the connection points by the IEC convention: odd designations at the top, even ones at the bottom	IEC の規則で接続ポイントを置き換えます: 奇数の名称を上、偶数の名称を下に配置
+Report copied. Keep it to submit on GitHub when you are online.	報告をコピーしました。オンラインになったら GitHub で送信できるよう保管してください。
+Report copied. Paste it into the GitHub issue form and submit it there.	報告をコピーしました。GitHub の Issue フォームに貼り付けて、そこで送信してください。
+Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before.	不具合を報告すると、フォームに表示されている内容とともにブラウザーで GitHub が開きます。それまでは何も送信されません。
+Reports are public. A GitHub account is needed to submit them.	報告は公開されます。送信には GitHub アカウントが必要です。
+Reset filter	フィルターをリセット
+Restricted areas: {}	禁止領域: {}
+Retake screenshot	スクリーンショットを撮り直す
+Review your report on GitHub and submit it there.	GitHub で報告を確認し、そこで送信してください。
+Rotate 90°:	90° 回転:
+Save screenshot…	スクリーンショットを保存…
+Save the file	ファイルを保存
+Saved part {}	部品 {} を保存しました
+Saved the library {}	ライブラリ {} を保存しました
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	この Windows ユーザーのサインインを安全に保存します。OpenECraft、コマンドライン、MCP が使用します。サインアウトすると削除されます。
+Saving favorites…	お気に入りを保存しています…
+Saving {}…	{} を保存中…
+Scale ×	尺度 ×
+Screenshot (optional)	スクリーンショット（任意）
+Screenshot copied. Paste it into the GitHub issue form.	スクリーンショットをコピーしました。GitHub の Issue フォームに貼り付けてください。
+Screenshot removed from this report.	この報告からスクリーンショットを削除しました。
+Screenshot saved. Attach the PNG file in the GitHub issue form.	スクリーンショットを保存しました。GitHub の Issue フォームで PNG ファイルを添付してください。
+Select a part to see its details.	詳細を表示するには部品を選択してください。
+Select a row, then click into the view to place it.	行を選択し、ビュー内をクリックして配置してください。
+Server revision	サーバーのリビジョン
+Show everything (Home)	すべて表示 (Home)
+Signing out…	サインアウトしています…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Web ブラウザーで Cloudflare Access にサインインし、この Windows ユーザーのサインインを保存します。OpenECraft、コマンド ライン、MCP が使用します。サインアウトすると削除されます。
+Smallest conductor the clamp takes (0: not known)	端子が接続できる最小の導体（0：不明）
+Stands on the floor of a room	部屋の床に設置
+Stands on the floor of a room, like pumps, tanks and compressors	ポンプ、タンク、コンプレッサーなど、部屋の床に設置
+Steps to reproduce (optional)	再現手順（任意）
+Successor {}	後継品 {}
+Take {} values from the technical data	技術データから {} 個の値を取り込む
+Technical details	技術情報
+The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D 正面図は盤の正面図と取付図ページで、3D モデルは盤の 3D ビューで使用されます。どちらも取付データ (幅 × 高さ × 奥行き) に合わせられます。
+The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	サーバーのアドレスと設定は、このコンピューターのユーザーフォルダーに保存されます。アクセストークンとパスワードは保存されません。
+The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	エディターは、ご自身が設定したサーバーにのみ接続します。部品サーバー、プロジェクトサーバー、EPLAN Data Portal および Autodesk Vault は、リクエスト、サインイン情報、およびそこに保存した内容を受け取ります。これらの運営者には、それぞれ独自のプライバシーに関する通知があります。
+The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	照明器具があらゆる方向に出す光を含むメーカーのファイル。照明計算がそれを使います
+The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	モデル ({} × {} × {}) が取付データ ({} × {} × {}) と異なります。モデルは取付データに合わせて伸縮されます。
+The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	例外は、あらかじめ設定された部品サーバーだけです。プログラムが OpenECraft プロジェクトの公開部品サーバー https://parts-server.openecraft.org に接続すると、そのサーバーはリクエストとデバイスの IP アドレスを受け取ります。別の部品サーバーを使うには、そのアドレスを入力してください。
+The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	部品マネージャーは Cookie を設定しません。サーバーのアドレスと設定はブラウザーのストレージに保持され、ブラウザーのサイトデータを消去すると削除されます。アクセストークンとパスワードは保存されません。
+The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	部品マネージャーはトラッキングもアクセス解析も使用しません。OpenECraft の開発者には何も送信されません。
+The parts server has no library {} yet	部品サーバーにはまだライブラリ {} がありません
+The price refers to this many units	価格はこの数量に対するものです
+The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	報告にはバージョン、システム、開いているプロジェクトの項目数が含まれますが、プロジェクトの内容は含まれません。共有する前に詳細を確認してください。
+The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	スクリーンショットは自動では添付されません。コピーまたは保存してから、GitHub の Issue フォームに追加してください。
+The successor is not in this parts list	後継品がこの部品リストにありません
+The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Web エディターは Cookie を設定しません。設定と作業を復元するためのデータはブラウザーのストレージに保持され、ブラウザーのサイトデータを消去すると削除されます。
+This part is an accessory	この部品はアクセサリです
+To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	更新を確認するため、設定で無効にしない限り、OpenECraft は起動時に GitHub に最新リリースを問い合わせます。このとき GitHub はコンピューターの IP アドレスを受け取ります。
+Top group	トップグループ
+Top group {}, product group {}, subgroup {}	トップグループ {}、製品グループ {}、サブグループ {}
+Turn the model so that its front faces the viewer (+Z) and its top is +Y	モデルの前面が視点側 (+Z)、上面が +Y を向くように回転させます
+Turn the view 90° to the left	ビューを左に 90° 回転
+Turn the view 90° to the right	ビューを右に 90° 回転
+Uploaded {} parts, server revision {}	{} 個の部品をアップロードしました (サーバーリビジョン {})
+Uploading parts file…	部品ファイルをアップロード中…
+Uploading {} parts…	{} 個の部品をアップロード中…
+Use generated connection points again	生成された接続ポイントを再び使用
+Use macros	マクロを使用
+Use model size as mounting data	モデルサイズを取付データとして使用
+Voltage / current	電圧 / 電流
+WALL	壁
+Wall mounting	壁取付
+What did you do just before the problem? A short list is enough	問題の直前に何をしましたか？短い箇条書きで十分です
+What did you expect to see?	何が表示されると思っていましたか？
+What happened?	何が起きましたか？
+Where the accessory sits on the part it fits, in the panel layout and the 3D view	適合する部品上でのアクセサリの位置（盤レイアウトと 3D ビュー）
+Where the cutouts are: the centre from the middle of the front view (x to the right, y down), the turn counter-clockwise.	切り欠きの位置：正面図の中心からの中心点（x は右、y は下）、回転は反時計回り。
+Where the wires are connected in the panel layout: the designation as in the function template, the position in the front view (x from the left, y from the top, z above the mounting surface) and the direction the wire leaves in. Parts without own connection points get them from the function template.	盤レイアウトで電線が接続される場所: 機能テンプレートと同じ名称、正面図での位置 (x は左から、y は上から、z は取付面からの高さ)、電線が出る方向。独自の接続ポイントを持たない部品は、機能テンプレートから接続ポイントを取得します。
+Width / Ø	幅 / Ø
+Wire connection	電線の接続
+Wire leaves	電線の出る方向
+Your settings and the data to restore your work are kept in your user folder on this computer.	設定と作業を復元するためのデータは、このコンピューターのユーザーフォルダーに保存されます。
+Zoom only	ズームのみ
+Zooms (mouse wheel)	ズーム（マウスホイール）
+changes with token	トークンで変更可能
+created in your EPLAN account (ePulse)	EPLAN アカウント (ePulse) で作成
+down	下
+e.g. 25.4 for models in inch, 1000 for models in metres	例: インチ単位のモデルは 25.4、メートル単位のモデルは 1000
+from {} mm²	{} mm² 以上
+no 2D model	2D モデルなし
+no mounting data	取付データなし
+no size given – the plate keeps 25 mm from the edges	サイズ指定なし – 板は端から 25 mm 離れます
+none – a box of the mounting dimensions is drawn	なし – 取付寸法の直方体が描画されます
+none – a luminaire is calculated from its luminous flux, shining evenly downwards	なし – 照明器具は光束から、下向きに均一に照らすものとして計算されます
+none – a plain rectangle is drawn	なし – 単純な四角形が描画されます
+none – the enclosure has no mounting plate	なし – エンクロージャーに取付板はありません
+only needed for uploads	アップロードにのみ必要
+read-only	読み取り専用
+signed in as {} ({})	{} ({}) としてサインイン中
+to the front	前
+up	上
+up to {} mm²	{} mm² まで
+{} (changed {})	{} ({} に変更)
+{} catalogs	カタログ {} 個
+{} changes of part {}	部品 {1} の変更 {0} 件
+{} connection points	{} 個の接続ポイント
+{} favorites	お気に入り {} 件
+{} lm, up to {} cd, {} planes × {} angles	{} lm、最大 {} cd、{} 平面 × {} 角度
+{} mm above	上 {} mm
+{} mm below	下 {} mm
+{} mm in front	前 {} mm
+{} mm left	左 {} mm
+{} mm right	右 {} mm
+{} of {} parts	{} / {} 個の部品
+{} parts found	{} 個の部品が見つかりました
+{} wires per connection point	接続ポイントあたり {} 本の電線
+{} × {} mm, {} elements	{} × {} mm、{} 個の要素
+{} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm、{} 個の要素、部品の EPLAN マクロから
+{} × {} × {} mm, {} triangles	{} × {} × {} mm、{} 個の三角形
+{}, {} wires per connection point	{}、接続ポイントあたり {} 本の電線
+{}: 2D front view with {} elements assigned to {}	{0}: {1} 個の要素を持つ 2D 正面図を {2} に割り当てました
+{}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{0}: {1} 個の三角形 ({2} × {3} × {4} mm) を持つ 3D モデルを {5} に割り当てました
+{}: light distribution with {} lm assigned to {}	{}: {} lm の配光が {} に割り当てられています
+{}: mounting plate of {} × {} mm for {}	{0}: {3} の取付板 {1} × {2} mm
+{}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate	{0}: モデル ({1} × {2} × {3} mm) は取付板として {4} に収まりません
+★ Favorites	★ お気に入り
+★ Remove from favorites	★ お気に入りから削除
+☆ Add to favorites	☆ お気に入りに追加
+➕ Add component	➕ 構成部品を追加
+➕ Add part	➕ 部品を追加

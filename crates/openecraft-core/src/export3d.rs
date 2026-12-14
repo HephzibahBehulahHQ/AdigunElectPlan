@@ -1,0 +1,237 @@
+//! The 3D scene of the panel layout: the enclosures with their components (body or frame,
+//! walls, side panels, door, mounting plate, gland plate, plinth), accessories, rails,
+//! ducts, busbars and devices (the parts' 3D models or boxes) with the drives of the
+//! machines on the floor, as solids in millimetres (x right, y up, z towards the door).
+//! The exchange files written from it (glTF, STEP, IGES, IFC, JT, Parasolid XT) are in
+//! `openecraft-formats`.
+
+use crate::model::Project;
+use crate::panel::{self, Enclosure, ItemKind, Role};
+use crate::parts::vec3::box_triangles;
+
+type Tri = [[f32; 3]; 3];
+
+/// One solid of the scene, in millimetres: x right, y up, z towards the door.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Solid {
+    /// Device tag or what it is ("Mounting plate", "Rail", …).
+    pub name: String,
+    pub color: [u8; 3],
+    /// Shown see-through (door, walls of a room).
+    pub transparent: bool,
+    pub triangles: Vec<Tri>,
+    /// The colour of each triangle (a part model painted in several colours); empty:
+    /// all of them `color`.
+    pub colors: Vec<[u8; 3]>,
+}
+
+impl Solid {
+    /// The colour of triangle `i`.
+    pub fn color_of(&self, i: usize) -> [u8; 3] {
+        self.colors.get(i).copied().unwrap_or(self.color)
+    }
+
+    /// The triangles of the solid grouped by colour, in the order the colours first
+    /// appear.
+    pub fn by_color(&self) -> Vec<([u8; 3], Vec<Tri>)> {
+        let mut groups: Vec<([u8; 3], Vec<Tri>)> = Vec::new();
+        for (i, t) in self.triangles.iter().enumerate() {
+            let c = self.color_of(i);
+            match groups.iter_mut().find(|g| g.0 == c) {
+                Some(g) => g.1.push(*t),
+                None => groups.push((c, vec![*t])),
+            }
+        }
+        groups
+    }
+}
+
+/// Per-triangle colours of a painted mesh as kept by [`Solid::colors`]: empty when
+/// all of them are `base`.
+fn paint(base: [u8; 3], colors: Vec<[u8; 3]>) -> Vec<[u8; 3]> {
+    if colors.iter().all(|c| *c == base) { Vec::new() } else { colors }
+}
+
+/// An enclosure with its solids and its offset (enclosures are placed side by side).
+#[derive(Clone, Debug, PartialEq)]
+pub struct EnclosureScene {
+    pub name: String,
+    pub offset: [f32; 3],
+    pub solids: Vec<Solid>,
+}
+
+fn color(kind: ItemKind) -> [u8; 3] {
+    match kind {
+        ItemKind::Rail => [205, 208, 212],
+        ItemKind::Duct => [150, 154, 160],
+        ItemKind::Busbar => [200, 120, 60],
+        ItemKind::Cutout => [40, 40, 44],
+        ItemKind::Device => [170, 186, 210],
+        ItemKind::Accessory => [95, 100, 110],
+        ItemKind::MountingPlate => [185, 189, 195],
+    }
+}
+
+/// Colour of an enclosure component.
+pub fn component_color(role: Role) -> [u8; 3] {
+    match role {
+        Role::MountingPlate | Role::Plane(_) => [222, 218, 205],
+        Role::Standoffs(_) => [140, 144, 150],
+        Role::Plinth => [60, 62, 66],
+        Role::Body => [150, 155, 162],
+        Role::GlandPlate => [175, 178, 184],
+        _ => [200, 204, 210],
+    }
+}
+
+fn kind_name(kind: ItemKind) -> &'static str {
+    match kind {
+        ItemKind::Rail => "Mounting rail",
+        ItemKind::Duct => "Cable duct",
+        ItemKind::Busbar => "Busbar",
+        ItemKind::Cutout => "Cutout",
+        ItemKind::Device => "Device",
+        ItemKind::Accessory => "Accessory",
+        ItemKind::MountingPlate => "Mounting plate",
+    }
+}
+
+/// The solids of an enclosure (the coordinates of the 3D view).
+pub fn enclosure_solids(prj: &Project, e: &Enclosure) -> Vec<Solid> {
+    enclosure_item_solids(prj, e).into_iter().map(|(_, s)| s).collect()
+}
+
+/// The solids of an enclosure, each with the id of the panel item it shows (`None`: a
+/// component of the enclosure or a drive).
+pub fn enclosure_item_solids(prj: &Project, e: &Enclosure) -> Vec<(Option<u64>, Solid)> {
+    let h = e.height;
+    let up = |q: [f32; 3]| [q[0], h - q[1], q[2]];
+    // Boxes in enclosure coordinates (y down) to y up.
+    let up_box = |(a, b): ([f32; 3], [f32; 3])| box_triangles(up([a[0], b[1], a[2]]), up([b[0], a[1], b[2]]));
+    let mut out = Vec::new();
+    let item = std::cell::Cell::new(None);
+    let mut solid = |name: &str, color: [u8; 3], transparent: bool, triangles: Vec<Tri>, colors: Vec<[u8; 3]>| {
+        out.push((item.get(), Solid { name: name.to_string(), color, transparent, triangles, colors: paint(color, colors) }));
+    };
+    // The maker's model of the enclosure takes the place of the generic body, walls,
+    // door and plates.
+    let maker = panel::maker_model(prj, e);
+    if let Some(model) = &maker {
+        let of = |door: bool| -> Vec<Tri> { model.iter().filter(|(f, _)| (*f == Some(panel::Face::Door)) == door).map(|(_, t)| *t).collect() };
+        solid(&format!("{} {} {}", e.name, kind_role(Role::Body), e.part), component_color(Role::Body), false, of(false), Vec::new());
+        solid(&format!("{} {}", e.name, kind_role(Role::Door)), component_color(Role::Door), true, of(true), Vec::new());
+    }
+    let generic = |role: Role| maker.is_none() || !matches!(role, Role::Body | Role::Door | Role::Wall(_) | Role::GlandPlate | Role::MountingPlate);
+    for c in panel::components(e).into_iter().filter(|c| !c.boxes.is_empty() && generic(c.role)) {
+        let name = if c.part.is_empty() { format!("{} {}", e.name, kind_role(c.role)) } else { format!("{} {} {}", e.name, kind_role(c.role), c.part) };
+        let tris = c.boxes.into_iter().flat_map(up_box).collect();
+        solid(&name, component_color(c.role), matches!(c.role, Role::Door | Role::RoomWall(_)), tris, Vec::new());
+    }
+    for it in e.items.iter().filter(|i| i.kind != ItemKind::Cutout) {
+        item.set(Some(it.id));
+        // A busbar system: its copper bars and their insulating holders apart.
+        if it.kind == ItemKind::Busbar {
+            for (color, name) in [(panel::busbars::COPPER, "Busbar"), (panel::busbars::HOLDER, "Busbar holder")] {
+                let tris: Vec<Tri> = panel::busbars::mesh(prj, it).into_iter().filter(|t| t.1 == Some(color)).map(|t| t.0).collect();
+                solid(name, color, false, panel::place_triangles(e, it, tris).into_iter().map(|t| t.map(up)).collect(), Vec::new());
+            }
+            continue;
+        }
+        let name = if it.tag.is_empty() { kind_name(it.kind) } else { it.tag.as_str() };
+        let base = color(it.kind);
+        let (tris, colors) = match panel::device_mesh_painted(prj, it) {
+            Some(tris) => {
+                let (tris, colors): (Vec<Tri>, Vec<[u8; 3]>) = tris.into_iter().map(|(t, c)| (t, c.unwrap_or(base))).unzip();
+                (panel::place_triangles(e, it, tris).into_iter().map(|t| t.map(up)).collect(), colors)
+            }
+            None => {
+                let (b0, b1) = panel::item_box(e, it);
+                (box_triangles(up([b0[0], b1[1], b0[2]]), up([b1[0], b0[1], b1[2]])), Vec::new())
+            }
+        };
+        solid(name, base, false, tris, colors);
+    }
+    item.set(None);
+    // The copper bars placed in the enclosure, bent as they are made.
+    let m = &prj.layout.manufacturing;
+    for b in m.bars.iter().filter(|b| b.enclosure == e.name && b.place.is_some()) {
+        solid(&format!("Copper bar {}", b.name), panel::busbars::COPPER, false, panel::copper::mesh(e, b, &m.bar_rules).into_iter().map(|t| t.map(up)).collect(), Vec::new());
+    }
+    // The drives of the machines on the floor (shafts, couplings, belts, gear cases).
+    for d in panel::drives(prj, e) {
+        let name = e.items.iter().find(|i| i.id == d.machine).map_or_else(|| "Drive".to_string(), |i| format!("{} drive", i.tag));
+        let (tris, colors) = d.triangles.into_iter().map(|(t, c)| (t.map(up), c)).unzip();
+        solid(&name, [112, 116, 124], false, tris, colors);
+    }
+    out
+}
+
+/// The solids of an enclosure in the coordinates of its 3D view; with `lineup` those of
+/// the enclosures bayed with it beside it, as they stand in the line-up.
+pub fn lineup_solids(prj: &Project, e: &Enclosure, lineup: bool) -> Vec<Solid> {
+    let layout = &prj.layout;
+    let Some(ei) = layout.enclosures.iter().position(|x| x.id == e.id).filter(|_| lineup) else {
+        return enclosure_solids(prj, e);
+    };
+    let pos = panel::positions(layout);
+    let base = [pos[ei][0], e.build.plinth, pos[ei][2]];
+    let mut out = Vec::new();
+    for i in panel::lineup_of(layout, ei) {
+        let x = &layout.enclosures[i];
+        let o = [pos[i][0] - base[0], x.build.plinth - base[1], pos[i][2] - base[2]];
+        for mut s in enclosure_solids(prj, x) {
+            for t in &mut s.triangles {
+                *t = t.map(|q| [q[0] + o[0], q[1] + o[1], q[2] + o[2]]);
+            }
+            out.push(s);
+        }
+    }
+    out
+}
+
+/// Name of a component in the exported scene (machine data, not translated).
+fn kind_role(role: Role) -> &'static str {
+    match role {
+        Role::Body => "enclosure",
+        Role::Door => "door",
+        Role::Wall(panel::Face::Left) => "left side panel",
+        Role::Wall(panel::Face::Right) => "right side panel",
+        Role::Wall(panel::Face::Rear) => "rear wall",
+        Role::Wall(panel::Face::Roof) => "roof",
+        Role::Wall(_) => "bottom",
+        Role::GlandPlate => "gland plate",
+        Role::MountingPlate => "mounting plate",
+        Role::Plinth => "plinth",
+        Role::BayingKit => "baying kit",
+        Role::RackRails => "19-inch mounting rails",
+
+        Role::RoomWall(panel::Face::Roof) => "ceiling",
+        Role::RoomWall(panel::Face::Inner(..)) => "inner wall",
+        Role::RoomWall(_) => "wall",
+        Role::Plane(_) => "mounting plane",
+        Role::Standoffs(_) => "stand-offs",
+    }
+}
+
+/// All enclosures of the project side by side: bayed ones in their line-up, all
+/// standing on the floor (y 0).
+pub fn scene(prj: &Project) -> Vec<EnclosureScene> {
+    scene_items(prj).into_iter().map(|(es, _)| es).collect()
+}
+
+/// The scene with, for every solid of an enclosure, the id of the panel item it shows.
+pub fn scene_items(prj: &Project) -> Vec<(EnclosureScene, Vec<Option<u64>>)> {
+    let pos = panel::positions(&prj.layout);
+    prj.layout
+        .enclosures
+        .iter()
+        .zip(pos)
+        .map(|(e, o)| {
+            let (items, solids) = enclosure_item_solids(prj, e).into_iter().unzip();
+            (EnclosureScene { name: e.name.clone(), offset: [o[0], e.build.plinth, o[2]], solids }, items)
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests;

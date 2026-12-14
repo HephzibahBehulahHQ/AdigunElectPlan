@@ -1,0 +1,705 @@
+# English<TAB>Deutsch<TAB>Français<TAB>Español – parts library, parts server, parts manager and clients. Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(renamed from {})	(umbenannt von {})	(renommé depuis {})	(renombrado desde {})
+19-inch module technology	19 Zoll-Ausbautechnik	Concept 19 pouces	Diseño de 19 pulgadas
+2D front view from the EPLAN macro: {} elements	2D-Frontansicht aus dem EPLAN-Makro: {} Elemente	Vue de face 2D issue de la macro EPLAN : {} éléments	Vista frontal 2D de la macro EPLAN: {} elementos
+2D front view: {} elements	2D-Frontansicht: {} Elemente	Vue de face 2D : {} éléments	Vista frontal 2D: {} elementos
+3D model: {} triangles, {} × {} × {} mm	3D-Modell: {} Dreiecke, {} × {} × {} mm	Modèle 3D : {} triangles, {} × {} × {} mm	Modelo 3D: {} triángulos, {} × {} × {} mm
+A catalog id must not be empty or contain blanks	Eine Katalogkennung darf nicht leer sein oder Leerzeichen enthalten	Un identifiant de catalogue ne doit pas être vide ni contenir d'espaces	Un identificador de catálogo no puede estar vacío ni contener espacios
+A directory id must not be empty or contain blanks or ':'	Eine Verzeichnisdienst-ID darf nicht leer sein und keine Leerzeichen oder ':' enthalten	Un identifiant d'annuaire ne doit pas être vide ni contenir d'espaces ou ':'	Un id de directorio no puede estar vacío ni contener espacios o ':'
+A grant needs a user or a group	Eine Zuweisung braucht einen Benutzer oder eine Gruppe	Une attribution nécessite un utilisateur ou un groupe	Una asignación necesita un usuario o un grupo
+A group name must not be empty or contain ':'	Ein Gruppenname darf nicht leer sein und kein ':' enthalten	Un nom de groupe ne doit pas être vide ni contenir ':'	Un nombre de grupo no puede estar vacío ni contener ':'
+A manufacturer user needs a manufacturer	Ein Herstellerbenutzer braucht einen Hersteller	Un utilisateur fabricant a besoin d'un fabricant	Un usuario fabricante necesita un fabricante
+A part number must not be empty or start or end with blanks	Eine Artikelnummer darf nicht leer sein und nicht mit Leerzeichen beginnen oder enden	Un numéro d'article ne doit pas être vide ni commencer ou finir par des espaces	Un número de artículo no puede estar vacío ni empezar o terminar con espacios
+A project names who changed it last.	Ein Projekt nennt, wer es zuletzt geändert hat.	Un projet indique qui l'a modifié en dernier.	Un proyecto indica quién lo modificó por última vez.
+A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Eine Rolle ist eine Menge von Rechten. Zuweisungen geben einem Benutzer oder einer Gruppe eine Rolle für Projekte (* und ? als Platzhalter, * für alle); eine verweigernde Zuweisung nimmt die Rechte der Rolle wieder weg, was andere Zuweisungen auch geben.	Un rôle est un ensemble de droits. Les attributions donnent à un utilisateur ou à un groupe un rôle sur des projets (* et ? comme caractères génériques, * pour tous) ; une attribution de refus retire les droits du rôle, quoi que donnent les autres attributions.	Un rol es un conjunto de derechos. Las asignaciones dan a un usuario o a un grupo un rol sobre proyectos (* y ? como comodines, * para todos); una asignación de denegación quita los derechos del rol, den lo que den otras asignaciones.
+A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Eine Rolle ist eine Menge von Rechten. Zuweisungen geben einem Benutzer oder einer Gruppe eine Rolle für die Artikel eines Herstellers (* und ? als Platzhalter, * für alle); eine verweigernde Zuweisung nimmt die Rechte der Rolle wieder weg, was andere Zuweisungen auch geben.	Un rôle est un ensemble de droits. Les attributions donnent à un utilisateur ou à un groupe un rôle sur les articles d'un fabricant (* et ? comme caractères génériques, * pour tous) ; une attribution de refus retire les droits du rôle, quoi que donnent les autres attributions.	Un rol es un conjunto de derechos. Las asignaciones dan a un usuario o a un grupo un rol sobre los artículos de un fabricante (* y ? como comodines, * para todos); una asignación de denegación quita los derechos del rol, den lo que den otras asignaciones.
+A user name must not be empty or contain blanks	Ein Benutzername darf nicht leer sein oder Leerzeichen enthalten	Un nom d'utilisateur ne doit pas être vide ni contenir d'espaces	Un nombre de usuario no puede estar vacío ni contener espacios
+A workspace named {} exists already	Ein Arbeitsbereich namens {} existiert bereits	Un espace de travail nommé {} existe déjà	Ya existe un espacio de trabajo llamado {}
+A workspace needs a name	Ein Arbeitsbereich braucht einen Namen	Un espace de travail doit avoir un nom	Un espacio de trabajo necesita un nombre
+Accept any certificate (test installations only)	Jedes Zertifikat annehmen (nur Testinstallationen)	Accepter tout certificat (installations de test uniquement)	Aceptar cualquier certificado (solo instalaciones de prueba)
+Access rights	Zugriffsrechte	Droits d'accès	Derechos de acceso
+Access settings saved	Zugriffseinstellungen gespeichert	Paramètres d'accès enregistrés	Configuración de acceso guardada
+Accessories: {}	Zubehör: {}	Accessoires : {}	Accesorios: {}
+Accumulator blocks	Speicherblöcke	Blocs d'accumulateurs	Bloques de acumulador
+Accumulators	Speicher	Accumulateurs	Acumuladores
+Actuators, general	Aktoren, allgemein	Actionneurs, général	Activadores, general
+Adapter	Adapter	Adaptateurs	Adaptador
+Adapter plates	Adapterplatten	Plaques adaptatrices	Placas de adaptador
+Add grant	Zuweisung hinzufügen	Ajouter une attribution	Añadir asignación
+Adds new parts and replaces existing ones on the server	Fügt neue Artikel hinzu und ersetzt vorhandene auf dem Server	Ajoute de nouveaux articles et remplace ceux qui existent sur le serveur	Añade artículos nuevos y reemplaza los existentes en el servidor
+Administration	Verwaltung	Administration	Administración
+All manufacturers	Alle Hersteller	Tous les fabricants	Todos los fabricantes
+All parts	Alle Artikel	Tous les articles	Todos los artículos
+All parts with their data, for spreadsheets or to import them into another server. Their files are only in the database backup.	Alle Artikel mit ihren Daten, für Tabellenkalkulationen oder zum Import in einen anderen Server. Ihre Dateien sind nur in der Datenbanksicherung enthalten.	Tous les articles avec leurs données, pour un tableur ou pour les importer dans un autre serveur. Leurs fichiers ne figurent que dans la sauvegarde de la base de données.	Todos los artículos con sus datos, para hojas de cálculo o para importarlos en otro servidor. Sus archivos solo están en la copia de seguridad de la base de datos.
+All projects	Alle Projekte	Tous les projets	Todos los proyectos
+Allowed groups	Zugelassene Gruppen	Groupes autorisés	Grupos permitidos
+Also groups of groups (Active Directory)	Auch Gruppen von Gruppen (Active Directory)	Aussi les groupes de groupes (Active Directory)	También grupos de grupos (Active Directory)
+Amplifiers, controllers	Verstärker, Regler	Amplificateurs, régulateurs	Amplificadores, reguladores
+Analog sensor	Analoger Sensor	Capteur analogique	Sensor analógico
+Approval of new accounts	Freigabe neuer Konten	Approbation des nouveaux comptes	Aprobación de cuentas nuevas
+Approved user {}	Benutzer {} freigegeben	Utilisateur {} approuvé	Usuario {} aprobado
+At least {} characters	Mindestens {} Zeichen	Au moins {} caractères	Al menos {} caracteres
+Attachment nut	Steckaufsatz	Embout	Artículo de conexión
+Auxiliary block	Hilfsblock	Bloc auxiliaire	Bloque auxiliar
+Auxiliary contact block	Hilfsschalterblock	Bloc de contacts auxiliaires	Bloque de contactos auxiliares
+Auxiliary switch	Hilfsschalter	Contact auxiliaire	Interruptor auxiliar
+Awaiting approval	Wartet auf Freigabe	En attente d'approbation	Pendiente de aprobación
+Awaiting approval: {}	Warten auf Freigabe: {}	En attente d'approbation : {}	Pendientes de aprobación: {}
+Back to the part	Zurück zum Artikel	Retour à l'article	Volver al artículo
+Back to the results	Zurück zu den Ergebnissen	Retour aux résultats	Volver a los resultados
+Ball valve pneumatic	Kugelhahn pneumatisch	Robinet à boisseau pneumatique	Válvulas de bola neumática
+Ball valves	Kugelhähne	Robinets à boisseaux	Válvulas de bola
+Base	Sockel	Socle	Zócalo
+Battery monitor	Batteriemonitor	Moniteur de batterie	Monitor de batería
+Better kept in an environment variable of the server	Besser in einer Umgebungsvariablen des Servers	De préférence dans une variable d'environnement du serveur	Mejor en una variable de entorno del servidor
+Bind name of a user without service account; {user} is replaced	Bind-Name eines Benutzers ohne Dienstkonto; {user} wird ersetzt	Nom de liaison d'un utilisateur sans compte de service ; {user} est remplacé	Nombre de vínculo de un usuario sin cuenta de servicio; {user} se sustituye
+Block ball valves	Blockkugelhähne	Robinets blocs à boisseaux sphériques	Válvulas de bola de bloque
+Body	Korpus	Corps	Carcasa
+Brake motor	Bremsmotor	Moteur-frein	Motor freno
+Built into the part	In den Artikel eingebaut	Intégré dans l'article	Integrado en el artículo
+Built-in	Eingebaut	Intégré	Integrado
+Bundled catalogs	Mitgelieferte Kataloge	Catalogues fournis	Catálogos incluidos
+Bunker	Bunker	Réservoir	Tolva
+Busbar cover	Sammelschienen-Abdeckung	Couverture de barres de bus	Protector de barra de distribución
+Busbars	Sammelschienen	Barres de bus	Barras de distribución
+C horizontal rails	C-Profilschienen	Rails profilés en C	Guías horizontales C
+CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV (mit den Spaltennamen des Exports), JSON, BMEcat oder EPLAN-XML. Artikel mit derselben Nummer werden ersetzt; ihre Dateien bleiben erhalten.	CSV (avec les noms de colonnes de l'export), JSON, BMEcat ou XML EPLAN. Les articles de même numéro sont remplacés ; leurs fichiers sont conservés.	CSV (con los nombres de columna de la exportación), JSON, BMEcat o XML de EPLAN. Los artículos con el mismo número se sustituyen; sus archivos se conservan.
+Cable / tubing clamp	Kabel- / Schlauchbefestigung	Fixation de câble / tuyau flexible	Sujeción de cables / tubos flexibles
+Cable / tubing protection	Kabel- / Schlauchschutz	Protection de câble / tuyau	Protección para cables / tubos
+Cable / tubing tie	Kabel- / Schlauchbinder	Collier de serrage de câble / tuyau	Brida de sujeción
+Cable clamp rails	Kabelabfangschienen	Rails serre-câbles	Carriles de fijación de cables
+Cable ducts	Kabelkanäle	Goulottes	Conductos de cable
+Capacitors	Kondensatoren	Condensateurs	Condensadores
+Catalog {} exists already. Change it?	Katalog {} gibt es schon. Ändern?	Le catalogue {} existe déjà. Le modifier ?	El catálogo {} ya existe. ¿Modificarlo?
+Catalogs	Kataloge	Catalogues	Catálogos
+Catalogs shipped with the server. Installing adds their parts and updates those nobody changed on this server.	Mit dem Server mitgelieferte Kataloge. Die Installation fügt ihre Artikel hinzu und aktualisiert die, die auf diesem Server niemand geändert hat.	Catalogues fournis avec le serveur. L'installation ajoute leurs articles et met à jour ceux que personne n'a modifiés sur ce serveur.	Catálogos incluidos con el servidor. La instalación añade sus artículos y actualiza los que nadie ha modificado en este servidor.
+Central lubrication power units	Zentralschmieraggregate	Unités centrales de lubrification	Unidades de motor de lubricación central
+Centrifugal pumps	Kreiselpumpen	Pompes centrifuges	Bombas centrífugas
+Centrifuge	Zentrifuge	Centrifugeuse	Máquina centrifugadora
+Certificate	Zertifikat	Certificat	Certificado
+Changed last	Zuletzt geändert	Modifiés en dernier	Modificados por último
+Changes allowed	Änderungen erlaubt	Modifications autorisées	Cambios permitidos
+Check control valve	Rückschlagarmatur	Armature anti-retour	Dispositivo de retención
+Check flap	Rückschlagklappe	Clapet anti-retour	Mariposa de retención
+Chimney	Schornstein	Cheminée	Chimenea
+Choose logo…	Logo wählen…	Choisir un logo…	Elegir logotipo…
+Closed	Geschlossen	Fermée	Cerrada
+Cloudflare Access did not issue a token ({})	Cloudflare Access hat kein Token ausgestellt ({})	Cloudflare Access n'a pas délivré de jeton ({})	Cloudflare Access no emitió ningún token ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access hat OpenECraft nicht registriert ({})	Cloudflare Access n'a pas enregistré OpenECraft ({})	Cloudflare Access no registró OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access hat die Anmeldung abgelehnt: {}	Cloudflare Access a refusé la connexion : {}	Cloudflare Access rechazó el inicio de sesión: {}
+Compact	Komprimieren	Compacter	Compactar
+Compact database	Datenbank komprimieren	Compacter la base de données	Compactar base de datos
+Compact database…	Datenbank komprimieren…	Compacter la base de données…	Compactar base de datos…
+Complete power units	Komplettaggregate	Unités complètes	Unidades de motor completas
+Components: {}	Komponenten: {}	Composants : {}	Componentes: {}
+Compressed air filters	Druckluftfilter	Filtres à air comprimé	Filtros de aire comprimido
+Compressors	Kompressoren	Compresseurs	Compresores
+Condensate drain	Kondensatableiter	Purgeur vapeur	Purgador de agua de vapor
+Connect to a parts server	Mit einem Artikelserver verbinden	Se connecter à un serveur d'articles	Conectar con un servidor de artículos
+Connection points: {}	Anschlusspunkte: {}	Points de connexion : {}	Puntos de conexión: {}
+Connection splicer / line connector	Leitungsverteiler / -verbinder	Répartiteurs / Connecteurs de conduits	Distribuidor / conector de líneas
+Contact block	Kontaktelement	Bloc de contacts	Bloque de contactos
+Contact insert	Kontakteinsatz	Insert de contacts	Inserto de contactos
+Contactors	Schütze	Contacteurs	Contactores
+Container	Behälter	Récipient	Recipientes
+Container connection point	Behälteranschluss	Raccordement récipient	Conexión de recipiente
+Container pipe coil	Behälter-Rohrschlange	Serpentin du récipient	Serpentín del recipiente
+Container sheath	Behälter-Mantel	Chemise du récipient	Revestimiento del recipiente
+Control blocks	Steuerblöcke	Blocs de contrôle	Bloques de control
+Control cable	Steuerleitung	Câble de commande	Cable de control
+Converters	Umformer	Convertisseurs	Convertidores
+Cooling units	Kühlaggregate	Unités de refroidissement	Unidades de refrigeración
+Could not read the saved credential (system error {})	Gespeicherte Anmeldedaten konnten nicht gelesen werden (Systemfehler {})	Impossible de lire les identifiants enregistrés (erreur système {})	No se pudieron leer las credenciales guardadas (error del sistema {})
+Could not read the saved project-server sign-in (system error {})	Gespeicherte Anmeldung am Projektserver konnte nicht gelesen werden (Systemfehler {})	Impossible de lire la connexion enregistrée au serveur de projets (erreur système {})	No se pudo leer la sesión guardada del servidor de proyectos (error del sistema {})
+Could not read the shared Data Portal token (Windows error {})	Das gemeinsame Data-Portal-Token konnte nicht gelesen werden (Windows-Fehler {})	Impossible de lire le jeton Data Portal partagé (erreur Windows {})	No se pudo leer el token compartido de Data Portal (error de Windows {})
+Could not remove the saved credential (system error {})	Gespeicherte Anmeldedaten konnten nicht entfernt werden (Systemfehler {})	Impossible de supprimer les identifiants enregistrés (erreur système {})	No se pudieron eliminar las credenciales guardadas (error del sistema {})
+Could not remove the saved project-server sign-in (system error {})	Gespeicherte Anmeldung am Projektserver konnte nicht entfernt werden (Systemfehler {})	Impossible de supprimer la connexion enregistrée au serveur de projets (erreur système {})	No se pudo eliminar la sesión guardada del servidor de proyectos (error del sistema {})
+Could not remove the shared Data Portal token (Windows error {})	Das gemeinsame Data-Portal-Token konnte nicht entfernt werden (Windows-Fehler {})	Impossible de supprimer le jeton Data Portal partagé (erreur Windows {})	No se pudo eliminar el token compartido de Data Portal (error de Windows {})
+Could not save the credential (system error {})	Anmeldedaten konnten nicht gespeichert werden (Systemfehler {})	Impossible de sauvegarder les identifiants (erreur système {})	No se pudieron guardar las credenciales (error del sistema {})
+Could not save the project-server sign-in (system error {})	Anmeldung am Projektserver konnte nicht gespeichert werden (Systemfehler {})	Impossible d'enregistrer la connexion au serveur de projets (erreur système {})	No se pudo guardar la sesión del servidor de proyectos (error del sistema {})
+Could not save the shared Data Portal token (Windows error {})	Das gemeinsame Data-Portal-Token konnte nicht gespeichert werden (Windows-Fehler {})	Impossible d'enregistrer le jeton Data Portal partagé (erreur Windows {})	No se pudo guardar el token compartido de Data Portal (error de Windows {})
+Coupling motor pumps	Kupplung-Motorpumpen	Accouplement de moteurs hydrauliques	Bombas de motor de acoplamiento
+Couplings	Kupplungen	Accouplements	Acoplamientos
+Cover plates	Abdeckplatten	Plaques de couverture	Placas de protección
+Create / update the part on the server (Ctrl+S)	Artikel auf dem Server anlegen / aktualisieren (Strg+S)	Créer / mettre à jour l'article sur le serveur (Ctrl+S)	Crear / actualizar el artículo en el servidor (Ctrl+S)
+Create an account on this server	Ein Konto auf diesem Server anlegen	Créer un compte sur ce serveur	Crear una cuenta en este servidor
+Created	Erstellt	Créé	Creado
+Crimp contact	Crimpkontakt	Contact à sertir	Contacto de crimpado
+Cross-connector	Querverbinder	Section de connecteur	Conexiones transversales
+Crusher	Zerkleinerer	Broyeur	Trituradora
+Cylinders	Zylinder	Cylindres	Cilindros
+DC motor	Gleichstrommotor	Moteur à courant continu	Motor de corriente continua
+DC-DC converter	DC/DC-Wandler	Convertisseur CC-CC	Convertidor CC-CC
+Dashboard	Dashboard	Tableau de bord	Panel
+Data recorder	Messwertschreiber	Enregistreur de données	Registro de valor medido
+Database backup	Datenbanksicherung	Sauvegarde de la base de données	Copia de seguridad de la base de datos
+Defined roles	Definierte Rollen	Rôles définis	Roles definidos
+Delete catalog {} from the server?	Katalog {} vom Server löschen?	Supprimer le catalogue {} du serveur ?	¿Eliminar el catálogo {} del servidor?
+Delete catalog {}?	Katalog {} löschen?	Supprimer le catalogue {} ?	¿Eliminar el catálogo {}?
+Delete directory {}? Its users can no longer sign in.	Verzeichnisdienst {} löschen? Seine Benutzer können sich nicht mehr anmelden.	Supprimer l'annuaire {} ? Ses utilisateurs ne pourront plus se connecter.	¿Eliminar el directorio {}? Sus usuarios ya no podrán iniciar sesión.
+Delete group {}? The grants to it are removed.	Gruppe {} löschen? Die Zuweisungen an sie werden entfernt.	Supprimer le groupe {} ? Ses attributions sont supprimées.	¿Eliminar el grupo {}? Se quitan sus asignaciones.
+Delete part {} from the server? This cannot be undone.	Artikel {} vom Server löschen? Das kann nicht rückgängig gemacht werden.	Supprimer l'article {} du serveur ? Cette action est irréversible.	¿Eliminar el artículo {} del servidor? Esta acción no se puede deshacer.
+Delete part {}?	Artikel {} löschen?	Supprimer l'article {} ?	¿Eliminar el artículo {}?
+Delete parts	Artikel löschen	Supprimer des articles	Eliminar artículos
+Delete user {}? Their open projects are closed.	Benutzer {} löschen? Seine offenen Projekte werden geschlossen.	Supprimer l'utilisateur {} ? Ses projets ouverts sont fermés.	¿Eliminar el usuario {}? Sus proyectos abiertos se cierran.
+Delete user {}? Their sessions and favorites are removed.	Benutzer {} löschen? Seine Sitzungen und Favoriten werden entfernt.	Supprimer l'utilisateur {} ? Ses sessions et favoris seront supprimés.	¿Eliminar el usuario {}? Se eliminarán sus sesiones y favoritos.
+Deleted	Gelöscht	Supprimé	Eliminado
+Device description (GSD, ESI)	Gerätebeschreibung (GSD, ESI)	Description d'appareil (GSD, ESI)	Descripción del dispositivo (GSD, ESI)
+Digital sensor, general	Digitaler Sensor, allgemein	Capteur numérique, général	Sensor digital, general
+Directional control valves	Wegeventile	Distributeurs	Válvulas de distribución
+Directional control valves, coaxial	Wegekoaxialventile	Distributeurs coaxiaux	Válvulas coaxiales de vías
+Directories	Verzeichnisdienste	Annuaires	Directorios
+Directory	Verzeichnisdienst	Annuaire	Directorio
+Directory groups	Gruppen des Verzeichnisdienstes	Groupes de l'annuaire	Grupos del directorio
+Directory {} exists already. Change it?	Verzeichnisdienst {} existiert bereits. Ändern?	L'annuaire {} existe déjà. Le modifier ?	El directorio {} ya existe. ¿Modificarlo?
+Dirt trap	Schmutzfänger	Filtre anti-impuretés	Colector de suciedad
+Discard the changes	Änderungen verwerfen	Abandonner les modifications	Descartar los cambios
+Discard the unsaved changes of {}?	Die nicht gespeicherten Änderungen von {} verwerfen?	Abandonner les modifications non enregistrées de {} ?	¿Descartar los cambios sin guardar de {}?
+Discontinued	Abgekündigt	Arrêté	Descatalogado
+Display device	Anzeigegerät	Afficheur	Indicador
+Document holder	Schaltplantasche	Porte-documents	Portadocumentos
+Door handle	Türgriff	Poignée de porte	Manija de puerta
+Download page	Download-Seite	Page de téléchargement	Página de descargas
+Drawings box	Zeichnungsbehälter	Boîtes graphiques	Cajas de diseño
+Drilling pattern: {} holes	Bohrbild: {} Bohrungen	Plan de perçage : {} trous	Patrón de taladrado: {} taladros
+Dryer	Trockner	Dessicateur	Secador
+Dummy plate	Blindscheibe	Joint plein	Disco ciego
+Duplex switch filters	Doppelumschaltfilter	Filtres à deux étages	Filtros de distribución doble
+Duration	Dauer	Durée	Duración
+EDZ archive (7-Zip)	EDZ-Archiv (7-Zip)	Archive EDZ (7-Zip)	Archivo EDZ (7-Zip)
+EDZ archive (ZIP)	EDZ-Archiv (ZIP)	Archive EDZ (ZIP)	Archivo EDZ (ZIP)
+EPLAN Data Portal	EPLAN Data Portal	EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN-Daten (EDZ)	Données EPLAN (EDZ)	Datos EPLAN (EDZ)
+EPLAN macro: {} representations, {} of them for the schematic	EPLAN-Makro: {} Darstellungen, davon {} für den Schaltplan	Macro EPLAN : {} représentations, dont {} pour le schéma	Macro EPLAN: {} representaciones, {} de ellas para el esquema
+EPLAN parts XML	EPLAN-Artikel-XML	XML d'articles EPLAN	XML de artículos de EPLAN
+Edit catalog {}	Katalog {} bearbeiten	Modifier le catalogue {}	Editar el catálogo {}
+Edit catalogs	Kataloge bearbeiten	Modifier les catalogues	Editar catálogos
+Edit directory {}	Verzeichnisdienst {} bearbeiten	Modifier l'annuaire {}	Editar el directorio {}
+Edit group {}	Gruppe {} bearbeiten	Modifier le groupe {}	Editar el grupo {}
+Edit part {}	Artikel {} bearbeiten	Modifier l'article {}	Editar el artículo {}
+Edit parts	Artikel bearbeiten	Modifier les articles	Editar artículos
+Edit user {}	Benutzer {} bearbeiten	Modifier l'utilisateur {}	Editar el usuario {}
+Electrical engineering - special items	Elektrotechnik Sonderbauteile	Eléments spéciaux électroniques	Componentes especiales de electrotecnia
+Electrically-operated mechanical devices	Elektrisch betätigte mechanische Einrichtungen	Dispositifs mécaniques à actionnement électrique	Dispositivos mecánicos accionados eléctricamente
+Electrolysis cell	Elektrolysezelle	Cellule électrolytique	Célula de electrólisis
+Empty: the memberOf attribute of the user	Leer: das Attribut memberOf des Benutzers	Vide : l'attribut memberOf de l'utilisateur	Vacío: el atributo memberOf del usuario
+Empty: the search base	Leer: die Suchbasis	Vide : la base de recherche	Vacío: la base de búsqueda
+Empty: the usual filter of the type	Leer: der übliche Filter des Typs	Vide : le filtre habituel du type	Vacío: el filtro habitual del tipo
+Enclosure cooling devices	Schaltschrankkühlgeräte	Appareils de l'armoire de distribution	Unidades de refrigeración de armario
+Enclosure heater	Schaltschrankheizung	Chauffage d'armoire	Calefacción de armario
+Encryption	Verschlüsselung	Chiffrement	Cifrado
+End clamp	Endwinkel	Angle final	Ángulo final
+Ended	Beendet	Terminée	Finalizada
+Ended by	Beendet durch	Terminée par	Finalizada por
+Ends the session and forgets the token	Beendet die Sitzung und verwirft das Token	Termine la session et oublie le jeton	Cierra la sesión y descarta el token
+Engine	Antriebsmaschine	Moteur d'entraînement	Accionamiento
+Enter the address of an openecraft-parts-server and click Connect.	Geben Sie die Adresse eines openecraft-parts-server ein und klicken Sie auf Verbinden.	Saisissez l'adresse d'un openecraft-parts-server et cliquez sur Connecter.	Introduce la dirección de un openecraft-parts-server y haz clic en Conectar.
+Environment variable with the password of the service account	Umgebungsvariable mit dem Passwort des Dienstkontos	Variable d'environnement contenant le mot de passe du compte de service	Variable de entorno con la contraseña de la cuenta de servicio
+Evaporator	Verdampfer	Evaporateur	Evaporador
+Every link needs a web address (http, https)	Jeder Link braucht eine Webadresse (http, https)	Chaque lien doit avoir une adresse web (http, https)	Cada enlace necesita una dirección web (http, https)
+Everybody who may read the parts sees it.	Alle, die die Artikel lesen dürfen, sehen es.	Toute personne autorisée à lire les articles le voit.	Lo ve todo el que puede leer los artículos.
+Excel	Excel	Excel	Excel
+Exhaust valves	Entlüftungsventile	Soupapes de décharge	Válvulas de ventilación
+Expired	Abgelaufen	Expirée	Caducada
+Export (CSV)	Export (CSV)	Exporter (CSV)	Exportar (CSV)
+Export and backup	Export und Sicherung	Export et sauvegarde	Exportación y copia de seguridad
+Export the parts, catalogs and settings, or download a backup of the whole database.	Exportieren Sie die Artikel, Kataloge und Einstellungen oder laden Sie eine Sicherung der ganzen Datenbank herunter.	Exportez les articles, les catalogues et les paramètres, ou téléchargez une sauvegarde de toute la base de données.	Exporte los artículos, los catálogos y la configuración, o descargue una copia de seguridad de toda la base de datos.
+Exported {} parts to {}	{} Artikel nach {} exportiert	{} articles exportés vers {}	{} artículos exportados a {}
+Extraction hood	Abzugshaube	Hotte d'extraction	Campana de salida
+Feed-through terminal	Durchgangsklemme	Borne de passage	Borne de paso
+Female insert	Buchseneinsatz	Contact femelle	Bloque de bases
+Field distribution device	Feldverteiler	Répartiteur	Repartidor
+Files and history ({} files)	Dateien und Verlauf ({} Dateien)	Fichiers et historique ({} fichiers)	Archivos e historial ({} archivos)
+Files larger than {} MB are not stored: {}	Dateien größer als {} MB werden nicht gespeichert: {}	Les fichiers de plus de {} Mo ne sont pas enregistrés : {}	Los archivos de más de {} MB no se guardan: {}
+Filter fan	Filterlüfter	Ventilateur à filtre	Ventilador con filtro
+Filter projects…	Projekte filtern …	Filtrer les projets…	Filtrar proyectos…
+Filter sessions…	Sitzungen filtern …	Filtrer les sessions…	Filtrar sesiones…
+Filters	Filter	Filtre	Filtros
+Fixed displacement pumps	Konstantpumpen	Pompes à débit constant	Bombas de desplazamiento fijo
+Flange pair	Flanschpaar	Paire de flasques	Par de bridas
+Flanges	Flansche	Flasques	Bridas
+Flow control valves	Stromventile	Régulateurs de débit	Válvulas de control de caudal
+Flow dividing valves	Stromverteilerventile	Répartiteurs de courant	Válvulas de distribución de corriente
+Flow monitors	Strömungswächter	Contrôleurs de flux	Monitor de caudal
+Fluid Control Terminal	Fluid Control Terminal	Fluid Control Terminal	Fluid Control Terminal
+Fluid motor	Fluidmotor	Moteur hydraulique	Motor de fluido
+Fluid power - special items	Fluid Sonderbauteile	Eléments spéciaux fluide	Componentes especiales de fluido
+Fluid power components	Fluidtechnik-Komponenten	Composants fluidiques	Componentes de fluidos
+For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	Für ein Benutzerkonto speichert der Server den Benutzernamen, die Rolle, die Gruppen und das Passwort nur als Hash. Bei einem Konto eines Verzeichnisses prüft das Verzeichnis das Passwort und nennt die Gruppen.	Pour un compte utilisateur, le serveur enregistre le nom d'utilisateur, le rôle, les groupes et le mot de passe uniquement sous forme de hachage. Pour un compte d'annuaire, l'annuaire vérifie le mot de passe et indique les groupes.	Para una cuenta de usuario, el servidor guarda el nombre de usuario, el rol, los grupos y la contraseña solo como hash. Con una cuenta de un directorio, el directorio comprueba la contraseña e indica los grupos.
+Former	Formgeber	Formeuse	Moldeadora
+Front view (2D)	Frontansicht (2D)	Vue de face (2D)	Vista frontal (2D)
+Function templates: {}	Funktionsvorlagen: {}	Modèles de fonction : {}	Plantillas de función: {}
+Funnel	Trichter	Trémie	Embudo
+Furnace	Ofen	Four	Horno
+Generator	Generator	Générateur	Generador
+Grants	Zuweisungen	Attributions	Asignaciones
+Grants of the server's access settings can refer to them	Zuweisungen der Zugriffseinstellungen des Servers können sich darauf beziehen	Les attributions des paramètres d'accès du serveur peuvent s'y référer	Las asignaciones de la configuración de acceso del servidor pueden referirse a ellos
+Grants on catalog:<id> apply to one catalog and its parts (Catalogs › Permissions).	Zuweisungen auf catalog:<id> gelten für einen Katalog und seine Artikel (Kataloge › Berechtigungen).	Les attributions sur catalog:<id> s'appliquent à un catalogue et à ses articles (Catalogues › Autorisations).	Las asignaciones sobre catalog:<id> se aplican a un catálogo y sus artículos (Catálogos › Permisos).
+Ground fault current circuit breaker	Fehlerstrom-Schutzschalter	Disjoncteur protecteur de défaut de courant	Interruptor de protección fallo de corriente
+Ground fault voltage circuit-breaker	Fehlerspannungs-Schutzschalter	Disjoncteur protecteur de défaut de tension	Interruptor de protección fallo de tensión
+Group filter	Gruppenfilter	Filtre des groupes	Filtro de grupos
+Group search base	Suchbasis der Gruppen	Base de recherche des groupes	Base de búsqueda de grupos
+Group {} exists already. Change it?	Gruppe {} existiert bereits. Ändern?	Le groupe {} existe déjà. Le modifier ?	El grupo {} ya existe. ¿Modificarlo?
+Groups gather users, local ones and those of a directory. Grants to a group give its members the rights of a role, on the whole server, a manufacturer or a catalog.	Gruppen fassen Benutzer zusammen, lokale und die eines Verzeichnisses. Zuweisungen an eine Gruppe geben ihren Mitgliedern die Rechte einer Rolle, auf dem ganzen Server, für einen Hersteller oder einen Katalog.	Les groupes réunissent des utilisateurs, locaux ou d'un annuaire. Les attributions d'un groupe donnent à ses membres les droits d'un rôle, sur tout le serveur, un fabricant ou un catalogue.	Los grupos reúnen usuarios, locales y de un directorio. Las asignaciones de un grupo dan a sus miembros los derechos de un rol, en todo el servidor, un fabricante o un catálogo.
+Groups of this server, next to those of the directory	Gruppen dieses Servers, neben denen des Verzeichnisdienstes	Groupes de ce serveur, en plus de ceux de l'annuaire	Grupos de este servidor, además de los del directorio
+Heat exchangers	Wärmetauscher	Echangeurs de chaleur	Intercambiadores de calor
+High-pressure systems	Hochdruckanlagen	Installations haute pression	Instalaciones de alta presión
+High-pressure tanks	Hochdrucktanks	Réservoirs haute pression	Depósitos de alta presión
+Hook-up	Montageanordnung	Disposition de montage	Distribución del montaje
+Horn	Hupe	Avertisseur sonore	Bocina
+Housing	Gehäuse	Boîtiers	Envolventes
+Housing accessories, external extension	Gehäusezubehör Außenanbau	Accessoires boîtier, extension externe	Anexo exterior de accesorios de carcasa
+Housing accessories, internal extension	Gehäusezubehör Innenanbau	Accessoires boîtier, extension interne	Anexo interior de accesorios de carcasa
+Hydraulic motors	Hydromotoren	Moteurs hydrauliques	Motores hidráulicos
+Hydraulic tanks	Hydrauliktanks	Réservoirs hydrauliques	Depósitos hidráulicos
+Images (PNG, JPEG, GIF, WebP, SVG)	Bilder (PNG, JPEG, GIF, WebP, SVG)	Images (PNG, JPEG, GIF, WebP, SVG)	Imágenes (PNG, JPEG, GIF, WebP, SVG)
+Import / export	Import / Export	Import / export	Importar / exportar
+Import parts	Artikel importieren	Importer des articles	Importar artículos
+Imported {} parts (revision {})	{} Artikel importiert (Revision {})	{} articles importés (révision {})	{} artículos importados (revisión {})
+In use by	In Bearbeitung von	Utilisé par	En uso por
+In use by {}	In Bearbeitung von {}	Utilisé par {}	En uso por {}
+Inductors	Induktivitäten	Inductances	Inductividades
+Install	Installieren	Installer	Instalar
+Install again	Erneut installieren	Réinstaller	Volver a instalar
+Intermediate plates	Zwischenplatten	Plaques intermédiaires	Placas intermedias
+Isolating valves	Sperrventile	Soupapes d'arrêt	Válvulas de bloqueo
+KNX actuator	KNX-Aktor	Actionneur KNX	Actuador KNX
+KNX system device	KNX-Systemgerät	Appareil système KNX	Dispositivo de sistema KNX
+Key switch	Schlüsselschalter	Interrupteur à clé	Interruptor de llave
+Kneader	Kneter	Pétrisseur	Amasadora
+Last activity	Letzte Aktivität	Dernière activité	Última actividad
+Last changes per month	Letzte Änderungen je Monat	Dernières modifications par mois	Últimos cambios por mes
+Last sign-in	Letzte Anmeldung	Dernière connexion	Último inicio de sesión
+Legend plate	Bezeichnungsschild	Porte-étiquette	Placa de identificación
+Level detector	Grenzwertgeber	Détecteur de niveau	Detector de nivel
+Level switches	Füllstandsschalter	Interrupteurs de niveau	Interruptor de nivel
+Lifter	Heber	Préleveur	Elevador
+Light barrier	Lichtschranke	Barrière lumineuse	Protección fotoeléctrica
+Limit switch	Endschalter	Interrupteur de fin de course	Final de carrera
+Line filters	Leitungsfilter	Filtres de conduite	Filtros de línea
+Line return filters	Rücklauffilter	Filtres anti-retour	Filtros de retorno
+Lines / conduits	Leitungen / Pakete	Conduites / Conduits	Líneas / paquetes
+Load all parts from the server again	Alle Artikel erneut vom Server laden	Recharger tous les articles depuis le serveur	Volver a cargar todos los artículos del servidor
+Local	Lokal	Local	Local
+Lock systems	Verschlusssysteme	Systèmes d'obturation	Sistemas de cierre
+Locking couplings	Verschlusskupplungen	Obturateurs express	Acoplamientos de bloqueo
+Logic item	Logikbauteil	Elément logique	Componente lógico
+Logic items	Logikbauteile	Éléments logiques	Componentes lógicos
+Logos	Logos	Logos	Logotipos
+Looks the users up; empty: users bind with their own name (below)	Sucht die Benutzer; leer: Benutzer binden sich mit ihrem eigenen Namen (unten)	Recherche les utilisateurs ; vide : les utilisateurs se lient avec leur propre nom (ci-dessous)	Busca a los usuarios; vacío: los usuarios se vinculan con su propio nombre (abajo)
+Male insert	Stifteinsatz	Contact mâle	Bloque de clavijas
+Managers of a project give rights on it themselves (Permissions on the project).	Projektleiter vergeben Rechte auf ihr Projekt selbst (Berechtigungen am Projekt).	Les chefs de projet donnent eux-mêmes des droits sur leur projet (Autorisations du projet).	Los jefes de proyecto dan ellos mismos derechos sobre su proyecto (Permisos del proyecto).
+Manufacturer: {}	Hersteller: {}	Fabricant : {}	Fabricante: {}
+Measurement system	Messeinrichtung	Equipement de mesure	Dispositivo de medición
+Measuring connection points	Messanschlüsse	Raccords de mesure	Conexiones de medición
+Measuring couplings	Messkupplungen	Accouplements de mesure	Acoplamientos de medición
+Measuring instruments, test devices	Messgeräte, Prüfeinrichtungen	Instruments de mesure, dispositifs de contrôle	Instrumentos de medición, equipos de comprobación
+Mechanics	Mechanik	Mécanique	Mecánica
+Members	Mitglieder	Membres	Miembros
+Metering hopper	Zuteiler	Répartiteur	Dosificador
+Miscellaneous	Verschiedenes	Divers	Varios
+Mixer	Mischer	Mélangeur	Mezcladora
+Mixing nozzle	Mischdüse	Tuyère de mélange	Tobera mezcladora
+Modulators	Modulatoren	Modulateurs	Moduladores
+Motor overload switch	Motorschutzschalter	Disjoncteur-protecteur moteur	Interruptor guardamotor
+Mounting chassis	Montage-Chassis	Châssis de montage	Chasis de montaje
+Mounting panels	Montageplatten	Plaques de montage	Placas de montaje
+Name attribute	Namensattribut	Attribut du nom	Atributo del nombre
+New accounts need the approval of an administrator	Neue Konten brauchen die Freigabe eines Administrators	Les nouveaux comptes doivent être approuvés par un administrateur	Las cuentas nuevas necesitan la aprobación de un administrador
+New catalog	Neuer Katalog	Nouveau catalogue	Nuevo catálogo
+New directory	Neuer Verzeichnisdienst	Nouvel annuaire	Nuevo directorio
+New part	Neuer Artikel	Nouvel article	Nuevo artículo
+New part based on the open one	Neuer Artikel auf Basis des geöffneten	Nouvel article basé sur celui qui est ouvert	Nuevo artículo basado en el abierto
+New password	Neues Passwort	Nouveau mot de passe	Nueva contraseña
+New role	Neue Rolle	Nouveau rôle	Nuevo rol
+New user	Neuer Benutzer	Nouvel utilisateur	Nuevo usuario
+Newer version	Neuere Version	Version plus récente	Versión más reciente
+Next circuit	Nächster Stromkreis	Circuit suivant	Circuito siguiente
+No 2D front view: a plain rectangle is drawn	Keine 2D-Frontansicht: ein einfaches Rechteck wird gezeichnet	Pas de vue de face 2D : un simple rectangle est dessiné	Sin vista frontal 2D: se dibuja un rectángulo simple
+No 3D model: a box of the mounting dimensions is drawn	Kein 3D-Modell: ein Quader der Montageabmessungen wird gezeichnet	Pas de modèle 3D : un parallélépipède aux dimensions de montage est dessiné	Sin modelo 3D: se dibuja una caja con las dimensiones de montaje
+No devices found	Keine Betriebsmittel gefunden	Aucun appareil trouvé	No se encontraron dispositivos
+No ended sessions	Keine beendeten Sitzungen	Aucune session terminée	No hay sesiones finalizadas
+No file for the system dictionary: set {}	Keine Datei für das Systemwörterbuch: setzen Sie {}	Aucun fichier pour le dictionnaire système : définissez {}	No hay archivo para el diccionario del sistema: defina {}
+No grants: the rights by manufacturer apply	Keine Zuweisungen: es gelten die Rechte nach Hersteller	Aucune attribution : les droits par fabricant s'appliquent	Sin asignaciones: se aplican los derechos por fabricante
+No grants: the roles of the users apply	Keine Zuweisungen: es gelten die Rollen der Benutzer	Aucune attribution : les rôles des utilisateurs s'appliquent	Sin asignaciones: se aplican los roles de los usuarios
+No grants: users have the rights of their role	Keine Zuweisungen: Benutzer haben die Rechte ihrer Rolle	Aucune attribution : les utilisateurs ont les droits de leur rôle	Sin asignaciones: los usuarios tienen los derechos de su rol
+No groups	Keine Gruppen	Aucun groupe	Sin grupos
+No open sessions	Keine offenen Sitzungen	Aucune session ouverte	No hay sesiones abiertas
+No projects found	Keine Projekte gefunden	Aucun projet trouvé	No se encontraron proyectos
+No settings file for the level {}	Keine Einstellungsdatei für die Ebene {}	Aucun fichier de réglages pour le niveau {}	Ningún archivo de ajustes para el nivel {}
+No users	Keine Benutzer	Aucun utilisateur	Ningún usuario
+Nobody works on a project	Niemand arbeitet an einem Projekt	Personne ne travaille sur un projet	Nadie trabaja en un proyecto
+Non-return valves	Rückschlagventile	Clapets anti-retour	Válvulas de retención
+None (only grants)	Keine (nur Zuweisungen)	Aucun (attributions seulement)	Ninguno (solo asignaciones)
+Not a workspace file: {}	Keine Arbeitsbereichsdatei: {}	Pas un fichier d'espaces de travail : {}	No es un archivo de espacios de trabajo: {}
+Not mounted	Nicht montiert	Non monté	No montado
+Not saved	Nicht gespeichert	Non enregistré	No guardado
+Nothing to save	Nichts zu speichern	Rien à enregistrer	Nada que guardar
+Nut	Mutter	Écrou	Tuerca
+On the front	Vorne	Sur la face avant	En el frente
+On the left side	Links daneben	Sur le côté gauche	En el lado izquierdo
+On the right side	Rechts daneben	Sur le côté droit	En el lado derecho
+On this server	Auf diesem Server	Sur ce serveur	En este servidor
+One SQLite file with all parts, their history and files, the catalogs, the users and their favorites. It holds the password hashes of the users: keep it safe.	Eine SQLite-Datei mit allen Artikeln, ihrem Verlauf und ihren Dateien, den Katalogen, den Benutzern und ihren Favoriten. Sie enthält die Passwort-Hashes der Benutzer: Bewahren Sie sie sicher auf.	Un fichier SQLite avec tous les articles, leur historique et leurs fichiers, les catalogues, les utilisateurs et leurs favoris. Il contient les hachages des mots de passe des utilisateurs : conservez-le en lieu sûr.	Un archivo SQLite con todos los artículos, su historial y sus archivos, los catálogos, los usuarios y sus favoritos. Contiene los hashes de las contraseñas de los usuarios: guárdelo en un lugar seguro.
+One line per value, e.g. Coil voltage: 24 V DC	Eine Zeile je Wert, z. B. Spulenspannung: 24 V DC	Une ligne par valeur, p. ex. Tension de bobine : 24 V DC	Una línea por valor, p. ej. Tensión de bobina: 24 V DC
+Only catalogs without parts can be deleted	Nur Kataloge ohne Artikel können gelöscht werden	Seuls les catalogues sans articles peuvent être supprimés	Solo se pueden eliminar catálogos sin artículos
+Only empty catalogs can be deleted	Nur leere Kataloge können gelöscht werden	Seuls les catalogues vides peuvent être supprimés	Solo se pueden eliminar catálogos vacíos
+Only local accounts	Nur lokale Konten	Comptes locaux uniquement	Solo cuentas locales
+Only their members sign in; empty: all users	Nur ihre Mitglieder melden sich an; leer: alle Benutzer	Seuls leurs membres se connectent ; vide : tous les utilisateurs	Solo sus miembros inician sesión; vacío: todos los usuarios
+Open sessions	Offene Sitzungen	Sessions ouvertes	Sesiones abiertas
+Open sessions: {}	Offene Sitzungen: {}	Sessions ouvertes : {}	Sesiones abiertas: {}
+OpenECraft data portal	OpenECraft Data Portal	Portail de données OpenECraft	Portal de datos de OpenECraft
+OpenECraft parts manager	OpenECraft-Artikelverwaltung	Gestionnaire d'articles OpenECraft	Gestor de artículos de OpenECraft
+OpenECraft parts server	OpenECraft-Artikelserver	Serveur d'articles OpenECraft	Servidor de artículos OpenECraft
+OpenECraft project server	OpenECraft-Projektserver	Serveur de projets OpenECraft	Servidor de proyectos OpenECraft
+Other file	Andere Datei	Autre fichier	Otro archivo
+Other labels	Weitere Schilder	Autres plaques	Otros rótulos
+Other link	Anderer Link	Autre lien	Otro enlace
+Others	Weitere	Autres	Otros
+Outlet	Auslass	Sortie	Descarga
+Outlet filter	Austrittsfilter	Filtre de sortie	Filtro de salida
+Overload	Schutzrelais	Relais de sécurité	Relé de protección
+PE busbar	PE-Schiene	Barre PE	Barra PE
+PLC input	SPS-Eingang	Entrée API	Entrada PLC
+PLC input card analog	SPS-Eingangskarte analog	Carte d'entrée API analogique	Tarjeta de entrada PLC analógica
+PLC input card digital	SPS-Eingangskarte digital	Carte d'entrée API numérique	Tarjeta de entrada PLC digital
+PLC output	SPS-Ausgang	Sortie API	Salida PLC
+PLC output card analog	SPS-Ausgangskarte analog	Carte de sortie API analogique	Tarjeta de salida PLC analógica
+PLC output card digital	SPS-Ausgangskarte digital	Carte de sortie API numérique	Tarjeta de salida PLC digital
+PV end clamp	PV-Endklemme	Bride d'extrémité photovoltaïque	Grapa final fotovoltaica
+PV middle clamp	PV-Mittelklemme	Bride intermédiaire photovoltaïque	Grapa intermedia fotovoltaica
+PV module	PV-Modul	Module photovoltaïque	Módulo fotovoltaico
+PV mounting base	PV-Unterkonstruktion	Support photovoltaïque	Soporte fotovoltaico
+PV mounting rail	PV-Montageschiene	Rail de montage photovoltaïque	Perfil de montaje fotovoltaico
+PV rail connector	PV-Schienenverbinder	Éclisse de rail photovoltaïque	Conector de perfil fotovoltaico
+Part (source)	Artikel (Quelle)	Source de l'article (article de câble au niveau de la source)	Artículo Origen (artículo de cable en el origen)
+Part (target)	Artikel (Ziel)	Destination de l'article (article de câble au niveau de la destination)	Artículo Destino (artículo de cable en el destino)
+Part files (documents, images, models, macros)	Artikeldateien (Dokumente, Bilder, Modelle, Makros)	Fichiers d'article (documents, images, modèles, macros)	Archivos de artículo (documentos, imágenes, modelos, macros)
+Part {} exists already	Artikel {} existiert bereits	L'article {} existe déjà	El artículo {} ya existe
+Part {} not found	Artikel {} nicht gefunden	Article {} introuvable	Artículo {} no encontrado
+Parts import failed: {}	Artikelimport fehlgeschlagen: {}	Échec de l'import des articles : {}	Error al importar artículos: {}
+Parts per catalog	Artikel je Katalog	Articles par catalogue	Artículos por catálogo
+Parts per manufacturer	Artikel je Hersteller	Articles par fabricant	Artículos por fabricante
+Parts per product group	Artikel je Produktgruppe	Articles par groupe de produits	Artículos por grupo de productos
+Parts with …	Artikel mit …	Articles avec …	Artículos con …
+Password variable	Passwortvariable	Variable du mot de passe	Variable de la contraseña
+Per page	Pro Seite	Par page	Por página
+Permissions	Berechtigungen	Autorisations	Permisos
+Permissions of catalog {}	Berechtigungen des Katalogs {}	Autorisations du catalogue {}	Permisos del catálogo {}
+Permissions of project {}	Berechtigungen des Projekts {}	Autorisations du projet {}	Permisos del proyecto {}
+Phase-out	Auslaufend	En fin de série	En retirada
+Pipes	Rohre	Tubes	Tuberías
+Piping part	Rohrleitungsteil	Partie de conduite	Pieza de tubería
+Piston distributors	Kolbenverteiler	Distributeurs à piston	Distribuidor del pistón
+Piston-type accumulators	Kolbenspeicher	Accumulateurs à piston	Acumuladores del pistón
+Pivoting frame	Schwenkrahmen	Cadre pivotant	Marco giratorio
+Plug accessories	Steckerzubehör	Accessoires de connecteur	Accesorios de conector
+Plug connector	Steckverbinder	Connecteur	Conector enchufable
+Plug housing	Steckergehäuse	Boîtier de connecteur	Envolvente de conexión
+Plug pin	Steckerstift	Broche de connecteur	Pin de conector
+Position switch	Positionsschalter	Interrupteur de position	Interruptor de posición
+Power cable	Leistungskabel	Câble de puissance	Cable de potencia
+Power contactor	Leistungsschütz	Contacteur de puissance	Contactor de potencia
+Power switchgear	Starkstrom-Schaltgeräte	Appareillage électrique courant secteur	Conmutadores de alta tensión
+Power units and plants	Aggregate und Anlagen	Unités de puissance et installations	Unidades de motor e instalaciones
+Prefabricated	Vorkonfektioniert	Préfabriqué	Preconfeccionado
+Pressure accumulators	Druckspeicher	Accumulateurs de pression	Acumuladores de presión
+Pressure gauge protection valves	Manometerschutzventile	Vannes de protection de manomètre	Válvula de protección del manómetro
+Pressure gauge selector switches	Manometerwahlschalter	Interrupteurs de sélection de manomètre	Conmutador de manómetro
+Pressure gauges	Manometer	Manomètres	Manómetros
+Pressure intensifiers	Druckübersetzer	Surpresseurs	Traductores de presión
+Pressure switches	Druckschalter	Interrupteurs de pression	Pulsador de presión
+Pressure valves	Druckventile	Vannes de pression	Válvulas de presión
+Previous	Zurück	Précédent	Anterior
+Product page	Produktseite	Page produit	Página del producto
+Progressive feeders	Progressivverteiler	Distributeurs progressifs	Distribuidor progresivo
+Project {} not found	Projekt {} nicht gefunden	Projet {} introuvable	Proyecto {} no encontrado
+Projects	Projekte	Projets	Proyectos
+Projects in use	Projekte in Bearbeitung	Projets utilisés	Proyectos en uso
+Protection devices	Schutzeinrichtungen	Dispositifs de protection	Dispositivos de protección
+Proximity switches	Näherungsschalter	Détecteur de proximité	Interruptor de proximidad
+Pump brackets	Pumpenträger	Supports pour pompes	Porta bombas
+Punched rail	Montageschiene	Rail de montage	Carril de montaje
+Pushbutton	Taster	Bouton-poussoir	Pulsador
+Rail standoff	Schienenabstandshalter	Entretoise de rail	Separador de riel
+Rails	Schienen	Rails	Guías
+Reactor	Reaktor	Réacteur	Reactor
+Read only: sign in with a user who may change parts of this manufacturer	Nur lesen: melden Sie sich mit einem Benutzer an, der Artikel dieses Herstellers ändern darf	Lecture seule : connectez-vous avec un utilisateur autorisé à modifier les articles de ce fabricant	Solo lectura: inicie sesión con un usuario que pueda modificar artículos de este fabricante
+Read parts	Artikel lesen	Lire les articles	Leer artículos
+Reader	Leser	Lecteur	Lector
+Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Leser speichern Favoriten, Hersteller pflegen die Artikel und Kataloge ihres Herstellers, Bearbeiter alle Artikel, Administratoren auch die Benutzer.	Les lecteurs gèrent leurs favoris, les fabricants les articles et catalogues de leur fabricant, les éditeurs tous les articles, les administrateurs aussi les utilisateurs.	Los lectores guardan favoritos, los fabricantes mantienen los artículos y catálogos de su fabricante, los editores todos los artículos y los administradores también los usuarios.
+Reading Vault items ({} of {})…	Vault-Elemente werden gelesen ({} von {})…	Lecture des éléments Vault ({} sur {})…	Leyendo elementos de Vault ({} de {})…
+Rear / side panel	Rück- / Seitenwand	Plaque arrière / paroi latérale	Pared posterior / lateral
+Reducer	Reduzierung	Réduction	Reducción
+Reducing plates	Reduzierplatten	Plaques de réduction	Placas de reducción
+Register	Registrieren	S'inscrire	Registrarse
+Registered users become readers: they keep favorites and read the parts even when reading needs a sign-in. Give them more rights in Users.	Registrierte Benutzer werden Leser: Sie speichern Favoriten und lesen die Artikel auch dann, wenn das Lesen eine Anmeldung braucht. Weitere Rechte geben Sie ihnen unter Benutzer.	Les utilisateurs inscrits deviennent lecteurs : ils gardent des favoris et lisent les articles même si la lecture demande une connexion. Donnez-leur d'autres droits dans Utilisateurs.	Los usuarios registrados pasan a ser lectores: guardan favoritos y leen los artículos aunque la lectura requiera iniciar sesión. Deles más derechos en Usuarios.
+Registration	Registrierung	Inscription	Registro
+Reject the registration of {}? The account is deleted.	Registrierung von {} ablehnen? Das Konto wird gelöscht.	Refuser l'inscription de {} ? Le compte est supprimé.	¿Rechazar el registro de {}? La cuenta se elimina.
+Remove logo	Logo entfernen	Supprimer le logo	Quitar logotipo
+Remove the file from the part	Datei vom Artikel entfernen	Retirer le fichier de l'article	Quitar el archivo del artículo
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Die Historieneinträge über den Grenzen des Servers entfernen und die Datenbank komprimieren? Die entfernten Versionen lassen sich nicht wiederherstellen; bei einer großen Datenbank dauert das einige Minuten.	Supprimer les entrées d'historique au-delà des limites du serveur et compacter la base de données ? Les versions supprimées ne peuvent pas être restaurées ; avec une grande base de données, cela prend quelques minutes.	¿Eliminar las entradas de historial que superan los límites del servidor y compactar la base de datos? Las versiones eliminadas no se pueden restaurar; con una base de datos grande tarda unos minutos.
+Remove the logo	Logo entfernen	Supprimer le logo	Quitar el logotipo
+Removed from the server	Vom Server entfernt	Supprimé du serveur	Eliminado del servidor
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Entfernt die Historieneinträge über den Grenzen des Servers und die nicht mehr verwendeten Dateien und gibt den freien Speicher zurück	Supprime les entrées d'historique au-delà des limites du serveur et les fichiers qui ne sont plus utilisés, et libère l'espace	Elimina las entradas de historial que superan los límites del servidor y los archivos que ya no se usan, y libera el espacio
+Repeat password	Passwort wiederholen	Répéter le mot de passe	Repetir la contraseña
+Replace the roles and grants with those of the file?	Rollen und Zuweisungen durch die der Datei ersetzen?	Remplacer les rôles et les attributions par ceux du fichier ?	¿Sustituir los roles y las asignaciones por los del archivo?
+Replaced by {}	Ersetzt durch {}	Remplacé par {}	Sustituido por {}
+Resistors	Widerstände	Résistances	Resistencias
+Restore from a file	Aus einer Datei wiederherstellen	Restaurer depuis un fichier	Restaurar desde un archivo
+Return flushing filters, all-autom.	Rückspülfilter vollautomatisch	Filtres à lavage à contre-courant automatiques	Filtros de relavado totalmente automático
+Revision {} on the server	Revision {} auf dem Server	Révision {} sur le serveur	Revisión {} en el servidor
+Ribbon cables	Flachbandkabel	Câbles plats	Cables planos
+Roles	Rollen	Rôles	Roles
+Roof hook	Dachhaken	Crochet de toit	Gancho de tejado
+Routing accessories	Verlegezubehör	Accessoires de circuit	Accesorios de enrutamiento
+Routing path (topology)	Strecke (Topologie)	Tracé du circuit (topologie)	Ruta (topología)
+Routing point (topology)	Verlegepunkt (Topologie)	Point de parcours (topologie)	Punto de enrutamiento (topología)
+Safety accumulators	Sicherheitsspeicher	Accumulateurs de sécurité	Acumuladores de seguridad
+Safety devices	Schutzeinrichtungen	Dispositifs de protection	Dispositivos de protección
+Safety fuse	Schmelzsicherung	Fusible de sécurité	Fusible
+Safety switch	Schutzschalter	Disjoncteur protecteur	Interruptor de protección
+Save the catalog first	Erst den Katalog speichern	Enregistrez d'abord le catalogue	Guarde primero el catálogo
+Save the part first	Speichern Sie zuerst den Artikel	Enregistrez d'abord l'article	Guarde primero el artículo
+Saved directory {}	Verzeichnisdienst {} gespeichert	Annuaire {} enregistré	Directorio {} guardado
+Saved group {}	Gruppe {} gespeichert	Groupe {} enregistré	Grupo {} guardado
+Saves	Speicherungen	Enregistrements	Guardados
+Screw connections	Verschraubungen	Vissages	Uniones roscadas
+Screw pumps	Schraubenspindelpumpen	Pompes à vis	Bombas de husillo roscado
+Screw spindle compressors	Schraubenspindelkompressoren	Compresseurs à vis	Compresores de husillo roscado
+Scroll compressors	Scrollkompressoren	Compresseurs à spirale	Compresores de deslizamiento
+Search base	Suchbasis	Base de recherche	Base de búsqueda
+Search users	Benutzer suchen	Rechercher des utilisateurs	Buscar usuarios
+Select a catalog or create a new one. Parts belong to a catalog through their catalog id (part editor, Data portal tab).	Wählen Sie einen Katalog oder legen Sie einen neuen an. Artikel gehören über ihre Katalog-ID zu einem Katalog (Artikeleditor, Registerkarte Data Portal).	Sélectionnez un catalogue ou créez-en un. Les articles appartiennent à un catalogue par leur identifiant de catalogue (éditeur d'articles, onglet Portail de données).	Seleccione un catálogo o cree uno nuevo. Los artículos pertenecen a un catálogo mediante su ID de catálogo (editor de artículos, pestaña Portal de datos).
+Select a user or create a new one.	Wählen Sie einen Benutzer oder legen Sie einen neuen an.	Sélectionnez un utilisateur ou créez-en un.	Seleccione un usuario o cree uno nuevo.
+Selector switch	Wahlschalter	Commutateur de sélection	Selector
+Semiconductors	Röhren, Halbleiter	Semi-conducteurs	Semiconductores
+Sensor NC	Sensor Öffner	Capteur NF	Sensor NC
+Sensor, switch, and pushbutton	Sensorik, Schalter und Taster	Technologie des capteurs, interrupteur, bouton-poussoir	Sensores, conmutadores y pulsadores
+Sensors - pressure gauges	Signalaufnehmer-Manometer	Manomètres de capteur	Manómetros-captadores de señal
+Serial sub-plates	Reihenanschlussplatten	Sous-plaques de raccordement	Placas de conexión en serie
+Service account	Dienstkonto	Compte de service	Cuenta de servicio
+Sessions	Sitzungen	Sessions	Sesiones
+Set by the start options of the server (--dashboard or OPENECRAFT_DASHBOARD).	Durch die Startoptionen des Servers festgelegt (--dashboard oder OPENECRAFT_DASHBOARD).	Défini par les options de démarrage du serveur (--dashboard ou OPENECRAFT_DASHBOARD).	Fijado por las opciones de inicio del servidor (--dashboard u OPENECRAFT_DASHBOARD).
+Set by the start options of the server (--registration or OPENECRAFT_REGISTRATION).	Durch die Startoptionen des Servers festgelegt (--registration oder OPENECRAFT_REGISTRATION).	Défini par les options de démarrage du serveur (--registration ou OPENECRAFT_REGISTRATION).	Establecido por las opciones de inicio del servidor (--registration u OPENECRAFT_REGISTRATION).
+Short name without blanks; qualifies the groups (id:group)	Kurzname ohne Leerzeichen; kennzeichnet die Gruppen (id:gruppe)	Nom court sans espaces ; qualifie les groupes (id:groupe)	Nombre corto sin espacios; califica los grupos (id:grupo)
+Show parts	Artikel anzeigen	Afficher les articles	Mostrar artículos
+Show the dashboard with graphs of the parts	Dashboard mit Grafiken der Artikel anzeigen	Afficher le tableau de bord avec les graphiques des articles	Mostrar el panel con gráficos de los artículos
+Shut-off accumulators	Absperrspeicher	Accumulateurs d'arrêt	Acumuladores de cierre
+Shut-off control valve	Absperrarmatur	Armature d'arrêt	Dispositivo de cierre
+Shut-off flap	Absperrklappe	Clapet d'arrêt	Mariposa de cierre
+Side panel	Seitenwand	Paroi latérale	Panel lateral
+Sifter	Sichter	Cribleuse	Separador
+Sight glass	Schauglas	Voyant (indicateur de niveau)	Mirilla
+Sign in as an administrator to manage the server	Melden Sie sich als Administrator an, um den Server zu verwalten	Connectez-vous en tant qu'administrateur pour gérer le serveur	Inicie sesión como administrador para gestionar el servidor
+Sign in or connect with the access token to change parts	Melden Sie sich an oder verbinden Sie sich mit dem Zugriffstoken, um Artikel zu ändern	Connectez-vous ou utilisez le jeton d'accès pour modifier des articles	Inicie sesión o conéctese con el token de acceso para modificar artículos
+Sign in or name the inspector in the report data first.	Melden Sie sich an oder tragen Sie zuerst den Prüfer in den Protokolldaten ein.	Connectez-vous ou indiquez d'abord le vérificateur dans les données du rapport.	Inicie sesión o indique primero el inspector en los datos del informe.
+Sign in to keep favorites	Melden Sie sich an, um Favoriten zu speichern	Connectez-vous pour enregistrer des favoris	Inicie sesión para guardar favoritos
+Sign in to see the projects	Melden Sie sich an, um die Projekte zu sehen	Connectez-vous pour voir les projets	Inicie sesión para ver los proyectos
+Sign in with a user account	Mit einem Benutzerkonto anmelden	Se connecter avec un compte utilisateur	Iniciar sesión con una cuenta de usuario
+Sign in with the access token of the server	Mit dem Zugriffstoken des Servers anmelden	Se connecter avec le jeton d'accès du serveur	Iniciar sesión con el token de acceso del servidor
+Sign out everywhere	Überall abmelden	Déconnecter partout	Cerrar todas las sesiones
+Sign out {} on all devices?	{} auf allen Geräten abmelden?	Déconnecter {} sur tous les appareils ?	¿Cerrar la sesión de {} en todos los dispositivos?
+Sign-in needed to read	Lesen nur nach Anmeldung	Connexion requise pour lire	Se requiere iniciar sesión para leer
+Sign-in needed to view	Anmeldung zum Ansehen nötig	Connexion nécessaire pour consulter	Inicio de sesión necesario para ver
+Sign-in with Cloudflare Access is not available on this system	Die Anmeldung mit Cloudflare Access ist auf diesem System nicht verfügbar	La connexion avec Cloudflare Access n'est pas disponible sur ce système	El inicio de sesión con Cloudflare Access no está disponible en este sistema
+Signal device	Meldegerät	Appareil de signalisation	Dispositivo de señalización
+Signal device, acoustic	Meldeeinrichtung, akustisch	Unité d'alarme, acoustique	Dispositivo de avisos acústicos
+Signal device, optical	Meldeeinrichtung, optisch	Unité d'alarme, optique	Dispositivo de avisos ópticos
+Signature	Unterschrift	Signature	Firma
+Signed in	Angemeldet	Connectés	Con sesión abierta
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Mit Cloudflare Access angemeldet. Sie können dieses Fenster schließen und zu OpenECraft zurückkehren.	Connecté avec Cloudflare Access. Vous pouvez fermer cette fenêtre et revenir à OpenECraft.	Sesión iniciada con Cloudflare Access. Puede cerrar esta ventana y volver a OpenECraft.
+Silencers	Schalldämpfer	Amortisseurs	Silenciadores
+Silo	Silo	Silo	Silo
+Single-phase motor	Wechselstrommotor	Moteur monophasé	Motor monofásico
+Single-stage filters	Einfachfilter	Filtres unipolaires	Filtros sencillos
+Siphon	Syphon	Syphon	Sifón
+Size of the files	Größe der Dateien	Taille des fichiers	Tamaño de los archivos
+Size: {} × {} × {} mm	Größe: {} × {} × {} mm	Dimensions : {} × {} × {} mm	Tamaño: {} × {} × {} mm
+Solenoid valve	Magnetventil	Électrovanne	Electroválvula
+Someone saved this meanwhile. Check the values and save again.	Jemand hat dies inzwischen gespeichert. Prüfen Sie die Werte und speichern Sie erneut.	Quelqu'un a enregistré ceci entre-temps. Vérifiez les valeurs et enregistrez à nouveau.	Alguien guardó esto mientras tanto. Compruebe los valores y vuelva a guardar.
+Sorter	Sortierer	Trieuse	Clasificador
+Start a server with:  openecraft-parts-server --token <secret>	Starten Sie einen Server mit:  openecraft-parts-server --token <secret>	Démarrez un serveur avec :  openecraft-parts-server --token <secret>	Inicia un servidor con:  openecraft-parts-server --token <secret>
+Start openecraft-parts-server with --token to allow changes	Starten Sie openecraft-parts-server mit --token, um Änderungen zu erlauben	Démarrez openecraft-parts-server avec --token pour autoriser les modifications	Inicia openecraft-parts-server con --token para permitir cambios
+StartTLS (for ldap://)	StartTLS (für ldap://)	StartTLS (pour ldap://)	StartTLS (para ldap://)
+Steam boiler	Dampfkessel	Générateur de vapeur	Caldera de vapor
+Stirrer	Rührer	Agitateur	Agitador
+Storage	Speicher	Stockage	Almacenamiento
+Strainer	Sieb	Crible	Criba
+Strip label	Leistenschild	Plaque de borniers	Rótulo de regletas
+Sub-plates	Anschlussplatten	Plaques de raccordement	Placas de conexión
+Support	Halter	Support	Soporte
+Support rails	Gleitschienen	Glissières	Carril de deslizamiento
+Suspension	Lagerung	Entrepôt	Alojamiento
+Switch / pushbutton	Schalter / Taster	Interrupteur / bouton-poussoir	Conmutador / Pulsador
+Switch NC	Schalter Öffner	Interrupteur NF	Interruptor NC
+Switch NO	Schalter Schließer	Interrupteur NO	Interruptor NA
+Switching jumper	Schaltbrücke	Pont de commutation	Puente de conmutación
+Switching lock	Schaltsperre	Blocage commutation	Bloqueo de interruptor
+Swivel drives	Schwenkantriebe	Entraînements pivotants	Accionamientos giratorios
+System monitoring	Systemüberwachung	Surveillance du système	Supervisión del sistema
+Temperature sensors	Temperatursensoren	Capteurs de température	Sensores de temperatura
+Terminal label	Klemmenschild	Plaque de bornes	Portarrótulo de bornes
+Terminator	Abschluss	Fin	Terminación
+Terminators, filters	Abschlüsse, Filter	Fins, filtres	Terminaciones, filtro
+Test	Testen	Tester	Probar
+Test accessories	Testzubehör	Accessoires de test	Accesorios de prueba
+The EPLAN Data Portal only offers searching and reading parts	Das EPLAN Data Portal bietet nur das Suchen und Lesen von Artikeln	L'EPLAN Data Portal permet seulement de rechercher et de lire des articles	El EPLAN Data Portal solo permite buscar y leer artículos
+The EPLAN macro {} of the part is not in the file	Das EPLAN-Makro {} des Artikels ist nicht in der Datei	La macro EPLAN {} de l'article n'est pas dans le fichier	La macro EPLAN {} del artículo no está en el archivo
+The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	Das ZIP-Archiv ist kein Gehäusepaket: Es enthält keine Stückliste (bill-of-material.csv)	L'archive ZIP n'est pas un paquet d'enveloppe : elle ne contient pas de nomenclature (bill-of-material.csv)	El archivo ZIP no es un paquete de envolvente: no contiene lista de materiales (bill-of-material.csv)
+The access settings would leave nobody who manages users	Mit diesen Zugriffseinstellungen könnte niemand mehr Benutzer verwalten	Avec ces paramètres d'accès, plus personne ne pourrait gérer les utilisateurs	Con esta configuración de acceso nadie podría gestionar los usuarios
+The access token is only needed for changes; it is not stored.	Das Zugriffstoken wird nur für Änderungen benötigt; es wird nicht gespeichert.	Le jeton d'accès n'est nécessaire que pour les modifications ; il n'est pas enregistré.	El token de acceso solo se necesita para los cambios; no se guarda.
+The address must start with ldap:// or ldaps://	Die Adresse muss mit ldap:// oder ldaps:// beginnen	L'adresse doit commencer par ldap:// ou ldaps://	La dirección debe empezar por ldap:// o ldaps://
+The answer does not belong to this sign-in	Die Antwort gehört nicht zu dieser Anmeldung	La réponse n'appartient pas à cette connexion	La respuesta no pertenece a este inicio de sesión
+The answer of the sign-in has no code	Die Antwort der Anmeldung enthält keinen Code	La réponse de la connexion ne contient pas de code	La respuesta del inicio de sesión no tiene código
+The bill of materials of the enclosure package lists no parts	Die Stückliste des Gehäusepakets enthält keine Artikel	La nomenclature du paquet d'enveloppe ne contient aucun article	La lista de materiales del paquete de envolvente no contiene artículos
+The catalogs with their manufacturer, version and description.	Die Kataloge mit Hersteller, Version und Beschreibung.	Les catalogues avec leur fabricant, leur version et leur description.	Los catálogos con su fabricante, versión y descripción.
+The checksum of {} does not match: the download is damaged	Die Prüfsumme von {} stimmt nicht: der Download ist beschädigt	La somme de contrôle de {} ne correspond pas : le téléchargement est endommagé	La suma de comprobación de {} no coincide: la descarga está dañada
+The dashboard is hidden	Das Dashboard ist ausgeblendet	Le tableau de bord est masqué	El panel está oculto
+The dashboard is shown	Das Dashboard wird angezeigt	Le tableau de bord est affiché	El panel se muestra
+The directory checks the password and sets the groups at every sign-in	Der Verzeichnisdienst prüft das Passwort und setzt die Gruppen bei jeder Anmeldung	L'annuaire vérifie le mot de passe et définit les groupes à chaque connexion	El directorio comprueba la contraseña y establece los grupos en cada inicio de sesión
+The favorites of a user are stored with the account.	Die Favoriten eines Benutzers werden mit dem Konto gespeichert.	Les favoris d'un utilisateur sont enregistrés avec le compte.	Los favoritos de un usuario se guardan con la cuenta.
+The file holds no access settings	Die Datei enthält keine Zugriffseinstellungen	Le fichier ne contient pas de paramètres d'accès	El archivo no contiene configuración de acceso
+The groups would leave nobody who manages users	Die Gruppen ließen niemanden übrig, der Benutzer verwaltet	Les groupes ne laisseraient personne pour gérer les utilisateurs	Los grupos no dejarían a nadie que administre los usuarios
+The last administrator cannot lose the right to manage users	Der letzte Administrator kann das Recht, Benutzer zu verwalten, nicht verlieren	Le dernier administrateur ne peut pas perdre le droit de gérer les utilisateurs	El último administrador no puede perder el derecho a gestionar usuarios
+The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Das Logo des Unternehmens: PNG, JPEG, GIF, WebP oder SVG, höchstens 512 kB	Le logo de l'entreprise : PNG, JPEG, GIF, WebP ou SVG, 512 Ko au plus	El logotipo de la empresa: PNG, JPEG, GIF, WebP o SVG, como máximo 512 kB
+The macro {} was not read completely: {}	Das Makro {} wurde nicht vollständig gelesen: {}	La macro {} n'a pas été lue entièrement : {}	La macro {} no se leyó por completo: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Download-Seiten, Online-Katalog und EPLAN-Daten des Herstellers zu den Artikeln des Katalogs	Pages de téléchargement, catalogue en ligne et données EPLAN du fabricant pour les articles du catalogue	Páginas de descarga, catálogo en línea y datos EPLAN del fabricante para los artículos del catálogo
+The password needs at least {} characters	Das Passwort braucht mindestens {} Zeichen	Le mot de passe doit comporter au moins {} caractères	La contraseña necesita al menos {} caracteres
+The passwords do not match	Die Passwörter stimmen nicht überein	Les mots de passe ne correspondent pas	Las contraseñas no coinciden
+The project changed while loading. Its changes will be loaded again.	Das Projekt wurde während des Ladens geändert. Die Änderungen werden erneut geladen.	Le projet a changé pendant le chargement. Ses modifications seront rechargées.	El proyecto cambió durante la carga. Se volverán a cargar sus cambios.
+The project has no devices	Das Projekt hat keine Betriebsmittel	Le projet n'a aucun appareil	El proyecto no tiene dispositivos
+The project has no pages	Das Projekt hat keine Seiten	Le projet n'a aucune page	El proyecto no tiene páginas
+The project has no parts	Das Projekt hat keine Artikel	Le projet n'a pas d'articles	El proyecto no tiene artículos
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Der Projektserver ({}) akzeptiert Dateiformate bis {}; das Projekt liegt im Format {} vor. Aktualisieren Sie den Server.	Le serveur de projets ({}) accepte les formats de fichier jusqu'à {} ; le projet est au format {}. Mettez le serveur à jour.	El servidor de proyectos ({}) acepta formatos de archivo hasta el {}; el proyecto está en el formato {}. Actualice el servidor.
+The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Die Projekte, für die die Rolle gilt (* und ? als Platzhalter), durch Kommas getrennt; leer: alle	Les projets auxquels le rôle s'applique (* et ? comme caractères génériques), séparés par des virgules ; vide : tous	Los proyectos a los que se aplica el rol (* y ? como comodines), separados por comas; vacío: todos
+The registration is closed	Die Registrierung ist geschlossen	L'inscription est fermée	El registro está cerrado
+The registration is open	Die Registrierung ist offen	L'inscription est ouverte	El registro está abierto
+The roles given here apply to this catalog and its parts, whatever their manufacturer; deny takes the rights of the role away. Reading is a right of the whole server.	Die hier vergebenen Rollen gelten für diesen Katalog und seine Artikel, unabhängig vom Hersteller; Verweigern entzieht die Rechte der Rolle. Lesen ist ein Recht des ganzen Servers.	Les rôles donnés ici s'appliquent à ce catalogue et à ses articles, quel que soit leur fabricant ; refuser retire les droits du rôle. La lecture est un droit de tout le serveur.	Los roles dados aquí se aplican a este catálogo y sus artículos, sea cual sea su fabricante; denegar quita los derechos del rol. La lectura es un derecho de todo el servidor.
+The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Die hier vergebenen Rollen gelten für dieses Projekt; Verweigern entzieht die Rechte der Rolle. Nur Administratoren heben eine Verweigerung auf.	Les rôles donnés ici s'appliquent à ce projet ; refuser retire les droits du rôle. Seuls les administrateurs lèvent un refus.	Los roles dados aquí se aplican a este proyecto; denegar quita los derechos del rol. Solo los administradores levantan una denegación.
+The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Die Rollen, die Zuweisungen, die Gruppen und der Zugriff ohne Anmeldung, mit der Version des Servers. Wiederherstellen ersetzt die Rollen und Zuweisungen und fügt die Gruppen hinzu; die Verzeichnisdienste bleiben, wie sie auf dem Server eingerichtet sind.	Les rôles, les attributions, les groupes et l'accès sans connexion, avec la version du serveur. La restauration remplace les rôles et les attributions et ajoute les groupes ; les annuaires restent tels que configurés sur le serveur.	Los roles, las asignaciones, los grupos y el acceso sin inicio de sesión, con la versión del servidor. Restaurar sustituye los roles y asignaciones y añade los grupos; los directorios quedan como están configurados en el servidor.
+The server cannot be reached	Der Server ist nicht erreichbar	Le serveur est injoignable	No se puede acceder al servidor
+The server keeps the last {} ended sessions.	Der Server behält die letzten {} beendeten Sitzungen.	Le serveur conserve les {} dernières sessions terminées.	El servidor conserva las últimas {} sesiones finalizadas.
+The server offers no sign-in with Cloudflare Access ({})	Der Server bietet keine Anmeldung mit Cloudflare Access an ({})	Le serveur ne propose pas de connexion avec Cloudflare Access ({})	El servidor no ofrece inicio de sesión con Cloudflare Access ({})
+The server records who changed a part and when (the history of the part).	Der Server hält fest, wer einen Artikel wann geändert hat (die Historie des Artikels).	Le serveur enregistre qui a modifié un article et quand (l'historique de l'article).	El servidor registra quién modificó un artículo y cuándo (el historial del artículo).
+The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Der Server hält fest, wer wann an welchem Projekt arbeitet: die offenen Sitzungen, die gesperrten Seiten und die letzten beendeten Sitzungen mit ihren Speichervorgängen. Die anderen Benutzer eines Projekts sehen, wer eine Seite gesperrt hat; Administratoren sehen die Sitzungen.	Le serveur enregistre qui travaille sur quel projet et quand : les sessions ouvertes, les pages verrouillées et les dernières sessions terminées avec leurs enregistrements. Les autres utilisateurs d'un projet voient qui a verrouillé une page ; les administrateurs voient les sessions.	El servidor registra quién trabaja en qué proyecto y cuándo: las sesiones abiertas, las páginas bloqueadas y las últimas sesiones terminadas con sus guardados. Los demás usuarios de un proyecto ven quién ha bloqueado una página; los administradores ven las sesiones.
+The server sent no text	Der Server hat keinen Text gesendet	Le serveur n'a pas envoyé de texte	El servidor no ha enviado texto
+The sign-in in the web browser was not finished in time	Die Anmeldung im Webbrowser wurde nicht rechtzeitig abgeschlossen	La connexion dans le navigateur web n'a pas été terminée à temps	El inicio de sesión en el navegador web no se terminó a tiempo
+The sign-in server of Cloudflare Access does not register clients	Der Anmeldeserver von Cloudflare Access registriert keine Clients	Le serveur de connexion de Cloudflare Access n'enregistre pas de clients	El servidor de inicio de sesión de Cloudflare Access no registra clientes
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Der Anmeldeserver von Cloudflare Access unterstützt kein PKCE (S256)	Le serveur de connexion de Cloudflare Access ne prend pas en charge PKCE (S256)	El servidor de inicio de sesión de Cloudflare Access no admite PKCE (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	Der Anmeldeserver von Cloudflare Access nennt eine Adresse, die nicht https ist: {}	Le serveur de connexion de Cloudflare Access indique une adresse qui n'est pas en https : {}	El servidor de inicio de sesión de Cloudflare Access indica una dirección que no es https: {}
+The sign-in with Cloudflare Access cannot be saved for this server	Die Anmeldung mit Cloudflare Access kann für diesen Server nicht gespeichert werden	La connexion avec Cloudflare Access ne peut pas être enregistrée pour ce serveur	El inicio de sesión con Cloudflare Access no se puede guardar para este servidor
+The test failed	Der Test ist fehlgeschlagen	Le test a échoué	La prueba falló
+The test succeeded	Der Test war erfolgreich	Le test a réussi	La prueba se realizó con éxito
+The upload is finished	Das Hochladen ist abgeschlossen	L'envoi est terminé	La subida ha terminado
+The users with their role, manufacturer, groups and last sign-in, without passwords.	Die Benutzer mit Rolle, Hersteller, Gruppen und letzter Anmeldung, ohne Passwörter.	Les utilisateurs avec leur rôle, leur fabricant, leurs groupes et leur dernière connexion, sans mots de passe.	Los usuarios con su rol, fabricante, grupos y último inicio de sesión, sin contraseñas.
+Thermometers	Thermometer	Thermomètres	Termómetros
+Thermostat valves	Thermostatventile	Soupapes à thermostat	Válvulas de termostato
+This user name cannot be used	Dieser Benutzername kann nicht verwendet werden	Ce nom d'utilisateur ne peut pas être utilisé	Este nombre de usuario no se puede usar
+This user name is taken	Dieser Benutzername ist vergeben	Ce nom d'utilisateur est déjà pris	Este nombre de usuario ya está en uso
+Three-phase motor	Drehstrommotor	Moteur triphasé	Motor trifásico
+Three-way control valve	Dreiwegearmatur	Armature trois voies	Dispositivo de tres vías
+Three-way flap	Dreiwegeklappe	Clapet à trois voies	Válvula de tres vías
+Three-way valve	Dreiwegeventil	Soupape à trois voies	Válvula de distribución de tres vías
+Throttle plate	Drosselscheibe	Diaphragme	Estrangulador
+Timeout (s)	Zeitlimit (s)	Délai (s)	Tiempo de espera (s)
+Timer relay	Zeitrelais	Relais temporisé	Relé temporizador
+To restore it, start the server with --data <file>, or copy it into a new database with --migrate-from <file>.	Zum Wiederherstellen starten Sie den Server mit --data <Datei> oder kopieren sie mit --migrate-from <Datei> in eine neue Datenbank.	Pour la restaurer, démarrez le serveur avec --data <fichier>, ou copiez-la dans une nouvelle base de données avec --migrate-from <fichier>.	Para restaurarla, inicie el servidor con --data <archivo> o cópiela en una base de datos nueva con --migrate-from <archivo>.
+To slow down the guessing of passwords, the server remembers failed sign-ins for a short time; they are not written to disk.	Um das Erraten von Passwörtern zu bremsen, merkt sich der Server fehlgeschlagene Anmeldungen für kurze Zeit; sie werden nicht auf die Festplatte geschrieben.	Pour ralentir la recherche de mots de passe, le serveur retient les connexions échouées pendant un court instant ; elles ne sont pas écrites sur le disque.	Para frenar la adivinación de contraseñas, el servidor recuerda durante poco tiempo los inicios de sesión fallidos; no se escriben en el disco.
+Too many failed sign-ins, try again later	Zu viele fehlgeschlagene Anmeldungen, bitte später erneut versuchen	Trop d'échecs de connexion, réessayez plus tard	Demasiados inicios de sesión fallidos, inténtelo más tarde
+Too many registrations from this address, try again later	Zu viele Registrierungen von dieser Adresse, versuchen Sie es später erneut	Trop d'inscriptions depuis cette adresse, réessayez plus tard	Demasiados registros desde esta dirección, inténtelo más tarde
+Top cover	Dach	Toit	Techo
+Transformers	Transformatoren	Transformateurs	Transformadores
+Transmission paths	Übertragungswege	Trajets de transmission	Rutas de transmisión
+Transmitter	Messumformer	Transmetteur	Transmisor
+Transporter	Transporter	Transporteur	Medio de transporte
+Undefined	Undefiniert	Non défini	Indefinido
+Under the part (base)	Unter dem Artikel (Sockel)	Sous l'article (embase)	Debajo del artículo (base)
+Unexpected Data Portal response	Unerwartete Data-Portal-Antwort	Réponse inattendue du Data Portal	Respuesta inesperada del Data Portal
+Unknown conflict rule: {} (refuse or rename)	Unbekannte Konfliktregel: {} (refuse oder rename)	Règle de conflit inconnue : {} (refuse ou rename)	Regla de conflicto desconocida: {} (refuse o rename)
+Unknown format	Unbekanntes Format	Format inconnu	Formato desconocido
+Unknown workspace template: {} ({})	Unbekannte Vorlage für Arbeitsbereiche: {} ({})	Modèle d'espace de travail inconnu : {} ({})	Plantilla de espacio de trabajo desconocida: {} ({})
+Uploading {} to Vault ({} %)…	{} wird in Vault hochgeladen ({} %)…	Envoi de {} vers Vault ({} %)…	Subiendo {} a Vault ({} %)…
+Uploading {} to Vault…	{} wird in Vault hochgeladen…	Envoi de {} vers Vault…	Subiendo {} a Vault…
+User account	Benutzerkonto	Compte utilisateur	Cuenta de usuario
+User bind	Benutzer-Bind	Liaison utilisateur	Vínculo de usuario
+User deleted	Benutzer gelöscht	Utilisateur supprimé	Usuario eliminado
+User filter	Benutzerfilter	Filtre des utilisateurs	Filtro de usuarios
+User or group	Benutzer oder Gruppe	Utilisateur ou groupe	Usuario o grupo
+User {} exists already. Change it?	Benutzer {} gibt es schon. Ändern?	L'utilisateur {} existe déjà. Le modifier ?	El usuario {} ya existe. ¿Modificarlo?
+User-defined rail	Benutzerdefinierte Schiene	Rail défini par l'utilisateur	Carril definido por el usuario
+Users may register themselves (as readers)	Benutzer dürfen sich selbst registrieren (als Leser)	Les utilisateurs peuvent s'inscrire eux-mêmes (comme lecteurs)	Los usuarios pueden registrarse por sí mismos (como lectores)
+Users of a directory too, by the name they sign in with	Auch Benutzer eines Verzeichnisdienstes, mit dem Namen, mit dem sie sich anmelden	Aussi les utilisateurs d'un annuaire, par le nom avec lequel ils se connectent	También usuarios de un directorio, por el nombre con el que inician sesión
+Users per role	Benutzer je Rolle	Utilisateurs par rôle	Usuarios por rol
+Users sign in with the account of a directory (Active Directory, LDAP) when the server has no local account of their name. Grants refer to the groups of a directory as directory:group.	Benutzer melden sich mit dem Konto eines Verzeichnisdienstes (Active Directory, LDAP) an, wenn der Server kein lokales Konto ihres Namens hat. Zuweisungen beziehen sich auf die Gruppen eines Verzeichnisdienstes als verzeichnisdienst:gruppe.	Les utilisateurs se connectent avec le compte d'un annuaire (Active Directory, LDAP) lorsque le serveur n'a pas de compte local à leur nom. Les attributions désignent les groupes d'un annuaire par annuaire:groupe.	Los usuarios inician sesión con la cuenta de un directorio (Active Directory, LDAP) cuando el servidor no tiene una cuenta local con su nombre. Las asignaciones se refieren a los grupos de un directorio como directorio:grupo.
+Vacuum pump	Vakuumpumpe	Pompe à vide	Bomba de vacío
+Valve / distributor	Ventil / Verteiler	Vanne / répartiteur	Válvula / Distribuidor
+Valve coil	Ventilspule	Bobine de distributeur	Bobina de válvula
+Valves	Ventile	Vannes	Válvulas
+Variable displacement pumps	Verstellpumpen	Pompes de réglage	Bombas de desplazamiento variable
+Vault did not continue the upload	Vault hat das Hochladen nicht fortgesetzt	Vault n'a pas poursuivi l'envoi	Vault no continuó la subida
+Ventilation filters	Belüftungsfilter	Filtres d'aération	Filtros de ventilación
+Ventilator	Ventilator	Ventilateur	Ventilador
+Viewers open projects read only, reviewers also save reviews, editors change and create projects, managers also delete them and give rights on them, administrators manage the server.	Betrachter öffnen Projekte schreibgeschützt, Prüfer speichern auch Prüfungen, Bearbeiter ändern und erstellen Projekte, Projektleiter löschen sie auch und vergeben Rechte darauf, Administratoren verwalten den Server.	Les lecteurs ouvrent les projets en lecture seule, les réviseurs enregistrent aussi des révisions, les éditeurs modifient et créent des projets, les chefs de projet les suppriment aussi et donnent des droits dessus, les administrateurs gèrent le serveur.	Los lectores abren proyectos en solo lectura, los revisores también guardan revisiones, los editores modifican y crean proyectos, los jefes de proyecto también los eliminan y dan derechos sobre ellos, los administradores gestionan el servidor.
+Voltage source	Spannungsquelle	Source de tension	Fuente de voltaje
+Voltage source and generator	Spannungsquelle und Generator	Source de tension et générateur	Fuente de voltaje y generador
+Waiting accounts cannot sign in; approve or reject them in Users.	Wartende Konten können sich nicht anmelden; geben Sie sie unter Benutzer frei oder lehnen Sie sie ab.	Les comptes en attente ne peuvent pas se connecter ; approuvez-les ou refusez-les dans Utilisateurs.	Las cuentas pendientes no pueden iniciar sesión; apruébelas o rechácelas en Usuarios.
+Washer	Unterlegscheibe	Rondelle	Arandela
+Water traps	Wasserabscheider	Séparateurs d'eau	Colectores de agua
+Wind deflector	Windleitblech	Déflecteur de vent	Deflector de viento
+Wiring material	Verdrahtungsmaterial	Matériel de câblage	Material de cableado
+Without a user: connects and binds with the service account. With a user: signs them in and shows their groups.	Ohne Benutzer: verbindet und bindet sich mit dem Dienstkonto. Mit Benutzer: meldet ihn an und zeigt seine Gruppen.	Sans utilisateur : se connecte et se lie avec le compte de service. Avec un utilisateur : le connecte et affiche ses groupes.	Sin usuario: se conecta y se vincula con la cuenta de servicio. Con un usuario: inicia su sesión y muestra sus grupos.
+Without catalog	Ohne Katalog	Sans catalogue	Sin catálogo
+Without sign-in	Ohne Anmeldung	Sans connexion	Sin iniciar sesión
+Wrong access token	Falsches Zugriffstoken	Jeton d'accès incorrect	Token de acceso incorrecto
+Wrong user name or password	Falscher Benutzername oder falsches Passwort	Nom d'utilisateur ou mot de passe incorrect	Nombre de usuario o contraseña incorrectos
+You may not change parts of manufacturer {}	Sie dürfen Artikel des Herstellers {} nicht ändern	Vous ne pouvez pas modifier les articles du fabricant {}	No puede modificar artículos del fabricante {}
+You may not see any project	Sie dürfen kein Projekt sehen	Vous ne pouvez voir aucun projet	No puede ver ningún proyecto
+You may read the report; entering results needs the right to save reviews.	Sie können das Protokoll lesen; zum Eintragen von Ergebnissen ist das Recht „Prüfungen speichern“ nötig.	Vous pouvez lire le rapport ; saisir des résultats nécessite le droit « Enregistrer les révisions ».	Puede leer el informe; introducir resultados requiere el derecho «Guardar revisiones».
+Your account awaits the approval of an administrator	Ihr Konto wartet auf die Freigabe durch einen Administrator	Votre compte attend l'approbation d'un administrateur	Su cuenta está pendiente de la aprobación de un administrador
+Your account was created. An administrator has to approve it before you can sign in.	Ihr Konto wurde angelegt. Ein Administrator muss es freigeben, bevor Sie sich anmelden können.	Votre compte a été créé. Un administrateur doit l'approuver avant que vous puissiez vous connecter.	Se ha creado su cuenta. Un administrador tiene que aprobarla antes de que pueda iniciar sesión.
+Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Ihr Browser hält die gewählte Sprache und die Einstellungen der Seite und, solange Sie angemeldet sind, den Schlüssel Ihrer Sitzung. Das Abmelden entfernt den Schlüssel; das Löschen der Websitedaten im Browser entfernt alles.	Votre navigateur conserve la langue et les réglages de la page que vous avez choisis et, tant que vous êtes connecté, la clé de votre session. La déconnexion supprime la clé ; effacer les données du site dans le navigateur supprime le tout.	Su navegador guarda el idioma y los ajustes de la página que eligió y, mientras tenga la sesión iniciada, la clave de su sesión. Cerrar la sesión elimina la clave; borrar los datos del sitio en el navegador lo elimina todo.
+Your rights	Ihre Rechte	Vos droits	Sus derechos
+ZIP package of an enclosure configurator	ZIP-Paket eines Gehäusekonfigurators	Paquet ZIP d'un configurateur d'enveloppes	Paquete ZIP de un configurador de envolventes
+access denied – check the personal access token	Zugriff verweigert – prüfen Sie das persönliche Zugriffstoken	accès refusé – vérifiez le jeton d'accès personnel	acceso denegado – compruebe el token de acceso personal
+by file name	nach Dateiname	d'après le nom de fichier	según el nombre del archivo
+changed, not saved	geändert, nicht gespeichert	modifié, non enregistré	modificado, sin guardar
+connection failed: {}	Verbindung fehlgeschlagen: {}	échec de la connexion : {}	conexión fallida: {}
+directory:group	verzeichnis:gruppe	annuaire:groupe	directorio:grupo
+from the name	aus dem Namen	d'après le nom	a partir del nombre
+ldap:// or ldaps://, with the port if it is not the usual one	ldap:// oder ldaps://, mit dem Port, wenn es nicht der übliche ist	ldap:// ou ldaps://, avec le port s'il n'est pas le port habituel	ldap:// o ldaps://, con el puerto si no es el habitual
+needed for changes	für Änderungen erforderlich	nécessaire pour les modifications	necesario para los cambios
+new part, not saved	neuer Artikel, nicht gespeichert	nouvel article, non enregistré	artículo nuevo, sin guardar
+read-only server	schreibgeschützter Server	serveur en lecture seule	servidor de solo lectura
+saved	gespeichert	enregistré	guardado
+separated by commas	durch Kommas getrennt	séparés par des virgules	separados por comas
+the address is not a valid URL (e.g. http://server:8090)	die Adresse ist keine gültige URL (z. B. http://server:8090)	l'adresse n'est pas une URL valide (p. ex. http://server:8090)	la dirección no es una URL válida (p. ej. http://server:8090)
+the server does not answer in time	der Server antwortet nicht rechtzeitig	le serveur ne répond pas à temps	el servidor no responde a tiempo
+the server name is unknown	der Servername ist unbekannt	le nom du serveur est inconnu	el nombre del servidor es desconocido
+the server refuses the connection (not started, or another port)	der Server lehnt die Verbindung ab (nicht gestartet oder ein anderer Port)	le serveur refuse la connexion (non démarré ou autre port)	el servidor rechaza la conexión (no iniciado u otro puerto)
+unchanged if empty	unverändert, wenn leer	inchangé si vide	sin cambios si está vacío
+unexpected answer: {}	unerwartete Antwort: {}	réponse inattendue : {}	respuesta inesperada: {}
+you	Sie	vous	usted
+{} ({}, {})	{} ({}, {})	{} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	{} Anschlüsse des EPLAN-Makros fehlen in seinen Symbolen	{} connexions de la macro EPLAN manquent dans ses symboles	Faltan {} conexiones de la macro EPLAN en sus símbolos
+{} has no checksum in SHA256SUMS	{} hat keine Prüfsumme in SHA256SUMS	{} n'a pas de somme de contrôle dans SHA256SUMS	{} no tiene suma de comprobación en SHA256SUMS
+{} must name an absolute path: {}	{} muss einen absoluten Pfad nennen: {}	{} doit indiquer un chemin absolu : {}	{} debe indicar una ruta absoluta: {}
+{} parts in {} catalogs, revision {}	{} Artikel in {} Katalogen, Revision {}	{} articles dans {} catalogues, révision {}	{} artículos en {} catálogos, revisión {}
+{} parts, {} catalogs, {}	{} Artikel, {} Kataloge, {}	{} articles, {} catalogues, {}	{} artículos, {} catálogos, {}
+{} projects	{} Projekte	{} projets	{} proyectos
+{} – save to upload it	{} – zum Hochladen speichern	{} – enregistrer pour l'envoyer	{} – guardar para subirlo
+{}: a logo has at most 512 kB	{}: ein Logo hat höchstens 512 kB	{} : un logo fait au plus 512 Ko	{}: un logotipo tiene como máximo 512 kB
+{}: the catalog is no longer open	{}: der Katalog ist nicht mehr geöffnet	{} : le catalogue n'est plus ouvert	{}: el catálogo ya no está abierto
+{}: the part is no longer open	{}: der Artikel ist nicht mehr geöffnet	{} : l'article n'est plus ouvert	{}: el artículo ya no está abierto
+{}: {} parts added, {} updated, {} kept	{}: {} Artikel hinzugefügt, {} aktualisiert, {} behalten	{} : {} articles ajoutés, {} mis à jour, {} conservés	{}: {} artículos añadidos, {} actualizados, {} conservados
+⎘ Copy	⎘ Kopieren	⎘ Copier	⎘ Copiar
+✔ Save	✔ Speichern	✔ Enregistrer	✔ Guardar
+➕ New	➕ Neu	➕ Nouveau	➕ Nuevo
+➕ New catalog	➕ Neuer Katalog	➕ Nouveau catalogue	➕ Nuevo catálogo
+➕ New user	➕ Neuer Benutzer	➕ Nouvel utilisateur	➕ Nuevo usuario
+➕ {} (not saved)	➕ {} (nicht gespeichert)	➕ {} (non enregistré)	➕ {} (sin guardar)
+⟲ Revert	⟲ Zurücksetzen	⟲ Rétablir	⟲ Revertir
+⟳ Reload	⟳ Neu laden	⟳ Recharger	⟳ Recargar
+⬆ Upload file…	⬆ Datei hochladen…	⬆ Téléverser un fichier…	⬆ Subir archivo…
+⬆ Upload parts file (CSV / JSON)…	⬆ Artikeldatei hochladen (CSV / JSON)…	⬆ Envoyer un fichier d'articles (CSV / JSON)…	⬆ Subir archivo de artículos (CSV / JSON)…
+🗑 Delete	🗑 Löschen	🗑 Supprimer	🗑 Eliminar

@@ -1,0 +1,692 @@
+# English<TAB>Português – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(renamed from {})	(renomeado de {})
+19-inch module technology	Tecnologia de módulos de 19 polegadas
+2D front view from the EPLAN macro: {} elements	Vista frontal 2D da macro EPLAN: {} elementos
+2D front view: {} elements	Vista frontal 2D: {} elementos
+3D model: {} triangles, {} × {} × {} mm	Modelo 3D: {} triângulos, {} × {} × {} mm
+A catalog id must not be empty or contain blanks	Um identificador de catálogo não pode estar vazio nem conter espaços
+A directory id must not be empty or contain blanks or ':'	O id de um serviço de diretório não pode estar vazio nem conter espaços ou ':'
+A grant needs a user or a group	Uma concessão precisa de um usuário ou de um grupo
+A group name must not be empty or contain ':'	O nome de um grupo não pode estar vazio nem conter ':'
+A manufacturer user needs a manufacturer	Um usuário fabricante precisa de um fabricante
+A part number must not be empty or start or end with blanks	O número da peça não pode estar vazio nem começar ou terminar com espaços
+A project names who changed it last.	Um projeto indica quem o alterou por último.
+A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Uma função é um conjunto de direitos. As concessões dão a um usuário ou grupo uma função sobre projetos (* e ? como curingas, * para todos); uma concessão de negação retira os direitos da função, independentemente do que outras concessões concedam.
+A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Uma função é um conjunto de direitos. As concessões dão a um usuário ou grupo uma função sobre as peças de um fabricante (* e ? como curingas, * para todos); uma concessão de negação retira os direitos da função, independentemente do que outras concessões concedam.
+A user name must not be empty or contain blanks	Um nome de usuário não pode estar vazio nem conter espaços
+A workspace named {} exists already	Já existe um espaço de trabalho chamado {}
+A workspace needs a name	Um espaço de trabalho precisa de um nome
+Accept any certificate (test installations only)	Aceitar qualquer certificado (somente instalações de teste)
+Access rights	Direitos de acesso
+Access settings saved	Configurações de acesso salvas
+Accessories: {}	Acessórios: {}
+Accumulator blocks	Blocos de acumuladores
+Accumulators	Acumuladores
+Actuators, general	Atuadores, geral
+Adapter	Adaptador
+Adapter plates	Placas adaptadoras
+Add grant	Adicionar concessão
+Adds new parts and replaces existing ones on the server	Adiciona novas peças e substitui as existentes no servidor
+Administration	Administração
+All manufacturers	Todos os fabricantes
+All parts	Todas as peças
+All parts with their data, for spreadsheets or to import them into another server. Their files are only in the database backup.	Todas as peças com seus dados, para planilhas ou para importá-las em outro servidor. Os arquivos delas só estão no backup do banco de dados.
+All projects	Todos os projetos
+Allowed groups	Grupos permitidos
+Also groups of groups (Active Directory)	Também grupos de grupos (Active Directory)
+Amplifiers, controllers	Amplificadores, controladores
+Analog sensor	Sensor analógico
+Approval of new accounts	Aprovação de novas contas
+Approved user {}	Usuário {} aprovado
+At least {} characters	Pelo menos {} caracteres
+Attachment nut	Porca de fixação
+Auxiliary block	Bloco auxiliar
+Auxiliary contact block	Bloco de contatos auxiliares
+Auxiliary switch	Chave auxiliar
+Awaiting approval	Aguardando aprovação
+Awaiting approval: {}	Aguardando aprovação: {}
+Back to the part	Voltar à peça
+Back to the results	Voltar aos resultados
+Ball valve pneumatic	Válvula de esfera pneumática
+Ball valves	Válvulas de esfera
+Base	Base
+Battery monitor	Monitor de bateria
+Better kept in an environment variable of the server	Melhor em uma variável de ambiente do servidor
+Bind name of a user without service account; {user} is replaced	Nome de vínculo de um usuário sem conta de serviço; {user} é substituído
+Block ball valves	Válvulas de esfera em bloco
+Body	Corpo
+Brake motor	Motofreio
+Built into the part	Integrado no artigo
+Built-in	Integrada
+Bundled catalogs	Catálogos incluídos
+Bunker	Bunker
+Busbar cover	Cobertura do barramento
+Busbars	Barramentos
+C horizontal rails	Trilhos horizontais C
+CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV (com os nomes de coluna da exportação), JSON, BMEcat ou XML do EPLAN. Peças com o mesmo número são substituídas; seus arquivos são mantidos.
+Cable / tubing clamp	Fixação de cabo / mangueira
+Cable / tubing protection	Proteção de cabo / mangueira
+Cable / tubing tie	Abraçadeira de cabo / mangueira
+Cable clamp rails	Trilhos de fixação de cabos
+Cable ducts	Canaletas
+Capacitors	Capacitores
+Catalog {} exists already. Change it?	O catálogo {} já existe. Alterá-lo?
+Catalogs	Catálogos
+Catalogs shipped with the server. Installing adds their parts and updates those nobody changed on this server.	Catálogos fornecidos com o servidor. A instalação adiciona as peças deles e atualiza as que ninguém alterou neste servidor.
+Central lubrication power units	Unidades de lubrificação centralizada
+Centrifugal pumps	Bombas centrífugas
+Centrifuge	Centrífuga
+Certificate	Certificado
+Changed last	Alteradas por último
+Changes allowed	Alterações permitidas
+Check control valve	Válvula de retenção
+Check flap	Válvula de retenção tipo portinhola
+Chimney	Chaminé
+Choose logo…	Escolher logotipo…
+Closed	Fechada
+Cloudflare Access did not issue a token ({})	O Cloudflare Access não emitiu um token ({})
+Cloudflare Access did not register OpenECraft ({})	O Cloudflare Access não registrou o OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	O Cloudflare Access recusou o login: {}
+Compact	Compactar
+Compact database	Compactar banco de dados
+Compact database…	Compactar banco de dados…
+Complete power units	Unidades de potência completas
+Components: {}	Componentes: {}
+Compressed air filters	Filtros de ar comprimido
+Compressors	Compressores
+Condensate drain	Purgador de condensado
+Connect to a parts server	Conectar a um servidor de peças
+Connection points: {}	Pontos de conexão: {}
+Connection splicer / line connector	Emenda de condutores / conector de linha
+Contact block	Bloco de contatos
+Contact insert	Inserto de contatos
+Contactors	Contatores
+Container	Recipiente
+Container connection point	Ponto de conexão do recipiente
+Container pipe coil	Serpentina do recipiente
+Container sheath	Camisa do recipiente
+Control blocks	Blocos de comando
+Control cable	Cabo de comando
+Converters	Conversores
+Cooling units	Unidades de resfriamento
+Coupling motor pumps	Motobombas com acoplamento
+Couplings	Acoplamentos
+Cover plates	Placas de cobertura
+Create / update the part on the server (Ctrl+S)	Criar / atualizar a peça no servidor (Ctrl+S)
+Create an account on this server	Criar uma conta neste servidor
+Created	Criado
+Crimp contact	Contato de crimpagem
+Cross-connector	Ponte transversal
+Crusher	Britador
+Cylinders	Cilindros
+DC motor	Motor CC
+DC-DC converter	Conversor CC-CC
+Dashboard	Painel
+Data recorder	Registrador de dados
+Database backup	Backup do banco de dados
+Defined roles	Funções definidas
+Delete catalog {} from the server?	Excluir o catálogo {} do servidor?
+Delete catalog {}?	Excluir o catálogo {}?
+Delete directory {}? Its users can no longer sign in.	Excluir o serviço de diretório {}? Seus usuários não poderão mais entrar.
+Delete group {}? The grants to it are removed.	Excluir o grupo {}? As concessões a ele são removidas.
+Delete part {} from the server? This cannot be undone.	Excluir a peça {} do servidor? Esta ação não pode ser desfeita.
+Delete part {}?	Excluir a peça {}?
+Delete parts	Excluir peças
+Delete user {}? Their open projects are closed.	Excluir o usuário {}? Os projetos abertos dele serão fechados.
+Delete user {}? Their sessions and favorites are removed.	Excluir o usuário {}? As sessões e os favoritos dele serão removidos.
+Deleted	Excluído
+Device description (GSD, ESI)	Descrição do dispositivo (GSD, ESI)
+Digital sensor, general	Sensor digital, geral
+Directional control valves	Válvulas direcionais
+Directional control valves, coaxial	Válvulas direcionais coaxiais
+Directories	Serviços de diretório
+Directory	Serviço de diretório
+Directory groups	Grupos do serviço de diretório
+Directory {} exists already. Change it?	O serviço de diretório {} já existe. Alterá-lo?
+Dirt trap	Filtro de sujeira
+Discard the changes	Descartar as alterações
+Discard the unsaved changes of {}?	Descartar as alterações não salvas de {}?
+Discontinued	Descontinuado
+Display device	Dispositivo de exibição
+Document holder	Porta-documentos
+Door handle	Maçaneta
+Download page	Página de downloads
+Drawings box	Porta-documentos
+Drilling pattern: {} holes	Padrão de furação: {} furos
+Dryer	Secador
+Dummy plate	Flange cega
+Duplex switch filters	Filtros duplex comutáveis
+Duration	Duração
+EDZ archive (7-Zip)	Arquivo EDZ (7-Zip)
+EDZ archive (ZIP)	Arquivo EDZ (ZIP)
+EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	Dados EPLAN (EDZ)
+EPLAN macro: {} representations, {} of them for the schematic	Macro EPLAN: {} representações, {} delas para o esquema elétrico
+EPLAN parts XML	XML de peças do EPLAN
+Edit catalog {}	Editar o catálogo {}
+Edit catalogs	Editar catálogos
+Edit directory {}	Editar o serviço de diretório {}
+Edit group {}	Editar o grupo {}
+Edit part {}	Editar a peça {}
+Edit parts	Editar peças
+Edit user {}	Editar o usuário {}
+Electrical engineering - special items	Engenharia elétrica - itens especiais
+Electrically-operated mechanical devices	Dispositivos mecânicos acionados eletricamente
+Electrolysis cell	Célula eletrolítica
+Empty: the memberOf attribute of the user	Vazio: o atributo memberOf do usuário
+Empty: the search base	Vazio: a base de pesquisa
+Empty: the usual filter of the type	Vazio: o filtro habitual do tipo
+Enclosure cooling devices	Climatizadores de gabinete
+Enclosure heater	Aquecedor de gabinete
+Encryption	Criptografia
+End clamp	Batente final
+Ended	Encerrada
+Ended by	Encerrada por
+Ends the session and forgets the token	Encerra a sessão e descarta o token
+Engine	Máquina motriz
+Enter the address of an openecraft-parts-server and click Connect.	Digite o endereço de um openecraft-parts-server e clique em Conectar.
+Environment variable with the password of the service account	Variável de ambiente com a senha da conta de serviço
+Evaporator	Evaporador
+Every link needs a web address (http, https)	Todo link precisa de um endereço web (http, https)
+Everybody who may read the parts sees it.	Todos que podem ler as peças o veem.
+Excel	Excel
+Exhaust valves	Válvulas de exaustão
+Expired	Expirada
+Export (CSV)	Exportar (CSV)
+Export and backup	Exportação e backup
+Export the parts, catalogs and settings, or download a backup of the whole database.	Exporte as peças, os catálogos e as configurações ou baixe um backup de todo o banco de dados.
+Exported {} parts to {}	{} peças exportadas para {}
+Extraction hood	Coifa de exaustão
+Feed-through terminal	Borne de passagem
+Female insert	Inserto fêmea
+Field distribution device	Distribuidor de campo
+Files and history ({} files)	Arquivos e histórico ({} arquivos)
+Files larger than {} MB are not stored: {}	Arquivos maiores que {} MB não são armazenados: {}
+Filter fan	Ventilador com filtro
+Filter projects…	Filtrar projetos…
+Filter sessions…	Filtrar sessões…
+Filters	Filtros
+Fixed displacement pumps	Bombas de deslocamento fixo
+Flange pair	Par de flanges
+Flanges	Flanges
+Flow control valves	Válvulas de controle de vazão
+Flow dividing valves	Válvulas divisoras de vazão
+Flow monitors	Monitores de vazão
+Fluid Control Terminal	Fluid Control Terminal
+Fluid motor	Motor de fluido
+Fluid power - special items	Tecnologia de fluidos - itens especiais
+Fluid power components	Componentes de tecnologia de fluidos
+For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	Para uma conta de usuário, o servidor armazena o nome de usuário, a função, os grupos e a senha somente como hash. No caso de uma conta de um serviço de diretório, o serviço de diretório verifica a senha e informa os grupos.
+Former	Conformador
+Front view (2D)	Vista frontal (2D)
+Function templates: {}	Modelos de função: {}
+Funnel	Funil
+Furnace	Forno
+Generator	Gerador
+Grants	Concessões
+Grants of the server's access settings can refer to them	As concessões das configurações de acesso do servidor podem se referir a eles
+Grants on catalog:<id> apply to one catalog and its parts (Catalogs › Permissions).	Concessões em catalog:<id> valem para um catálogo e suas peças (Catálogos › Permissões).
+Ground fault current circuit breaker	Disjuntor diferencial residual
+Ground fault voltage circuit-breaker	Disjuntor de tensão de falta à terra
+Group filter	Filtro de grupos
+Group search base	Base de pesquisa dos grupos
+Group {} exists already. Change it?	O grupo {} já existe. Alterá-lo?
+Groups gather users, local ones and those of a directory. Grants to a group give its members the rights of a role, on the whole server, a manufacturer or a catalog.	Grupos reúnem usuários, locais e de um serviço de diretório. Concessões a um grupo dão a seus membros os direitos de uma função, em todo o servidor, em um fabricante ou em um catálogo.
+Groups of this server, next to those of the directory	Grupos deste servidor, além dos do serviço de diretório
+Heat exchangers	Trocadores de calor
+High-pressure systems	Sistemas de alta pressão
+High-pressure tanks	Tanques de alta pressão
+Hook-up	Arranjo de montagem
+Horn	Buzina
+Housing	Invólucro
+Housing accessories, external extension	Acessórios de invólucro, montagem externa
+Housing accessories, internal extension	Acessórios de invólucro, montagem interna
+Hydraulic motors	Motores hidráulicos
+Hydraulic tanks	Tanques hidráulicos
+Images (PNG, JPEG, GIF, WebP, SVG)	Imagens (PNG, JPEG, GIF, WebP, SVG)
+Import / export	Importação / exportação
+Import parts	Importar peças
+Imported {} parts (revision {})	{} peças importadas (revisão {})
+In use by	Em uso por
+In use by {}	Em uso por {}
+Inductors	Indutores
+Install	Instalar
+Install again	Instalar novamente
+Intermediate plates	Placas intermediárias
+Isolating valves	Válvulas de isolamento
+KNX actuator	Atuador KNX
+KNX system device	Dispositivo de sistema KNX
+Key switch	Chave com fechadura
+Kneader	Amassadeira
+Last activity	Última atividade
+Last changes per month	Últimas alterações por mês
+Last sign-in	Último acesso
+Legend plate	Placa de identificação
+Level detector	Detector de nível
+Level switches	Chaves de nível
+Lifter	Elevador
+Light barrier	Barreira de luz
+Limit switch	Chave fim de curso
+Line filters	Filtros de linha
+Line return filters	Filtros de retorno
+Lines / conduits	Linhas / eletrodutos
+Load all parts from the server again	Carregar novamente todas as peças do servidor
+Local	Local
+Lock systems	Sistemas de fechamento
+Locking couplings	Acoplamentos de bloqueio
+Logic item	Item lógico
+Logic items	Itens lógicos
+Logos	Logotipos
+Looks the users up; empty: users bind with their own name (below)	Procura os usuários; vazio: os usuários se vinculam com o próprio nome (abaixo)
+Male insert	Inserto macho
+Managers of a project give rights on it themselves (Permissions on the project).	Os gerentes de um projeto concedem eles mesmos direitos sobre ele (Permissões do projeto).
+Manufacturer: {}	Fabricante: {}
+Measurement system	Sistema de medição
+Measuring connection points	Pontos de conexão de medição
+Measuring couplings	Acoplamentos de medição
+Measuring instruments, test devices	Instrumentos de medição, dispositivos de teste
+Mechanics	Mecânica
+Members	Membros
+Metering hopper	Dosador
+Miscellaneous	Diversos
+Mixer	Misturador
+Mixing nozzle	Bico misturador
+Modulators	Moduladores
+Motor overload switch	Disjuntor-motor
+Mounting chassis	Chassi de montagem
+Mounting panels	Placas de montagem
+Name attribute	Atributo do nome
+New accounts need the approval of an administrator	Novas contas precisam da aprovação de um administrador
+New catalog	Novo catálogo
+New directory	Novo serviço de diretório
+New part	Nova peça
+New part based on the open one	Nova peça com base na aberta
+New password	Nova senha
+New role	Nova função
+New user	Novo usuário
+Newer version	Versão mais recente
+Next circuit	Próximo circuito
+No 2D front view: a plain rectangle is drawn	Sem vista frontal 2D: é desenhado um retângulo simples
+No 3D model: a box of the mounting dimensions is drawn	Sem modelo 3D: é desenhada uma caixa com as dimensões de montagem
+No devices found	Nenhum dispositivo encontrado
+No ended sessions	Nenhuma sessão encerrada
+No file for the system dictionary: set {}	Nenhum arquivo para o dicionário do sistema: defina {}
+No grants: the rights by manufacturer apply	Nenhuma concessão: valem os direitos por fabricante
+No grants: the roles of the users apply	Nenhuma concessão: valem as funções dos usuários
+No grants: users have the rights of their role	Nenhuma concessão: os usuários têm os direitos da sua função
+No groups	Nenhum grupo
+No open sessions	Nenhuma sessão aberta
+No projects found	Nenhum projeto encontrado
+No settings file for the level {}	Nenhum arquivo de configurações para o nível {}
+No users	Nenhum usuário
+Nobody works on a project	Ninguém está trabalhando em um projeto
+Non-return valves	Válvulas de retenção
+None (only grants)	Nenhuma (somente concessões)
+Not a workspace file: {}	Não é um arquivo de espaços de trabalho: {}
+Not mounted	Não montado
+Not saved	Não salvo
+Nothing to save	Nada a salvar
+Nut	Porca
+On the front	Na frente
+On the left side	No lado esquerdo
+On the right side	No lado direito
+On this server	Neste servidor
+One SQLite file with all parts, their history and files, the catalogs, the users and their favorites. It holds the password hashes of the users: keep it safe.	Um arquivo SQLite com todas as peças, seu histórico e arquivos, os catálogos, os usuários e seus favoritos. Ele contém os hashes das senhas dos usuários: guarde-o em segurança.
+One line per value, e.g. Coil voltage: 24 V DC	Uma linha por valor, p. ex. Tensão da bobina: 24 V DC
+Only catalogs without parts can be deleted	Somente catálogos sem peças podem ser excluídos
+Only empty catalogs can be deleted	Somente catálogos vazios podem ser excluídos
+Only local accounts	Somente contas locais
+Only their members sign in; empty: all users	Só seus membros entram; vazio: todos os usuários
+Open sessions	Sessões abertas
+Open sessions: {}	Sessões abertas: {}
+OpenECraft data portal	Portal de dados do OpenECraft
+OpenECraft parts manager	Gerenciador de peças do OpenECraft
+OpenECraft parts server	Servidor de peças do OpenECraft
+OpenECraft project server	Servidor de projetos do OpenECraft
+Other file	Outro arquivo
+Other labels	Outras etiquetas
+Other link	Outro link
+Others	Outros
+Outlet	Saída
+Outlet filter	Filtro de saída
+Overload	Relé de proteção
+PE busbar	Barramento PE
+PLC input	Entrada de CLP
+PLC input card analog	Cartão de entrada analógica de CLP
+PLC input card digital	Cartão de entrada digital de CLP
+PLC output	Saída de CLP
+PLC output card analog	Cartão de saída analógica de CLP
+PLC output card digital	Cartão de saída digital de CLP
+PV end clamp	Grampo final fotovoltaico
+PV middle clamp	Grampo intermediário fotovoltaico
+PV module	Módulo fotovoltaico
+PV mounting base	Base de montagem fotovoltaica
+PV mounting rail	Trilho de montagem fotovoltaico
+PV rail connector	Conector de trilho fotovoltaico
+Part (source)	Peça (origem)
+Part (target)	Peça (destino)
+Part files (documents, images, models, macros)	Arquivos de peças (documentos, imagens, modelos, macros)
+Part {} exists already	A peça {} já existe
+Part {} not found	Artigo {} não encontrado
+Parts import failed: {}	Falha na importação de peças: {}
+Parts per catalog	Peças por catálogo
+Parts per manufacturer	Peças por fabricante
+Parts per product group	Peças por grupo de produtos
+Parts with …	Peças com …
+Password variable	Variável da senha
+Per page	Por página
+Permissions	Permissões
+Permissions of catalog {}	Permissões do catálogo {}
+Permissions of project {}	Permissões do projeto {}
+Phase-out	Em descontinuação
+Pipes	Tubos
+Piping part	Componente de tubulação
+Piston distributors	Distribuidores de pistão
+Piston-type accumulators	Acumuladores de pistão
+Pivoting frame	Quadro basculante
+Plug accessories	Acessórios de plugue
+Plug connector	Conector de encaixe
+Plug housing	Carcaça do plugue
+Plug pin	Pino de plugue
+Position switch	Chave de posição
+Power cable	Cabo de potência
+Power contactor	Contator de potência
+Power switchgear	Equipamentos de manobra de potência
+Power units and plants	Unidades de potência e instalações
+Prefabricated	Pré-fabricado
+Pressure accumulators	Acumuladores de pressão
+Pressure gauge protection valves	Válvulas de proteção de manômetro
+Pressure gauge selector switches	Seletores de manômetro
+Pressure gauges	Manômetros
+Pressure intensifiers	Intensificadores de pressão
+Pressure switches	Pressostatos
+Pressure valves	Válvulas de pressão
+Previous	Anterior
+Product page	Página do produto
+Progressive feeders	Distribuidores progressivos
+Project {} not found	Projeto {} não encontrado
+Projects	Projetos
+Projects in use	Projetos em uso
+Protection devices	Dispositivos de proteção
+Proximity switches	Sensores de proximidade
+Pump brackets	Suportes de bomba
+Punched rail	Trilho perfurado
+Pushbutton	Botão
+Rail standoff	Espaçador de trilho
+Rails	Trilhos
+Reactor	Reator
+Read only: sign in with a user who may change parts of this manufacturer	Somente leitura: entre com um usuário que possa alterar peças deste fabricante
+Read parts	Ler peças
+Reader	Leitor
+Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Leitores mantêm favoritos, fabricantes mantêm as peças e os catálogos do seu fabricante, editores todas as peças, administradores também os usuários.
+Reading Vault items ({} of {})…	Lendo itens do Vault ({} de {})…
+Rear / side panel	Painel traseiro / lateral
+Reducer	Redução
+Reducing plates	Placas redutoras
+Register	Cadastrar-se
+Registered users become readers: they keep favorites and read the parts even when reading needs a sign-in. Give them more rights in Users.	Os usuários cadastrados tornam-se leitores: guardam favoritos e leem as peças mesmo quando a leitura exige entrar. Dê a eles mais direitos em Usuários.
+Registration	Cadastro
+Reject the registration of {}? The account is deleted.	Recusar o cadastro de {}? A conta é excluída.
+Remove logo	Remover logotipo
+Remove the file from the part	Remover o arquivo da peça
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Remover as entradas de histórico além dos limites do servidor e compactar o banco de dados? As versões removidas não podem ser restauradas; com um banco de dados grande isso leva alguns minutos.
+Remove the logo	Remover o logotipo
+Removed from the server	Removido do servidor
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Remove as entradas de histórico além dos limites do servidor e os arquivos que não são mais usados, e libera o espaço
+Repeat password	Repetir a senha
+Replace the roles and grants with those of the file?	Substituir as funções e as concessões pelas do arquivo?
+Replaced by {}	Substituído por {}
+Resistors	Resistores
+Restore from a file	Restaurar de um arquivo
+Return flushing filters, all-autom.	Filtros de retrolavagem totalmente automáticos
+Revision {} on the server	Revisão {} no servidor
+Ribbon cables	Cabos planos
+Roles	Funções
+Roof hook	Gancho de telhado
+Routing accessories	Acessórios de roteamento
+Routing path (topology)	Percurso de roteamento (topologia)
+Routing point (topology)	Ponto de roteamento (topologia)
+Safety accumulators	Acumuladores de segurança
+Safety devices	Dispositivos de segurança
+Safety fuse	Fusível
+Safety switch	Disjuntor de proteção
+Save the catalog first	Salve primeiro o catálogo
+Save the part first	Salve a peça primeiro
+Saved directory {}	Serviço de diretório {} salvo
+Saved group {}	Grupo {} salvo
+Saves	Salvamentos
+Screw connections	Conexões roscadas
+Screw pumps	Bombas de parafuso
+Screw spindle compressors	Compressores de parafuso
+Scroll compressors	Compressores scroll
+Search base	Base de pesquisa
+Search users	Pesquisar usuários
+Select a catalog or create a new one. Parts belong to a catalog through their catalog id (part editor, Data portal tab).	Selecione um catálogo ou crie um novo. As peças pertencem a um catálogo por meio do ID do catálogo (editor de peças, guia Portal de dados).
+Select a user or create a new one.	Selecione um usuário ou crie um novo.
+Selector switch	Chave seletora
+Semiconductors	Semicondutores
+Sensor NC	Sensor NF
+Sensor, switch, and pushbutton	Sensores, chaves e botões
+Sensors - pressure gauges	Sensores - manômetros
+Serial sub-plates	Placas de base em série
+Service account	Conta de serviço
+Sessions	Sessões
+Set by the start options of the server (--dashboard or OPENECRAFT_DASHBOARD).	Definido pelas opções de inicialização do servidor (--dashboard ou OPENECRAFT_DASHBOARD).
+Set by the start options of the server (--registration or OPENECRAFT_REGISTRATION).	Definido pelas opções de inicialização do servidor (--registration ou OPENECRAFT_REGISTRATION).
+Short name without blanks; qualifies the groups (id:group)	Nome curto sem espaços; qualifica os grupos (id:grupo)
+Show parts	Mostrar peças
+Show the dashboard with graphs of the parts	Mostrar o painel com gráficos das peças
+Shut-off accumulators	Acumuladores de bloqueio
+Shut-off control valve	Válvula de bloqueio
+Shut-off flap	Válvula borboleta de bloqueio
+Side panel	Painel lateral
+Sifter	Classificador
+Sight glass	Visor de fluxo
+Sign in as an administrator to manage the server	Entre como administrador para gerenciar o servidor
+Sign in or connect with the access token to change parts	Entre ou conecte-se com o token de acesso para alterar peças
+Sign in or name the inspector in the report data first.	Entre ou informe primeiro o inspetor nos dados do relatório.
+Sign in to keep favorites	Entre para manter favoritos
+Sign in to see the projects	Entre para ver os projetos
+Sign in with a user account	Entrar com uma conta de usuário
+Sign in with the access token of the server	Entrar com o token de acesso do servidor
+Sign out everywhere	Sair de todos os dispositivos
+Sign out {} on all devices?	Desconectar {} em todos os dispositivos?
+Sign-in needed to read	É preciso entrar para ler
+Sign-in needed to view	É preciso entrar para visualizar
+Sign-in with Cloudflare Access is not available on this system	O login com Cloudflare Access não está disponível neste sistema
+Signal device	Dispositivo de sinalização
+Signal device, acoustic	Dispositivo de sinalização acústica
+Signal device, optical	Dispositivo de sinalização óptica
+Signature	Assinatura
+Signed in	Conectados
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Login feito com Cloudflare Access. Você pode fechar esta janela e voltar ao OpenECraft.
+Silencers	Silenciadores
+Silo	Silo
+Single-phase motor	Motor monofásico
+Single-stage filters	Filtros simples
+Siphon	Sifão
+Size of the files	Tamanho dos arquivos
+Size: {} × {} × {} mm	Tamanho: {} × {} × {} mm
+Solenoid valve	Válvula solenoide
+Someone saved this meanwhile. Check the values and save again.	Alguém salvou isto nesse meio-tempo. Verifique os valores e salve novamente.
+Sorter	Separador por seleção
+Start a server with:  openecraft-parts-server --token <secret>	Inicie um servidor com:  openecraft-parts-server --token <secret>
+Start openecraft-parts-server with --token to allow changes	Inicie o openecraft-parts-server com --token para permitir alterações
+StartTLS (for ldap://)	StartTLS (para ldap://)
+Steam boiler	Caldeira a vapor
+Stirrer	Agitador
+Storage	Armazenamento
+Strainer	Peneira
+Strip label	Etiqueta de régua
+Sub-plates	Placas de base
+Support	Suporte
+Support rails	Trilhos de suporte
+Suspension	Suporte
+Switch / pushbutton	Chave / botão
+Switch NC	Chave NF
+Switch NO	Chave NA
+Switching jumper	Ponte de comutação
+Switching lock	Bloqueio de comutação
+Swivel drives	Atuadores giratórios
+System monitoring	Monitoramento do sistema
+Temperature sensors	Sensores de temperatura
+Terminal label	Etiqueta de borne
+Terminator	Terminação
+Terminators, filters	Terminações, filtros
+Test	Testar
+Test accessories	Acessórios de teste
+The EPLAN Data Portal only offers searching and reading parts	O EPLAN Data Portal oferece somente pesquisa e leitura de peças
+The EPLAN macro {} of the part is not in the file	A macro EPLAN {} da peça não está no arquivo
+The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	O arquivo ZIP não é um pacote de gabinete: não contém lista de materiais (bill-of-material.csv)
+The access settings would leave nobody who manages users	Com essas configurações de acesso, ninguém poderia gerenciar os usuários
+The access token is only needed for changes; it is not stored.	O token de acesso só é necessário para alterações; ele não é armazenado.
+The address must start with ldap:// or ldaps://	O endereço deve começar com ldap:// ou ldaps://
+The answer does not belong to this sign-in	A resposta não pertence a este login
+The answer of the sign-in has no code	A resposta do login não tem código
+The bill of materials of the enclosure package lists no parts	A lista de materiais do pacote de gabinete não contém peças
+The catalogs with their manufacturer, version and description.	Os catálogos com fabricante, versão e descrição.
+The checksum of {} does not match: the download is damaged	A soma de verificação de {} não confere: o download está danificado
+The dashboard is hidden	O painel está oculto
+The dashboard is shown	O painel é exibido
+The directory checks the password and sets the groups at every sign-in	O serviço de diretório verifica a senha e define os grupos a cada entrada
+The favorites of a user are stored with the account.	Os favoritos de um usuário são armazenados com a conta.
+The file holds no access settings	O arquivo não contém configurações de acesso
+The groups would leave nobody who manages users	Os grupos não deixariam ninguém para gerenciar os usuários
+The last administrator cannot lose the right to manage users	O último administrador não pode perder o direito de gerenciar usuários
+The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	O logotipo da empresa: PNG, JPEG, GIF, WebP ou SVG, no máximo 512 kB
+The macro {} was not read completely: {}	A macro {} não foi lida por completo: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Páginas de download, catálogo online e dados EPLAN do fabricante para as peças do catálogo
+The password needs at least {} characters	A senha precisa de pelo menos {} caracteres
+The passwords do not match	As senhas não coincidem
+The project has no devices	O projeto não tem dispositivos
+The project has no pages	O projeto não tem páginas
+The project has no parts	O projeto não tem peças
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	O servidor de projetos ({}) aceita formatos de arquivo até {}; o projeto está no formato {}. Atualize o servidor.
+The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Os projetos aos quais a função se aplica (* e ? como curingas), separados por vírgulas; vazio: todos
+The registration is closed	O cadastro está fechado
+The registration is open	O cadastro está aberto
+The roles given here apply to this catalog and its parts, whatever their manufacturer; deny takes the rights of the role away. Reading is a right of the whole server.	As funções dadas aqui valem para este catálogo e suas peças, qualquer que seja o fabricante; negar retira os direitos da função. Ler é um direito de todo o servidor.
+The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	As funções dadas aqui valem para este projeto; negar retira os direitos da função. Somente administradores revogam uma negação.
+The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	As funções, as concessões, os grupos e o acesso sem entrada, com a versão do servidor. Restaurar substitui as funções e concessões e adiciona os grupos; os serviços de diretório ficam como configurados no servidor.
+The server cannot be reached	Não é possível acessar o servidor
+The server keeps the last {} ended sessions.	O servidor mantém as últimas {} sessões encerradas.
+The server offers no sign-in with Cloudflare Access ({})	O servidor não oferece login com Cloudflare Access ({})
+The server records who changed a part and when (the history of the part).	O servidor registra quem alterou uma peça e quando (o histórico da peça).
+The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	O servidor registra quem trabalha em qual projeto e quando: as sessões abertas, as páginas bloqueadas e as últimas sessões encerradas com seus salvamentos. Os outros usuários de um projeto veem quem bloqueou uma página; os administradores veem as sessões.
+The server sent no text	O servidor não enviou texto
+The sign-in in the web browser was not finished in time	O login no navegador não foi concluído a tempo
+The sign-in server of Cloudflare Access does not register clients	O servidor de login do Cloudflare Access não registra clientes
+The sign-in server of Cloudflare Access does not support PKCE (S256)	O servidor de login do Cloudflare Access não suporta PKCE (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	O servidor de login do Cloudflare Access indica um endereço que não é https: {}
+The sign-in with Cloudflare Access cannot be saved for this server	O login com Cloudflare Access não pode ser salvo para este servidor
+The test failed	O teste falhou
+The test succeeded	O teste foi bem-sucedido
+The upload is finished	O envio foi concluído
+The users with their role, manufacturer, groups and last sign-in, without passwords.	Os usuários com função, fabricante, grupos e último acesso, sem senhas.
+Thermometers	Termômetros
+Thermostat valves	Válvulas termostáticas
+This user name cannot be used	Este nome de usuário não pode ser usado
+This user name is taken	Este nome de usuário já está em uso
+Three-phase motor	Motor trifásico
+Three-way control valve	Válvula de três vias
+Three-way flap	Válvula borboleta de três vias
+Three-way valve	Válvula de três vias
+Throttle plate	Placa de orifício
+Timeout (s)	Tempo limite (s)
+Timer relay	Relé temporizador
+To restore it, start the server with --data <file>, or copy it into a new database with --migrate-from <file>.	Para restaurá-lo, inicie o servidor com --data <arquivo> ou copie-o para um novo banco de dados com --migrate-from <arquivo>.
+To slow down the guessing of passwords, the server remembers failed sign-ins for a short time; they are not written to disk.	Para dificultar a adivinhação de senhas, o servidor memoriza por pouco tempo as tentativas de login malsucedidas; elas não são gravadas em disco.
+Too many failed sign-ins, try again later	Muitas tentativas de login falharam, tente novamente mais tarde
+Too many registrations from this address, try again later	Muitos cadastros deste endereço, tente novamente mais tarde
+Top cover	Teto
+Transformers	Transformadores
+Transmission paths	Vias de transmissão
+Transmitter	Transmissor
+Transporter	Veículo de transporte
+Undefined	Indefinido
+Under the part (base)	Sob o artigo (base)
+Unknown conflict rule: {} (refuse or rename)	Regra de conflito desconhecida: {} (refuse ou rename)
+Unknown format	Formato desconhecido
+Unknown workspace template: {} ({})	Modelo de espaço de trabalho desconhecido: {} ({})
+Uploading {} to Vault ({} %)…	Enviando {} para o Vault ({} %)…
+Uploading {} to Vault…	Enviando {} para o Vault…
+User account	Conta de usuário
+User bind	Vínculo do usuário
+User deleted	Usuário excluído
+User filter	Filtro de usuários
+User or group	Usuário ou grupo
+User {} exists already. Change it?	O usuário {} já existe. Alterá-lo?
+User-defined rail	Trilho definido pelo usuário
+Users may register themselves (as readers)	Os usuários podem se cadastrar sozinhos (como leitores)
+Users of a directory too, by the name they sign in with	Também usuários de um serviço de diretório, pelo nome com que entram
+Users per role	Usuários por função
+Users sign in with the account of a directory (Active Directory, LDAP) when the server has no local account of their name. Grants refer to the groups of a directory as directory:group.	Os usuários entram com a conta de um serviço de diretório (Active Directory, LDAP) quando o servidor não tem uma conta local com seu nome. As concessões se referem aos grupos de um serviço de diretório como diretório:grupo.
+Vacuum pump	Bomba de vácuo
+Valve / distributor	Válvula / distribuidor
+Valve coil	Bobina de válvula
+Valves	Válvulas
+Variable displacement pumps	Bombas de deslocamento variável
+Vault did not continue the upload	O Vault não continuou o envio
+Ventilation filters	Filtros de ventilação
+Ventilator	Ventilador
+Viewers open projects read only, reviewers also save reviews, editors change and create projects, managers also delete them and give rights on them, administrators manage the server.	Visualizadores abrem projetos somente para leitura, revisores também salvam comentários, editores alteram e criam projetos, gerentes também os excluem e concedem direitos sobre eles, administradores gerenciam o servidor.
+Voltage source	Fonte de tensão
+Voltage source and generator	Fonte de tensão e gerador
+Waiting accounts cannot sign in; approve or reject them in Users.	Contas pendentes não podem entrar; aprove-as ou recuse-as em Usuários.
+Washer	Arruela
+Water traps	Separadores de água
+Wind deflector	Defletor de vento
+Wiring material	Material de fiação
+Without a user: connects and binds with the service account. With a user: signs them in and shows their groups.	Sem usuário: conecta e se vincula com a conta de serviço. Com um usuário: faz a entrada dele e mostra seus grupos.
+Without catalog	Sem catálogo
+Without sign-in	Sem entrar
+Wrong access token	Token de acesso incorreto
+Wrong user name or password	Nome de usuário ou senha incorretos
+You may not change parts of manufacturer {}	Você não pode alterar peças do fabricante {}
+You may not see any project	Você não pode ver nenhum projeto
+Your account awaits the approval of an administrator	Sua conta aguarda a aprovação de um administrador
+Your account was created. An administrator has to approve it before you can sign in.	Sua conta foi criada. Um administrador precisa aprová-la antes que você possa entrar.
+Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Seu navegador mantém o idioma e as configurações da página que você escolheu e, enquanto você estiver conectado, a chave da sua sessão. Sair remove a chave; limpar os dados do site no navegador remove tudo.
+Your rights	Seus direitos
+ZIP package of an enclosure configurator	Pacote ZIP de um configurador de gabinetes
+access denied – check the personal access token	acesso negado – verifique o token de acesso pessoal
+by file name	por nome de arquivo
+changed, not saved	alterado, não salvo
+connection failed: {}	falha na conexão: {}
+directory:group	diretório:grupo
+from the name	a partir do nome
+ldap:// or ldaps://, with the port if it is not the usual one	ldap:// ou ldaps://, com a porta se não for a habitual
+needed for changes	necessário para alterações
+new part, not saved	nova peça, não salva
+read-only server	servidor somente leitura
+saved	salvo
+separated by commas	separados por vírgulas
+the address is not a valid URL (e.g. http://server:8090)	o endereço não é uma URL válida (por exemplo, http://server:8090)
+the server does not answer in time	o servidor não responde a tempo
+the server name is unknown	o nome do servidor é desconhecido
+the server refuses the connection (not started, or another port)	o servidor recusa a conexão (não iniciado ou outra porta)
+unchanged if empty	inalterado se vazio
+unexpected answer: {}	resposta inesperada: {}
+you	você
+{} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	Faltam {} conexões da macro EPLAN em seus símbolos
+{} has no checksum in SHA256SUMS	{} não tem soma de verificação em SHA256SUMS
+{} parts in {} catalogs, revision {}	{} peças em {} catálogos, revisão {}
+{} parts, {} catalogs, {}	{} peças, {} catálogos, {}
+{} projects	{} projetos
+{} – save to upload it	{} – salve para enviá-lo
+{}: a logo has at most 512 kB	{}: um logotipo tem no máximo 512 kB
+{}: the catalog is no longer open	{}: o catálogo não está mais aberto
+{}: the part is no longer open	{}: a peça não está mais aberta
+{}: {} parts added, {} updated, {} kept	{}: {} peças adicionadas, {} atualizadas, {} mantidas
+⎘ Copy	⎘ Copiar
+✔ Save	✔ Salvar
+➕ New	➕ Novo
+➕ New catalog	➕ Novo catálogo
+➕ New user	➕ Novo usuário
+➕ {} (not saved)	➕ {} (não salvo)
+⟲ Revert	⟲ Reverter
+⟳ Reload	⟳ Recarregar
+⬆ Upload file…	⬆ Enviar arquivo…
+⬆ Upload parts file (CSV / JSON)…	⬆ Enviar arquivo de peças (CSV / JSON)…
+🗑 Delete	🗑 Excluir

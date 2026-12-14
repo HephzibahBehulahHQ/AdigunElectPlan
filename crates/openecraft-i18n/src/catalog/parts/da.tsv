@@ -1,0 +1,692 @@
+# English<TAB>Dansk – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(renamed from {})	(omdøbt fra {})
+19-inch module technology	19-tommer-modulteknik
+2D front view from the EPLAN macro: {} elements	2D-frontvisning fra EPLAN-makroen: {} elementer
+2D front view: {} elements	2D-frontvisning: {} elementer
+3D model: {} triangles, {} × {} × {} mm	3D-model: {} trekanter, {} × {} × {} mm
+A catalog id must not be empty or contain blanks	Et katalog-id må ikke være tomt eller indeholde mellemrum
+A directory id must not be empty or contain blanks or ':'	Et katalogtjeneste-id må ikke være tomt eller indeholde mellemrum eller ':'
+A grant needs a user or a group	En tildeling kræver en bruger eller en gruppe
+A group name must not be empty or contain ':'	Et gruppenavn må ikke være tomt eller indeholde ':'
+A manufacturer user needs a manufacturer	En producentbruger skal have en producent
+A part number must not be empty or start or end with blanks	Et artikelnummer må ikke være tomt eller begynde eller slutte med mellemrum
+A project names who changed it last.	Et projekt angiver, hvem der sidst har ændret det.
+A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	En rolle er et sæt rettigheder. Tildelinger giver en bruger eller gruppe en rolle for projekter (* og ? som jokertegn, * for alle); en afvisende tildeling fjerner rollens rettigheder, uanset hvad andre tildelinger giver.
+A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	En rolle er et sæt rettigheder. Tildelinger giver en bruger eller gruppe en rolle for en producents artikler (* og ? som jokertegn, * for alle); en afvisende tildeling fjerner rollens rettigheder, uanset hvad andre tildelinger giver.
+A user name must not be empty or contain blanks	Et brugernavn må ikke være tomt eller indeholde mellemrum
+A workspace named {} exists already	Der findes allerede et arbejdsområde med navnet {}
+A workspace needs a name	Et arbejdsområde skal have et navn
+Accept any certificate (test installations only)	Accepter ethvert certifikat (kun testinstallationer)
+Access rights	Adgangsrettigheder
+Access settings saved	Adgangsindstillingerne er gemt
+Accessories: {}	Tilbehør: {}
+Accumulator blocks	Akkumulatorblokke
+Accumulators	Akkumulatorer
+Actuators, general	Aktuatorer, generelt
+Adapter	Adapter
+Adapter plates	Adapterplader
+Add grant	Tilføj tildeling
+Adds new parts and replaces existing ones on the server	Tilføjer nye artikler og erstatter eksisterende på serveren
+Administration	Administration
+All manufacturers	Alle producenter
+All parts	Alle artikler
+All parts with their data, for spreadsheets or to import them into another server. Their files are only in the database backup.	Alle artikler med deres data, til regneark eller til import på en anden server. Deres filer findes kun i databasens sikkerhedskopi.
+All projects	Alle projekter
+Allowed groups	Tilladte grupper
+Also groups of groups (Active Directory)	Også grupper af grupper (Active Directory)
+Amplifiers, controllers	Forstærkere, regulatorer
+Analog sensor	Analog sensor
+Approval of new accounts	Godkendelse af nye konti
+Approved user {}	Brugeren {} er godkendt
+At least {} characters	Mindst {} tegn
+Attachment nut	Påsætningsmøtrik
+Auxiliary block	Hjælpeblok
+Auxiliary contact block	Hjælpekontaktblok
+Auxiliary switch	Hjælpeafbryder
+Awaiting approval	Venter på godkendelse
+Awaiting approval: {}	Venter på godkendelse: {}
+Back to the part	Tilbage til artiklen
+Back to the results	Tilbage til resultaterne
+Ball valve pneumatic	Kugleventil, pneumatisk
+Ball valves	Kugleventiler
+Base	Sokkel
+Battery monitor	Batterimonitor
+Better kept in an environment variable of the server	Bedre i en miljøvariabel på serveren
+Bind name of a user without service account; {user} is replaced	Bindingsnavn for en bruger uden tjenestekonto; {user} erstattes
+Block ball valves	Blokkugleventiler
+Body	Korpus
+Brake motor	Bremsemotor
+Built into the part	Indbygget i artiklen
+Built-in	Indbygget
+Bundled catalogs	Medfølgende kataloger
+Bunker	Bunker
+Busbar cover	Afdækning til samleskinner
+Busbars	Samleskinner
+C horizontal rails	C-profilskinner
+CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV (med eksportens kolonnenavne), JSON, BMEcat eller EPLAN-XML. Artikler med samme nummer erstattes; deres filer bevares.
+Cable / tubing clamp	Kabel- / slangefastgørelse
+Cable / tubing protection	Kabel- / slangebeskyttelse
+Cable / tubing tie	Kabel- / slangebinder
+Cable clamp rails	Kabelaflastningsskinner
+Cable ducts	Kabelkanaler
+Capacitors	Kondensatorer
+Catalog {} exists already. Change it?	Kataloget {} findes allerede. Vil du ændre det?
+Catalogs	Kataloger
+Catalogs shipped with the server. Installing adds their parts and updates those nobody changed on this server.	Kataloger, der følger med serveren. Installationen tilføjer deres artikler og opdaterer dem, ingen har ændret på denne server.
+Central lubrication power units	Centralsmøringsaggregater
+Centrifugal pumps	Centrifugalpumper
+Centrifuge	Centrifuge
+Certificate	Certifikat
+Changed last	Senest ændret
+Changes allowed	Ændringer tilladt
+Check control valve	Kontraventil
+Check flap	Kontraspjæld
+Chimney	Skorsten
+Choose logo…	Vælg logo…
+Closed	Lukket
+Cloudflare Access did not issue a token ({})	Cloudflare Access udstedte ikke et token ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access registrerede ikke OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access afviste login: {}
+Compact	Komprimer
+Compact database	Komprimer database
+Compact database…	Komprimer database…
+Complete power units	Komplette aggregater
+Components: {}	Komponenter: {}
+Compressed air filters	Trykluftfiltre
+Compressors	Kompressorer
+Condensate drain	Kondensatafleder
+Connect to a parts server	Opret forbindelse til en artikelserver
+Connection points: {}	Tilslutningspunkter: {}
+Connection splicer / line connector	Ledningsfordeler / -forbinder
+Contact block	Kontaktblok
+Contact insert	Kontaktindsats
+Contactors	Kontaktorer
+Container	Beholder
+Container connection point	Beholdertilslutning
+Container pipe coil	Beholderrørspiral
+Container sheath	Beholderkappe
+Control blocks	Styreblokke
+Control cable	Styrekabel
+Converters	Omformere
+Cooling units	Køleaggregater
+Coupling motor pumps	Koblings-motorpumper
+Couplings	Koblinger
+Cover plates	Afdækningsplader
+Create / update the part on the server (Ctrl+S)	Opret / opdater artiklen på serveren (Ctrl+S)
+Create an account on this server	Opret en konto på denne server
+Created	Oprettet
+Crimp contact	Crimpkontakt
+Cross-connector	Tværforbinder
+Crusher	Knuser
+Cylinders	Cylindre
+DC motor	DC-motor
+DC-DC converter	DC/DC-konverter
+Dashboard	Oversigt
+Data recorder	Måleværdiskriver
+Database backup	Sikkerhedskopi af databasen
+Defined roles	Definerede roller
+Delete catalog {} from the server?	Vil du slette kataloget {} fra serveren?
+Delete catalog {}?	Vil du slette kataloget {}?
+Delete directory {}? Its users can no longer sign in.	Slet katalogtjenesten {}? Dens brugere kan ikke længere logge ind.
+Delete group {}? The grants to it are removed.	Slet gruppe {}? Tildelingerne til den fjernes.
+Delete part {} from the server? This cannot be undone.	Vil du slette artiklen {} fra serveren? Dette kan ikke fortrydes.
+Delete part {}?	Slet artikel {}?
+Delete parts	Slet artikler
+Delete user {}? Their open projects are closed.	Vil du slette brugeren {}? Brugerens åbne projekter lukkes.
+Delete user {}? Their sessions and favorites are removed.	Vil du slette brugeren {}? Brugerens sessioner og favoritter fjernes.
+Deleted	Slettet
+Device description (GSD, ESI)	Enhedsbeskrivelse (GSD, ESI)
+Digital sensor, general	Digital sensor, generelt
+Directional control valves	Retningsventiler
+Directional control valves, coaxial	Retningsventiler, koaksiale
+Directories	Katalogtjenester
+Directory	Katalogtjeneste
+Directory groups	Katalogtjenestens grupper
+Directory {} exists already. Change it?	Katalogtjenesten {} findes allerede. Ændre den?
+Dirt trap	Snavsfanger
+Discard the changes	Kassér ændringerne
+Discard the unsaved changes of {}?	Vil du kassere de ikke-gemte ændringer af {}?
+Discontinued	Udgået
+Display device	Visningsenhed
+Document holder	Dokumentlomme
+Door handle	Dørhåndtag
+Download page	Downloadside
+Drawings box	Tegningslomme
+Drilling pattern: {} holes	Boremønster: {} huller
+Dryer	Tørrer
+Dummy plate	Blindskive
+Duplex switch filters	Dobbelte omskifterfiltre
+Duration	Varighed
+EDZ archive (7-Zip)	EDZ-arkiv (7-Zip)
+EDZ archive (ZIP)	EDZ-arkiv (ZIP)
+EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN-data (EDZ)
+EPLAN macro: {} representations, {} of them for the schematic	EPLAN-makro: {} repræsentationer, heraf {} til diagrammet
+EPLAN parts XML	EPLAN-artikel-XML
+Edit catalog {}	Redigér kataloget {}
+Edit catalogs	Redigér kataloger
+Edit directory {}	Rediger katalogtjenesten {}
+Edit group {}	Rediger gruppe {}
+Edit part {}	Rediger artikel {}
+Edit parts	Redigér artikler
+Edit user {}	Redigér brugeren {}
+Electrical engineering - special items	Elektroteknik – specialkomponenter
+Electrically-operated mechanical devices	Elektrisk betjente mekaniske enheder
+Electrolysis cell	Elektrolysecelle
+Empty: the memberOf attribute of the user	Tomt: brugerens attribut memberOf
+Empty: the search base	Tomt: søgebasen
+Empty: the usual filter of the type	Tomt: typens sædvanlige filter
+Enclosure cooling devices	Tavlekøleenheder
+Enclosure heater	Tavlevarmer
+Encryption	Kryptering
+End clamp	Endestop
+Ended	Afsluttet
+Ended by	Afsluttet af
+Ends the session and forgets the token	Afslutter sessionen og glemmer tokenet
+Engine	Drivmaskine
+Enter the address of an openecraft-parts-server and click Connect.	Angiv adressen på en openecraft-parts-server, og klik på Forbind.
+Environment variable with the password of the service account	Miljøvariabel med tjenestekontoens adgangskode
+Evaporator	Fordamper
+Every link needs a web address (http, https)	Hvert link skal have en webadresse (http, https)
+Everybody who may read the parts sees it.	Alle, der må læse artiklerne, ser den.
+Excel	Excel
+Exhaust valves	Udluftningsventiler
+Expired	Udløbet
+Export (CSV)	Eksport (CSV)
+Export and backup	Eksport og sikkerhedskopi
+Export the parts, catalogs and settings, or download a backup of the whole database.	Eksportér artiklerne, katalogerne og indstillingerne, eller download en sikkerhedskopi af hele databasen.
+Exported {} parts to {}	{} artikler eksporteret til {}
+Extraction hood	Udsugningshætte
+Feed-through terminal	Gennemgangsklemme
+Female insert	Bøsningsindsats
+Field distribution device	Feltfordeler
+Files and history ({} files)	Filer og historik ({} filer)
+Files larger than {} MB are not stored: {}	Filer større end {} MB gemmes ikke: {}
+Filter fan	Filterventilator
+Filter projects…	Filtrer projekter…
+Filter sessions…	Filtrer sessioner…
+Filters	Filtre
+Fixed displacement pumps	Konstantpumper
+Flange pair	Flangepar
+Flanges	Flanger
+Flow control valves	Strømventiler
+Flow dividing valves	Strømdelerventiler
+Flow monitors	Strømningsvagter
+Fluid Control Terminal	Fluid Control Terminal
+Fluid motor	Fluidmotor
+Fluid power - special items	Fluidteknik – specialkomponenter
+Fluid power components	Fluidtekniske komponenter
+For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	For en brugerkonto gemmer serveren brugernavnet, rollen, grupperne og adgangskoden, sidstnævnte kun som hash. For en konto i en katalogtjeneste kontrollerer katalogtjenesten adgangskoden og angiver grupperne.
+Former	Formgiver
+Front view (2D)	Frontvisning (2D)
+Function templates: {}	Funktionsskabeloner: {}
+Funnel	Tragt
+Furnace	Ovn
+Generator	Generator
+Grants	Tildelinger
+Grants of the server's access settings can refer to them	Tildelinger i serverens adgangsindstillinger kan henvise til dem
+Grants on catalog:<id> apply to one catalog and its parts (Catalogs › Permissions).	Tildelinger på catalog:<id> gælder ét katalog og dets artikler (Kataloger › Tilladelser).
+Ground fault current circuit breaker	Fejlstrømsafbryder
+Ground fault voltage circuit-breaker	Fejlspændingsafbryder
+Group filter	Gruppefilter
+Group search base	Søgebase for grupper
+Group {} exists already. Change it?	Gruppen {} findes allerede. Ændre den?
+Groups gather users, local ones and those of a directory. Grants to a group give its members the rights of a role, on the whole server, a manufacturer or a catalog.	Grupper samler brugere, lokale og fra en katalogtjeneste. Tildelinger til en gruppe giver dens medlemmer en rolles rettigheder, på hele serveren, en producent eller et katalog.
+Groups of this server, next to those of the directory	Grupper på denne server, ud over katalogtjenestens
+Heat exchangers	Varmevekslere
+High-pressure systems	Højtryksanlæg
+High-pressure tanks	Højtrykstanke
+Hook-up	Monteringsopstilling
+Horn	Horn
+Housing	Kapsling
+Housing accessories, external extension	Kapslingstilbehør, udvendig montering
+Housing accessories, internal extension	Kapslingstilbehør, indvendig montering
+Hydraulic motors	Hydraulikmotorer
+Hydraulic tanks	Hydrauliktanke
+Images (PNG, JPEG, GIF, WebP, SVG)	Billeder (PNG, JPEG, GIF, WebP, SVG)
+Import / export	Import / eksport
+Import parts	Importér artikler
+Imported {} parts (revision {})	{} artikler importeret (revision {})
+In use by	I brug af
+In use by {}	I brug af {}
+Inductors	Induktanser
+Install	Installér
+Install again	Installér igen
+Intermediate plates	Mellemplader
+Isolating valves	Spærreventiler
+KNX actuator	KNX-aktuator
+KNX system device	KNX-systemenhed
+Key switch	Nøgleafbryder
+Kneader	Ælter
+Last activity	Seneste aktivitet
+Last changes per month	Seneste ændringer pr. måned
+Last sign-in	Seneste login
+Legend plate	Skilt
+Level detector	Grænseværdigiver
+Level switches	Niveauafbrydere
+Lifter	Løfter
+Light barrier	Lysbom
+Limit switch	Endestopkontakt
+Line filters	Ledningsfiltre
+Line return filters	Returfiltre
+Lines / conduits	Ledninger / rørføringer
+Load all parts from the server again	Indlæs alle artikler fra serveren igen
+Local	Lokal
+Lock systems	Låsesystemer
+Locking couplings	Låsekoblinger
+Logic item	Logikkomponent
+Logic items	Logikkomponenter
+Logos	Logoer
+Looks the users up; empty: users bind with their own name (below)	Slår brugerne op; tomt: brugerne binder med deres eget navn (nedenfor)
+Male insert	Stiftindsats
+Managers of a project give rights on it themselves (Permissions on the project).	Projektledere giver selv rettigheder til deres projekt (Tilladelser for projektet).
+Manufacturer: {}	Producent: {}
+Measurement system	Målesystem
+Measuring connection points	Måletilslutninger
+Measuring couplings	Målekoblinger
+Measuring instruments, test devices	Måleinstrumenter, prøveudstyr
+Mechanics	Mekanik
+Members	Medlemmer
+Metering hopper	Doseringstragt
+Miscellaneous	Diverse
+Mixer	Blander
+Mixing nozzle	Blandedyse
+Modulators	Modulatorer
+Motor overload switch	Motorværn
+Mounting chassis	Monteringschassis
+Mounting panels	Monteringsplader
+Name attribute	Navneattribut
+New accounts need the approval of an administrator	Nye konti skal godkendes af en administrator
+New catalog	Nyt katalog
+New directory	Ny katalogtjeneste
+New part	Ny artikel
+New part based on the open one	Ny artikel baseret på den åbne
+New password	Ny adgangskode
+New role	Ny rolle
+New user	Ny bruger
+Newer version	Nyere version
+Next circuit	Næste kreds
+No 2D front view: a plain rectangle is drawn	Ingen 2D-frontvisning: der tegnes et simpelt rektangel
+No 3D model: a box of the mounting dimensions is drawn	Ingen 3D-model: der tegnes en kasse med monteringsdimensionerne
+No devices found	Ingen enheder fundet
+No ended sessions	Ingen afsluttede sessioner
+No file for the system dictionary: set {}	Ingen fil til systemordbogen: angiv {}
+No grants: the rights by manufacturer apply	Ingen tildelinger: rettighederne pr. producent gælder
+No grants: the roles of the users apply	Ingen tildelinger: brugernes roller gælder
+No grants: users have the rights of their role	Ingen tildelinger: brugerne har deres rolles rettigheder
+No groups	Ingen grupper
+No open sessions	Ingen åbne sessioner
+No projects found	Ingen projekter fundet
+No settings file for the level {}	Ingen indstillingsfil for niveauet {}
+No users	Ingen brugere
+Nobody works on a project	Ingen arbejder på et projekt
+Non-return valves	Kontraventiler
+None (only grants)	Ingen (kun tildelinger)
+Not a workspace file: {}	Ikke en fil med arbejdsområder: {}
+Not mounted	Ikke monteret
+Not saved	Ikke gemt
+Nothing to save	Intet at gemme
+Nut	Møtrik
+On the front	På forsiden
+On the left side	På venstre side
+On the right side	På højre side
+On this server	På denne server
+One SQLite file with all parts, their history and files, the catalogs, the users and their favorites. It holds the password hashes of the users: keep it safe.	Én SQLite-fil med alle artikler, deres historik og filer, katalogerne, brugerne og deres favoritter. Den indeholder brugernes adgangskodehashes: opbevar den sikkert.
+One line per value, e.g. Coil voltage: 24 V DC	Én linje pr. værdi, f.eks. Spolespænding: 24 V DC
+Only catalogs without parts can be deleted	Kun kataloger uden artikler kan slettes
+Only empty catalogs can be deleted	Kun tomme kataloger kan slettes
+Only local accounts	Kun lokale konti
+Only their members sign in; empty: all users	Kun deres medlemmer logger ind; tomt: alle brugere
+Open sessions	Åbne sessioner
+Open sessions: {}	Åbne sessioner: {}
+OpenECraft data portal	OpenECraft-dataportal
+OpenECraft parts manager	OpenECraft-artikelstyring
+OpenECraft parts server	OpenECraft-artikelserver
+OpenECraft project server	OpenECraft-projektserver
+Other file	Anden fil
+Other labels	Andre skilte
+Other link	Andet link
+Others	Andre
+Outlet	Udløb
+Outlet filter	Udgangsfilter
+Overload	Beskyttelsesrelæ
+PE busbar	PE-skinne
+PLC input	PLC-indgang
+PLC input card analog	PLC-indgangskort, analogt
+PLC input card digital	PLC-indgangskort, digitalt
+PLC output	PLC-udgang
+PLC output card analog	PLC-udgangskort, analogt
+PLC output card digital	PLC-udgangskort, digitalt
+PV end clamp	Endeklemme til solceller
+PV middle clamp	Midterklemme til solceller
+PV module	Solcellemodul
+PV mounting base	Monteringsfod til solceller
+PV mounting rail	Monteringsskinne til solceller
+PV rail connector	Skinnesamler til solceller
+Part (source)	Artikel (kilde)
+Part (target)	Artikel (mål)
+Part files (documents, images, models, macros)	Artikelfiler (dokumenter, billeder, modeller, makroer)
+Part {} exists already	Artiklen {} findes allerede
+Part {} not found	Varen {} blev ikke fundet
+Parts import failed: {}	Artikelimporten mislykkedes: {}
+Parts per catalog	Artikler pr. katalog
+Parts per manufacturer	Artikler pr. producent
+Parts per product group	Artikler pr. produktgruppe
+Parts with …	Artikler med …
+Password variable	Adgangskodevariabel
+Per page	Pr. side
+Permissions	Tilladelser
+Permissions of catalog {}	Tilladelser for kataloget {}
+Permissions of project {}	Tilladelser for projekt {}
+Phase-out	Udfases
+Pipes	Rør
+Piping part	Rørdel
+Piston distributors	Stempelfordelere
+Piston-type accumulators	Stempelakkumulatorer
+Pivoting frame	Svingramme
+Plug accessories	Stiktilbehør
+Plug connector	Stikforbinder
+Plug housing	Stikhus
+Plug pin	Stikben
+Position switch	Positionsafbryder
+Power cable	Effektkabel
+Power contactor	Effektkontaktor
+Power switchgear	Stærkstrømskoblingsudstyr
+Power units and plants	Aggregater og anlæg
+Prefabricated	Præfabrikeret
+Pressure accumulators	Trykakkumulatorer
+Pressure gauge protection valves	Manometerbeskyttelsesventiler
+Pressure gauge selector switches	Manometervælgere
+Pressure gauges	Manometre
+Pressure intensifiers	Trykforstærkere
+Pressure switches	Trykafbrydere
+Pressure valves	Trykventiler
+Previous	Forrige
+Product page	Produktside
+Progressive feeders	Progressive fordelere
+Project {} not found	Projektet {} blev ikke fundet
+Projects	Projekter
+Projects in use	Projekter i brug
+Protection devices	Beskyttelsesudstyr
+Proximity switches	Nærhedsafbrydere
+Pump brackets	Pumpebeslag
+Punched rail	Perforeret skinne
+Pushbutton	Trykknap
+Rail standoff	Skinneafstandsholder
+Rails	Skinner
+Reactor	Reaktor
+Read only: sign in with a user who may change parts of this manufacturer	Skrivebeskyttet: log ind med en bruger, der må ændre artikler fra denne producent
+Read parts	Læs artikler
+Reader	Læser
+Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Læsere gemmer favoritter, producenter vedligeholder artiklerne og katalogerne for deres producent, redaktører alle artikler, administratorer også brugerne.
+Reading Vault items ({} of {})…	Læser Vault-elementer ({} af {})…
+Rear / side panel	Bag- / sidevæg
+Reducer	Reduktion
+Reducing plates	Reduktionsplader
+Register	Registrér dig
+Registered users become readers: they keep favorites and read the parts even when reading needs a sign-in. Give them more rights in Users.	Registrerede brugere bliver læsere: de gemmer favoritter og læser artiklerne, også når læsning kræver login. Giv dem flere rettigheder under Brugere.
+Registration	Registrering
+Reject the registration of {}? The account is deleted.	Vil du afvise registreringen af {}? Kontoen slettes.
+Remove logo	Fjern logo
+Remove the file from the part	Fjern filen fra artiklen
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Fjern historikposterne ud over serverens grænser og komprimer databasen? De fjernede versioner kan ikke gendannes; med en stor database tager det nogle minutter.
+Remove the logo	Fjern logoet
+Removed from the server	Fjernet fra serveren
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Fjerner historikposterne ud over serverens grænser og filer, som ikke længere bruges, og frigiver pladsen
+Repeat password	Gentag adgangskoden
+Replace the roles and grants with those of the file?	Vil du erstatte rollerne og tildelingerne med dem fra filen?
+Replaced by {}	Erstattet af {}
+Resistors	Modstande
+Restore from a file	Gendan fra en fil
+Return flushing filters, all-autom.	Returskyllefiltre, fuldautomatiske
+Revision {} on the server	Revision {} på serveren
+Ribbon cables	Fladkabler
+Roles	Roller
+Roof hook	Tagkrog
+Routing accessories	Føringstilbehør
+Routing path (topology)	Føringsstrækning (topologi)
+Routing point (topology)	Føringspunkt (topologi)
+Safety accumulators	Sikkerhedsakkumulatorer
+Safety devices	Beskyttelsesudstyr
+Safety fuse	Smeltesikring
+Safety switch	Beskyttelsesafbryder
+Save the catalog first	Gem kataloget først
+Save the part first	Gem artiklen først
+Saved directory {}	Katalogtjenesten {} gemt
+Saved group {}	Gruppen {} gemt
+Saves	Gemninger
+Screw connections	Forskruninger
+Screw pumps	Skruepumper
+Screw spindle compressors	Skruekompressorer
+Scroll compressors	Scrollkompressorer
+Search base	Søgebase
+Search users	Søg efter brugere
+Select a catalog or create a new one. Parts belong to a catalog through their catalog id (part editor, Data portal tab).	Vælg et katalog, eller opret et nyt. Artikler hører til et katalog via deres katalog-id (artikeleditor, fanen Dataportal).
+Select a user or create a new one.	Vælg en bruger, eller opret en ny.
+Selector switch	Vælgerafbryder
+Semiconductors	Halvledere
+Sensor NC	Sensor brydekontakt
+Sensor, switch, and pushbutton	Sensorer, afbrydere og trykknapper
+Sensors - pressure gauges	Sensorer – manometre
+Serial sub-plates	Serielle tilslutningsplader
+Service account	Tjenestekonto
+Sessions	Sessioner
+Set by the start options of the server (--dashboard or OPENECRAFT_DASHBOARD).	Fastsat af serverens startindstillinger (--dashboard eller OPENECRAFT_DASHBOARD).
+Set by the start options of the server (--registration or OPENECRAFT_REGISTRATION).	Angivet af serverens startindstillinger (--registration eller OPENECRAFT_REGISTRATION).
+Short name without blanks; qualifies the groups (id:group)	Kort navn uden mellemrum; kvalificerer grupperne (id:gruppe)
+Show parts	Vis artikler
+Show the dashboard with graphs of the parts	Vis oversigten med grafer over artiklerne
+Shut-off accumulators	Afspærringsakkumulatorer
+Shut-off control valve	Afspærringsventil
+Shut-off flap	Afspærringsspjæld
+Side panel	Sidevæg
+Sifter	Sigter
+Sight glass	Skueglas
+Sign in as an administrator to manage the server	Log på som administrator for at administrere serveren
+Sign in or connect with the access token to change parts	Log ind, eller opret forbindelse med adgangstokenet for at ændre artikler
+Sign in or name the inspector in the report data first.	Log ind, eller angiv først kontrollanten i rapportdata.
+Sign in to keep favorites	Log på for at gemme favoritter
+Sign in to see the projects	Log på for at se projekterne
+Sign in with a user account	Log på med en brugerkonto
+Sign in with the access token of the server	Log på med serverens adgangstoken
+Sign out everywhere	Log af overalt
+Sign out {} on all devices?	Log {} af på alle enheder?
+Sign-in needed to read	Login kræves for at læse
+Sign-in needed to view	Login kræves for at se
+Sign-in with Cloudflare Access is not available on this system	Login med Cloudflare Access er ikke tilgængelig på dette system
+Signal device	Signalenhed
+Signal device, acoustic	Signalenhed, akustisk
+Signal device, optical	Signalenhed, optisk
+Signature	Underskrift
+Signed in	Logget på
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Logget ind med Cloudflare Access. Du kan lukke dette vindue og gå tilbage til OpenECraft.
+Silencers	Lyddæmpere
+Silo	Silo
+Single-phase motor	Enfasemotor
+Single-stage filters	Enkelttrinsfiltre
+Siphon	Sifon
+Size of the files	Filernes størrelse
+Size: {} × {} × {} mm	Størrelse: {} × {} × {} mm
+Solenoid valve	Magnetventil
+Someone saved this meanwhile. Check the values and save again.	Nogen har gemt dette i mellemtiden. Kontrollér værdierne, og gem igen.
+Sorter	Sorterer
+Start a server with:  openecraft-parts-server --token <secret>	Start en server med:  openecraft-parts-server --token <secret>
+Start openecraft-parts-server with --token to allow changes	Start openecraft-parts-server med --token for at tillade ændringer
+StartTLS (for ldap://)	StartTLS (til ldap://)
+Steam boiler	Dampkedel
+Stirrer	Omrører
+Storage	Lager
+Strainer	Si
+Strip label	Klemrækkeskilt
+Sub-plates	Tilslutningsplader
+Support	Holder
+Support rails	Glideskinner
+Suspension	Lejring
+Switch / pushbutton	Afbryder / trykknap
+Switch NC	Afbryder brydekontakt
+Switch NO	Afbryder sluttekontakt
+Switching jumper	Koblingsbro
+Switching lock	Koblingsspærre
+Swivel drives	Drejeaktuatorer
+System monitoring	Systemovervågning
+Temperature sensors	Temperatursensorer
+Terminal label	Klemmeskilt
+Terminator	Afslutning
+Terminators, filters	Afslutninger, filtre
+Test	Test
+Test accessories	Testtilbehør
+The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal giver kun mulighed for at søge efter og læse artikler
+The EPLAN macro {} of the part is not in the file	Artiklens EPLAN-makro {} findes ikke i filen
+The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP-arkivet er ikke en kapslingspakke: det indeholder ingen stykliste (bill-of-material.csv)
+The access settings would leave nobody who manages users	Med disse adgangsindstillinger ville ingen kunne administrere brugere
+The access token is only needed for changes; it is not stored.	Adgangstokenet er kun nødvendigt for ændringer; det gemmes ikke.
+The address must start with ldap:// or ldaps://	Adressen skal begynde med ldap:// eller ldaps://
+The answer does not belong to this sign-in	Svaret hører ikke til dette login
+The answer of the sign-in has no code	Svaret fra login har ingen kode
+The bill of materials of the enclosure package lists no parts	Kapslingspakkens stykliste indeholder ingen artikler
+The catalogs with their manufacturer, version and description.	Katalogerne med producent, version og beskrivelse.
+The checksum of {} does not match: the download is damaged	Kontrolsummen for {} passer ikke: overførslen er beskadiget
+The dashboard is hidden	Oversigten er skjult
+The dashboard is shown	Oversigten vises
+The directory checks the password and sets the groups at every sign-in	Katalogtjenesten kontrollerer adgangskoden og angiver grupperne ved hvert logon
+The favorites of a user are stored with the account.	En brugers favoritter gemmes sammen med kontoen.
+The file holds no access settings	Filen indeholder ingen adgangsindstillinger
+The groups would leave nobody who manages users	Grupperne ville ikke efterlade nogen, der administrerer brugere
+The last administrator cannot lose the right to manage users	Den sidste administrator kan ikke miste retten til at administrere brugere
+The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Virksomhedens logo: PNG, JPEG, GIF, WebP eller SVG, højst 512 kB
+The macro {} was not read completely: {}	Makroen {} blev ikke læst fuldstændigt: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Producentens downloadsider, onlinekatalog og EPLAN-data for katalogets artikler
+The password needs at least {} characters	Adgangskoden skal have mindst {} tegn
+The passwords do not match	Adgangskoderne er ikke ens
+The project has no devices	Projektet har ingen enheder
+The project has no pages	Projektet har ingen sider
+The project has no parts	Projektet har ingen artikler
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Projektserveren ({}) accepterer filformater op til {}; projektet har format {}. Opdater serveren.
+The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Projekterne, som rollen gælder for (* og ? som jokertegn), adskilt med kommaer; tom: alle
+The registration is closed	Registreringen er lukket
+The registration is open	Registreringen er åben
+The roles given here apply to this catalog and its parts, whatever their manufacturer; deny takes the rights of the role away. Reading is a right of the whole server.	Rollerne, der gives her, gælder dette katalog og dets artikler, uanset producent; afvis fjerner rollens rettigheder. Læsning er en rettighed for hele serveren.
+The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Rollerne, der gives her, gælder dette projekt; afvis fjerner rollens rettigheder. Kun administratorer ophæver en afvisning.
+The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Rollerne, tildelingerne, grupperne og adgangen uden login, med serverens version. Gendannelse erstatter rollerne og tildelingerne og tilføjer grupperne; katalogtjenesterne forbliver som opsat på serveren.
+The server cannot be reached	Serveren kan ikke nås
+The server keeps the last {} ended sessions.	Serveren gemmer de seneste {} afsluttede sessioner.
+The server offers no sign-in with Cloudflare Access ({})	Serveren tilbyder ikke login med Cloudflare Access ({})
+The server records who changed a part and when (the history of the part).	Serveren registrerer, hvem der har ændret en artikel og hvornår (artiklens historik).
+The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Serveren registrerer, hvem der arbejder på hvilket projekt og hvornår: de åbne sessioner, de låste sider og de senest afsluttede sessioner med deres lagringer. De andre brugere af et projekt kan se, hvem der har låst en side; administratorer kan se sessionerne.
+The server sent no text	Serveren sendte ingen tekst
+The sign-in in the web browser was not finished in time	Login i webbrowseren blev ikke afsluttet i tide
+The sign-in server of Cloudflare Access does not register clients	Loginserveren for Cloudflare Access registrerer ikke klienter
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Loginserveren for Cloudflare Access understøtter ikke PKCE (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	Loginserveren for Cloudflare Access angiver en adresse, der ikke er https: {}
+The sign-in with Cloudflare Access cannot be saved for this server	Login med Cloudflare Access kan ikke gemmes for denne server
+The test failed	Testen mislykkedes
+The test succeeded	Testen lykkedes
+The upload is finished	Uploaden er fuldført
+The users with their role, manufacturer, groups and last sign-in, without passwords.	Brugerne med rolle, producent, grupper og seneste login, uden adgangskoder.
+Thermometers	Termometre
+Thermostat valves	Termostatventiler
+This user name cannot be used	Brugernavnet kan ikke bruges
+This user name is taken	Brugernavnet er optaget
+Three-phase motor	Trefasemotor
+Three-way control valve	Trevejsventil
+Three-way flap	Trevejsspjæld
+Three-way valve	Trevejsventil
+Throttle plate	Drosselskive
+Timeout (s)	Timeout (s)
+Timer relay	Tidsrelæ
+To restore it, start the server with --data <file>, or copy it into a new database with --migrate-from <file>.	Gendan den ved at starte serveren med --data <fil>, eller kopiér den til en ny database med --migrate-from <fil>.
+To slow down the guessing of passwords, the server remembers failed sign-ins for a short time; they are not written to disk.	For at bremse gætning af adgangskoder husker serveren mislykkede logins i kort tid; de skrives ikke til disken.
+Too many failed sign-ins, try again later	For mange mislykkede logins, prøv igen senere
+Too many registrations from this address, try again later	For mange registreringer fra denne adresse, prøv igen senere
+Top cover	Tag
+Transformers	Transformere
+Transmission paths	Transmissionsveje
+Transmitter	Transmitter
+Transporter	Transporter
+Undefined	Udefineret
+Under the part (base)	Under artiklen (sokkel)
+Unknown conflict rule: {} (refuse or rename)	Ukendt konfliktregel: {} (refuse eller rename)
+Unknown format	Ukendt format
+Unknown workspace template: {} ({})	Ukendt skabelon for arbejdsområde: {} ({})
+Uploading {} to Vault ({} %)…	Uploader {} til Vault ({} %)…
+Uploading {} to Vault…	Uploader {} til Vault…
+User account	Brugerkonto
+User bind	Brugerbinding
+User deleted	Bruger slettet
+User filter	Brugerfilter
+User or group	Bruger eller gruppe
+User {} exists already. Change it?	Brugeren {} findes allerede. Vil du ændre den?
+User-defined rail	Brugerdefineret skinne
+Users may register themselves (as readers)	Brugere må selv registrere sig (som læsere)
+Users of a directory too, by the name they sign in with	Også brugere fra en katalogtjeneste, med det navn de logger ind med
+Users per role	Brugere pr. rolle
+Users sign in with the account of a directory (Active Directory, LDAP) when the server has no local account of their name. Grants refer to the groups of a directory as directory:group.	Brugere logger ind med kontoen i en katalogtjeneste (Active Directory, LDAP), når serveren ikke har en lokal konto med deres navn. Tildelinger henviser til katalogtjenestens grupper som katalog:gruppe.
+Vacuum pump	Vakuumpumpe
+Valve / distributor	Ventil / fordeler
+Valve coil	Ventilspole
+Valves	Ventiler
+Variable displacement pumps	Variable pumper
+Vault did not continue the upload	Vault fortsatte ikke uploaden
+Ventilation filters	Ventilationsfiltre
+Ventilator	Ventilator
+Viewers open projects read only, reviewers also save reviews, editors change and create projects, managers also delete them and give rights on them, administrators manage the server.	Fremvisere åbner projekter skrivebeskyttet, korrekturlæsere gemmer også gennemsyn, redaktører ændrer og opretter projekter, projektledere sletter dem også og giver rettigheder til dem, administratorer administrerer serveren.
+Voltage source	Spændingskilde
+Voltage source and generator	Spændingskilde og generator
+Waiting accounts cannot sign in; approve or reject them in Users.	Ventende konti kan ikke logge på; godkend eller afvis dem under Brugere.
+Washer	Skive
+Water traps	Vandudskillere
+Wind deflector	Vindafviser
+Wiring material	Ledningsmateriel
+Without a user: connects and binds with the service account. With a user: signs them in and shows their groups.	Uden bruger: forbinder og binder med tjenestekontoen. Med en bruger: logger den ind og viser dens grupper.
+Without catalog	Uden katalog
+Without sign-in	Uden login
+Wrong access token	Forkert adgangstoken
+Wrong user name or password	Forkert brugernavn eller adgangskode
+You may not change parts of manufacturer {}	Du må ikke ændre artikler fra producenten {}
+You may not see any project	Du må ikke se noget projekt
+Your account awaits the approval of an administrator	Din konto venter på godkendelse af en administrator
+Your account was created. An administrator has to approve it before you can sign in.	Din konto er oprettet. En administrator skal godkende den, før du kan logge på.
+Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Din browser opbevarer det sprog og de sideindstillinger, du har valgt, og, så længe du er logget på, nøglen til din session. Når du logger af, fjernes nøglen; hvis du rydder browserens webstedsdata, fjernes det hele.
+Your rights	Dine rettigheder
+ZIP package of an enclosure configurator	ZIP-pakke fra en kapslingskonfigurator
+access denied – check the personal access token	adgang nægtet – kontrollér det personlige adgangstoken
+by file name	efter filnavn
+changed, not saved	ændret, ikke gemt
+connection failed: {}	forbindelsen mislykkedes: {}
+directory:group	katalog:gruppe
+from the name	fra navnet
+ldap:// or ldaps://, with the port if it is not the usual one	ldap:// eller ldaps://, med porten, hvis det ikke er den sædvanlige
+needed for changes	nødvendigt for ændringer
+new part, not saved	ny artikel, ikke gemt
+read-only server	skrivebeskyttet server
+saved	gemt
+separated by commas	adskilt af kommaer
+the address is not a valid URL (e.g. http://server:8090)	adressen er ikke en gyldig URL (f.eks. http://server:8090)
+the server does not answer in time	serveren svarer ikke i tide
+the server name is unknown	servernavnet er ukendt
+the server refuses the connection (not started, or another port)	serveren afviser forbindelsen (ikke startet eller en anden port)
+unchanged if empty	uændret, hvis tom
+unexpected answer: {}	uventet svar: {}
+you	dig
+{} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	{} tilslutninger i EPLAN-makroen mangler i dens symboler
+{} has no checksum in SHA256SUMS	{} har ingen kontrolsum i SHA256SUMS
+{} parts in {} catalogs, revision {}	{} artikler i {} kataloger, revision {}
+{} parts, {} catalogs, {}	{} artikler, {} kataloger, {}
+{} projects	{} projekter
+{} – save to upload it	{} – gem for at uploade den
+{}: a logo has at most 512 kB	{}: et logo er højst 512 kB
+{}: the catalog is no longer open	{}: kataloget er ikke længere åbent
+{}: the part is no longer open	{}: Artiklen er ikke længere åben
+{}: {} parts added, {} updated, {} kept	{}: {} artikler tilføjet, {} opdateret, {} bevaret
+⎘ Copy	⎘ Kopiér
+✔ Save	✔ Gem
+➕ New	➕ Ny
+➕ New catalog	➕ Nyt katalog
+➕ New user	➕ Ny bruger
+➕ {} (not saved)	➕ {} (ikke gemt)
+⟲ Revert	⟲ Gendan
+⟳ Reload	⟳ Genindlæs
+⬆ Upload file…	⬆ Upload fil…
+⬆ Upload parts file (CSV / JSON)…	⬆ Upload artikelfil (CSV / JSON)…
+🗑 Delete	🗑 Slet

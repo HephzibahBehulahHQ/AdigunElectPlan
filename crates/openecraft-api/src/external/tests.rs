@@ -1,0 +1,734 @@
+use super::*;
+
+#[test]
+fn every_project_feature_is_documented() {
+    let docs=include_str!("../../../../docs/plugins.md");
+    for feature in PROJECT_FEATURES {
+        assert!(docs.contains(&format!("`{feature}`")),"{feature} is missing in docs/plugins.md");
+    }
+}
+
+#[test]
+fn requests_advertise_directional_contact_support_of_the_actual_host() {
+    let transport:Transport=std::sync::Arc::new(|request| {
+        assert_eq!(request["project_features"],json!(PROJECT_FEATURES));
+        Ok(json!({"result":true}))
+    });
+    assert_eq!(ask(&transport,json!({"method":"describe"})).unwrap()["result"],true);
+}
+use crate::{Args, Origin, Plugins};
+use serde_json::Map;
+use openecraft_core::analysis::Analysis;
+use openecraft_core::sample::demo_project;
+use std::sync::Mutex;
+
+/// A plugin adding a page of the kind it is given, as JSON of the project file.
+fn page_adder() -> External {
+    let info = Info { id: "pages".into(), name: Text::Owned("Pages".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    External::new(
+        info,
+        Arc::new(|req: &Value| {
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "commands": [{ "name": "add_kind", "params": [{ "name": "kind", "kind": "object" }], "effect": "add" }] }),
+                _ => {
+                    let mut prj = req["project"].clone();
+                    let mut page = prj["pages"][0].clone();
+                    page["id"] = (prj["next_id"].as_u64().unwrap() + 1000).into();
+                    page["name"] = "2".into();
+                    page["kind"] = req["params"]["kind"]["kind"].clone();
+                    prj["pages"].as_array_mut().unwrap().push(page);
+                    json!({ "result": null, "project": prj })
+                }
+            })
+        }),
+    )
+}
+
+#[test]
+fn external_plugins_add_report_pages() {
+    let mut p = Plugins::default();
+    p.add(&page_adder(), Origin::External("pages".into())).unwrap();
+    let mut prj = openecraft_core::model::Project::new_default();
+    let run = |p: &Plugins, prj: &mut openecraft_core::model::Project, kind: Value| {
+        let args = json!({ "kind": { "kind": kind } }).as_object().unwrap().clone();
+        p.run(p.command("add_kind").unwrap(), prj, &args)
+    };
+    run(&p, &mut prj, json!({ "Report": "terminal_diagram" })).unwrap();
+    assert_eq!(prj.pages[1].kind, openecraft_core::model::PageKind::Report(openecraft_core::model::ReportKind::TerminalDiagram.into()));
+    // The unit form of a report page is refused with the place of the mistake.
+    let e = run(&p, &mut prj, json!("Report")).unwrap_err();
+    assert!(e.starts_with("Invalid answer of the plugin: Not a valid project file: pages[2].kind.Report: "), "{e}");
+    assert_eq!(prj.pages.len(), 2, "the project stays as it was");
+}
+
+/// Plugin answering like an external program; records the requests.
+fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
+    let info = Info { id: "fake".into(), name: Text::Owned("Fake".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            log.lock().unwrap().push(req.clone());
+            Ok(match (req["method"].as_str().unwrap(), req["name"].as_str()) {
+                ("describe", _) => json!({
+                    "commands": [{ "name": "set_title", "help": "Sets the title", "params": [{ "name": "title", "kind": "str" }] }, { "name": "fail", "effect": "read" }],
+                    "checks": [{ "name": "titled", "title": "Title set", "scope": "local" }, { "name": "global_one" }],
+                    "reports": [{ "name": "titles", "title": "Titles", "keywords": ["ISO 7200"] }],
+                    "exporters": [{ "name": "title_txt", "title": "Title", "extension": "txt" }],
+                    "importers": [
+                        { "name": "title_file", "title": "Title file", "extensions": [".TTL"], "params": [{ "name": "upper", "kind": "bool", "required": false }], "notes": true },
+                        { "name": "plain_file", "extensions": ["pln"] },
+                    ],
+                    "mergers": [{ "name": "erp_list", "title": "ERP list", "extensions": ["erp"], "params": [{ "name": "system", "kind": "str", "required": false }] }],
+                }),
+                ("merge", _) => {
+                    let text = String::from_utf8(openecraft_core::document::base64_decode(req["data"].as_str().unwrap()).unwrap()).unwrap();
+                    json!({ "system": req["params"]["system"].as_str().unwrap_or("erp"), "records": [{ "foreign": "1", "key": text, "fields": { "part": "3RT2015" } }] })
+                }
+                ("command", Some("fail")) => json!({ "error": "failed on purpose" }),
+                ("command", _) => {
+                    let mut prj = req["project"].clone();
+                    prj["info"]["name"] = req["params"]["title"].clone();
+                    json!({ "result": "ok", "project": prj })
+                }
+                ("check", _) => json!({ "issues": [
+                    { "severity": "error", "message": "no title", "page": 0, "item": 7 },
+                    { "message": "hint" },
+                    { "message": "page only", "page": 1 },
+                    { "message": "no such page", "page": 999 },
+                ] }),
+                ("report", _) => json!({ "headers": ["Title"], "rows": [[req["project"]["info"]["name"].clone()]] }),
+                ("export", _) => json!({ "content": "title" }),
+                ("import_notes", _) => {
+                    let name = openecraft_core::document::base64_decode(req["data"].as_str().unwrap()).unwrap();
+                    json!({ "notes": [format!("{} letters", name.len())] })
+                }
+                ("import", _) => {
+                    let name = openecraft_core::document::base64_decode(req["data"].as_str().unwrap()).unwrap();
+                    let mut prj = serde_json::to_value(Project::default()).unwrap();
+                    let name = String::from_utf8(name).unwrap();
+                    prj["info"]["name"] = json!(if req["params"]["upper"] == true { name.to_uppercase() } else { name });
+                    json!({ "project": prj, "left_out": ["the rest"] })
+                }
+                _ => json!({}),
+            })
+        }),
+    )
+}
+
+#[test]
+fn external_plugins_answer_json_requests() {
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let mut p = Plugins::default();
+    p.add(&fake(log.clone()), Origin::External("fake".into())).unwrap();
+    assert_eq!(log.lock().unwrap()[0]["method"], "describe");
+    assert_eq!(log.lock().unwrap()[0]["api"], API_VERSION);
+
+    let mut prj = demo_project();
+    let args = json!({ "title": "Plant 7" }).as_object().unwrap().clone();
+    assert_eq!(p.run(p.command("set_title").unwrap(), &mut prj, &args).unwrap(), "ok");
+    assert_eq!(prj.info.name, "Plant 7");
+    assert_eq!(p.run(p.command("fail").unwrap(), &mut prj, &Default::default()).unwrap_err(), "failed on purpose");
+    // A command that does not say what it does may change the project.
+    assert_eq!((p.command("set_title").unwrap().effect, p.command("fail").unwrap().effect), (crate::Effect::Change, crate::Effect::Read));
+
+    let scope = |name: &str| p.checks().find(|c| c.name == name).unwrap().scope;
+    assert_eq!((scope("titled"), scope("global_one")), (crate::Scope::Local, crate::Scope::Global));
+    let titles = p.report("titles").unwrap();
+    assert_eq!(titles.keywords, ["ISO 7200"]);
+    assert!(titles.matches("Titles", "iso 7200"));
+
+    let issues = p.check(&prj, &Analysis::default());
+    assert_eq!(issues[0].severity, Severity::Error);
+    assert_eq!(issues[0].target, Some((0, 7)));
+    assert_eq!((issues[1].severity, issues[1].target), (Severity::Warning, None));
+    // A page without item points at the page; a page the project lacks at nothing.
+    assert_eq!(issues[2].target, Some((1, 0)));
+    assert_eq!(issues[3].target, None);
+
+    let table = (p.report("titles").unwrap().run)(&prj, &Analysis::default()).unwrap();
+    assert_eq!(table.rows, [["Plant 7"]]);
+    assert_eq!((p.exporter("title_txt").unwrap().run)(&prj, &Analysis::default(), &Args(&Map::new())).unwrap().text().unwrap(), "title");
+}
+
+#[test]
+fn manifests_are_read_from_the_plugin_folder() {
+    let dir = std::env::temp_dir().join(format!("openecraft-api-manifest-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join(MANIFEST), r#"{ "id": "x", "name": "X", "api": 99, "run": ["x"] }"#).unwrap();
+    assert!(External::open(&dir).err().unwrap().contains("API 99"));
+    std::fs::write(dir.join(MANIFEST), r#"{ "id": "x", "name": "X", "run": [] }"#).unwrap();
+    assert!(External::open(&dir).is_err());
+    std::fs::write(dir.join(MANIFEST), r#"{ "id": "x", "name": "X", "run": ["openecraft-no-such-program"] }"#).unwrap();
+    let plugin = External::open(&dir).unwrap();
+    assert_eq!(plugin.info().id, "x");
+    assert!(Plugins::default().add(&plugin, Origin::External(dir.clone())).unwrap_err().contains("openecraft-no-such-program"));
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn plugin_programs_talk_utf8_and_python3_falls_back_to_python() {
+    let c = command(Path::new("."), Path::new("python3"), &[]);
+    let envs: Vec<_> = c.get_envs().map(|(k, v)| (k.to_string_lossy().to_string(), v.map(|v| v.to_string_lossy().to_string()))).collect();
+    assert!(envs.contains(&("PYTHONUTF8".to_string(), Some("1".to_string()))));
+    assert!(envs.contains(&("PYTHONIOENCODING".to_string(), Some("utf-8".to_string()))));
+    assert_eq!(alternative(Path::new("python3")), Some(PathBuf::from("python")));
+    assert_eq!(alternative(Path::new("node")), None);
+}
+
+/// Not a test: the plugin program of [`plugin_programs_that_hang_are_stopped`].
+#[test]
+#[ignore]
+fn hanging_plugin_program() {
+    std::thread::sleep(Duration::from_secs(60));
+}
+
+#[test]
+fn plugin_programs_that_hang_are_stopped() {
+    // This test binary, running the test above, is a program that does not answer.
+    let exe = std::env::current_exe().unwrap();
+    let run = vec![exe.display().to_string(), "--ignored".into(), "--exact".into(), "external::tests::hanging_plugin_program".into()];
+    let transport = process(std::env::temp_dir(), run, Duration::from_millis(500));
+    let start = Instant::now();
+    let err = transport(&json!({ "method": "describe" })).unwrap_err();
+    assert!(err.contains("did not answer"), "{err}");
+    assert!(start.elapsed() < Duration::from_secs(20));
+}
+
+#[test]
+fn external_plugins_import_project_files() {
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let mut p = Plugins::default();
+    p.add(&fake(log.clone()), Origin::External("fake".into())).unwrap();
+    // The importer is found by its name and by the extension of a file.
+    assert!(p.importer_for("old.oec").is_none() && p.importer("title_file").is_some());
+    let importer = p.importer_for("C:/old/Plant.ttl").unwrap();
+    assert_eq!((importer.name.as_str(), importer.extensions.as_slice()), ("title_file", ["ttl".to_string()].as_slice()));
+    let got = (importer.run)(b"Plant 9", &Args(&Map::new())).unwrap();
+    assert_eq!((got.project.info.name.as_str(), got.left_out.as_slice()), ("Plant 9", ["the rest".to_string()].as_slice()));
+    // The parameters the plugin describes go with the request.
+    assert_eq!(importer.params[0].name, "upper");
+    let options = json!({ "upper": true }).as_object().unwrap().clone();
+    assert_eq!((importer.run)(b"Plant 9", &Args(&options)).unwrap().project.info.name, "PLANT 9");
+    // What the plugin says about a file before it reads it; an importer that does
+    // not say is not asked.
+    assert_eq!(importer.notes_of(b"Plant 9").unwrap(), ["7 letters".to_string()]);
+    let asked = log.lock().unwrap().len();
+    assert!(p.importer("plain_file").unwrap().notes_of(b"Plant 9").unwrap().is_empty());
+    assert_eq!(log.lock().unwrap().len(), asked);
+    let request = log.lock().unwrap().last().unwrap().clone();
+    assert_eq!((&request["method"], &request["name"], &request["data"]), (&json!("import_notes"), &json!("title_file"), &json!("UGxhbnQgOQ==")));
+    (importer.run)(b"Plant 9", &Args(&Map::new())).unwrap();
+    // The file goes to the plugin as base64, without a project.
+    let log = log.lock().unwrap();
+    let request = log.last().unwrap();
+    assert_eq!((&request["method"], &request["name"], &request["data"]), (&json!("import"), &json!("title_file"), &json!("UGxhbnQgOQ==")));
+    assert!(request.get("project").is_none());
+}
+
+#[test]
+fn external_plugins_add_prompts() {
+    let info = Info { id: "tasks".into(), name: Text::Owned("Tasks".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(
+        info,
+        Arc::new(|req: &Value| {
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "prompts": [{ "name": "count_pages", "title": "Count pages", "help": "Counts the pages", "params": [{ "name": "unit", "kind": "str", "required": false }] }] }),
+                _ => json!({ "text": format!("Count the {} pages in {}", req["project"]["pages"].as_array().unwrap().len(), req["params"]["unit"].as_str().unwrap_or("numbers")) }),
+            })
+        }),
+    );
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("tasks".into())).unwrap();
+    let prompt = p.prompt("count_pages").unwrap().clone();
+    assert_eq!(crate::params::text(&prompt.title), "Count pages");
+    let prj = openecraft_core::model::Project::new_default();
+    let args = json!({ "unit": "words" }).as_object().unwrap().clone();
+    assert_eq!(p.prompt_text(&prompt, &prj, &args).unwrap(), "Count the 1 pages in words");
+    let wrong = json!({ "pages": 3 }).as_object().unwrap().clone();
+    assert!(p.prompt_text(&prompt, &prj, &wrong).is_err());
+}
+
+/// A plugin with a table of contents: a row per page, leading to it; the second
+/// row leads to a page the project does not have. Records the requests.
+fn contents(log: Arc<Mutex<Vec<Value>>>) -> External {
+    let info = Info { id: "toc".into(), name: Text::Owned("Contents".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            log.lock().unwrap().push(req.clone());
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "reports": [{ "name": "plugin_contents", "title": "Contents" }] }),
+                _ => json!({
+                    "headers": ["Page"],
+                    "rows": [["Cover sheet"], ["Gone"], ["Circuit"]],
+                    "targets": [{ "page": 0 }, { "page": 99, "item": 4 }, { "page": 2, "item": 7 }],
+                }),
+            })
+        }),
+    )
+}
+
+#[test]
+fn rows_of_plugin_reports_lead_to_their_pages_in_the_pdf() {
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&contents(log.clone()), Origin::External("toc".into())).unwrap();
+    let mut prj = openecraft_core::model::Project::new_default();
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "2", "Contents", openecraft_core::model::PageKind::Report(openecraft_core::model::ReportId::new("plugin_contents"))));
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "3", "Circuit", openecraft_core::model::PageKind::Schematic));
+    let table = openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || (p.report("plugin_contents").unwrap().run)(&prj, &Analysis::default())).unwrap();
+    assert_eq!(table.targets, [Some((0, 0)), None, Some((2, 7))]);
+    // The plugin is told the language the texts are generated in.
+    assert_eq!(log.lock().unwrap().last().unwrap()["lang"], "de");
+    // The export asks the plugin like the editor does: its rows are in the PDF, with
+    // a link for each row that leads somewhere.
+    let args = json!({ "format": "pdf" }).as_object().unwrap().clone();
+    let pdf = crate::output::export_content(&p, &prj, &Args(&args), None).unwrap().text().unwrap();
+    assert!(pdf.contains("(Cover sheet) Tj") && pdf.contains("(Gone) Tj"));
+    assert_eq!(pdf.matches("/Subtype /Link").count(), 2);
+    assert_eq!(log.lock().unwrap().last().unwrap()["method"], "report");
+}
+
+/// A plugin with a report of the pages that declares it reads them, and one that names an area the host does
+/// not send (it reads everything). Records the requests.
+fn paged(log: Arc<Mutex<Vec<Value>>>) -> External {
+    let info = Info { id: "paged".into(), name: Text::Owned("Paged".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            log.lock().unwrap().push(req.clone());
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "reports": [{ "name": "page_count", "reads": ["pages"] }, { "name": "netlist_count", "reads": ["pages", "netlist"] }] }),
+                _ => json!({
+                    "headers": ["Pages", "Name"],
+                    "rows": [[req["project"]["pages"].as_array().map_or(0, Vec::len).to_string(), req["project"]["info"]["name"].clone()]],
+                    "targets": [{ "page": 0 }],
+                }),
+            })
+        }),
+    )
+}
+
+#[test]
+fn a_plugin_report_that_declares_its_reads_gets_only_those_and_is_kept_while_they_stay() {
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&paged(log.clone()), Origin::External("paged".into())).unwrap();
+    assert_eq!(p.report("page_count").unwrap().areas, [Area::Pages]);
+    assert!(p.report("page_count").unwrap().reads.is_some());
+    let other = p.report("netlist_count").unwrap();
+    assert!(other.reads.is_none() && other.areas.is_empty(), "an area the host does not send: reads everything");
+
+    let mut prj = demo_project();
+    prj.info.name = "Plant 7".into();
+    let mut cache = openecraft_core::analysis::QueryDb::default();
+    let reports = |log: &Arc<Mutex<Vec<Value>>>| log.lock().unwrap().iter().filter(|r| r["method"] == "report").count();
+    let ask = |prj: &Project, cache: &mut openecraft_core::analysis::QueryDb| {
+        let mut an = cache.analyse(prj);
+        an.set_reports(p.reports().cloned());
+        an.report(prj, openecraft_core::model::ReportId::new("page_count")).unwrap()
+    };
+    let table = ask(&prj, &mut cache);
+    assert_eq!(table.rows[0][0], prj.pages.len().to_string());
+    assert_ne!(table.rows[0][1], "Plant 7", "the pages, not the info");
+    assert_eq!(table.targets, [Some((0, 0))]);
+    assert_eq!(reports(&log), 1);
+    // The info is not read: no request; a page is.
+    prj.info.name = "Plant 8".into();
+    ask(&prj, &mut cache);
+    assert_eq!(reports(&log), 1);
+    prj.pages.pop();
+    assert_eq!(ask(&prj, &mut cache).rows[0][0], prj.pages.len().to_string());
+    assert_eq!(reports(&log), 2);
+    // Run on its own the report still gets the whole project.
+    let whole = (p.report("page_count").unwrap().run)(&prj, &Analysis::default()).unwrap();
+    assert_eq!(whole.rows[0][1], "Plant 8");
+}
+
+/// A plugin with a check of the pages that declares it reads them, and one that names an area the host does
+/// not send (it reads everything). Records the requests.
+fn page_checker(log: Arc<Mutex<Vec<Value>>>) -> External {
+    let info = Info { id: "page_checker".into(), name: Text::Owned("Page checker".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            log.lock().unwrap().push(req.clone());
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "checks": [{ "name": "page_check", "reads": ["pages"] }, { "name": "netlist_check", "reads": ["pages", "netlist"] }] }),
+                _ => json!({ "issues": [{
+                    "severity": "info",
+                    "message": format!("{} {}", req["project"]["pages"].as_array().map_or(0, Vec::len), req["project"]["info"]["name"].as_str().unwrap_or("")),
+                    "page": 0,
+                }] }),
+            })
+        }),
+    )
+}
+
+#[test]
+fn a_plugin_check_that_declares_its_reads_gets_only_those_and_is_kept_while_they_stay() {
+    use openecraft_core::ext::Reads;
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&page_checker(log.clone()), Origin::External("page_checker".into())).unwrap();
+    let check = |name: &str| p.checks().find(|c| c.name == name).unwrap().clone();
+    assert!(matches!(&check("page_check").reads, Reads::Declared(d) if d.areas == [Area::Pages]));
+    assert!(matches!(check("netlist_check").reads, Reads::Everything), "an area the host does not send: reads everything");
+
+    let mut prj = demo_project();
+    prj.info.name = "Plant 7".into();
+    let mut cache = openecraft_core::analysis::QueryDb::default();
+    let checks = |log: &Arc<Mutex<Vec<Value>>>| log.lock().unwrap().iter().filter(|r| r["method"] == "check" && r["name"] == "page_check").count();
+    let page_check = check("page_check");
+    let ask = |prj: &Project, cache: &mut openecraft_core::analysis::QueryDb| {
+        let an = cache.analyse(prj);
+        cache.checks_mut().issues(&page_check, prj, &an).unwrap()
+    };
+    let issues = ask(&prj, &mut cache);
+    let pages = |issues: &[Issue]| issues[0].message().split(' ').next().unwrap().to_string();
+    assert_eq!(pages(&issues), prj.pages.len().to_string());
+    assert!(!issues[0].message().contains("Plant 7"), "the pages, not the info");
+    assert!(issues[0].target.is_some());
+    assert_eq!(checks(&log), 1);
+    // The info is not read: no request; a page is.
+    prj.info.name = "Plant 8".into();
+    ask(&prj, &mut cache);
+    assert_eq!(checks(&log), 1);
+    prj.pages.pop();
+    assert_eq!(pages(&ask(&prj, &mut cache)), prj.pages.len().to_string());
+    assert_eq!(checks(&log), 2);
+    // Run on its own the check still gets the whole project.
+    let whole = (page_check.run)(&prj, &Analysis::default()).unwrap();
+    assert_eq!(whole[0].message(), format!("{} Plant 8", prj.pages.len()));
+}
+
+/// A plugin that answers with the project it got after `change` (on its JSON), and the
+/// structures it was sent.
+fn project_plugin(change: fn(&mut Value)) -> (External, Arc<Mutex<Vec<Value>>>) {
+    let seen = Arc::new(Mutex::new(Vec::new()));
+    let log = seen.clone();
+    let info = Info { id: "keep".into(), name: Text::Owned("Keep".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "commands": [{ "name": "keep", "params": [], "effect": "add" }] }),
+                _ => {
+                    log.lock().unwrap().push(req["project"]["structures"].clone());
+                    let mut prj = req["project"].clone();
+                    change(&mut prj);
+                    json!({ "result": null, "project": prj })
+                }
+            })
+        }),
+    );
+    (plugin, seen)
+}
+
+/// Runs the command of a plugin that changes the project JSON with `change`.
+fn run_keep(change: fn(&mut Value), prj: &mut openecraft_core::model::Project) -> (Result<Value, String>, Vec<Value>) {
+    let (plugin, seen) = project_plugin(change);
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("keep".into())).unwrap();
+    let r = p.run(p.command("keep").unwrap(), prj, &Map::new());
+    let seen = seen.lock().unwrap().clone();
+    (r, seen)
+}
+
+fn structured() -> openecraft_core::model::Project {
+    use openecraft_core::model::structure::Aspect;
+    let mut prj = demo_project();
+    prj.pages[0].function = "A1.P2".into();
+    prj.structures.define(Aspect::Function, "A1", "Conveyor");
+    prj.structures.define(Aspect::Function, "Z9", "Not used");
+    prj.sync_device_ids();
+    prj
+}
+
+#[test]
+fn external_plugins_get_the_structures_in_text_form_and_the_ids_stay_with_the_host() {
+    let mut prj = structured();
+    let before = prj.clone();
+    let (r, seen) = run_keep(|_| {}, &mut prj);
+    r.unwrap();
+    assert!(seen[0]["entries"].as_array().is_some_and(|e| e.len() == 2) && seen[0].get("segments").is_none(), "{}", seen[0]);
+    // A plugin that returns the project unchanged changes nothing, ids included.
+    assert_eq!(prj, before);
+}
+
+#[test]
+fn external_plugins_get_the_texts_of_the_pages_not_the_ids_of_rows_and_may_set_them_by_text() {
+    use openecraft_core::model::structure::{Dt, StructureBox};
+    let mut prj = structured();
+    prj.pages[0].structure_boxes.push(StructureBox { id: 77, structure: Dt { function: "A1.P2".into(), ..Default::default() }, ..Default::default() });
+    prj.sync_device_ids();
+    let sent = Arc::new(Mutex::new(Value::Null));
+    let log = sent.clone();
+    let info = Info { id: "keep".into(), name: Text::Owned("Keep".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "commands": [{ "name": "keep", "params": [], "effect": "add" }] }),
+                _ => {
+                    *log.lock().unwrap() = req["project"].clone();
+                    let mut p = req["project"].clone();
+                    p["pages"][0]["location"] = json!("NEWPLACE");
+                    json!({ "result": null, "project": p })
+                }
+            })
+        }),
+    );
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("keep".into())).unwrap();
+    p.run(p.command("keep").unwrap(), &mut prj, &Map::new()).unwrap();
+    let sent = sent.lock().unwrap().clone();
+    assert_eq!(sent["pages"][0]["function"], "A1.P2");
+    assert_eq!(sent["pages"][0]["structure_boxes"][0]["structure"]["function"], "A1.P2");
+    assert!(sent["pages"][0]["location"].is_string());
+    assert_eq!(prj.pages[0].location, "NEWPLACE");
+    assert!(prj.structures.segment(openecraft_core::model::structure::Aspect::Location, "NEWPLACE").is_some());
+}
+
+#[test]
+fn a_plugin_that_removes_an_entry_removes_the_definition_and_the_row_of_a_used_identifier_keeps_its_id() {
+    use openecraft_core::model::structure::Aspect::Function;
+    let mut prj = structured();
+    let id = prj.structures.segment(Function, "A1").unwrap().id;
+    let used = prj.structures.segment(Function, "A1.P2").unwrap().id;
+    let (r, _) = run_keep(|p| p["structures"]["entries"] = json!([{ "aspect": "Function", "id": "Z9", "description": "Not used" }]), &mut prj);
+    r.unwrap();
+    assert!(prj.structures.entry(Function, "A1").is_none() && prj.structures.entry(Function, "Z9").is_some());
+    assert_eq!((prj.structures.segment(Function, "A1").unwrap().id, prj.structures.segment(Function, "A1.P2").unwrap().id), (id, used));
+    // An unused definition that goes is gone.
+    let (r, _) = run_keep(|p| p["structures"]["entries"] = json!([]), &mut prj);
+    r.unwrap();
+    assert!(prj.structures.segment(Function, "Z9").is_none());
+}
+
+#[test]
+fn a_plugin_that_answers_with_rows_of_levels_still_works() {
+    use openecraft_core::model::structure::Aspect::Function;
+    let mut prj = structured();
+    let (r, _) = run_keep(|p| p["structures"] = json!({ "segments": [{ "id": 900_077, "aspect": 2, "text": "A1" }, { "id": 900_078, "aspect": 2, "parent": 900_077, "text": "P2", "defined": true, "description": "Pump" }] }), &mut prj);
+    r.unwrap();
+    assert_eq!(prj.structures.entry(Function, "A1.P2").unwrap().description, "Pump");
+    assert_eq!(prj.structures.segment(Function, "A1").unwrap().id, 900_077);
+    let ids = prj.object_ids();
+    assert_eq!(ids.iter().collect::<std::collections::BTreeSet<_>>().len(), ids.len());
+}
+
+#[test]
+fn external_plugins_declare_device_models() {
+    let plugin = |paths: Value| {
+        let info = Info { id: "lamps".into(), name: Text::Owned("Lamps".into()), version: "1".into(), description: Text::Owned(String::new()) };
+        External::new(info, Arc::new(move |_: &Value| Ok(json!({ "device_models": [{ "name": "beacon", "title": "Beacon", "symbols": ["lamp"], "kind": "Signal", "paths": paths, "power": 12 }] }))))
+    };
+    let mut p = Plugins::default();
+    p.add(&plugin(json!([{ "type": "load", "a": "X1", "b": 1 }])), Origin::External("lamps".into())).unwrap();
+    let models: Vec<&str> = p.device_models().map(|m| m.name.as_str()).collect();
+    assert_eq!(models, ["beacon"]);
+    let mut p = Plugins::default();
+    let e = p.add(&plugin(json!([])), Origin::External("lamps".into())).unwrap_err();
+    assert!(e.contains("Device model beacon"), "{e}");
+}
+
+#[test]
+fn a_project_a_plugin_answers_with_goes_on_as_the_working_copy_that_was_sent() {
+    let mut sent = demo_project();
+    sent.work_as(&openecraft_core::working_copy::Computer::new(|| 1), "p", 4);
+    let given = sent.new_id();
+    // The plugin's answer is read like a project file: as client 0.
+    let mut prj = answered_project(&sent, &sent.to_json()).unwrap();
+    assert_eq!((prj.client, &prj.clients), (sent.client, &sent.clients));
+    assert_eq!(prj.new_id(), given + 1);
+}
+
+#[test]
+fn the_manual_order_stays_after_a_plugin_command() {
+    use openecraft_core::model::structure::Aspect::Function;
+    let mut prj = structured();
+    for id in ["M1", "M2", "M3"] {
+        prj.structures.define(Function, id, "");
+    }
+    prj.sync_device_ids();
+    prj.structures.move_segment(Function, "M3", Some("M1")).unwrap();
+    let order = |prj: &openecraft_core::model::Project| prj.structures.segments.iter().filter(|s| s.identifier.starts_with('M')).map(|s| s.identifier.clone()).collect::<Vec<_>>();
+    let before = order(&prj);
+    assert_eq!(before, ["M3", "M1", "M2"]);
+    // A plugin that keeps the keys, and one that drops them from the identifiers it was sent.
+    run_keep(|_| {}, &mut prj).0.unwrap();
+    assert_eq!(order(&prj), before);
+    let (r, seen) = run_keep(
+        |p| {
+            for e in p["structures"]["entries"].as_array_mut().into_iter().flatten() {
+                if let Some(e) = e.as_object_mut() {
+                    e.remove("sort_key");
+                }
+            }
+        },
+        &mut prj,
+    );
+    r.unwrap();
+    assert!(seen[0]["entries"].as_array().unwrap().iter().any(|e| e.get("sort_key").is_some()), "plugins get the keys");
+    assert_eq!(order(&prj), before);
+}
+
+#[test]
+fn external_exporters_declare_their_characters_and_list_the_changed_names() {
+    let info = Info { id: "tags".into(), name: Text::Owned("Tags".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(
+        info,
+        Arc::new(|req: &Value| {
+            Ok(match (req["method"].as_str().unwrap(), req["name"].as_str()) {
+                ("describe", _) => json!({ "exporters": [
+                    { "name": "tag_list", "extension": "txt", "accepts": { "extra": "_", "max_len": 8 } },
+                    { "name": "plain_list", "extension": "txt" }
+                ] }),
+                ("export", Some("tag_list")) => json!({ "content": "Motor_1\n", "changed": [{ "from": "Motor 1", "to": "Motor_1" }] }),
+                _ => json!({ "content": "Motor 1\n" }),
+            })
+        }),
+    );
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("tags".into())).unwrap();
+    let prj = openecraft_core::model::Project::default();
+    let an = Analysis::build(&prj);
+    let e = p.exporter("tag_list").unwrap();
+    assert_eq!(e.accepts.as_ref().map(|c| (c.max_len, c.replacement)), Some((Some(8), '_')));
+    let out = (e.run)(&prj, &an, &Args(&Map::new())).unwrap();
+    assert_eq!(out.changed, [crate::Changed { from: "Motor 1".into(), to: "Motor_1".into() }]);
+    let plain = p.exporter("plain_list").unwrap();
+    assert!(plain.accepts.is_none());
+    assert!((plain.run)(&prj, &an, &Args(&Map::new())).unwrap().changed.is_empty());
+    // The command line and MCP list both: the content with the changed names.
+    let args = json!({ "format": "tag_list" }).as_object().unwrap().clone();
+    let answer = crate::output::find("export").unwrap();
+    let mut files = crate::output::NoFiles;
+    let mut prj = prj;
+    let got = (answer.run)(&p, Some(&mut prj), &Args(&args), &mut files).unwrap();
+    assert_eq!(got, json!({ "content": "Motor_1\n", "changed": [{ "from": "Motor 1", "to": "Motor_1" }] }));
+    let plain_args = json!({ "format": "plain_list" }).as_object().unwrap().clone();
+    assert_eq!((answer.run)(&p, Some(&mut prj), &Args(&plain_args), &mut files).unwrap(), json!("Motor 1\n"));
+}
+
+#[test]
+fn external_plugins_import_into_the_open_project() {
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let mut p = Plugins::default();
+    p.add(&fake(log.clone()), Origin::External("fake".into())).unwrap();
+    let merger = p.merger_for("list.ERP").unwrap();
+    assert_eq!(merger.name, "erp_list");
+    let options = json!({ "system": "sap" }).as_object().unwrap().clone();
+    let incoming = (merger.run)(b"-K1", &Args(&options)).unwrap();
+    assert_eq!(log.lock().unwrap().last().unwrap()["method"], "merge");
+    assert_eq!((incoming.system.as_str(), incoming.records[0].key.as_str(), incoming.records[0].fields["part"].as_str()), ("sap", "-K1", "3RT2015"));
+    let proposal = openecraft_core::interchange::propose(&demo_project(), &incoming).unwrap();
+    assert_eq!(proposal.rows.len(), 1);
+}
+
+#[test]
+fn a_command_of_an_external_plugin_is_one_step_with_exact_undo_also_where_page_ids_repeat() {
+    use openecraft_core::history::History;
+    let (plugin, _) = project_plugin(|p| p["pages"][1]["description"] = json!("Second"));
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("keep".into())).unwrap();
+    assert!(p.command("keep").unwrap().ctx.is_some(), "a context body");
+    // Old files repeat page ids (0 in all of them): what worked there still works.
+    for repeated in [false, true] {
+        let mut prj = demo_project();
+        if repeated {
+            prj.pages.iter_mut().for_each(|pg| pg.id = 0);
+        }
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        p.run_txn(p.command("keep").unwrap(), &mut h, &mut prj, openecraft_core::engine::Origin::Cli, false, &Map::new()).unwrap();
+        assert_eq!(prj.pages[1].description, "Second");
+        assert!(h.committed() == &prj && h.undo_steps() == 1, "one step, nothing left uncommitted");
+        let after = prj.clone();
+        h.undo(&mut prj);
+        assert!(prj == before, "undo takes it back exactly");
+        h.redo(&mut prj);
+        assert!(prj == after, "redo brings it back");
+    }
+}
+
+#[test]
+fn hosts_advertise_cross_section_wire_labels() {
+    assert!(PROJECT_FEATURES.contains(&"wire_cross_section_labels"));
+}
+
+/// A plugin whose command fails with the error and code it is given.
+fn refuser() -> External {
+    let info = Info { id: "refuser".into(), name: Text::Owned("Refuser".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    External::new(
+        info,
+        Arc::new(|req: &Value| {
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "commands": [{ "name": "refuse", "params": [{ "name": "code", "kind": "str", "required": false }], "effect": "change" }] }),
+                _ => match req["params"]["code"].as_str() {
+                    Some(code) => json!({ "error": format!("Refused with {code}"), "code": code }),
+                    None => json!({ "error": "Refused without a code" }),
+                },
+            })
+        }),
+    )
+}
+
+#[test]
+fn the_code_of_a_plugin_error_is_its_kind() {
+    let mut p = Plugins::default();
+    p.add(&refuser(), Origin::External("refuser".into())).unwrap();
+    let command = p.command("refuse").unwrap();
+    let mut prj = demo_project();
+    let args = |code: Option<&str>| json!({ "code": code }).as_object().unwrap().clone();
+    let e = p.run(command, &mut prj, &args(Some("locked"))).unwrap_err();
+    assert_eq!((e.as_str(), crate::kind_of(&e)), ("Refused with locked", crate::ErrorKind::Locked));
+    let mut history = openecraft_core::history::History::new(&prj);
+    let e = p.run_txn(command, &mut history, &mut prj, openecraft_core::engine::Origin::Plugin, false, &args(Some("not_found"))).unwrap_err();
+    assert_eq!(crate::kind_of(&e), crate::ErrorKind::NotFound);
+    // A code the host does not know and no code at all are plain failures.
+    let e = p.run(command, &mut prj, &args(Some("exploded"))).unwrap_err();
+    assert_eq!(crate::kind_of(&e), crate::ErrorKind::Failed);
+    let e = p.run(command, &mut prj, &Map::new()).unwrap_err();
+    assert_eq!((e.as_str(), crate::kind_of(&e)), ("Refused without a code", crate::ErrorKind::Failed));
+}
+
+/// A check that declares `pages` is asked about the pages of a scoped run in one request (and keeps
+/// only what lies on the pages asked about); one without it (an older plugin) runs whole and its
+/// issues are kept in the scope (roadmap F15.3).
+#[test]
+fn a_scoped_run_asks_a_per_page_check_of_a_plugin_about_its_pages_only() {
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let info = Info { id: "paged".into(), name: Text::Owned("Paged".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let seen = log.clone();
+    let plugin = External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "checks": [{ "name": "per_page", "pages": true }, { "name": "older" }] }),
+                _ => {
+                    seen.lock().unwrap().push((req["name"].clone(), req["pages"].clone()));
+                    // Also a message of page 0, which the host leaves out of an answer about other pages.
+                    let pages = req["project"]["pages"].as_array().unwrap().len();
+                    json!({ "issues": (0..pages).map(|p| json!({ "message": format!("p{p}"), "page": p })).collect::<Vec<_>>() })
+                }
+            })
+        }),
+    );
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("paged".into())).unwrap();
+    assert_eq!(p.checks().find(|c| c.name == "per_page").unwrap().scope, crate::Scope::Local);
+    assert!(p.checks().find(|c| c.name == "older").unwrap().pages.is_none());
+    let prj = demo_project();
+    let run = crate::CheckRun { scope: crate::RunScope::Pages(vec![1]), ..Default::default() };
+    let found = p.check_run(&prj, &Analysis::default(), &run, &[]);
+    let mut asked = log.lock().unwrap().clone();
+    asked.sort_by_key(|(name, _)| name.to_string());
+    assert_eq!(asked, [(json!("older"), Value::Null), (json!("per_page"), json!([1]))]);
+    let got: Vec<(String, String)> = found.iter().map(|i| (i.check.clone(), i.message())).collect();
+    assert_eq!(got.len(), 2);
+    assert!(got.contains(&("per_page".into(), "p1".into())) && got.contains(&("older".into(), "p1".into())), "{got:?}");
+}

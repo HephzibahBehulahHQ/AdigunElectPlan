@@ -1,0 +1,964 @@
+# English<TAB>Čeština – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(all)	(vše)
+(no entries)	(žádné položky)
+(no structure)	(bez struktury)
+(optional)	(volitelné)
+--json needs a JSON object	--json vyžaduje objekt JSON
+3D	3D
+3D model	3D model
+3D routing	3D vedení
+3D view	3D pohled
+A connection class needs a name	Třída spojení potřebuje název
+A luminaire is calculated from its luminous flux alone: give its part a light distribution	Svítidlo se počítá pouze z jeho světelného toku: zadejte jeho artiklu rozložení svítivosti
+A motion named {} already exists	Pohyb s názvem {} již existuje
+A routing path needs {} points at least	Trasa vedení potřebuje alespoň {} bodů
+A scenario named {} already exists	Scénář s názvem {} již existuje
+A section cannot be moved into itself	Oddíl nelze přesunout sám do sebe
+Above	Nad
+Above {} V: no SELV or PELV	Nad {} V: ani SELV, ani PELV
+Access token	Přístupový token
+Accessories	Příslušenství
+Accessory	Příslušenství
+Actuated	Aktivováno
+Add	Přidat
+Add a PDF of all pages	Přidat PDF všech stránek
+Add an item	Přidat bod
+Add cable glands for new cables	Přidávat kabelové vývodky pro nové kabely
+Add link	Přidat odkaz
+Add to favorites	Přidat k oblíbeným
+Address	Adresa
+Administrator	Správce
+Aluminium	Hliník
+Ambient temperature	Okolní teplota
+Angle	Úhel
+Apply	Použít
+Approve	Schválit
+Approvers	Schvalovatelé
+Archive	Archiv
+Area	Oblast
+As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Jako u každého webu obdrží server, který tuto stránku doručuje, IP adresu vašeho zařízení, aby mohl odpovědět.
+Aspect	Aspekt
+At rest	V klidu
+Automatic	Automaticky
+Automation	Automatizace
+Aux	Pomocné
+Average illuminance	Průměrná osvětlenost
+Barrier	Kryt
+Below	Pod
+Bill of materials	Kusovník
+Bold	Tučné
+Bottom	Dno
+Bottom with removable gland plate	Dno s odnímatelnou přírubovou deskou
+Brake	Brzda
+Breaking capacity	Vypínací schopnost
+Breaking capacity of {} below the fault current at the origin	Vypínací schopnost {} pod poruchovým proudem v předávacím místě
+Bridge	Most
+Building	Budova
+Buildings	Budovy
+Built-in scheme: copy it to change it.	Vestavěné schéma: chcete-li jej změnit, zkopírujte jej.
+Bundles	Svazky
+Busbar	Přípojnice
+Busbar holder	Držák přípojnic
+Cable	Kabel
+Cable clamp rail	Kotevní lišta kabelů
+Cable core	Žíla kabelu
+Cable duct	Kabelový kanál
+Cable overview	Přehled kabelů
+Cable tag	Označení kabelu
+Cable tag, e.g. -W20	Označení kabelu, např. -W20
+Cables	Kabely
+Calculate	Vypočítat
+Calculating …	Počítá se …
+Cancel	Zrušit
+Cannot read {}: {}	Nelze číst {}: {}
+Cannot start {}: {}	Nelze spustit {}: {}
+Cannot write {}: {}	Nelze zapsat {}: {}
+Catalog	Katalog
+Catalog id	ID katalogu
+Category	Kategorie
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" odděluje její úrovně, např. Motory / Hvězda-trojúhelník
+Centre point	Střed
+Centred	Na střed
+Certificates	Certifikáty
+Change	Změna
+Changing the data or the results afterwards takes the signature away.	Pozdější změna údajů nebo výsledků odstraní podpis.
+Channel	Kanál
+Characteristic	Charakteristika
+Check settings	Nastavení kontroly
+Check {} failed: {}	Kontrola {} selhala: {}
+Checking the project	Probíhá kontrola projektu
+Checks	Kontroly
+Circuit	Obvod
+Circuit breaker	Jistič
+Circuits	Obvody
+Class	Třída
+Classes	Třídy
+Clear filters	Vymazat filtry
+Clearance bottom	Odstup dole
+Clearance top	Odstup nahoře
+Clearances	Odstupy
+Client	Objednatel
+Close	Zavřít
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vyžaduje přihlášení: použijte Přihlásit přes Cloudflare Access
+Code	Kód
+Coding: {}	Kódování: {}
+Coil voltage	Napětí cívky
+Collision class	Třída kolize
+Colour	Barva
+Comment	Komentář
+Commercial data	Obchodní údaje
+Compacting the database…	Komprimace databáze…
+Company	Firma
+Component	Jednotlivý díl
+Components (assembly)	Komponenty (sestava)
+Conductor	Vodič
+Conductor material	Materiál vodiče
+Configurator	Konfigurátor
+Connect	Připojit
+Connected to	Připojeno k
+Connecting…	Připojování…
+Connection class	Třída spojení
+Connection class {} already exists	Třída spojení {} již existuje
+Connection point	Přípojný bod
+Connection points	Přípojné body
+Connections	Spojení
+Connector	Konektor
+Contact voltage UB (V)	Dotykové napětí UB (V)
+Contactor	Stykač
+Contacts bounce when they close	Kontakty při sepnutí zakmitávají
+Content	Obsah
+Control	Řízení
+Control voltage	Řídicí napětí
+Controller	Řídicí systém
+Cooling	Chlazení
+Copper	Měď
+Copper bars	Měděné přípojnice
+Core	Žíla
+Cores	Žíly
+Corner	Roh
+Cost of running closer than the segregation distance	Cena za vedení blíže, než je vzdálenost oddělení
+Count	Počet
+Cover sheet	Titulní list
+Created by	Vytvořil
+Cross reference text	Text křížového odkazu
+Cross references	Křížové odkazy
+Cross-section	Průřez
+Crossing	Křížení
+Currency	Měna
+Current	Proud
+Current (A)	Proud (A)
+Custom	Vlastní
+Cutout	Výřez
+Cutouts	Výřezy
+DCavg (%)	DCavg (%)
+DWG drawing	Výkres DWG
+DXF drawing	Výkres DXF
+Dark	Tmavý
+Data portal	Datový portál
+Data type	Datový typ
+Datasheet	Katalogový list
+Date	Datum
+Daylight factor	Činitel denní osvětlenosti
+Default value	Výchozí hodnota
+Degree of protection	Stupeň krytí
+Delete	Odstranit
+Deny	Odepřít
+Depth	Hloubka
+Descending	Sestupně
+Description	Popis
+Description (page macros: default the page description)	Popis (makra stránek: výchozí je popis stránky)
+Designation	Označení
+Device	Přístroj
+Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Zařízení (FV generátor), ke kterému moduly patří; jeho díly je pak počítají v kusovníku
+Device connection box three-phase	Přípojná krabice spotřebiče třífázová
+Device connection point	Připojovací bod zařízení
+Device description	Popis zařízení
+Device tag	Označení přístroje
+Device tag of the board (default: the next free one)	Označení přístroje desky (výchozí: další volné)
+Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Zařízení, ke kterému vede uzemňovací vodič konstrukce (uzemňovací nebo ekvipotenciální přípojnice); prázdné: žádné
+Device {}	Přístroj {}
+Devices	Přístroje
+Diameter (mm)	Průměr (mm)
+Dimensions	Rozměry
+Diode	Dioda
+Direction	Směr
+Discard	Zahodit
+Discard changes	Zahodit změny
+Disconnector, main switch	Odpojovač, hlavní vypínač
+Display	Zobrazení
+Document	Dokument
+Documentation	Dokumentace
+Documents	Dokumenty
+Done	Hotovo
+Door	Dveře
+Door cutout	Výřez ve dveřích
+Download	Stáhnout
+Download the report as an Excel workbook	Stáhnout protokol jako sešit Excel
+Downloading {}…	Stahování {}…
+Drag to turn the model	Tažením model otočíte
+Drawing	Výkres
+Drawings	Výkresy
+EMC clearance	Odstup EMC
+EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal a další názvy jsou ochranné známky svých vlastníků. OpenECraft je nezávislý projekt.
+Earth electrode resistance RA (Ω)	Odpor uzemnění RA (Ω)
+Edit	Úpravy
+Editor	Editor
+Electrical engineering	Elektrotechnika
+Electrical separation	Elektrické oddělení
+Electro-fluid cross reference	Elektro-tekutinové křížové odkazy
+Email	E-mail
+Emergency stop	Nouzové zastavení
+Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Prázdné: výchozí hodnota. Nastavte jiné hodnoty tam, kde se vydání normy, podle které se instalace ověřuje, liší.
+Enclosure	Skříň
+Enclosures	Skříně
+Engineering	Inženýring
+Enterprise integration	Podniková integrace
+Equipotential bonding	Ochranné pospojování
+Error	Chyba
+Errors	Chyby
+Escape route	Úniková cesta
+Export as CSV…	Exportovat jako CSV…
+Export as JSON…	Exportovat jako JSON…
+Export failed: {}	Export se nezdařil: {}
+External (top)	Externí (nahoře)
+External loop impedance Ze (Ω)	Vnější impedance smyčky Ze (Ω)
+Face	Plocha
+Failed	Selhalo
+Fastening	Upevnění
+Favorites	Oblíbené
+Field wiring	Polní kabeláž
+File	Soubor
+Files	Soubory
+Fill level	Zaplnění
+Filter	Filtr
+Filter circuits…	Filtrovat obvody…
+Filter devices…	Filtrovat přístroje…
+First fault current Id (A)	Proud první poruchy Id (A)
+Fit	Přizpůsobit
+Fits	Hodí se k
+Fitting at the end	Šroubení na konci
+Fitting at the start	Šroubení na začátku
+Floor plan	Půdorys
+Fluid device	Tekutinový přístroj
+Fluid device groups	Skupiny tekutinových přístrojů
+Fluid netlist	Seznam sítí tekutin
+Format	Formát
+Frame	Rámeček
+Frequency	Kmitočet
+Frequency converter	Frekvenční měnič
+From	Od
+Full page name	Úplný název stránky
+Function	Funkce
+Function (=)	Funkce (=)
+Function definition	Definice funkce
+Function template	Šablona funkce
+Function test	Zkouška funkce
+Function text	Text funkce
+Functional safety	Funkční bezpečnost
+Functions	Funkce
+Fuse	Pojistka
+General	Obecné
+Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátorová přípojková skříň (zařízení), ke které vedou stringy, odtud hlavní kabel DC ke každému střídači; prázdné: žádná
+Gives up a subproject: its pages are unlocked again	Zruší podprojekt: jeho stránky se opět odemknou
+Gland plate	Přírubová deska
+Glare rating	Hodnocení oslnění
+Graphics	Grafika
+Group	Skupina
+Group the pages by structure	Seskupit stránky podle struktury
+Groups	Skupiny
+Harness	Kabelový svazek
+Harness data	Data kabelového svazku
+Harness tag, e.g. -WH1	Označení kabelového svazku, např. -WH1
+Harness {} has no wires	Kabelový svazek {} nemá žádné vodiče
+Harnesses	Kabelové svazky
+Heating	Topení
+Height	Výška
+Height above floor	Výška nad podlahou
+Highest short-circuit current	Nejvyšší zkratový proud
+History	Historie
+Hose no.	Č. hadice
+How faint it is drawn, per cent towards the paper (0: in its own colours)	Jak světle se kreslí, v procentech směrem k papíru (0: ve svých vlastních barvách)
+IT system	Soustava IT
+Identifier	Identifikátor
+Identifying letter	Kódové písmeno
+Illuminance of the ceiling	Osvětlenost stropu
+Illuminance of the walls	Osvětlenost stěn
+Image	Obrázek
+Import	Import
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje hardwarovou konfiguraci PLC z AutomationML (např. exportovanou z TIA Portal): stanice, moduly, adresy, podsítě, spojení portů a komentáře proměnných
+Incomplete	Neúplné
+Input	Vstup
+Insert after this page (default: at the end)	Vložit za tuto stránku (výchozí: na konec)
+Inspection and test report	Revizní zpráva
+Inspector	Revizní technik
+Installation	Instalace
+Installation site	Místo instalace
+Installer	Montážní firma
+Insulating floors and walls (kΩ)	Izolující podlahy a stěny (kΩ)
+Insulation	Izolace
+Insulation L–N (MΩ)	Izolace L–N (MΩ)
+Insulation L–PE (MΩ)	Izolace L–PE (MΩ)
+Insulation N–PE (MΩ)	Izolace N–PE (MΩ)
+Insulation monitoring device	Hlídač izolačního stavu
+Insulation resistance (MΩ)	Izolační odpor (MΩ)
+Insulation test voltage (V)	Zkušební napětí izolace (V)
+Integration	Integrace
+Internal (bottom)	Interní (dole)
+Internal separation	Vnitřní oddělení
+Interruption point	Bod přerušení
+It is not affiliated with, endorsed by or sponsored by the owners of these names.	Není spojen s vlastníky těchto názvů ani jimi není schválen nebo sponzorován.
+Italic	Kurzíva
+Item ids (default: the whole page as a page macro)	ID prvků (výchozí: celá stránka jako makro stránky)
+Its MPP tracker (input), from 1	Jeho MPP tracker (vstup), od 1
+Job	Zakázka
+Join the Discord server	Připojit se k serveru Discord
+Jumper	Propojka
+Junction box with terminals	Odbočná krabice se svorkami
+Junction box with terminals three-phase	Odbočná krabice se svorkami třífázová
+Key	Klíč
+Key of the setting, e.g. project.warn_moved or warn_moved	Klíč nastavení, např. project.warn_moved nebo warn_moved
+Kind	Druh
+Language	Jazyk
+Languages	Jazyky
+Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Největší povolené hodnocení oslnění (UGR), 10 až 40; 0: hodnota využití
+Largest illuminance	Největší osvětlenost
+Last change	Poslední změna
+Last changed	Poslední změna
+Last changed by	Naposledy změnil
+Layer	Vrstva
+Layers	Vrstvy
+Leave out stored baselines and wiring marks	Vynechat uložené základní verze a značky zapojení
+Left	Vlevo
+Left side	Levá strana
+Legal and privacy	Právní informace a ochrana osobních údajů
+Legal notice	Právní informace
+Legal notice of the operator, disclaimer and privacy notice	Právní informace provozovatele, vyloučení odpovědnosti a zásady ochrany osobních údajů
+Length	Délka
+Letter-code class	Třída písmenného kódu
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Písmena A až Z, další přípustné kódy za | (QA|FC); prázdné: písmena symbolů
+Level	Hladina
+Lifecycle	Životní cyklus
+Light	Světlý
+Light distribution	Rozložení svítivosti
+Lighting	Osvětlení
+Limit (%)	Mezní hodnota (%)
+Limit of the glare rating	Mezní hodnota hodnocení oslnění
+Limits	Mezní hodnoty
+Line	Čára
+Linear motor	Lineární motor
+Lines	Čáry
+Link	Odkaz
+Linked	Propojeno
+Links	Odkazy
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Odkazy na stránky a soubory výrobce: stránka produktu, návody, certifikáty, 3D modely, data EPLAN (EDZ), popisy zařízení. Soubory zůstávají na webu výrobce a jsou vždy aktuální.
+Load	Spotřebič
+Loaded circuits bunched together	Seskupené zatížené obvody
+Loading…	Načítání…
+Location	Umístění
+Location (+)	Umístění (+)
+Locked	Uzamčená
+Locked by {}	Uzamčeno uživatelem {}
+Logo	Logo
+Loop impedance Zs (Ω)	Impedance smyčky Zs (Ω)
+Luminaires	Svítidla
+Luminaires without a light distribution and without a luminous flux stay dark: {}	Svítidla bez rozložení svítivosti a bez světelného toku zůstávají tmavá: {}
+Luminous flux	Světelný tok
+MTTFd (years)	MTTFd (roky)
+Machine	Stroj
+Macro name	Název makra
+Macro of the library (default: its only macro)	Makro knihovny (výchozí: její jediné makro)
+Main	Hlavní
+Main earthing busbar (device) it is connected to; empty: none	Hlavní uzemňovací přípojnice (zařízení), ke které je připojen; prázdné: žádná
+Main earthing terminal	Hlavní uzemňovací svorka
+Main equipotential bonding (Ω)	Hlavní ochranné pospojování (Ω)
+Maintenance factor	Udržovací činitel
+Manufacturer	Výrobce
+Manufacturers	Výrobci
+Manufacturing	Výroba
+Marking	Značení
+Match case	Rozlišovat malá a velká písmena
+Material	Materiál
+Measured at the origin	Měřeno v předávacím místě
+Median {} %	Medián {} %
+Medium	Médium
+Metal carriers meeting at a node are connected	Kovové nosné konstrukce, které se setkávají v uzlu, jsou propojeny
+Minimum digits of the counter (leading zeros)	Minimální počet číslic čítače (úvodní nuly)
+Missing parameter: {}	Chybí parametr: {}
+Missing value for --{}	Chybí hodnota pro --{}
+Model import failed: {}	Import modelu se nezdařil: {}
+Module	Modul
+Modules	Moduly
+Modules in series	Moduly v sérii
+Modules side by side in a row	Moduly vedle sebe v řadě
+Motor	Motor
+Motor protection switch	Motorový spouštěč
+Mounted	Namontováno
+Mounting	Montáž
+Mounting data	Montážní data
+Mounting holes	Upevňovací otvory
+Mounting layout {}	Montážní plán {}
+Mounting plate	Montážní deska
+Mounting rail	Montážní lišta
+NC contact	Rozpínací kontakt
+NO contact	Spínací kontakt
+Name	Název
+Name (default: the name of the file)	Název (výchozí: název souboru)
+Name of the block	Název bloku
+Name of the copy	Název kopie
+Name of the plot, e.g. the cadastral parcel	Název pozemku, např. katastrální parcela
+Name of the point, e.g. a survey point	Název bodu, např. geodetický bod
+Name of the scheme	Název schématu
+Name of the template	Název šablony
+Net	Síť
+Never	Nikdy
+New group	Nová skupina
+New installation	Nová instalace
+New name	Nový název
+Next	Další
+Next inspection	Příští revize
+Next page	Další stránka
+No	Ne
+No Vault item matches a part of the project	Žádná položka Vault neodpovídá artiklu projektu
+No cable {}	Žádný kabel {}
+No circuit {}	Žádný obvod {}
+No circuits found	Nenalezeny žádné obvody
+No connection point {}	Žádný připojovací bod {}
+No device {}	Přístroj {} neexistuje
+No enclosure {}	Žádná skříň {}
+No escape route {}	Žádná úniková cesta {}
+No fixing {}	Žádné upevnění {}
+No furniture {}	Žádný nábytek {}
+No item with id {}	Žádný prvek s ID {}
+No item {}	Žádný prvek {}
+No items to save in {}	Žádné prvky k uložení v {}
+No labeling scheme named {}	Žádné schéma popisování s názvem {}
+No machine {}	Žádný stroj {}
+No macro named {}	Žádné makro s názvem {}
+No observer {}	Žádný pozorovatel {}
+No page named {}	Žádná stránka s názvem {}
+No page with id {}	Žádná stránka s ID {}
+No page {}	Žádná stránka {}
+No part {}	Žádný artikl {}
+No part {} in the project	Žádný díl {} v projektu
+No parts found	Nebyly nalezeny žádné artikly
+No planned device {}	Žádný plánovaný přístroj {}
+No plug {}	Žádný konektor {}
+No project is open: use open_project or new_project first	Není otevřen žádný projekt: nejprve použijte open_project nebo new_project
+No protection {}	Žádná ochrana {}
+No protective measure of its own	Žádné vlastní ochranné opatření
+No report block named {}	Žádný blok výkazů s názvem {}
+No report block {}	Žádný blok výkazů {}
+No room named {}	Žádná místnost s názvem {}
+No routed wire {} – {}	Žádný vedený vodič {} – {}
+No rule {}	Žádné pravidlo {}
+No scenario named {}	Žádný scénář s názvem {}
+No segment {}	Žádný segment {}
+No station {}	Žádná stanice {}
+No such PV array	Takové FV pole neexistuje
+No such building	Taková budova neexistuje
+No such level	Takové podlaží neexistuje
+No such object: {}	Žádný takový objekt: {}
+No such page	Taková stránka neexistuje
+No such roof	Taková střecha neexistuje
+No such section	Takový oddíl neexistuje
+No symbol with id {}	Žádný symbol s ID {}
+No task area {}	Žádná oblast zrakového úkolu {}
+No terminal strip {}	Žádná svorkovnice {}
+No terminal {} on strip {}	Žádná svorka {} na svorkovnici {}
+No title block named {}	Žádné rohové razítko s názvem {}
+No title block of the project named {}	Žádné rohové razítko projektu s názvem {}
+No user defined property {}	Žádná uživatelsky definovaná vlastnost {}
+No wire with id {}	Žádný vodič s ID {}
+No workspace named {}	Žádný pracovní prostor s názvem {}
+Nominal size	Jmenovitá světlost
+None	Žádné
+Not OK	Nevyhovuje
+Not a check scheme: {}	Není schéma kontroly: {}
+Not a language code: {}	Nejde o kód jazyka: {}
+Not a macro file: {}	Nejde o soubor maker: {}
+Not a settings file: {}	Není soubor nastavení: {}
+Not a symbol id: {}	Není ID symbolu: {}
+Not a title block file: {}	Nejde o soubor rohových razítek: {}
+Not a valid rule set file: {}	Neplatný soubor sady pravidel: {}
+Not applicable	Nehodí se
+Not in the schematic	Není ve schématu
+Not passed	Nevyhovuje
+Not rated	Nehodnoceno
+Not signed	Nepodepsáno
+Not tested	Nezkoušeno
+Note	Poznámka
+Notes	Poznámky
+Number	Číslo
+Number of cables	Počet kabelů
+Number of down conductors (0: as many as the class needs for the walls)	Počet svodů (0: tolik, kolik třída vyžaduje pro zdi)
+Number the sections 1, 2, 3 … on every level first	Nejprve očíslovat oddíly 1, 2, 3 … na každé úrovni
+Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Očísluje označení přístrojů podle struktury a identifikačního písmene v pořadí schématu (stránka, sloupec, shora dolů)
+OK	OK
+Off	Vypnuto
+On	Zapnuto
+Only rows containing this text	Jen řádky s tímto textem
+Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
+OpenECraft	OpenECraft
+OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft je poskytován bez záruky. Jeho výpočty a kontroly podporují projektování; výsledky musí kvalifikovaná osoba ověřit podle platných norem a předpisů.
+Operating pressure	Provozní tlak
+Option {}: {} is not one of its choices	Volba {}: {} není jednou z jejích možností
+Order number	Objednací číslo
+Orientation	Orientace
+Other	Ostatní
+Other aspect	Jiný aspekt
+Outer diameter	Vnější průměr
+Output	Výstup
+Output file; without it the content is returned	Výstupní soubor; bez něj se obsah vrátí
+Output voltage (V)	Výstupní napětí (V)
+Overview	Přehled
+Own item of the visual inspection	Vlastní bod prohlídky
+PCT loop	Smyčka MaR
+PCT loop overview	Přehled smyček MaR
+PELV	PELV
+PL	PL
+PLC	PLC
+PLC address {} used on several cards: {}	Adresa PLC {} použita na více kartách: {}
+PLC address {} used {} times on card {}	Adresa PLC {} použita {}krát na kartě {}
+PLC card	Karta PLC
+PV array	FV pole
+PVC (70 °C)	PVC (70 °C)
+Packaging quantity	Balicí jednotka
+Page	Stránka
+Page description	Popis stránky
+Page name as shown by list_pages	Název stránky, jak jej zobrazuje list_pages
+Page name as shown by list_pages (default: all pages)	Název stránky, jak jej zobrazuje list_pages (výchozí: všechny stránky)
+Page name {} is used more than once: cross references are ambiguous	Název stránky {} je použit vícekrát: křížové odkazy jsou nejednoznačné
+Page names, separated by ','	Názvy stránek oddělené ','
+Page properties	Vlastnosti stránky
+Page templates	Šablony stránek
+Page to put it under	Stránka, pod kterou se umístí
+Page type	Typ stránky
+Page {}	Stránka {}
+Page {} of {}	Stránka {} z {}
+Page {}: {}	Stránka {}: {}
+Pages	Stránky
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Stránky: názvy a rozsahy, např. 1-3, 5 (výchozí: všechny stránky)
+Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Páry přípojných bodů, kterými prochází proud, např. 1:2 3:4 5:6 N:N' (elektroměr s přímým měřením); prázdné: žádné
+Panel layout	Rozvržení rozváděče
+Parameter {} has the wrong type	Parametr {} má nesprávný typ
+Part	Artikl
+Part data	Data artiklu
+Part data is maintained in the parts management	Data artiklů se spravují ve správě artiklů
+Part number	Číslo artiklu
+Part number already exists	Číslo artiklu již existuje
+Part number of the luminaire	Číslo artiklu svítidla
+Part picture	Obrázek artiklu
+Part {}	Artikl {}
+Partition	Přepážka
+Parts	Artikly
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikly (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Passed	Vyhovuje
+Password	Heslo
+Phase sequence	Sled fází
+Phases	Fáze
+Phone	Telefon
+Photovoltaics	Fotovoltaika
+Picture	Obrázek
+Pieces	Kusy
+Pin	Kolík
+Pin layout: {}	Rozložení pinů: {}
+Pin side	Strana kolíků
+Place	Místo
+Placement	Umístění
+Placement scheme	Schéma umístění
+Plate on stand-offs	Deska na distančních sloupcích
+Plate standoff	Distanční sloupek desky
+Plinth	Sokl
+Plot	Pozemek
+Plot frame	Rámeček výkresu
+Plug	Konektor
+Plug diagram	Schéma konektoru
+Plugins	Pluginy
+Plugs	Konektory
+Polarity	Polarita
+Poles	Póly
+Ports	Porty
+Position	Poloha
+Position switch, proximity sensor	Polohový spínač, přibližovací snímač
+Position switches	Polohové spínače
+Potential	Potenciál
+Potential name	Název potenciálu
+Potential overview	Přehled potenciálů
+Potentials	Potenciály
+Power	Výkon
+Power (kW)	Výkon (kW)
+Power loss	Ztrátový výkon
+Power supply unit	Napájecí zdroj
+Pre-planning	Předběžné plánování
+Press	Lis
+Previous page	Předchozí stránka
+Price	Cena
+Price unit	Cenová jednotka
+Privacy	Ochrana soukromí
+Problems	Problémy
+Process engineering	Procesní technika
+Product	Produkt
+Product group	Skupina produktů
+Product subgroup	Podskupina produktů
+Product top group	Hlavní skupina produktů
+Profile	Profil
+Project	Projekt
+Project data	Data projektu
+Project languages	Jazyky projektu
+Project logo	Logo projektu
+Project management	Správa projektů
+Project manager	Vedoucí projektu
+Project name	Název projektu
+Project properties	Vlastnosti projektu
+Properties	Vlastnosti
+Property	Vlastnost
+Prospective fault current at the origin (kA)	Předpokládaný poruchový proud v předávacím místě (kA)
+Protection	Ochrana
+Protective conductor (Ω)	Ochranný vodič (Ω)
+Protective device	Ochranný přístroj
+Protective measure	Ochranné opatření
+Pump	Čerpadlo
+Push button, switch	Tlačítko, spínač
+Quantity	Množství
+Quantity unit	Jednotka množství
+RCD	Proudový chránič
+RCD trip current (mA)	Vybavovací proud chrániče (mA)
+RCD trip time (ms)	Vybavovací doba chrániče (ms)
+RCD trip time at 5 × IΔn (ms)	Vybavovací doba chrániče při 5 × IΔn (ms)
+Rack	Nosný rám
+Rail	Lišta
+Range	Rozsah
+Rated current	Jmenovitý proud
+Rated diversity factor	Jmenovitý součinitel soudobosti
+Rated power	Jmenovitý výkon
+Rated voltage	Jmenovité napětí
+Read only	Jen pro čtení
+Rear	Zadní
+Rear wall	Zadní stěna
+Reason for the test	Důvod revize
+Rectangle	Obdélník
+Rectangular	Obdélníkový
+Redo	Znovu
+Reference drawings	Referenční výkresy
+References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Reference (J1) nebo předpony referencí (J) součástek, jejichž piny se stanou připojovacími body, oddělené čárkami (výchozí: konektory)
+Reflectance of the ceiling	Činitel odrazu stropu
+Reflectance of the floor	Činitel odrazu podlahy
+Reflectance of the walls	Činitel odrazu stěn
+Refresh	Obnovit
+Register entry	Zápis v rejstříku
+Reject	Zamítnout
+Relative humidity	Relativní vlhkost vzduchu
+Relay	Relé
+Relay, time relay, counter	Relé, časové relé, čítač
+Released	Uvolněno
+Released pages cannot be moved	Uvolněné stránky nelze přesouvat
+Remark	Poznámka
+Remove	Odebrat
+Remove from favorites	Odebrat z oblíbených
+Remove the boundary	Odstranit hranici
+Remove the level	Odebrat úroveň
+Remove the lightning protection system	Odstranit ochranu před bleskem
+Remove the reference point	Odstranit referenční bod
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Odstraněno {} záznamů historie a {} souborů; databáze má {} MB místo {} MB
+Rename the devices whose letters do not fit the scheme	Přejmenovat přístroje, jejichž písmena neodpovídají systému
+Repair	Oprava
+Report	Výkaz
+Report blocks	Bloky výkazů
+Report data and visual inspection	Údaje zprávy a prohlídka
+Report: {}	Výkaz: {}
+Reports	Výkazy
+Represented by	Zastoupen
+Required	Požadováno
+Required illuminance	Požadovaná osvětlenost
+Required uniformity	Požadovaná rovnoměrnost
+Reserve	Rezerva
+Resistor	Rezistor
+Resolution	Rozlišení
+Responsible for the content	Odpovědný za obsah
+Result	Výsledek
+Reviewer	Kontrolor
+Revision	Revize
+Revision {}	Revize {}
+Rework	Přepracování
+Right	Vpravo
+Right side	Pravá strana
+Role	Role
+Roof	Střecha
+Room	Místnost
+Room (location, e.g. +ROOM1); without: every room	Místnost (umístění, např. +ROOM1); bez zadání: každá místnost
+Rooms	Místnosti
+Rotation	Otočení
+Round	Kruhový
+Route	Vést
+Routing	Vedení
+Rows of modules (east-west: rows of pairs)	Řady modulů (východ-západ: řady dvojic)
+Rule	Pravidlo
+Rule set	Sada pravidel
+SELV	SELV
+SELV, PELV and separation	SELV, PELV a oddělení
+Safety function	Bezpečnostní funkce
+Save	Uložit
+Saved	Uloženo
+Saved catalog {}	Katalog {} uložen
+Saved user {}	Uživatel {} uložen
+Saved {}	Uloženo: {}
+Scale	Měřítko
+Scenarios	Scénáře
+Schematic	Schéma
+Screw	Šroub
+Search	Hledat
+Search parts	Hledat artikly
+Searching…	Hledání…
+Section	Oddíl
+Segment	Úsek
+Select	Vybrat
+Select a part in the tree or create a new one.	Vyberte artikl ve stromu nebo vytvořte nový.
+Selection list	Výběrový seznam
+Sensor	Snímač
+Sensors, switches, pushbuttons	Senzory, spínače, tlačítka
+Server	Server
+Service space	Servisní prostor
+Settings	Nastavení
+Shape	Tvar
+Sheets	Listy
+Short-circuit current	Zkratový proud
+Short-circuit voltage	Napětí nakrátko
+Show history	Zobrazit historii
+Show the logos of the catalogs	Zobrazit loga katalogů
+Show the page that was open last in the reopened project	Ve znovu otevřeném projektu zobrazit naposledy otevřenou stránku
+Show the row after the column	Zobrazit řádek za sloupcem
+Side	Strana
+Sign in	Přihlásit se
+Sign in with Cloudflare Access	Přihlásit přes Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Přihlášení přes Cloudflare Access ve webovém prohlížeči…
+Sign out	Odhlásit se
+Sign the report	Podepsat zprávu
+Signal lamp	Signálka
+Signal type	Druh signálu
+Signed	Podepsáno
+Signed by {} on {}	Podepsal {} dne {}
+Signed in as {}	Přihlášen jako {}
+Signed in as {} ({})	Přihlášen jako {} ({})
+Signed in with Cloudflare Access	Přihlášeno přes Cloudflare Access
+Signed out	Odhlášeno
+Signing in…	Přihlašování…
+Simulation	Simulace
+Single-line / multi-line	Jednopólové / vícepólové
+Single-line diagram	Jednopólové schéma
+Site	Pozemek
+Site plan	Situační plán
+Size	Velikost
+Smallest illuminance	Nejmenší osvětlenost
+Socket side	Strana zdířek
+Solenoid not linked	Cívka není propojena
+Sort by	Seřadit podle
+Source	Zdroj
+Stairs	Schodiště
+Stand-offs	Distanční sloupky
+Standard	Norma
+Standards	Normy
+Start	Začátek
+Start page	Úvodní stránka
+Started	Zahájeno
+State	Stav
+Status	Stav
+Step {} of the batch ({}) failed, the batch was taken back: {}	Krok {} dávky ({}) selhal, dávka byla vrácena zpět: {}
+Stop	Stop
+String	String
+Strip	Svorkovnice
+Structure	Struktura
+Subproject name	Název podprojektu
+Subsystem	Subsystém
+Successor	Nástupce
+Summary	Shrnutí
+Supplier	Dodavatel
+Supply	Zásobování
+Supply system	Napájecí síť
+Swing frame	Výklopný rám
+Symbol	Symbol
+Symbol key	Klíč symbolu
+Symbolic address	Symbolická adresa
+Symbols	Symboly
+System	Systém
+T-junction	T-kus
+Table of contents	Obsah
+Tables	Tabulky
+Tag	Označení
+Target	Cíl
+Task area	Oblast zrakového úkolu
+Technical data	Technické údaje
+Temperature-rise verification (IEC 61439-1)	Ověření oteplení (IEC 61439-1)
+Terminal	Svorka
+Terminal diagram	Schéma svorkovnice
+Terminal level	Patro svorky
+Terminal number	Číslo svorky
+Terminal strip	Svorkovnice
+Terminal strips	Svorkovnice
+Terminal type	Typ svorky
+Terminals	Svorky
+Test instrument	Měřicí přístroj
+Test instruments (IEC 61557)	Měřicí přístroje (IEC 61557)
+Tested by	Zkoušel
+Text	Text
+Text to find	Hledaný text
+Texts	Texty
+The PLC plugin is switched off	Plugin PLC je vypnutý
+The change could not be made an undo step and was not made	Změna se nemohla stát krokem zpět a nebyla provedena
+The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
+The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
+The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Oslnění se hodnotí na předpokládaných místech k sezení: v mřížce, vsedě, s pohledem podél obou os místnosti
+The glare rating UGR {} is above its limit of {}	Hodnocení oslnění UGR {} je nad svou mezní hodnotou {}
+The identifier must not be empty	Identifikátor nesmí být prázdný
+The long side of the modules along the rows	Delší strana modulů podél řad
+The macro needs a name	Makro potřebuje název
+The month is 1 to 12 and the day one of that month	Měsíc je 1 až 12 a den jeden z tohoto měsíce
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Celková šířka a výška okótovány (hloubka v pohledu shora; ne v izometrickém pohledu)
+The plugin Project management is switched off	Zásuvný modul Správa projektů je vypnutý
+The plugin Sheets is switched off	Zásuvný modul Listy je vypnutý
+The plugin of the lighting calculation is switched off	Plugin výpočtu osvětlení je vypnutý
+The project changed: the simulation starts at rest again	Projekt se změnil: simulace začíná znovu v klidu
+The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
+The project name is empty	Název projektu je prázdný
+The reference drawing {} has no linked file	Referenční výkres {} nemá propojený soubor
+The reference point of the plot has no latitude and longitude: the sun cannot be placed	Vztažný bod pozemku nemá zeměpisnou šířku a délku: slunce nelze umístit
+The required values are not reached	Požadované hodnoty nejsou dosaženy
+The required values are reached	Požadované hodnoty jsou dosaženy
+The scheme names columns the report does not have: {}	Schéma uvádí sloupce, které výkaz nemá: {}
+The scheme needs a name	Schéma potřebuje název
+The sign-in was cancelled	Přihlášení bylo zrušeno
+The template has no parameter {}	Šablona nemá parametr {}
+There is a connection symbol at this point already	V tomto bodě už symbol spojení je
+Thermal	Tepelné poměry
+This page sets no cookies, uses no tracking and loads nothing from other servers.	Tato stránka neukládá žádné soubory cookie, nepoužívá sledování a nenačítá nic z jiných serverů.
+Thyristor, triac, transistor	Tyristor, triak, tranzistor
+Time	Čas
+Title block	Rohové razítko
+To	Do
+To check	Zkontrolovat
+Tools	Nástroje
+Top	Nahoře
+Total	Celkem
+Total weight	Celková hmotnost
+Transformer	Transformátor
+Tutorial	Výukový kurz
+Type	Typ
+Type number	Typové číslo
+UGR	UGR
+UGR {}	UGR {}
+Underline	Podtržené
+Undo	Zpět
+Unexpected argument: {}	Neočekávaný argument: {}
+Uniformity	Rovnoměrnost
+Unit	Jednotka
+Unknown column: {}	Neznámý sloupec: {}
+Unknown command: {}	Neznámý příkaz: {}
+Unknown connector: {}	Neznámý konektor: {}
+Unknown device: {}	Neznámý přístroj: {}
+Unknown enclosure system: {}	Neznámý systém skříní: {}
+Unknown face: {}	Neznámá plocha: {}
+Unknown field: {}	Neznámé pole: {}
+Unknown format: {}	Neznámý formát: {}
+Unknown function definition: {}	Neznámá definice funkce: {}
+Unknown language: {}	Neznámý jazyk: {}
+Unknown macro box	Neznámý rámeček makra
+Unknown node: {}	Neznámý uzel: {}
+Unknown option {}	Neznámá volba {}
+Unknown parameter: {}	Neznámý parametr: {}
+Unknown part: {}	Neznámý artikl: {}
+Unknown property: {}	Neznámá vlastnost: {}
+Unknown report scheme: {}	Neznámé schéma výkazu: {}
+Unknown report: {}	Neznámý výkaz: {}
+Unknown scheme: {}	Neznámé schéma: {}
+Unknown segment	Neznámý segment
+Unknown segment: {}	Neznámý úsek: {}
+Unknown setting: {}	Neznámé nastavení: {}
+Unknown symbol {}	Neznámý symbol {}
+Unknown symbol: {}	Neznámý symbol: {}
+Update	Aktualizovat
+Uploading {}…	Nahrávání {}…
+Use	Využití
+User	Uživatel
+User name	Uživatelské jméno
+Users	Uživatelé
+VAT ID	DIČ
+Value	Hodnota
+Variant	Varianta
+Variant of the macro (default: its first)	Varianta makra (výchozí: první)
+Version	Verze
+Viewer	Prohlížející
+Visual inspection	Prohlídka
+Voltage	Napětí
+Voltage (V)	Napětí (V)
+Voltage drop	Úbytek napětí
+Voltage drop (%)	Úbytek napětí (%)
+Wall	Stěna
+Wall zone	Okrajová zóna
+Warning	Upozornění
+Warnings	Upozornění
+Weather file (EPW)	Soubor počasí (EPW)
+Weight	Hmotnost
+Width	Šířka
+Width and height must be greater than 0	Šířka a výška musí být větší než 0
+Window	Okno
+Wire	Vodič
+Wire colour code {} is used {} times (wires, potentials, wire default)	Kód barvy vodiče {} je použit {}krát (vodiče, potenciály, výchozí)
+Wire colours	Barvy vodičů
+Wire number	Číslo vodiče
+Wire numbering	Číslování vodičů
+Wired	Zapojeno
+Wires	Vodiče
+Wiring	Zapojování
+Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Provádí se tam práce, která je ve tmě nebezpečná: oblast v nouzovém provozu udrží desetinu své osvětlenosti, nejméně 15 lx
+Working plane	Pracovní rovina
+X position in mm (window macros)	Poloha X v mm (makra oken)
+Y position in mm, downwards (window macros)	Poloha Y v mm, směrem dolů (makra oken)
+Yes	Ano
+Zs max (Ω)	Zs max (Ω)
+access denied	přístup odepřen
+approved	schváleno
+bonded	pospojeno
+file or folder not found	soubor nebo složka nenalezeny
+landscape	na šířku
+left	doleva
+missing	chybí
+mm	mm
+none	žádná
+normal	normální
+not bonded	nepospojeno
+not connected	nepřipojeno
+open	otevřený
+page {}	stránka {}
+pcs	ks
+portrait	na výšku
+rejected	zamítnuto
+right	doprava
+spare	rezerva
+strip {} mm, {}	odizolovat {} mm, {}
+the disk is full	disk je plný
+the file exists already	soubor již existuje
+this is a folder	toto je složka
+yes	ano
+{} %	{} %
+{} ({})	{} ({})
+{} already has a mounting plane {}	{} už má montážní rovinu {}
+{} cannot be operated by hand	{} nelze ovládat ručně
+{} circuits	Obvody: {}
+{} does not stand on the floor: choose a part marked for floor mounting	{} nestojí na podlaze: zvolte artikl označený pro montáž na podlahu
+{} exists already	{} již existuje
+{} exists already: pass overwrite to replace it	{} již existuje: pro nahrazení zadejte overwrite
+{} is missing at this revision	{} v této revizi chybí
+{} is not a PNG or JPEG image	{} není obrázek PNG ani JPEG
+{} is not defined	{} není definováno
+{} lx	{} lx
+{} lx, uniformity {}	{} lx, rovnoměrnost {}
+{} mm	{} mm
+{} must not be negative	{} nesmí být záporné
+{} parts	Artikly: {}
+{} symbols	Symboly: {}
+{} users	Uživatelé: {}
+{} wires	Vodiče: {}
+{} × {} × {} mm	{} × {} × {} mm
+{}, together with the wire to {}	{}, společně s vodičem do {}
+{}: {}	{}: {}
+{}: {} does not stand on the floor, choose a floor-standing part	{}: {} nestojí na podlaze, zvolte artikl stojící na podlaze
+➕ Add accessory	➕ Přidat příslušenství

@@ -1,0 +1,692 @@
+# English<TAB>Čeština – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(renamed from {})	(přejmenováno z {})
+19-inch module technology	19palcová modulová technika
+2D front view from the EPLAN macro: {} elements	2D čelní pohled z makra EPLAN: prvky: {}
+2D front view: {} elements	2D čelní pohled: prvky: {}
+3D model: {} triangles, {} × {} × {} mm	3D model: trojúhelníky: {}, {} × {} × {} mm
+A catalog id must not be empty or contain blanks	Identifikátor katalogu nesmí být prázdný ani obsahovat mezery
+A directory id must not be empty or contain blanks or ':'	Id adresářové služby nesmí být prázdné ani obsahovat mezery nebo ':'
+A grant needs a user or a group	Přidělení potřebuje uživatele nebo skupinu
+A group name must not be empty or contain ':'	Název skupiny nesmí být prázdný ani obsahovat ':'
+A manufacturer user needs a manufacturer	Uživatel výrobce potřebuje výrobce
+A part number must not be empty or start or end with blanks	Číslo artiklu nesmí být prázdné ani začínat či končit mezerami
+A project names who changed it last.	Projekt uvádí, kdo jej naposledy změnil.
+A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Role je sada práv. Přidělení dávají uživateli nebo skupině roli pro projekty (* a ? jako zástupné znaky, * pro všechny); odepírající přidělení práva role odebere bez ohledu na jiná přidělení.
+A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Role je sada práv. Přidělení dávají uživateli nebo skupině roli pro artikly výrobce (* a ? jako zástupné znaky, * pro všechny); odepírající přidělení práva role odebere bez ohledu na jiná přidělení.
+A user name must not be empty or contain blanks	Uživatelské jméno nesmí být prázdné ani obsahovat mezery
+A workspace named {} exists already	Pracovní prostor s názvem {} již existuje
+A workspace needs a name	Pracovní prostor potřebuje název
+Accept any certificate (test installations only)	Přijmout jakýkoli certifikát (jen testovací instalace)
+Access rights	Přístupová práva
+Access settings saved	Nastavení přístupu uloženo
+Accessories: {}	Příslušenství: {}
+Accumulator blocks	Bloky akumulátorů
+Accumulators	Akumulátory
+Actuators, general	Akční členy, obecně
+Adapter	Adaptér
+Adapter plates	Adaptérové desky
+Add grant	Přidat přidělení
+Adds new parts and replaces existing ones on the server	Přidá nové artikly a nahradí existující na serveru
+Administration	Správa
+All manufacturers	Všichni výrobci
+All parts	Všechny artikly
+All parts with their data, for spreadsheets or to import them into another server. Their files are only in the database backup.	Všechny artikly s jejich daty, pro tabulkové procesory nebo k importu do jiného serveru. Jejich soubory jsou jen v záloze databáze.
+All projects	Všechny projekty
+Allowed groups	Povolené skupiny
+Also groups of groups (Active Directory)	I skupiny skupin (Active Directory)
+Amplifiers, controllers	Zesilovače, regulátory
+Analog sensor	Analogový senzor
+Approval of new accounts	Schvalování nových účtů
+Approved user {}	Uživatel {} schválen
+At least {} characters	Alespoň {} znaků
+Attachment nut	Nástrčný nástavec
+Auxiliary block	Pomocný blok
+Auxiliary contact block	Blok pomocných kontaktů
+Auxiliary switch	Pomocný spínač
+Awaiting approval	Čeká na schválení
+Awaiting approval: {}	Čeká na schválení: {}
+Back to the part	Zpět na artikl
+Back to the results	Zpět na výsledky
+Ball valve pneumatic	Kulový kohout pneumatický
+Ball valves	Kulové kohouty
+Base	Sokl
+Battery monitor	Monitor baterie
+Better kept in an environment variable of the server	Lépe v proměnné prostředí serveru
+Bind name of a user without service account; {user} is replaced	Název vazby uživatele bez servisního účtu; {user} se nahradí
+Block ball valves	Blokové kulové kohouty
+Body	Korpus
+Brake motor	Motor s brzdou
+Built into the part	Vestavěné do dílu
+Built-in	Vestavěná
+Bundled catalogs	Dodávané katalogy
+Bunker	Bunkr
+Busbar cover	Kryt přípojnic
+Busbars	Přípojnice
+C horizontal rails	Vodorovné lišty C
+CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV (s názvy sloupců exportu), JSON, BMEcat nebo EPLAN XML. Artikly se stejným číslem se nahradí; jejich soubory zůstanou zachovány.
+Cable / tubing clamp	Upevnění kabelů / hadic
+Cable / tubing protection	Ochrana kabelů / hadic
+Cable / tubing tie	Vázací pásek kabelů / hadic
+Cable clamp rails	Lišty pro uchycení kabelů
+Cable ducts	Kabelové kanály
+Capacitors	Kondenzátory
+Catalog {} exists already. Change it?	Katalog {} již existuje. Změnit ho?
+Catalogs	Katalogy
+Catalogs shipped with the server. Installing adds their parts and updates those nobody changed on this server.	Katalogy dodávané se serverem. Instalace přidá jejich artikly a aktualizuje ty, které na tomto serveru nikdo nezměnil.
+Central lubrication power units	Agregáty centrálního mazání
+Centrifugal pumps	Odstředivá čerpadla
+Centrifuge	Odstředivka
+Certificate	Certifikát
+Changed last	Naposledy změněné
+Changes allowed	Změny povoleny
+Check control valve	Zpětná armatura
+Check flap	Zpětná klapka
+Chimney	Komín
+Choose logo…	Vybrat logo…
+Closed	Zavřena
+Cloudflare Access did not issue a token ({})	Cloudflare Access nevydal token ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access nezaregistroval OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access odmítl přihlášení: {}
+Compact	Komprimovat
+Compact database	Komprimovat databázi
+Compact database…	Komprimovat databázi…
+Complete power units	Kompletní agregáty
+Components: {}	Komponenty: {}
+Compressed air filters	Filtry stlačeného vzduchu
+Compressors	Kompresory
+Condensate drain	Odvaděč kondenzátu
+Connect to a parts server	Připojit k serveru artiklů
+Connection points: {}	Přípojné body: {}
+Connection splicer / line connector	Rozbočovač / spojka vedení
+Contact block	Kontaktní prvek
+Contact insert	Kontaktní vložka
+Contactors	Stykače
+Container	Nádoba
+Container connection point	Přípojka nádoby
+Container pipe coil	Trubkový had nádoby
+Container sheath	Plášť nádoby
+Control blocks	Řídicí bloky
+Control cable	Ovládací kabel
+Converters	Měniče
+Cooling units	Chladicí agregáty
+Coupling motor pumps	Spojková motorová čerpadla
+Couplings	Spojky
+Cover plates	Krycí desky
+Create / update the part on the server (Ctrl+S)	Vytvořit / aktualizovat artikl na serveru (Ctrl+S)
+Create an account on this server	Vytvořit účet na tomto serveru
+Created	Vytvořeno
+Crimp contact	Krimpovací kontakt
+Cross-connector	Příčná propojka
+Crusher	Drtič
+Cylinders	Válce
+DC motor	Stejnosměrný motor
+DC-DC converter	Měnič DC-DC
+Dashboard	Přehled
+Data recorder	Zapisovač naměřených hodnot
+Database backup	Záloha databáze
+Defined roles	Definované role
+Delete catalog {} from the server?	Odstranit katalog {} ze serveru?
+Delete catalog {}?	Odstranit katalog {}?
+Delete directory {}? Its users can no longer sign in.	Smazat adresářovou službu {}? Její uživatelé se již nebudou moci přihlásit.
+Delete group {}? The grants to it are removed.	Smazat skupinu {}? Její přidělení budou odstraněna.
+Delete part {} from the server? This cannot be undone.	Odstranit artikl {} ze serveru? Tuto akci nelze vrátit zpět.
+Delete part {}?	Smazat artikl {}?
+Delete parts	Odstraňovat artikly
+Delete user {}? Their open projects are closed.	Odstranit uživatele {}? Jeho otevřené projekty budou zavřeny.
+Delete user {}? Their sessions and favorites are removed.	Odstranit uživatele {}? Jeho relace a oblíbené položky budou odebrány.
+Deleted	Odstraněno
+Device description (GSD, ESI)	Popis zařízení (GSD, ESI)
+Digital sensor, general	Digitální senzor, obecně
+Directional control valves	Rozváděcí ventily
+Directional control valves, coaxial	Rozváděcí ventily, koaxiální
+Directories	Adresářové služby
+Directory	Adresářová služba
+Directory groups	Skupiny adresářové služby
+Directory {} exists already. Change it?	Adresářová služba {} již existuje. Změnit ji?
+Dirt trap	Lapač nečistot
+Discard the changes	Zahodit změny
+Discard the unsaved changes of {}?	Zahodit neuložené změny v {}?
+Discontinued	Ukončená výroba
+Display device	Zobrazovací přístroj
+Document holder	Kapsa na dokumentaci
+Door handle	Klika dveří
+Download page	Stránka ke stažení
+Drawings box	Kapsa na výkresy
+Drilling pattern: {} holes	Vrtací schéma: otvory: {}
+Dryer	Sušárna
+Dummy plate	Zaslepovací deska
+Duplex switch filters	Zdvojené přepínatelné filtry
+Duration	Doba trvání
+EDZ archive (7-Zip)	Archiv EDZ (7-Zip)
+EDZ archive (ZIP)	Archiv EDZ (ZIP)
+EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	Data EPLAN (EDZ)
+EPLAN macro: {} representations, {} of them for the schematic	Makro EPLAN: zobrazení: {}, z toho pro schéma: {}
+EPLAN parts XML	XML artiklů EPLAN
+Edit catalog {}	Upravit katalog {}
+Edit catalogs	Upravovat katalogy
+Edit directory {}	Upravit adresářovou službu {}
+Edit group {}	Upravit skupinu {}
+Edit part {}	Upravit artikl {}
+Edit parts	Upravovat artikly
+Edit user {}	Upravit uživatele {}
+Electrical engineering - special items	Elektrotechnika – speciální součásti
+Electrically-operated mechanical devices	Elektricky ovládaná mechanická zařízení
+Electrolysis cell	Elektrolyzér
+Empty: the memberOf attribute of the user	Prázdné: atribut memberOf uživatele
+Empty: the search base	Prázdné: báze hledání
+Empty: the usual filter of the type	Prázdné: obvyklý filtr typu
+Enclosure cooling devices	Chladicí jednotky rozváděčů
+Enclosure heater	Topení rozváděče
+Encryption	Šifrování
+End clamp	Koncová zarážka
+Ended	Ukončena
+Ended by	Způsob ukončení
+Ends the session and forgets the token	Ukončí relaci a zapomene token
+Engine	Hnací stroj
+Enter the address of an openecraft-parts-server and click Connect.	Zadejte adresu serveru openecraft-parts-server a klikněte na Připojit.
+Environment variable with the password of the service account	Proměnná prostředí s heslem servisního účtu
+Evaporator	Odparka
+Every link needs a web address (http, https)	Každý odkaz potřebuje webovou adresu (http, https)
+Everybody who may read the parts sees it.	Vidí jej každý, kdo smí číst artikly.
+Excel	Excel
+Exhaust valves	Odvzdušňovací ventily
+Expired	Vypršela
+Export (CSV)	Export (CSV)
+Export and backup	Export a záloha
+Export the parts, catalogs and settings, or download a backup of the whole database.	Exportujte artikly, katalogy a nastavení, nebo stáhněte zálohu celé databáze.
+Exported {} parts to {}	{} artiklů exportováno do {}
+Extraction hood	Odsávací digestoř
+Feed-through terminal	Průchozí svorka
+Female insert	Dutinková vložka
+Field distribution device	Polní rozbočovač
+Files and history ({} files)	Soubory a historie (soubory: {})
+Files larger than {} MB are not stored: {}	Soubory větší než {} MB se neukládají: {}
+Filter fan	Filtrační ventilátor
+Filter projects…	Filtrovat projekty…
+Filter sessions…	Filtrovat relace…
+Filters	Filtry
+Fixed displacement pumps	Čerpadla s konstantním průtokem
+Flange pair	Pár přírub
+Flanges	Příruby
+Flow control valves	Ventily řízení průtoku
+Flow dividing valves	Ventily dělení průtoku
+Flow monitors	Hlídače průtoku
+Fluid Control Terminal	Fluid Control Terminal
+Fluid motor	Tekutinový motor
+Fluid power - special items	Tekutinová technika – speciální součásti
+Fluid power components	Komponenty tekutinové techniky
+For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	U uživatelského účtu server ukládá uživatelské jméno, roli, skupiny a heslo pouze jako hash. U účtu z adresářové služby ověřuje heslo a uvádí skupiny adresářová služba.
+Former	Tvarovací stroj
+Front view (2D)	Čelní pohled (2D)
+Function templates: {}	Šablony funkcí: {}
+Funnel	Násypka
+Furnace	Pec
+Generator	Generátor
+Grants	Přidělení
+Grants of the server's access settings can refer to them	Mohou na ně odkazovat přidělení v nastavení přístupu serveru
+Grants on catalog:<id> apply to one catalog and its parts (Catalogs › Permissions).	Přidělení na catalog:<id> platí pro jeden katalog a jeho artikly (Katalogy › Oprávnění).
+Ground fault current circuit breaker	Proudový chránič
+Ground fault voltage circuit-breaker	Chránič při poruchovém napětí
+Group filter	Filtr skupin
+Group search base	Báze hledání skupin
+Group {} exists already. Change it?	Skupina {} již existuje. Změnit ji?
+Groups gather users, local ones and those of a directory. Grants to a group give its members the rights of a role, on the whole server, a manufacturer or a catalog.	Skupiny sdružují uživatele, místní i z adresářové služby. Přidělení skupině dávají jejím členům práva role, na celém serveru, pro výrobce nebo katalog.
+Groups of this server, next to those of the directory	Skupiny tohoto serveru, vedle skupin adresářové služby
+Heat exchangers	Výměníky tepla
+High-pressure systems	Vysokotlaká zařízení
+High-pressure tanks	Vysokotlaké nádrže
+Hook-up	Montážní sestava
+Horn	Houkačka
+Housing	Skříň
+Housing accessories, external extension	Příslušenství skříní, vnější nástavba
+Housing accessories, internal extension	Příslušenství skříní, vnitřní vestavba
+Hydraulic motors	Hydromotory
+Hydraulic tanks	Hydraulické nádrže
+Images (PNG, JPEG, GIF, WebP, SVG)	Obrázky (PNG, JPEG, GIF, WebP, SVG)
+Import / export	Import / export
+Import parts	Importovat artikly
+Imported {} parts (revision {})	Importováno artiklů: {} (revize {})
+In use by	Používá
+In use by {}	Používá {}
+Inductors	Induktory
+Install	Nainstalovat
+Install again	Znovu nainstalovat
+Intermediate plates	Mezidesky
+Isolating valves	Uzavírací ventily
+KNX actuator	Akční člen KNX
+KNX system device	Systémové zařízení KNX
+Key switch	Spínač na klíč
+Kneader	Hnětač
+Last activity	Poslední aktivita
+Last changes per month	Poslední změny podle měsíce
+Last sign-in	Poslední přihlášení
+Legend plate	Popisný štítek
+Level detector	Snímač mezní hodnoty
+Level switches	Hladinové spínače
+Lifter	Zdvihadlo
+Light barrier	Světelná závora
+Limit switch	Koncový spínač
+Line filters	Potrubní filtry
+Line return filters	Zpětné filtry
+Lines / conduits	Vedení / svazky
+Load all parts from the server again	Znovu načíst všechny artikly ze serveru
+Local	Místní
+Lock systems	Uzavírací systémy
+Locking couplings	Uzavírací spojky
+Logic item	Logický prvek
+Logic items	Logické prvky
+Logos	Loga
+Looks the users up; empty: users bind with their own name (below)	Vyhledává uživatele; prázdné: uživatelé se vážou vlastním jménem (níže)
+Male insert	Kolíková vložka
+Managers of a project give rights on it themselves (Permissions on the project).	Vedoucí projektu sami udělují práva na svůj projekt (Oprávnění projektu).
+Manufacturer: {}	Výrobce: {}
+Measurement system	Měřicí zařízení
+Measuring connection points	Měřicí přípojky
+Measuring couplings	Měřicí spojky
+Measuring instruments, test devices	Měřicí přístroje, zkušební zařízení
+Mechanics	Mechanika
+Members	Členové
+Metering hopper	Dávkovač
+Miscellaneous	Různé
+Mixer	Mísič
+Mixing nozzle	Směšovací tryska
+Modulators	Modulátory
+Motor overload switch	Motorový spouštěč
+Mounting chassis	Montážní šasi
+Mounting panels	Montážní desky
+Name attribute	Atribut jména
+New accounts need the approval of an administrator	Nové účty potřebují schválení správcem
+New catalog	Nový katalog
+New directory	Nová adresářová služba
+New part	Nový artikl
+New part based on the open one	Nový artikl na základě otevřeného
+New password	Nové heslo
+New role	Nová role
+New user	Nový uživatel
+Newer version	Novější verze
+Next circuit	Další obvod
+No 2D front view: a plain rectangle is drawn	Žádný 2D čelní pohled: vykreslí se prostý obdélník
+No 3D model: a box of the mounting dimensions is drawn	Žádný 3D model: vykreslí se kvádr s montážními rozměry
+No devices found	Nebyly nalezeny žádné přístroje
+No ended sessions	Žádné ukončené relace
+No file for the system dictionary: set {}	Žádný soubor systémového slovníku: nastavte {}
+No grants: the rights by manufacturer apply	Žádná přidělení: platí práva podle výrobce
+No grants: the roles of the users apply	Žádná přidělení: platí role uživatelů
+No grants: users have the rights of their role	Žádná přidělení: uživatelé mají práva své role
+No groups	Žádné skupiny
+No open sessions	Žádné otevřené relace
+No projects found	Nebyly nalezeny žádné projekty
+No settings file for the level {}	Žádný soubor nastavení pro úroveň {}
+No users	Žádní uživatelé
+Nobody works on a project	Na žádném projektu nikdo nepracuje
+Non-return valves	Zpětné ventily
+None (only grants)	Žádná (jen přidělení)
+Not a workspace file: {}	Není soubor pracovních prostorů: {}
+Not mounted	Nemontováno
+Not saved	Neuloženo
+Nothing to save	Nic k uložení
+Nut	Matice
+On the front	Vpředu
+On the left side	Na levé straně
+On the right side	Na pravé straně
+On this server	Na tomto serveru
+One SQLite file with all parts, their history and files, the catalogs, the users and their favorites. It holds the password hashes of the users: keep it safe.	Jeden soubor SQLite se všemi artikly, jejich historií a soubory, katalogy, uživateli a jejich oblíbenými položkami. Obsahuje hashe hesel uživatelů: uchovávejte jej v bezpečí.
+One line per value, e.g. Coil voltage: 24 V DC	Jeden řádek na hodnotu, např. Napětí cívky: 24 V DC
+Only catalogs without parts can be deleted	Odstranit lze pouze katalogy bez artiklů
+Only empty catalogs can be deleted	Odstranit lze jen prázdné katalogy
+Only local accounts	Pouze místní účty
+Only their members sign in; empty: all users	Přihlašují se jen jejich členové; prázdné: všichni uživatelé
+Open sessions	Otevřené relace
+Open sessions: {}	Otevřené relace: {}
+OpenECraft data portal	Datový portál OpenECraft
+OpenECraft parts manager	Správce artiklů OpenECraft
+OpenECraft parts server	Server artiklů OpenECraft
+OpenECraft project server	Projektový server OpenECraft
+Other file	Jiný soubor
+Other labels	Další štítky
+Other link	Jiný odkaz
+Others	Ostatní
+Outlet	Výpusť
+Outlet filter	Výstupní filtr
+Overload	Ochranné relé
+PE busbar	Přípojnice PE
+PLC input	Vstup PLC
+PLC input card analog	Vstupní karta PLC analogová
+PLC input card digital	Vstupní karta PLC digitální
+PLC output	Výstup PLC
+PLC output card analog	Výstupní karta PLC analogová
+PLC output card digital	Výstupní karta PLC digitální
+PV end clamp	FV koncová svorka
+PV middle clamp	FV středová svorka
+PV module	FV modul
+PV mounting base	FV montážní podstavec
+PV mounting rail	FV montážní lišta
+PV rail connector	FV spojka lišt
+Part (source)	Artikl (zdroj)
+Part (target)	Artikl (cíl)
+Part files (documents, images, models, macros)	Soubory artiklů (dokumenty, obrázky, modely, makra)
+Part {} exists already	Artikl {} již existuje
+Part {} not found	Artikl {} nenalezen
+Parts import failed: {}	Import artiklů se nezdařil: {}
+Parts per catalog	Artikly podle katalogu
+Parts per manufacturer	Artikly podle výrobce
+Parts per product group	Artikly podle skupiny produktů
+Parts with …	Artikly s …
+Password variable	Proměnná hesla
+Per page	Na stránku
+Permissions	Oprávnění
+Permissions of catalog {}	Oprávnění katalogu {}
+Permissions of project {}	Oprávnění projektu {}
+Phase-out	Dobíhající
+Pipes	Trubky
+Piping part	Potrubní díl
+Piston distributors	Pístové rozdělovače
+Piston-type accumulators	Pístové akumulátory
+Pivoting frame	Otočný rám
+Plug accessories	Příslušenství konektorů
+Plug connector	Konektor
+Plug housing	Pouzdro konektoru
+Plug pin	Kolík konektoru
+Position switch	Polohový spínač
+Power cable	Silový kabel
+Power contactor	Výkonový stykač
+Power switchgear	Silnoproudé spínací přístroje
+Power units and plants	Agregáty a zařízení
+Prefabricated	Předkonfekcionovaný
+Pressure accumulators	Tlakové akumulátory
+Pressure gauge protection valves	Ochranné ventily manometrů
+Pressure gauge selector switches	Přepínače manometrů
+Pressure gauges	Manometry
+Pressure intensifiers	Násobiče tlaku
+Pressure switches	Tlakové spínače
+Pressure valves	Tlakové ventily
+Previous	Předchozí
+Product page	Stránka produktu
+Progressive feeders	Progresivní rozdělovače
+Project {} not found	Projekt {} nebyl nalezen
+Projects	Projekty
+Projects in use	Používané projekty
+Protection devices	Ochranná zařízení
+Proximity switches	Přibližovací spínače
+Pump brackets	Konzoly čerpadel
+Punched rail	Děrovaná montážní lišta
+Pushbutton	Tlačítko
+Rail standoff	Distanční držák lišty
+Rails	Lišty
+Reactor	Reaktor
+Read only: sign in with a user who may change parts of this manufacturer	Jen pro čtení: přihlaste se jako uživatel, který smí měnit díly tohoto výrobce
+Read parts	Číst artikly
+Reader	Čtenář
+Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Čtenáři ukládají oblíbené, výrobci spravují artikly a katalogy svého výrobce, editoři všechny artikly, správci také uživatele.
+Reading Vault items ({} of {})…	Čtení položek Vault ({} z {})…
+Rear / side panel	Zadní / boční stěna
+Reducer	Redukce
+Reducing plates	Redukční desky
+Register	Zaregistrovat se
+Registered users become readers: they keep favorites and read the parts even when reading needs a sign-in. Give them more rights in Users.	Registrovaní uživatelé se stanou čtenáři: ukládají oblíbené a čtou artikly i tehdy, když čtení vyžaduje přihlášení. Další práva jim dáte v části Uživatelé.
+Registration	Registrace
+Reject the registration of {}? The account is deleted.	Odmítnout registraci {}? Účet bude odstraněn.
+Remove logo	Odebrat logo
+Remove the file from the part	Odebrat soubor z artiklu
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Odstranit záznamy historie nad limity serveru a zkomprimovat databázi? Odstraněné verze nelze obnovit; u velké databáze to trvá několik minut.
+Remove the logo	Odebrat logo
+Removed from the server	Odebráno ze serveru
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Odstraní záznamy historie nad limity serveru a již nepoužívané soubory a uvolní místo
+Repeat password	Zopakovat heslo
+Replace the roles and grants with those of the file?	Nahradit role a přidělení těmi ze souboru?
+Replaced by {}	Nahrazeno artiklem {}
+Resistors	Rezistory
+Restore from a file	Obnovit ze souboru
+Return flushing filters, all-autom.	Samočisticí filtry se zpětným proplachem, plně automatické
+Revision {} on the server	Revize {} na serveru
+Ribbon cables	Plochý kabel
+Roles	Role
+Roof hook	Střešní hák
+Routing accessories	Příslušenství pro uložení
+Routing path (topology)	Úsek trasy (topologie)
+Routing point (topology)	Bod trasy (topologie)
+Safety accumulators	Bezpečnostní akumulátory
+Safety devices	Ochranná zařízení
+Safety fuse	Tavná pojistka
+Safety switch	Ochranný spínač
+Save the catalog first	Nejprve uložte katalog
+Save the part first	Nejprve uložte artikl
+Saved directory {}	Adresářová služba {} uložena
+Saved group {}	Skupina {} uložena
+Saves	Uložení
+Screw connections	Šroubení
+Screw pumps	Šroubová čerpadla
+Screw spindle compressors	Šroubové kompresory
+Scroll compressors	Spirálové kompresory
+Search base	Báze hledání
+Search users	Hledat uživatele
+Select a catalog or create a new one. Parts belong to a catalog through their catalog id (part editor, Data portal tab).	Vyberte katalog nebo vytvořte nový. Artikly patří ke katalogu podle svého ID katalogu (editor artiklů, karta Datový portál).
+Select a user or create a new one.	Vyberte uživatele nebo vytvořte nového.
+Selector switch	Přepínač
+Semiconductors	Polovodiče
+Sensor NC	Snímač rozpínací
+Sensor, switch, and pushbutton	Senzory, spínače a tlačítka
+Sensors - pressure gauges	Snímače – manometry
+Serial sub-plates	Řadové připojovací desky
+Service account	Servisní účet
+Sessions	Relace
+Set by the start options of the server (--dashboard or OPENECRAFT_DASHBOARD).	Nastaveno spouštěcími volbami serveru (--dashboard nebo OPENECRAFT_DASHBOARD).
+Set by the start options of the server (--registration or OPENECRAFT_REGISTRATION).	Nastaveno spouštěcími volbami serveru (--registration nebo OPENECRAFT_REGISTRATION).
+Short name without blanks; qualifies the groups (id:group)	Krátký název bez mezer; kvalifikuje skupiny (id:skupina)
+Show parts	Zobrazit artikly
+Show the dashboard with graphs of the parts	Zobrazit přehled s grafy artiklů
+Shut-off accumulators	Uzavírací akumulátory
+Shut-off control valve	Uzavírací armatura
+Shut-off flap	Uzavírací klapka
+Side panel	Bočnice
+Sifter	Třídič vzduchový
+Sight glass	Průhledítko
+Sign in as an administrator to manage the server	Přihlaste se jako správce, abyste mohli spravovat server
+Sign in or connect with the access token to change parts	Přihlaste se nebo se připojte pomocí přístupového tokenu, abyste mohli měnit díly
+Sign in or name the inspector in the report data first.	Přihlaste se nebo nejprve uveďte revizního technika v údajích zprávy.
+Sign in to keep favorites	Chcete-li ukládat oblíbené, přihlaste se
+Sign in to see the projects	Přihlaste se, abyste viděli projekty
+Sign in with a user account	Přihlásit se uživatelským účtem
+Sign in with the access token of the server	Přihlásit se přístupovým tokenem serveru
+Sign out everywhere	Odhlásit všude
+Sign out {} on all devices?	Odhlásit {} na všech zařízeních?
+Sign-in needed to read	Čtení vyžaduje přihlášení
+Sign-in needed to view	Zobrazení vyžaduje přihlášení
+Sign-in with Cloudflare Access is not available on this system	Přihlášení přes Cloudflare Access není v tomto systému k dispozici
+Signal device	Signalizační přístroj
+Signal device, acoustic	Signalizační zařízení, akustické
+Signal device, optical	Signalizační zařízení, optické
+Signature	Podpis
+Signed in	Přihlášeni
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Přihlášeno přes Cloudflare Access. Můžete zavřít toto okno a vrátit se do OpenECraft.
+Silencers	Tlumiče hluku
+Silo	Silo
+Single-phase motor	Jednofázový motor
+Single-stage filters	Jednoduché filtry
+Siphon	Sifon
+Size of the files	Velikost souborů
+Size: {} × {} × {} mm	Rozměry: {} × {} × {} mm
+Solenoid valve	Elektromagnetický ventil
+Someone saved this meanwhile. Check the values and save again.	Někdo to mezitím uložil. Zkontrolujte hodnoty a uložte znovu.
+Sorter	Třídič
+Start a server with:  openecraft-parts-server --token <secret>	Spusťte server příkazem:  openecraft-parts-server --token <secret>
+Start openecraft-parts-server with --token to allow changes	Chcete-li povolit změny, spusťte openecraft-parts-server s parametrem --token
+StartTLS (for ldap://)	StartTLS (pro ldap://)
+Steam boiler	Parní kotel
+Stirrer	Míchadlo
+Storage	Úložiště
+Strainer	Sítko
+Strip label	Štítek svorkovnice
+Sub-plates	Připojovací desky
+Support	Držák
+Support rails	Kluzné lišty
+Suspension	Uložení
+Switch / pushbutton	Spínač / tlačítko
+Switch NC	Spínač rozpínací
+Switch NO	Spínač spínací
+Switching jumper	Spínací můstek
+Switching lock	Spínací blokování
+Swivel drives	Kyvné pohony
+System monitoring	Monitorování systému
+Temperature sensors	Teplotní senzory
+Terminal label	Štítek svorky
+Terminator	Zakončení
+Terminators, filters	Zakončení, filtry
+Test	Otestovat
+Test accessories	Zkušební příslušenství
+The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal nabízí pouze vyhledávání a čtení artiklů
+The EPLAN macro {} of the part is not in the file	Makro EPLAN {} artiklu není v souboru
+The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	Archiv ZIP není balíček skříně: neobsahuje kusovník (bill-of-material.csv)
+The access settings would leave nobody who manages users	S tímto nastavením přístupu by nikdo nemohl spravovat uživatele
+The access token is only needed for changes; it is not stored.	Přístupový token je potřeba jen pro změny; neukládá se.
+The address must start with ldap:// or ldaps://	Adresa musí začínat ldap:// nebo ldaps://
+The answer does not belong to this sign-in	Odpověď nepatří k tomuto přihlášení
+The answer of the sign-in has no code	Odpověď přihlášení neobsahuje kód
+The bill of materials of the enclosure package lists no parts	Kusovník balíčku skříně neobsahuje žádné artikly
+The catalogs with their manufacturer, version and description.	Katalogy s výrobcem, verzí a popisem.
+The checksum of {} does not match: the download is damaged	Kontrolní součet {} nesouhlasí: stažený soubor je poškozený
+The dashboard is hidden	Přehled je skrytý
+The dashboard is shown	Přehled se zobrazuje
+The directory checks the password and sets the groups at every sign-in	Adresářová služba ověřuje heslo a nastavuje skupiny při každém přihlášení
+The favorites of a user are stored with the account.	Oblíbené položky uživatele se ukládají s účtem.
+The file holds no access settings	Soubor neobsahuje nastavení přístupu
+The groups would leave nobody who manages users	Skupiny by nenechaly nikoho, kdo spravuje uživatele
+The last administrator cannot lose the right to manage users	Poslední správce nemůže přijít o právo spravovat uživatele
+The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Logo firmy: PNG, JPEG, GIF, WebP nebo SVG, nejvýše 512 kB
+The macro {} was not read completely: {}	Makro {} nebylo načteno celé: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Stránky ke stažení, online katalog a data EPLAN výrobce k položkám katalogu
+The password needs at least {} characters	Heslo musí mít alespoň {} znaků
+The passwords do not match	Hesla se neshodují
+The project has no devices	Projekt nemá žádné přístroje
+The project has no pages	Projekt nemá žádné stránky
+The project has no parts	Projekt nemá žádné artikly
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Projektový server ({}) přijímá formáty souborů do {}; projekt je ve formátu {}. Aktualizujte server.
+The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Projekty, pro které role platí (* a ? jako zástupné znaky), oddělené čárkami; prázdné: všechny
+The registration is closed	Registrace je uzavřená
+The registration is open	Registrace je otevřená
+The roles given here apply to this catalog and its parts, whatever their manufacturer; deny takes the rights of the role away. Reading is a right of the whole server.	Zde přidělené role platí pro tento katalog a jeho artikly bez ohledu na výrobce; odepřít odebírá práva role. Čtení je právo celého serveru.
+The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Zde přidělené role platí pro tento projekt; odepřít odebírá práva role. Odepření ruší jen správci.
+The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Role, přidělení, skupiny a přístup bez přihlášení, s verzí serveru. Obnovení nahradí role a přidělení a přidá skupiny; adresářové služby zůstanou, jak jsou nastaveny na serveru.
+The server cannot be reached	Server není dostupný
+The server keeps the last {} ended sessions.	Server uchovává poslední ukončené relace, nejvýše {}.
+The server offers no sign-in with Cloudflare Access ({})	Server nenabízí přihlášení přes Cloudflare Access ({})
+The server records who changed a part and when (the history of the part).	Server zaznamenává, kdo a kdy artikl změnil (historie artiklu).
+The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Server zaznamenává, kdo a kdy pracuje na kterém projektu: otevřené relace, zamčené stránky a poslední ukončené relace s jejich uloženími. Ostatní uživatelé projektu vidí, kdo stránku zamkl; správci vidí relace.
+The server sent no text	Server neposlal žádný text
+The sign-in in the web browser was not finished in time	Přihlášení ve webovém prohlížeči nebylo včas dokončeno
+The sign-in server of Cloudflare Access does not register clients	Přihlašovací server Cloudflare Access neregistruje klienty
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Přihlašovací server Cloudflare Access nepodporuje PKCE (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	Přihlašovací server Cloudflare Access uvádí adresu, která není https: {}
+The sign-in with Cloudflare Access cannot be saved for this server	Přihlášení přes Cloudflare Access nelze pro tento server uložit
+The test failed	Test selhal
+The test succeeded	Test proběhl úspěšně
+The upload is finished	Nahrávání je dokončeno
+The users with their role, manufacturer, groups and last sign-in, without passwords.	Uživatelé s rolí, výrobcem, skupinami a posledním přihlášením, bez hesel.
+Thermometers	Teploměry
+Thermostat valves	Termostatické ventily
+This user name cannot be used	Toto uživatelské jméno nelze použít
+This user name is taken	Toto uživatelské jméno je obsazené
+Three-phase motor	Třífázový motor
+Three-way control valve	Trojcestná armatura
+Three-way flap	Trojcestná klapka
+Three-way valve	Trojcestný ventil
+Throttle plate	Škrticí clona
+Timeout (s)	Časový limit (s)
+Timer relay	Časové relé
+To restore it, start the server with --data <file>, or copy it into a new database with --migrate-from <file>.	Chcete-li ji obnovit, spusťte server s --data <soubor> nebo ji zkopírujte do nové databáze pomocí --migrate-from <soubor>.
+To slow down the guessing of passwords, the server remembers failed sign-ins for a short time; they are not written to disk.	Aby server zpomalil hádání hesel, pamatuje si krátkou dobu neúspěšná přihlášení; na disk se nezapisují.
+Too many failed sign-ins, try again later	Příliš mnoho neúspěšných přihlášení, zkuste to později
+Too many registrations from this address, try again later	Příliš mnoho registrací z této adresy, zkuste to později
+Top cover	Střecha
+Transformers	Transformátory
+Transmission paths	Přenosové cesty
+Transmitter	Převodník
+Transporter	Transportér
+Undefined	Nedefinováno
+Under the part (base)	Pod dílem (základna)
+Unknown conflict rule: {} (refuse or rename)	Neznámé pravidlo konfliktu: {} (refuse nebo rename)
+Unknown format	Neznámý formát
+Unknown workspace template: {} ({})	Neznámá šablona pracovního prostoru: {} ({})
+Uploading {} to Vault ({} %)…	Nahrávání {} do Vault ({} %)…
+Uploading {} to Vault…	Nahrávání {} do Vault…
+User account	Uživatelský účet
+User bind	Vazba uživatele
+User deleted	Uživatel odstraněn
+User filter	Filtr uživatelů
+User or group	Uživatel nebo skupina
+User {} exists already. Change it?	Uživatel {} již existuje. Změnit ho?
+User-defined rail	Uživatelsky definovaná lišta
+Users may register themselves (as readers)	Uživatelé se mohou sami registrovat (jako čtenáři)
+Users of a directory too, by the name they sign in with	I uživatelé adresářové služby, podle jména, kterým se přihlašují
+Users per role	Uživatelé podle role
+Users sign in with the account of a directory (Active Directory, LDAP) when the server has no local account of their name. Grants refer to the groups of a directory as directory:group.	Uživatelé se přihlašují účtem adresářové služby (Active Directory, LDAP), když server nemá místní účet jejich jména. Přidělení odkazují na skupiny adresářové služby jako adresář:skupina.
+Vacuum pump	Vývěva
+Valve / distributor	Ventil / rozdělovač
+Valve coil	Cívka ventilu
+Valves	Ventily
+Variable displacement pumps	Regulační čerpadla
+Vault did not continue the upload	Vault nepokračoval v nahrávání
+Ventilation filters	Odvzdušňovací filtry
+Ventilator	Ventilátor
+Viewers open projects read only, reviewers also save reviews, editors change and create projects, managers also delete them and give rights on them, administrators manage the server.	Prohlížející otevírají projekty jen pro čtení, kontroloři také ukládají komentáře, editoři mění a vytvářejí projekty, vedoucí projektu je také odstraňují a udělují na ně práva, správci spravují server.
+Voltage source	Zdroj napětí
+Voltage source and generator	Zdroj napětí a generátor
+Waiting accounts cannot sign in; approve or reject them in Users.	Čekající účty se nemohou přihlásit; schvalte je nebo odmítněte v části Uživatelé.
+Washer	Podložka
+Water traps	Odlučovače vody
+Wind deflector	Větrný deflektor
+Wiring material	Materiál pro zapojení
+Without a user: connects and binds with the service account. With a user: signs them in and shows their groups.	Bez uživatele: připojí se a naváže servisním účtem. S uživatelem: přihlásí ho a ukáže jeho skupiny.
+Without catalog	Bez katalogu
+Without sign-in	Bez přihlášení
+Wrong access token	Nesprávný přístupový token
+Wrong user name or password	Nesprávné uživatelské jméno nebo heslo
+You may not change parts of manufacturer {}	Nesmíte měnit artikly výrobce {}
+You may not see any project	Nesmíte vidět žádný projekt
+Your account awaits the approval of an administrator	Váš účet čeká na schválení správcem
+Your account was created. An administrator has to approve it before you can sign in.	Váš účet byl vytvořen. Než se budete moci přihlásit, musí jej schválit správce.
+Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Váš prohlížeč uchovává jazyk a nastavení stránky, které jste zvolili, a po dobu vašeho přihlášení také klíč vaší relace. Odhlášením se klíč odstraní; vymazáním dat webu v prohlížeči se odstraní vše.
+Your rights	Vaše práva
+ZIP package of an enclosure configurator	Balíček ZIP konfigurátoru skříní
+access denied – check the personal access token	přístup odepřen – zkontrolujte osobní přístupový token
+by file name	podle názvu souboru
+changed, not saved	změněno, neuloženo
+connection failed: {}	připojení se nezdařilo: {}
+directory:group	adresář:skupina
+from the name	z názvu
+ldap:// or ldaps://, with the port if it is not the usual one	ldap:// nebo ldaps://, s portem, pokud není obvyklý
+needed for changes	potřebné pro změny
+new part, not saved	nový artikl, neuložen
+read-only server	server jen pro čtení
+saved	uloženo
+separated by commas	oddělené čárkami
+the address is not a valid URL (e.g. http://server:8090)	adresa není platná URL (např. http://server:8090)
+the server does not answer in time	server neodpovídá včas
+the server name is unknown	název serveru je neznámý
+the server refuses the connection (not started, or another port)	server odmítá připojení (není spuštěn nebo jiný port)
+unchanged if empty	beze změny, pokud je prázdné
+unexpected answer: {}	neočekávaná odpověď: {}
+you	vy
+{} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	V symbolech makra EPLAN chybí přípoje: {}
+{} has no checksum in SHA256SUMS	{} nemá kontrolní součet v SHA256SUMS
+{} parts in {} catalogs, revision {}	Artikly: {}, katalogy: {}, revize {}
+{} parts, {} catalogs, {}	Artikly: {}, katalogy: {}, {}
+{} projects	Projekty: {}
+{} – save to upload it	{} – uložením jej nahrajete
+{}: a logo has at most 512 kB	{}: logo má nejvýše 512 kB
+{}: the catalog is no longer open	{}: katalog již není otevřen
+{}: the part is no longer open	{}: artikl již není otevřen
+{}: {} parts added, {} updated, {} kept	{}: přidáno artiklů: {}, aktualizováno: {}, zachováno: {}
+⎘ Copy	⎘ Kopírovat
+✔ Save	✔ Uložit
+➕ New	➕ Nový
+➕ New catalog	➕ Nový katalog
+➕ New user	➕ Nový uživatel
+➕ {} (not saved)	➕ {} (neuloženo)
+⟲ Revert	⟲ Vrátit změny
+⟳ Reload	⟳ Znovu načíst
+⬆ Upload file…	⬆ Nahrát soubor…
+⬆ Upload parts file (CSV / JSON)…	⬆ Nahrát soubor artiklů (CSV / JSON)…
+🗑 Delete	🗑 Odstranit

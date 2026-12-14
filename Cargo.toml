@@ -1,0 +1,36 @@
+[workspace]
+members = ["openecraft", "crates/openecraft-i18n", "crates/openecraft-fonts", "crates/openecraft-base", "crates/openecraft-model", "crates/openecraft-design", "crates/openecraft-core", "crates/openecraft-integration", "crates/openecraft-harness-formats", "crates/openecraft-dxf", "crates/openecraft-epr", "crates/openecraft-epj", "crates/openecraft-aml", "crates/openecraft-freecad", "crates/openecraft-kicad", "crates/openecraft-analysis", "crates/openecraft-formats", "crates/openecraft-dwg", "crates/openecraft-pdf", "crates/openecraft-client", "crates/openecraft-step", "crates/openecraft-edz", "crates/openecraft-scan", "crates/openecraft-jt", "crates/openecraft-xt", "crates/openecraft-query", "crates/openecraft-jobs", "crates/openecraft-parts", "crates/openecraft-ui", "crates/openecraft-api", "crates/openecraft-auth", "crates/openecraft-view", "crates/openecraft-web", "crates/openecraft-shell", "crates/openecraft-session", "crates/openecraft-canvas", "crates/openecraft-assistant", "crates/openecraft-remote", "crates/openecraft-panes", "crates/openecraft-site", "parts-server", "project-server", "parts-manager", "cli", "website"]
+exclude = ["vendor"]
+resolver = "2"
+
+# The version of every crate and of the installers (installer/*/build.*).
+[workspace.package]
+version = "0.1.6"
+
+[profile.release]
+opt-level = 2
+
+# The release builds for the browser (`data-cargo-profile-release` in the index.html
+# of the editor, the parts manager and the website): optimised for size, as a page is
+# the download of its WebAssembly. The editor: 32 MB instead of 51 MB, and a routing
+# search 7 % slower. The desktop builds keep `release`.
+[profile.web]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+
+# Tests and debug programs keep line tables (file and line in backtraces) but no full
+# debug info: with incremental builds, a rebuild of the test binaries after an edit of
+# openecraft-core took 32 s instead of 193 s, and target/ 14 GB instead of 22 GB
+# (2026-12-02, 4 cores). Release builds are not affected.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+# Patched dependency without the future incompatibility of the released version,
+# see vendor/proc-macro-error2/PATCHED.md.
+[patch.crates-io]
+proc-macro-error2 = { path = "vendor/proc-macro-error2" }

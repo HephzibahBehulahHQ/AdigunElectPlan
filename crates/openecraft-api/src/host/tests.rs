@@ -1,0 +1,1078 @@
+use super::*;
+
+#[test]
+fn a_direct_plugin_folder_is_loaded_instead_of_scanning_its_children() {
+    let dir = std::env::temp_dir().join(format!("openecraft-direct-plugin-{}", std::process::id()));
+    std::fs::create_dir_all(dir.join("unrelated")).unwrap();
+    std::fs::write(dir.join(external::MANIFEST), r#"{ "id": "direct", "name": "Direct", "api": 99, "run": ["unused"] }"#).unwrap();
+    std::fs::write(dir.join("unrelated").join(external::MANIFEST), "{").unwrap();
+    let mut plugins = Plugins::default();
+    plugins.load_dir(&dir);
+    assert_eq!(plugins.errors.len(), 1);
+    assert!(plugins.errors[0].contains("API 99"), "read the requested manifest: {:?}", plugins.errors);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+use crate::Table;
+use crate::{param, Kind, Text};
+use openecraft_core::sample::demo_project;
+use serde_json::json;
+
+struct Test(&'static str, &'static str);
+
+impl Plugin for Test {
+    fn info(&self) -> Info {
+        Info { id: self.0.into(), name: Text::Borrowed("Test"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.command(self.1, "Renames the project", vec![param("name", Kind::Str, "Name")], |prj, a| {
+            prj.info.name = a.req("name").into();
+            Ok(json!(prj.info.name))
+        })
+        .check(format!("{}_check", self.1), "Check", |prj, _| Ok(vec![Issue::plain(Severity::Info, prj.info.name.clone(), None)]))
+        .check(format!("{}_broken", self.1), "Broken", |_, _| Err("no".into()))
+        .report(self.1, "Report", |_, _| Ok(Table::new(["A"])));
+        Ok(())
+    }
+}
+
+fn plugins() -> Plugins {
+    let mut p = Plugins::default();
+    p.add(&Test("test", "rename"), Origin::BuiltIn).unwrap();
+    p
+}
+
+fn args(v: Value) -> Map<String, Value> {
+    v.as_object().unwrap().clone()
+}
+
+#[test]
+fn commands_check_their_arguments_and_change_the_project() {
+    let p = plugins();
+    let mut prj = demo_project();
+    let cmd = p.command("rename").unwrap();
+    assert!(p.run(cmd, &mut prj, &args(json!({}))).is_err());
+    assert_eq!(p.run(cmd, &mut prj, &args(json!({ "name": "X" }))).unwrap(), "X");
+    assert_eq!(prj.info.name, "X");
+}
+
+#[test]
+fn a_command_run_to_read_leaves_the_project_as_it_is() {
+    let p = plugins();
+    let prj = demo_project();
+    let cmd = p.command("rename").unwrap();
+    assert!(p.run_read(cmd, &prj, &args(json!({}))).is_err(), "the arguments are checked");
+    assert_eq!(p.run_read(cmd, &prj, &args(json!({ "name": "X" }))).unwrap(), "X");
+    assert_eq!(prj.info.name, demo_project().info.name);
+}
+
+#[test]
+fn checks_add_issues_and_report_failures() {
+    let p = plugins();
+    let prj = demo_project();
+    let issues = p.check(&prj, &Analysis::default());
+    assert_eq!(issues.len(), 2);
+    assert_eq!(issues[0].message(), prj.info.name);
+    assert_eq!(issues[1].severity, Severity::Error);
+    assert!(issues[1].message().contains("rename_broken"), "{}", issues[1].message());
+}
+
+#[test]
+fn names_must_be_snake_case_and_unique() {
+    let mut p = plugins();
+    assert!(p.add(&Test("test", "other"), Origin::BuiltIn).is_err(), "same id");
+    assert!(p.add(&Test("second", "rename"), Origin::BuiltIn).is_err(), "same command");
+    assert!(p.add(&Test("Third", "x"), Origin::BuiltIn).is_err());
+    assert!(p.add(&Test("third", "Bad-Name"), Origin::BuiltIn).is_err());
+    let mut reserved = Plugins::new(["rename"]);
+    assert!(reserved.add(&Test("test", "rename"), Origin::BuiltIn).is_err(), "command of the front end");
+    assert!(p.add(&Test("third", "rename2"), Origin::BuiltIn).is_ok());
+    assert_eq!(p.list().len(), 2);
+}
+
+#[test]
+fn disabled_plugins_offer_nothing() {
+    let mut p = plugins();
+    p.set_enabled("test", false);
+    assert!(p.command("rename").is_none());
+    assert!(p.report("rename").is_none());
+    assert!(p.check(&demo_project(), &Analysis::default()).is_empty());
+    assert_eq!(p.disabled(), ["test"]);
+}
+
+#[test]
+fn built_in_plugins_are_loaded() {
+    let p = Plugins::new(Vec::<String>::new());
+    assert!(p.errors.is_empty(), "{:?}", p.errors);
+    assert!(p.list().iter().all(|l| l.origin == Origin::BuiltIn));
+    assert!(p.command("project_statistics").is_some());
+    let models: Vec<&str> = p.device_models().map(|m| m.name.as_str()).collect();
+    assert!(models.contains(&"contacts") && models.contains(&"loads"), "{models:?}");
+}
+
+/// Roadmap 2.6 done-when: a custom property with a unit is added, stored, queried and shown
+/// without a code change.
+#[test]
+fn a_custom_power_property_is_defined_set_queried_and_survives_a_save() {
+    use openecraft_core::model::{DeviceData, Project, SymbolInst};
+    let p = Plugins::new(Vec::<String>::new());
+    let run = |prj: &mut Project, name: &str, v: Value| p.run(p.command(name).unwrap(), prj, &args(v));
+    let mut prj = Project::default();
+    for (id, tag) in [(1, "-M1"), (2, "-M2"), (3, "-M3")] {
+        prj.devices.insert(tag.into(), DeviceData::default());
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "motor3".into(), tag: tag.into(), ..Default::default() });
+    }
+    let def = run(&mut prj, "define_property", json!({ "key": "user.drive_power", "name": "Drive power", "class": "device", "type": "quantity", "unit": "kW", "unit_group": "power" })).unwrap();
+    assert_eq!(def["unit_group"], "power");
+    assert!(def["id"].as_u64().unwrap() > 0);
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.drive_power": "5,5 kW" } })).unwrap();
+    run(&mut prj, "set_properties", json!({ "object": "device:-M2", "values": { "user.drive_power": "3000 W" } })).unwrap();
+    let hits = |prj: &mut Project, compare: &str| {
+        let r = run(prj, "query_property", json!({ "path": "device.drive_power", "compare": compare, "kind": "device" })).unwrap();
+        r["objects"].as_array().unwrap().iter().map(|o| o["object"].as_str().unwrap().to_string()).collect::<Vec<_>>()
+    };
+    assert_eq!(hits(&mut prj, "> 5 kW"), ["device:-M1"]);
+    assert_eq!(hits(&mut prj, "< 5000 W"), ["device:-M2"]);
+    assert_eq!(hits(&mut prj, ">= 3 kW"), ["device:-M1", "device:-M2"]);
+    assert!(run(&mut prj, "query_property", json!({ "path": "drive_power", "compare": "> 5 m", "kind": "device" })).is_err());
+    let mut again = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(hits(&mut again, "> 5 kW"), ["device:-M1"]);
+    let shown = run(&mut again, "get_properties", json!({ "object": "device:-M1" })).unwrap();
+    let row = shown["properties"].as_array().unwrap().iter().find(|r| r["key"] == "user.drive_power").unwrap();
+    assert_eq!(row["display"], "5.5 kW");
+}
+
+/// Roadmap 2.14 done-when: a value overridden on one object differs from its level default and
+/// the override survives a change of the default.
+#[test]
+fn an_override_on_one_device_survives_a_change_of_the_project_default() {
+    use openecraft_core::model::{DeviceData, Project, SymbolInst};
+    let p = Plugins::new(Vec::<String>::new());
+    let run = |prj: &mut Project, name: &str, v: Value| p.run(p.command(name).unwrap(), prj, &args(v));
+    let mut prj = Project::default();
+    for (id, tag) in [(1, "-M1"), (2, "-M2"), (3, "-M3")] {
+        prj.devices.insert(tag.into(), DeviceData::default());
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "motor3".into(), tag: tag.into(), ..Default::default() });
+    }
+    run(&mut prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "default": "A" })).unwrap();
+    let shown = |prj: &mut Project, tag: &str| {
+        let r = run(prj, "get_properties", json!({ "object": format!("device:{tag}") })).unwrap();
+        let row = r["properties"].as_array().unwrap().iter().find(|r| r["key"] == "user.zone").unwrap().clone();
+        (row["value"].as_str().unwrap().to_string(), row["origin"].as_str().unwrap().to_string(), row["overridden"].as_bool().unwrap())
+    };
+    let s = |v: &str, o: &str, x: bool| (v.to_string(), o.to_string(), x);
+    assert_eq!(shown(&mut prj, "-M1"), s("A", "default", false));
+    run(&mut prj, "set_project_defaults", json!({ "values": { "user.zone": "B" } })).unwrap();
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "Z" } })).unwrap();
+    assert_eq!(shown(&mut prj, "-M1"), s("Z", "set", true));
+    assert_eq!(shown(&mut prj, "-M2"), s("B", "project", false));
+    run(&mut prj, "set_project_defaults", json!({ "values": { "user.zone": "C" } })).unwrap();
+    assert_eq!(shown(&mut prj, "-M1"), s("Z", "set", true), "the override stays");
+    assert_eq!(shown(&mut prj, "-M2"), s("C", "project", false));
+    assert_eq!(shown(&mut prj, "-M3"), s("C", "project", false));
+    // The saved file keeps both.
+    let mut again = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(shown(&mut again, "-M1"), s("Z", "set", true));
+    assert_eq!(shown(&mut again, "-M2"), s("C", "project", false));
+    // Reset shows the inherited value again.
+    run(&mut prj, "reset_property", json!({ "object": "device:-M1", "keys": "user.zone" })).unwrap();
+    assert_eq!(shown(&mut prj, "-M1"), s("C", "project", false));
+    // Removing the project default falls back to the definition's.
+    run(&mut prj, "set_project_defaults", json!({ "values": { "user.zone": "" } })).unwrap();
+    assert_eq!(shown(&mut prj, "-M1"), s("A", "default", false));
+}
+
+#[test]
+fn a_value_at_a_level_the_definition_does_not_allow_is_refused() {
+    use openecraft_core::model::{DeviceData, Project, SymbolInst};
+    let p = Plugins::new(Vec::<String>::new());
+    let run = |prj: &mut Project, name: &str, v: Value| p.run(p.command(name).unwrap(), prj, &args(v));
+    let mut prj = Project::default();
+    prj.devices.insert("-M1".into(), DeviceData::default());
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "motor3".into(), tag: "-M1".into(), ..Default::default() });
+    let def = run(&mut prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "overrides": "project" })).unwrap();
+    assert_eq!(def["overrides"], json!(["project"]));
+    let object = run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "Z" } }));
+    assert!(object.is_err(), "{object:?}");
+    assert!(run(&mut prj, "define_function", json!({ "key": "user.relay", "defaults": { "user.zone": "Z" } })).is_err());
+    run(&mut prj, "set_project_defaults", json!({ "values": { "user.zone": "B" } })).unwrap();
+    // Clearing is always possible; so is a level that is allowed.
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "" } })).unwrap();
+    run(&mut prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "overrides": "object" })).unwrap();
+    assert!(run(&mut prj, "set_project_defaults", json!({ "values": { "user.zone": "C" } })).is_err());
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "Z" } })).unwrap();
+    run(&mut prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "overrides": "library" })).unwrap();
+    assert!(run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "Y" } })).is_err());
+    assert!(run(&mut prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "overrides": "sometimes" })).is_err());
+    // A built-in property keeps every level.
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "5" } })).unwrap();
+}
+
+#[test]
+fn plugin_folders_without_manifest_are_skipped() {
+    let dir = std::env::temp_dir().join(format!("openecraft-api-{}", std::process::id()));
+    std::fs::create_dir_all(dir.join("empty")).unwrap();
+    std::fs::create_dir_all(dir.join("broken")).unwrap();
+    std::fs::write(dir.join("broken").join(external::MANIFEST), "{").unwrap();
+    let mut p = Plugins::default();
+    p.load_dir(&dir);
+    p.load_dir(&dir.join("missing"));
+    assert!(p.list().is_empty());
+    assert_eq!(p.errors.len(), 2, "{:?}", p.errors);
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+mod engine_path {
+    use super::*;
+    use crate::external::External;
+    use openecraft_core::engine::{Kind, Origin as EngineOrigin};
+    use openecraft_core::history::History;
+    use openecraft_core::model::Cable;
+
+    struct Extra;
+
+    impl Plugin for Extra {
+        fn info(&self) -> Info {
+            Info { id: "extra".into(), name: Text::Borrowed("Extra"), version: "1".into(), description: Text::Borrowed("") }
+        }
+
+        fn register(&self, reg: &mut Registry) -> Result<(), String> {
+            reg.command("half_done", "Changes, then fails", vec![], |prj, _| {
+                prj.info.name = "half".into();
+                Err("failed on purpose".into())
+            })
+            // Two of the four cores of the demo's motor cable become a cable of their own: it needs a gland.
+            .command("split_cable", "Adds a cable", vec![], |prj, _| {
+                let part = prj.parts.iter().find(|p| p.number == "GEN.CBL-4G1.5").unwrap().clone();
+                let id = prj.new_id();
+                prj.cables.push(Cable { id, tag: "-W2".into(), cable_type: part.type_number.clone(), cores: part.tech_value("Cores").unwrap_or_default().into(), cross_section: part.tech_value("Cross-section").unwrap_or_default().into(), length: 15.0, part: part.number.clone(), ..Default::default() });
+                let page = prj.pages.iter().position(|p| p.name == "2").unwrap();
+                let wires: std::collections::BTreeSet<u64> = prj.pages[page].wires.iter().filter(|w| w.cable == "-W1").map(|w| w.id).take(2).collect();
+                openecraft_core::ops::assign_cores(prj, page, &wires, "-W2");
+                Ok(json!("ok"))
+            });
+            Ok(())
+        }
+    }
+
+    fn setup() -> (Plugins, Project, History) {
+        let mut p = plugins();
+        p.add(&Extra, Origin::BuiltIn).unwrap();
+        let prj = demo_project();
+        let h = History::new(&prj);
+        (p, prj, h)
+    }
+
+    fn run(p: &Plugins, h: &mut History, prj: &mut Project, name: &str, a: Value) -> Result<Value, String> {
+        p.run_txn(p.command(name).unwrap(), h, prj, EngineOrigin::Mcp, false, &args(a)).map(|(v, _)| v)
+    }
+
+    #[test]
+    fn freezing_a_format_is_one_undo_step_and_the_literal_equals_the_format_value() {
+        use openecraft_core::model::DeviceData;
+        let p = Plugins::new(Vec::<String>::new());
+        let mut prj = openecraft_core::model::Project::default();
+        prj.devices.insert("-M1".into(), DeviceData::default());
+        let mut h = History::new(&prj);
+        let go = |prj: &mut openecraft_core::model::Project, h: &mut History, name: &str, a: Value| p.run_txn(p.command(name).unwrap(), h, prj, openecraft_core::engine::Origin::Mcp, false, &args(a)).map(|(v, _)| v);
+        go(&mut prj, &mut h, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device" })).unwrap();
+        go(&mut prj, &mut h, "define_property", json!({ "key": "user.label", "name": "Label", "class": "device", "overrides": "object", "format": "\"L-\" & user.code & address_add(\"0.6\", 3)" })).unwrap();
+        go(&mut prj, &mut h, "define_property", json!({ "key": "user.locked", "name": "Locked", "class": "device", "overrides": "library", "format": "\"x\"" })).unwrap();
+        go(&mut prj, &mut h, "set_properties", json!({ "object": "device:-M1", "values": { "user.code": "A7" } })).unwrap();
+        let value = |prj: &openecraft_core::model::Project| openecraft_core::properties::get(prj, &openecraft_core::properties::Object::Device("-M1".into()), "user.label");
+        let format_value = value(&prj);
+        assert_eq!(format_value, "L-A71.1");
+        let (before, steps) = (prj.clone(), h.undo_steps());
+
+        let done = go(&mut prj, &mut h, "freeze_property", json!({ "object": "device:-M1", "keys": "user.label" })).unwrap();
+        assert_eq!(done["values"]["user.label"], json!(format_value));
+        assert_eq!(h.undo_steps(), steps + 1);
+        assert_eq!(openecraft_core::properties::stored(&prj, &openecraft_core::properties::Object::Device("-M1".into()), "user.label").unwrap(), format_value.as_str());
+        assert_eq!(value(&prj), format_value);
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+        assert!(openecraft_core::properties::stored(&prj, &openecraft_core::properties::Object::Device("-M1".into()), "user.label").is_none());
+        assert_eq!(value(&prj), format_value);
+        // Where no own value is allowed the command refuses and leaves the project alone.
+        let again = prj.clone();
+        assert!(go(&mut prj, &mut h, "freeze_property", json!({ "object": "device:-M1", "keys": "user.locked" })).is_err());
+        assert_eq!(prj, again);
+    }
+
+    #[test]
+    fn a_command_is_one_undoable_step_with_its_name_and_origin() {
+        let (p, mut prj, mut h) = setup();
+        let before = prj.clone();
+        assert_eq!(run(&p, &mut h, &mut prj, "rename", json!({ "name": "X" })).unwrap(), "X");
+        let after = prj.clone();
+        assert_ne!(after, before);
+        assert_eq!(h.undo_steps(), 1);
+        let entry = h.log().entries().last().unwrap();
+        assert_eq!((entry.kind, entry.txn.command.as_str(), entry.txn.origin), (Kind::Do, "rename", EngineOrigin::Mcp));
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+        h.redo(&mut prj);
+        assert_eq!(prj, after);
+    }
+
+    #[test]
+    fn a_failing_command_leaves_the_project_and_the_log_as_they_were() {
+        let (p, mut prj, mut h) = setup();
+        let before = prj.clone();
+        let log = h.log().clone();
+        assert_eq!(run(&p, &mut h, &mut prj, "half_done", json!({})).unwrap_err(), "failed on purpose");
+        assert_eq!(prj, before);
+        assert_eq!((h.log(), h.undo_steps()), (&log, 0));
+        // Wrong arguments are refused before anything runs.
+        assert!(run(&p, &mut h, &mut prj, "rename", json!({})).is_err());
+        assert_eq!((h.log(), h.undo_steps()), (&log, 0));
+    }
+
+    #[test]
+    fn the_fixups_after_a_command_are_undone_with_it() {
+        let (p, mut prj, mut h) = setup();
+        let before = prj.clone();
+        let glands = |p: &Project| p.layout.enclosures.iter().map(|e| e.items.len()).sum::<usize>();
+        run(&p, &mut h, &mut prj, "split_cable", json!({})).unwrap();
+        assert_eq!(glands(&prj), glands(&before) + 1, "the gland of the new cable");
+        assert_eq!(h.undo_steps(), 1, "command and gland are one step");
+        h.undo(&mut prj);
+        assert_eq!(glands(&prj), glands(&before));
+        assert_eq!(prj, before);
+    }
+
+    #[test]
+    fn the_answer_of_an_external_plugin_is_one_undoable_step() {
+        let mut p = Plugins::default();
+        let titled = External::new(
+            Info { id: "ext".into(), name: Text::Owned("Ext".into()), version: "1".into(), description: Text::Owned(String::new()) },
+            std::sync::Arc::new(|req: &Value| {
+                Ok(match req["method"].as_str().unwrap() {
+                    "describe" => json!({ "commands": [{ "name": "set_title", "params": [{ "name": "title", "kind": "str" }] }] }),
+                    _ => {
+                        let mut prj = req["project"].clone();
+                        prj["info"]["name"] = req["params"]["title"].clone();
+                        json!({ "result": "ok", "project": prj })
+                    }
+                })
+            }),
+        );
+        p.add(&titled, Origin::External("ext".into())).unwrap();
+        let mut prj = demo_project();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        run(&p, &mut h, &mut prj, "set_title", json!({ "title": "Plant 7" })).unwrap();
+        assert_eq!((prj.info.name.as_str(), h.undo_steps()), ("Plant 7", 1));
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+    }
+}
+
+/// The checks of the demo project and of the examples give what their functions give, in the
+/// order of the checks, and a second run with the kept results gives the same again.
+#[test]
+fn declared_and_wrapped_checks_run_like_the_plain_functions() {
+    let checks = openecraft_analysis::checks::builtin();
+    let mut queries = CheckQueries::default();
+    for e in openecraft_core::sample::EXAMPLES.iter() {
+        let prj = (e.build)();
+        let an = Analysis::build(&prj);
+        let before: Vec<Issue> = openecraft_core::checks::apply_settings(
+            &prj,
+            checks
+                .iter()
+                .flat_map(|c| {
+                    (c.run)(&prj, &an).unwrap_or_default().into_iter().map(|mut i| {
+                        i.check = c.name.clone();
+                        i
+                    })
+                })
+                .collect(),
+        );
+        assert_eq!(run_checks(&checks, &prj, &an), before, "{}", e.key);
+        assert_eq!(run_checks_in(&mut queries, &checks, &prj, &an), before, "{}: kept results", e.key);
+        let ran = queries.recomputed();
+        assert_eq!(run_checks_in(&mut queries, &checks, &prj, &an), before, "{}: again", e.key);
+        assert_eq!(queries.recomputed(), ran, "{}: nothing read changed", e.key);
+    }
+}
+
+/// Roadmap 2.6 PR 8: find and the table filter read defined properties, compared in units.
+#[test]
+fn find_and_table_filters_compare_defined_properties_in_their_units() {
+    use openecraft_core::model::{DeviceData, Project, SymbolInst};
+    let p = Plugins::new(Vec::<String>::new());
+    let run = |prj: &mut Project, name: &str, v: Value| p.run(p.command(name).unwrap(), prj, &args(v));
+    let mut prj = Project::default();
+    for (id, tag) in [(1, "-M1"), (2, "-M2")] {
+        prj.devices.insert(tag.into(), DeviceData::default());
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "motor3".into(), tag: tag.into(), ..Default::default() });
+    }
+    run(&mut prj, "define_property", json!({ "key": "user.drive_power", "name": "Drive power", "class": "device", "type": "quantity", "unit": "kW", "unit_group": "power" })).unwrap();
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.drive_power": "5,5 kW" } })).unwrap();
+    run(&mut prj, "set_properties", json!({ "object": "device:-M2", "values": { "user.drive_power": "3000 W" } })).unwrap();
+    let found = |prj: &mut Project, v: Value| run(prj, "find", v).map(|r| r.as_array().unwrap().iter().map(|h| h["text"].as_str().unwrap().to_string()).collect::<Vec<_>>());
+    let hits = found(&mut prj, json!({ "property": "drive_power", "compare": "> 4000 W" })).unwrap();
+    assert_eq!(hits.len(), 1);
+    assert!(hits[0].contains("-M1") && hits[0].contains("5.5 kW"), "{hits:?}");
+    assert_eq!(found(&mut prj, json!({ "text": "3 kW", "kinds": "property" })).unwrap().len(), 1);
+    assert!(found(&mut prj, json!({ "property": "no_such", "compare": "> 1 kW" })).is_err());
+    assert!(found(&mut prj, json!({ "property": "drive_power", "compare": "> 1 m" })).is_err());
+    let only = found(&mut prj, json!({ "text": "-M1", "property": "drive_power" })).unwrap();
+    assert!(only.iter().all(|t| t.contains("Drive power")), "{only:?}");
+    assert!(found(&mut prj, json!({})).is_err());
+    let rows = |prj: &mut Project, filter: &str| run(prj, "table_replace", json!({ "table": "devices", "column": "drive power", "replace": "7 kW", "filter": filter }));
+    assert_eq!(rows(&mut prj, "user.drive_power < 4 kW").unwrap()["changed"], 1);
+    assert!(rows(&mut prj, "no_such > 1").is_err());
+}
+
+/// An edit of released pages: refused with the pages, or the next revision started in the same step (`start_revision`).
+mod released_pages {
+    use super::*;
+    use openecraft_core::engine::Origin as EngineOrigin;
+    use openecraft_core::history::History;
+    use openecraft_core::{ops, revision, subproject};
+
+    /// A project of the demo with revision A released and every page locked; the tag of a device and the pages it is on.
+    fn released() -> (Plugins, Project, String, Vec<String>) {
+        let mut prj = demo_project();
+        revision::create(&mut prj, "A", "2026-10-01", "T. Tester", "First release", true);
+        let tag = prj.pages.iter().flat_map(|p| &p.symbols).map(|s| s.tag.clone()).find(|t| !t.is_empty() && ops::rename_released(&prj, t).names.len() == 1).expect("a device on one page");
+        let on = prj.pages.iter().filter(|p| p.symbols.iter().any(|s| s.tag == tag)).map(|p| p.name.clone()).collect();
+        (Plugins::new(Vec::<String>::new()), prj, tag, on)
+    }
+
+    fn rename(p: &Plugins, h: &mut History, prj: &mut Project, tag: &str, start: bool) -> Result<Value, String> {
+        let mut a = json!({ "tag": tag, "new_tag": format!("{tag}9") });
+        if start {
+            a["start_revision"] = json!(true);
+        }
+        p.run_txn(p.command("rename_device").unwrap(), h, prj, EngineOrigin::Mcp, true, &args(a)).map(|(v, _)| v)
+    }
+
+    #[test]
+    fn the_refusal_lists_exactly_the_released_pages_and_names_the_parameter() {
+        let (p, mut prj, tag, on) = released();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        let e = rename(&p, &mut h, &mut prj, &tag, false).unwrap_err();
+        assert_eq!(e, ops::rename_released(&before, &tag).command_message());
+        assert!(e.contains("start_revision") && on.iter().all(|n| e.contains(n.as_str())), "{e}");
+        assert_eq!(crate::kind_of(&e), crate::ErrorKind::Locked);
+        assert_eq!(ops::rename_released(&before, &tag).names, on);
+        assert_eq!(prj, before);
+        assert_eq!(h.undo_steps(), 0);
+    }
+
+    #[test]
+    fn yes_starts_a_draft_unlocks_only_the_named_pages_and_one_undo_restores_everything() {
+        let (p, mut prj, tag, on) = released();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        rename(&p, &mut h, &mut prj, &tag, true).unwrap();
+        assert_eq!(h.undo_steps(), 1);
+        assert!(prj.all_tags().contains(&format!("{tag}9")));
+        for pg in &prj.pages {
+            assert_eq!(pg.locked, !on.contains(&pg.name), "page {}", pg.name);
+        }
+        assert_eq!(prj.revisions.len(), 2);
+        assert_eq!((prj.revisions[1].name.as_str(), prj.revisions[1].state), ("B", revision::State::Draft));
+        assert_eq!(prj.info.revision, "A");
+        // The released revision keeps the page as it was.
+        let kept = &prj.revisions[0].pages.0;
+        assert!(kept.iter().any(|pg| on.contains(&pg.name) && pg.symbols.iter().any(|s| s.tag == tag)));
+        assert_eq!(revision::pending(&prj).iter().map(|c| c.name.clone()).collect::<Vec<_>>(), on);
+        let after = prj.clone();
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+        assert_eq!(prj.pages.iter().filter(|p| p.locked).count(), before.pages.len());
+        h.redo(&mut prj);
+        assert_eq!(prj, after);
+    }
+
+    #[test]
+    fn a_page_locked_without_a_revision_gets_its_snapshot_first() {
+        let (p, mut prj, tag, on) = released();
+        prj.revisions.clear();
+        prj.baselines.clear();
+        prj.info.revision.clear();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        rename(&p, &mut h, &mut prj, &tag, true).unwrap();
+        assert_eq!(prj.revisions.iter().map(|r| (r.name.as_str(), r.state)).collect::<Vec<_>>(), [("A", revision::State::Released), ("B", revision::State::Draft)]);
+        assert_eq!(prj.baselines.len(), 1);
+        assert!(prj.revisions[0].pages.0.iter().any(|pg| on.contains(&pg.name) && pg.symbols.iter().any(|s| s.tag == tag)));
+        let after = prj.clone();
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+        h.redo(&mut prj);
+        assert_eq!(prj, after);
+    }
+
+    #[test]
+    fn the_new_revision_is_released_again_by_the_existing_step() {
+        let (p, mut prj, tag, _) = released();
+        let mut h = History::new(&prj);
+        rename(&p, &mut h, &mut prj, &tag, true).unwrap();
+        let open = revision::open_revision(&prj).unwrap();
+        revision::release(&mut prj, open, true).unwrap();
+        assert_eq!((prj.info.revision.as_str(), prj.baselines.len()), ("B", 2));
+        assert!(prj.pages.iter().all(|pg| pg.locked));
+        assert!(revision::pending(&prj).is_empty());
+    }
+
+    #[test]
+    fn a_second_edit_takes_the_open_draft() {
+        let (p, mut prj, tag, _) = released();
+        let first = ops::rename_released(&prj, &tag).pages;
+        let other = prj.pages.iter().flat_map(|p| &p.symbols).map(|s| s.tag.clone()).find(|t| !t.is_empty() && *t != tag && ops::rename_released(&prj, t).pages.iter().all(|id| !first.contains(id))).expect("a device on other pages");
+        let mut h = History::new(&prj);
+        rename(&p, &mut h, &mut prj, &tag, true).unwrap();
+        rename(&p, &mut h, &mut prj, &other, true).unwrap();
+        assert_eq!(prj.revisions.len(), 2);
+    }
+
+    #[test]
+    fn pages_a_subproject_holds_are_never_unlocked() {
+        let (p, mut prj, tag, _) = released();
+        let ids: Vec<u64> = prj.pages.iter().filter(|pg| pg.symbols.iter().any(|s| s.tag == tag)).map(|pg| pg.id).collect();
+        subproject::extract(&mut prj, "sub", "", &ids, "2026-10-02").unwrap();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        for start in [false, true] {
+            let e = rename(&p, &mut h, &mut prj, &tag, start).unwrap_err();
+            assert!(e.contains("subproject sub"), "{e}");
+            assert_eq!(prj, before);
+        }
+        assert_eq!(h.undo_steps(), 0);
+    }
+
+    #[test]
+    fn other_errors_stay_errors_with_the_parameter() {
+        let (p, mut prj, _, _) = released();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        let a = json!({ "tag": "-NOPE", "new_tag": "-NOPE9", "start_revision": true });
+        let e = p.run_txn(p.command("rename_device").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, true, &args(a)).unwrap_err();
+        assert!(e.contains("No device"), "{e}");
+        assert_eq!(prj, before);
+    }
+
+    #[test]
+    fn the_started_revision_has_the_date_of_the_clock() {
+        let (mut p, mut prj, tag, _) = released();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        let dated = |p: &Plugins, prj: &mut Project, h: &mut History| {
+            let a = json!({ "tag": tag, "new_tag": format!("{tag}9"), "start_revision": true });
+            p.run_txn(p.command("rename_device").unwrap(), h, prj, EngineOrigin::Mcp, true, &args(a)).unwrap();
+        };
+        p.today = Some(|| "2026-12-03".to_string());
+        dated(&p, &mut prj, &mut h);
+        assert_eq!(prj.revisions[1].date, "2026-12-03");
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+        // A project without any revision: the revision released first has the date too.
+        let mut prj = before.clone();
+        prj.revisions.clear();
+        prj.baselines.clear();
+        // The history starts with the project as it is: a front end commits a change before a command.
+        let mut h = History::new(&prj);
+        dated(&p, &mut prj, &mut h);
+        assert!(prj.revisions.iter().all(|r| r.date == "2026-12-03") && prj.baselines.iter().all(|b| b.date == "2026-12-03"), "{:?}", prj.revisions.iter().map(|r| &r.date).collect::<Vec<_>>());
+    }
+
+    #[test]
+    fn table_replace_takes_every_row_of_released_pages_into_one_revision() {
+        let (p, mut prj, _, _) = released();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        let run = |p: &Plugins, prj: &mut Project, h: &mut History, start: bool| {
+            let mut a = json!({ "table": "devices", "column": "description", "replace": "Checked" });
+            if start {
+                a["start_revision"] = json!(true);
+            }
+            p.run_txn(p.command("table_replace").unwrap(), h, prj, EngineOrigin::Mcp, true, &args(a)).map(|(v, _)| v)
+        };
+        // Without the parameter nothing changes and the refusal names it; no partial result.
+        let e = run(&p, &mut prj, &mut h, false).unwrap_err();
+        assert!(e.contains("start_revision"), "{e}");
+        assert_eq!(prj, before);
+        let done = run(&p, &mut prj, &mut h, true).unwrap();
+        assert!(done["changed"].as_u64().unwrap() > 1, "{done}");
+        assert_eq!(done["problems"].as_array().map(Vec::len), Some(0));
+        assert_eq!(prj.revisions.len(), 2);
+        assert_eq!(h.undo_steps(), 1);
+        h.undo(&mut prj);
+        assert_eq!(prj, before);
+    }
+
+    #[test]
+    fn every_command_that_changes_the_project_takes_the_parameter() {
+        let (p, _, _, _) = released();
+        for c in p.commands() {
+            let takes = c.params.iter().any(|x| x.name == "start_revision");
+            assert_eq!(takes, c.effect == crate::Effect::Change, "{}", c.name);
+        }
+    }
+}
+
+/// A run that keeps nothing runs the function of every check: it copies no area for queries thrown away.
+#[test]
+fn a_run_without_queries_runs_the_function_of_a_declared_check() {
+    let mut reg = Registry::default();
+    reg.check("declared", "Declared", |_, _| Ok(vec![Issue::plain(Severity::Info, "function".to_string(), None)]))
+        .check_reads(&[openecraft_core::report_queries::Area::Pages], |_| Ok(vec![Issue::plain(Severity::Info, "query".to_string(), None)]));
+    let (prj, an) = (Project::default(), Analysis::default());
+    let message = |issues: Vec<Issue>| issues.iter().map(|i| i.message()).collect::<Vec<_>>();
+    assert_eq!(message(run_checks(&reg.checks, &prj, &an)), ["function"]);
+    assert_eq!(message(run_checks_in(&mut CheckQueries::default(), &reg.checks, &prj, &an)), ["query"]);
+}
+
+#[test]
+fn a_command_that_renames_or_removes_a_library_item_takes_its_id_along_and_undo_restores_it() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let mut h = History::new(&prj);
+    let mut go = |prj: &mut Project, name: &str, a: Value| p.run_txn(p.command(name).unwrap(), &mut h, prj, EngineOrigin::Mcp, false, &args(a)).map(|(v, _)| v);
+    go(&mut prj, "define_property", json!({ "key": "user.a", "name": "A", "class": "device" })).unwrap();
+    let id = prj.library_ids["property"]["user.a"].clone();
+    assert!(openecraft_core::uuid::is_v7(&id));
+    go(&mut prj, "rename_property", json!({ "property": "user.a", "key": "user.b" })).unwrap();
+    assert_eq!(prj.library_ids["property"].get("user.b"), Some(&id));
+    assert!(!prj.library_ids["property"].contains_key("user.a"));
+    go(&mut prj, "remove_property_definition", json!({ "key": "user.b" })).unwrap();
+    assert!(prj.library_ids.get("property").is_none_or(|ids| ids.is_empty()));
+    h.undo(&mut prj);
+    assert_eq!(prj.library_ids["property"].get("user.b"), Some(&id));
+    h.undo(&mut prj);
+    assert_eq!(prj.library_ids["property"].get("user.a"), Some(&id));
+    h.redo(&mut prj);
+    assert_eq!(prj.library_ids["property"].get("user.b"), Some(&id));
+}
+
+/// A command without a project runs on an empty one that is thrown away: one that may change
+/// the project cannot say it needs none, so no change is lost without a word.
+#[test]
+fn only_a_command_that_reads_runs_without_a_project() {
+    use crate::Effect;
+    struct Free(Effect);
+    impl Plugin for Free {
+        fn info(&self) -> Info {
+            Info { id: "free".into(), name: Text::Borrowed("Free"), version: "1".into(), description: Text::Borrowed("") }
+        }
+
+        fn register(&self, reg: &mut Registry) -> Result<(), String> {
+            reg.command("stamp_title", "Stamps the title", vec![], |prj, _| {
+                prj.info.name = "Stamped".into();
+                Ok(Value::Null)
+            })
+            .effect(self.0)
+            .without_project();
+            Ok(())
+        }
+    }
+    for effect in [Effect::Change, Effect::Add] {
+        let mut p = Plugins::default();
+        let err = p.add(&Free(effect), Origin::External(std::path::PathBuf::from("free"))).unwrap_err();
+        assert!(err.contains("stamp_title"), "{err}");
+        assert!(p.command("stamp_title").is_none());
+    }
+    let mut p = Plugins::default();
+    p.add(&Free(Effect::Read), Origin::External(std::path::PathBuf::from("free"))).unwrap();
+    assert!(!p.command("stamp_title").unwrap().needs_project);
+}
+
+/// The readability check is offered by the plugins: two free texts on each other on a page of
+/// the demo give one warning naming both, the demo itself none.
+#[test]
+fn the_readability_check_runs_through_the_plugins() {
+    let p = Plugins::new(Vec::<String>::new());
+    let readability = |prj: &openecraft_core::model::Project| -> Vec<Issue> {
+        let an = Analysis::build(prj);
+        run_checks(p.checks(), prj, &an).into_iter().filter(|i| i.check == "readability").collect()
+    };
+    let mut prj = demo_project();
+    assert_eq!(readability(&prj), Vec::<Issue>::new());
+    let page = prj.pages.iter().position(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap();
+    for (dx, text) in [(0.0, "First note"), (4.0, "Second note")] {
+        let id = prj.new_id();
+        prj.pages[page].texts.push(openecraft_core::model::TextItem { id, pos: openecraft_core::geom::P { x: 150.0 + dx, y: 240.0 }, text: text.into(), ..Default::default() });
+    }
+    let found = readability(&prj);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert_eq!(found[0].severity, Severity::Warning);
+    assert_eq!(found[0].message(), "A text of \"Second note\" overlaps a text of \"First note\"");
+}
+
+/// Commands of a plugin that change pages in place (`Registry::command`) and through a context.
+struct PageCommands;
+
+impl Plugin for PageCommands {
+    fn info(&self) -> Info {
+        Info { id: "page_commands".into(), name: Text::Borrowed("Pages"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.command("describe_second", "Describes the second page", vec![], |prj, _| {
+            prj.pages[1].description = "Second".into();
+            Ok(Value::Null)
+        });
+        reg.command("fail_halfway", "Fails after a change", vec![], |prj, _| {
+            prj.info.name = "Halfway".into();
+            Err("no".into())
+        });
+        reg.command("box_page", "Puts a structure box over the page with the most devices", vec![], |prj, _| {
+            box_page(prj);
+            Ok(Value::Null)
+        });
+        // As an external plugin's command does: on a copy, the difference recorded.
+        reg.command_ctx("box_page_on_copy", "Puts a structure box over the page with the most devices", vec![], |ctx, _| {
+            crate::host::edit_copy(ctx, |p| {
+                box_page(p);
+                Ok(Value::Null)
+            })
+        });
+        reg.command_ctx("delete_last_page", "Deletes the last page", vec![], |ctx, _| {
+            let id = ctx.project().pages.last().map(|pg| pg.id).ok_or("no page")?;
+            ctx.delete(id)?;
+            Ok(Value::Null)
+        });
+        Ok(())
+    }
+}
+
+/// A structure box with the function ZZ over the whole page with the most devices: they follow it.
+fn box_page(prj: &mut Project) {
+    let id = prj.new_id();
+    let Some(page) = prj.pages.iter_mut().filter(|pg| pg.is_editable()).max_by_key(|pg| pg.symbols.iter().filter(|s| !s.tag.is_empty()).count()) else { return };
+    // Devices with the function of their page take the one of the box.
+    page.function.clear();
+    let structure = openecraft_core::model::structure::Dt { function: "ZZ".into(), ..Default::default() };
+    page.structure_boxes.push(openecraft_core::model::structure::StructureBox { id, a: openecraft_core::geom::p(-10_000.0, -10_000.0), b: openecraft_core::geom::p(10_000.0, 10_000.0), structure, ..Default::default() });
+}
+
+#[test]
+fn a_command_on_a_copy_gets_the_fixups_of_a_plain_one_also_where_page_ids_repeat() {
+    let mut p = Plugins::default();
+    p.add(&PageCommands, Origin::BuiltIn).unwrap();
+    for repeated in [false, true] {
+        let mut prj = demo_project();
+        if repeated {
+            prj.pages.iter_mut().for_each(|pg| pg.id = 0);
+        }
+        let run = |name: &str| {
+            let (mut prj, mut h) = (prj.clone(), History::new(&prj));
+            let (_, kept) = p.run_txn(p.command(name).unwrap(), &mut h, &mut prj, EngineOrigin::Cli, true, &Map::new()).unwrap();
+            assert!(h.committed() == &prj && h.undo_steps() == 1, "{name}: one step, nothing left uncommitted");
+            (prj, kept)
+        };
+        let (plain, kept) = run("box_page");
+        // Where page ids repeat the boxes find no page of their own to follow (as before).
+        assert!(repeated || plain.device_tags().iter().any(|t| t.contains("ZZ")), "the devices followed the box: {:?}", plain.device_tags());
+        assert!(run("box_page_on_copy") == (plain, kept), "repeated ids: {repeated}");
+    }
+}
+
+#[test]
+fn a_plain_command_is_one_step_with_exact_undo_also_where_page_ids_repeat() {
+    let mut p = Plugins::default();
+    p.add(&PageCommands, Origin::BuiltIn).unwrap();
+    // Old files repeat page ids (0 in all of them): what worked there still works.
+    for repeated in [false, true] {
+        let mut prj = demo_project();
+        if repeated {
+            prj.pages.iter_mut().for_each(|pg| pg.id = 0);
+        }
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        p.run_txn(p.command("describe_second").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &Map::new()).unwrap();
+        assert_eq!(prj.pages[1].description, "Second");
+        assert!(h.committed() == &prj && h.undo_steps() == 1, "one step, nothing left uncommitted");
+        let after = prj.clone();
+        h.undo(&mut prj);
+        assert!(prj == before, "undo takes it back exactly");
+        h.redo(&mut prj);
+        assert!(prj == after, "redo brings it back");
+        // A failing command changes nothing and makes no step.
+        assert!(p.run_txn(p.command("fail_halfway").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &Map::new()).is_err());
+        assert!(prj == after && h.committed() == &prj && h.undo_steps() == 1);
+    }
+}
+
+#[test]
+fn a_command_whose_ops_do_not_fit_the_committed_project_is_taken_back() {
+    let mut p = Plugins::default();
+    p.add(&PageCommands, Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let mut h = History::new(&prj);
+    // A page added but not committed: the step that deletes it cannot be made on the committed project.
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "99", "Pending", openecraft_core::model::PageKind::Schematic));
+    let pending = prj.clone();
+    let e = p.run_txn(p.command("delete_last_page").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &Map::new()).unwrap_err();
+    assert!(e.contains("undo step"), "{e}");
+    assert!(prj == pending && h.undo_steps() == 0, "the command is taken back, no step");
+}
+
+/// The errors of built-in commands carry their kind (roadmap F24.5); one that fails for another reason is `failed`.
+#[test]
+fn command_errors_carry_their_kind() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let (first, second) = (prj.pages[0].name.clone(), prj.pages[1].name.clone());
+    let mut kind = |name: &str, a: Value| {
+        let e = p.run(p.command(name).unwrap(), &mut prj, &args(a)).unwrap_err();
+        crate::kind_of(&e)
+    };
+    assert_eq!(kind("rename_device", json!({ "tag": "-NOPE", "new_tag": "-K99" })), crate::ErrorKind::NotFound);
+    assert_eq!(kind("set_page", json!({ "page": first, "name": second })), crate::ErrorKind::NameConflict);
+    assert_eq!(kind("set_page", json!({ "page": first, "scale": 0.0 })), crate::ErrorKind::OutOfRange);
+    assert_eq!(kind("set_page", json!({ "page": first, "name": "" })), crate::ErrorKind::Failed);
+    assert_eq!(kind("set_page", json!({ "page": first, "nonsense": 1 })), crate::ErrorKind::NotFound, "an unknown parameter");
+}
+
+/// A local check with an entry per page that writes down the pages it is asked about, and a global
+/// check: one message per page with a description, and one without a target.
+struct Scoped(std::sync::Arc<std::sync::Mutex<Vec<usize>>>, std::sync::Arc<std::sync::atomic::AtomicUsize>);
+
+impl Plugin for Scoped {
+    fn info(&self) -> Info {
+        Info { id: "scoped".into(), name: Text::Borrowed("Scoped"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        let on_page = |prj: &openecraft_core::model::Project, page: usize| {
+            let pg = &prj.pages[page];
+            if pg.description.is_empty() { Vec::new() } else { vec![Issue::plain(Severity::Warning, pg.description.clone(), Some((page, pg.id)))] }
+        };
+        let asked = self.0.clone();
+        reg.check("local_one", "Local", move |prj, _| Ok((0..prj.pages.len()).flat_map(|p| on_page(prj, p)).collect())).check_pages(move |prj, _, pages| {
+            asked.lock().unwrap().extend_from_slice(pages);
+            Ok(pages.iter().flat_map(|p| on_page(prj, *p)).collect())
+        });
+        let ran = self.1.clone();
+        reg.check("global_one", "Global", move |prj, _| {
+            ran.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            let mut v: Vec<Issue> = prj.pages.iter().enumerate().map(|(i, pg)| Issue::plain(Severity::Info, format!("page {}", pg.name), Some((i, pg.id)))).collect();
+            v.push(Issue::plain(Severity::Info, "project", None));
+            Ok(v)
+        });
+        Ok(())
+    }
+}
+
+fn scoped() -> (Plugins, std::sync::Arc<std::sync::Mutex<Vec<usize>>>, std::sync::Arc<std::sync::atomic::AtomicUsize>) {
+    let (asked, ran): (std::sync::Arc<std::sync::Mutex<Vec<usize>>>, std::sync::Arc<std::sync::atomic::AtomicUsize>) = Default::default();
+    let mut p = Plugins::default();
+    p.add(&Scoped(asked.clone(), ran.clone()), Origin::BuiltIn).unwrap();
+    (p, asked, ran)
+}
+
+fn three_pages() -> openecraft_core::model::Project {
+    let mut prj = openecraft_core::model::Project::default();
+    prj.pages.clear();
+    for (i, d) in ["a", "b", "c"].iter().enumerate() {
+        let id = prj.new_id();
+        prj.pages.push(openecraft_core::model::Page { id, name: (i + 1).to_string(), description: (*d).into(), ..Default::default() });
+    }
+    prj
+}
+
+/// Roadmap F15.3: a run on one page asks the local check about that page only, and keeps of the
+/// global check what lies on the page; "apply to the entire project" checks every page.
+#[test]
+fn a_run_on_one_page_evaluates_no_local_check_of_other_pages() {
+    let (p, asked, _) = scoped();
+    let prj = three_pages();
+    let an = Analysis::build(&prj);
+    let run = CheckRun { scope: crate::RunScope::Pages(vec![1]), ..Default::default() };
+    let found = p.check_run(&prj, &an, &run, &[]);
+    assert_eq!(*asked.lock().unwrap(), vec![1], "the local check was asked about page 2 only");
+    let mut messages: Vec<String> = found.iter().map(Issue::message).collect();
+    messages.sort();
+    assert_eq!(messages, ["b", "page 2"], "the global check's messages of other pages and without a target are left out");
+
+    asked.lock().unwrap().clear();
+    let whole = p.check_run(&prj, &an, &CheckRun { entire_project: true, ..run.clone() }, &[]);
+    assert_eq!(whole.len(), 3 + 4);
+    assert!(asked.lock().unwrap().is_empty(), "a run of the whole project runs the check whole");
+
+    // What lies outside the scope stays as the run before found it; inside it is found again.
+    let mut changed = prj.clone();
+    changed.pages[0].description = "a2".into();
+    changed.pages[1].description = "b2".into();
+    let after = p.check_run(&changed, &Analysis::build(&changed), &run, &whole);
+    let mut messages: Vec<String> = after.iter().filter(|i| i.check == "local_one").map(Issue::message).collect();
+    messages.sort();
+    assert_eq!(messages, ["a", "b2", "c"]);
+    assert_eq!(after.len(), whole.len());
+}
+
+/// Roadmap F15.3: a completed-only run checks again the accepted messages and nothing else. Of
+/// accepted a (still there), accepted b (fixed), c not accepted (fixed) and d (new), it keeps a,
+/// drops b, leaves c as it was and does not add d; a check without accepted messages does not run.
+#[test]
+fn a_completed_only_run_rechecks_exactly_the_completed_findings() {
+    let (p, _, ran) = scoped();
+    let mut prj = three_pages();
+    let an = Analysis::build(&prj);
+    let before = p.check_run(&prj, &an, &CheckRun::default(), &[]);
+    for d in ["a", "b"] {
+        let issue = before.iter().find(|i| i.message() == d).unwrap().clone();
+        openecraft_core::checks::accept(&mut prj, &issue, true, "", "", "");
+    }
+    let previous = p.check_run(&prj, &an, &CheckRun::default(), &[]);
+    assert_eq!(previous.iter().filter(|i| i.accepted).count(), 2);
+    prj.pages[1].description.clear();
+    prj.pages[2].description.clear();
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page { id, name: "4".into(), description: "d".into(), ..Default::default() });
+    let runs = ran.load(std::sync::atomic::Ordering::Relaxed);
+    let after = p.check_run(&prj, &Analysis::build(&prj), &CheckRun { completed_only: true, ..Default::default() }, &previous);
+    assert_eq!(ran.load(std::sync::atomic::Ordering::Relaxed), runs, "the check without accepted messages did not run");
+    let mut local: Vec<(String, bool)> = after.iter().filter(|i| i.check == "local_one").map(|i| (i.message(), i.accepted)).collect();
+    local.sort();
+    assert_eq!(local, [("a".to_string(), true), ("c".to_string(), false)]);
+    let untouched: Vec<&Issue> = previous.iter().filter(|i| !i.accepted).collect();
+    assert_eq!(after.iter().filter(|i| !i.accepted).collect::<Vec<_>>(), untouched, "the other messages stay exactly as they were");
+}
+
+/// The check of an accepted message is read from its stored id.
+#[test]
+fn the_check_of_an_accepted_message_is_named_by_its_id() {
+    assert_eq!(accepted_check("wires.3f9a1c:0000abcd:12"), "wires");
+    assert_eq!(accepted_check("plain_one:0000abcd:0"), "plain_one");
+}
+
+/// A check that fails is reported by a run on one page too (its error points at no page).
+#[test]
+fn a_scoped_run_reports_a_failed_check() {
+    let p = plugins();
+    let prj = demo_project();
+    let run = CheckRun { scope: crate::RunScope::Pages(vec![0]), ..Default::default() };
+    let first = p.check_run(&prj, &Analysis::build(&prj), &run, &[]);
+    let failed = |issues: &[Issue]| issues.iter().filter(|i| i.check == "rename_broken" && i.severity == Severity::Error).count();
+    assert_eq!(failed(&first), 1);
+    assert_eq!(failed(&p.check_run(&prj, &Analysis::build(&prj), &run, &first)), 1, "in place of the failure before");
+}
+
+/// A check whose entry for some pages fails is reported once, whatever the number of pages.
+#[test]
+fn a_failing_entry_for_some_pages_is_reported_once() {
+    struct Failing;
+    impl Plugin for Failing {
+        fn info(&self) -> Info {
+            Info { id: "failing".into(), name: Text::Borrowed("Failing"), version: "1".into(), description: Text::Borrowed("") }
+        }
+        fn register(&self, reg: &mut Registry) -> Result<(), String> {
+            reg.check("failing_pages", "Failing", |_, _| Ok(Vec::new())).check_pages(|_, _, _| Err("no".into()));
+            Ok(())
+        }
+    }
+    let mut p = Plugins::default();
+    p.add(&Failing, Origin::BuiltIn).unwrap();
+    let prj = three_pages();
+    let run = CheckRun { scope: crate::RunScope::Pages(vec![0, 1, 2]), ..Default::default() };
+    let found = p.check_run(&prj, &Analysis::build(&prj), &run, &[]);
+    assert_eq!(found.iter().filter(|i| i.check == "failing_pages").count(), 1, "{found:?}");
+}
+
+/// Roadmap F15.7: the checks of duplicate page numbers and of the directions of interruption points run through
+/// `Plugins` like every other check, named by their check.
+#[test]
+fn the_page_number_and_interruption_direction_checks_run_through_the_plugins() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::sample::demo_project();
+    let found = |prj: &Project| -> Vec<String> { p.check(prj, &Analysis::build(prj)).into_iter().map(|i| i.check).filter(|c| c == "page_numbers" || c == "interruption_directions").collect() };
+    assert!(found(&prj).is_empty());
+    prj.pages[2].name = prj.pages[1].name.clone();
+    prj.xref.interruptions = openecraft_core::model::InterruptionMode::Chain;
+    let first = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.sym == "intr").expect("an interruption point");
+    first.values.insert(openecraft_core::references::DIRECTION_PROPERTY.into(), "Incoming".into());
+    let found = found(&prj);
+    assert!(found.iter().any(|c| c == "page_numbers") && found.iter().any(|c| c == "interruption_directions"), "{found:?}");
+}
+
+mod batches {
+    use super::*;
+    use openecraft_core::engine::Origin as EngineOrigin;
+    use openecraft_core::history::History;
+
+    fn schematic(prj: &Project) -> usize {
+        prj.pages.iter().position(|p| p.kind == openecraft_core::model::PageKind::Schematic).expect("a schematic page")
+    }
+
+    fn texts(page: &str, n: usize) -> Vec<Value> {
+        (0..n).map(|i| json!({ "command": "add_text", "args": { "page": page, "x": 20 + (i % 90) * 4, "y": 20 + (i / 90) * 4, "text": format!("T{i}") } })).collect()
+    }
+
+    #[test]
+    fn a_batch_of_a_thousand_commands_is_one_undo_step() {
+        let p = Plugins::new(Vec::<String>::new());
+        let mut prj = demo_project();
+        let at = schematic(&prj);
+        let page = prj.pages[at].name.clone();
+        let mut h = History::new(&prj);
+        let (before, texts_before) = (prj.clone(), prj.pages[at].texts.len());
+        let batch = p.batch(&texts(&page, 1000)).unwrap();
+        let (values, _) = p.run_batch(&batch, &mut h, &mut prj, EngineOrigin::Mcp, false, false).unwrap();
+        assert_eq!(values.len(), 1000);
+        assert_eq!(prj.pages[at].texts.len(), texts_before + 1000);
+        assert_eq!((h.undo_steps(), h.next_undo().map(|t| t.command.as_str())), (1, Some("batch")));
+        let after = prj.clone();
+        h.undo(&mut prj);
+        assert_eq!(prj, before, "one undo takes the whole batch back");
+        assert!(!h.can_undo());
+        h.redo(&mut prj);
+        assert_eq!(prj, after, "one redo brings it again");
+    }
+
+    #[test]
+    fn a_failing_command_takes_the_batch_back_and_is_named() {
+        let p = Plugins::new(Vec::<String>::new());
+        let mut prj = demo_project();
+        let page = prj.pages[schematic(&prj)].name.clone();
+        let mut h = History::new(&prj);
+        p.run_txn(p.command("add_text").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": page, "x": 10, "y": 10, "text": "redone" }))).unwrap();
+        h.undo(&mut prj);
+        let (before, state) = (prj.clone(), h.state());
+        let mut steps = texts(&page, 10);
+        steps[6] = json!({ "command": "add_text", "args": { "page": "no such page", "x": 0, "y": 0, "text": "x" } });
+        let batch = p.batch(&steps).unwrap();
+        let e = p.run_batch(&batch, &mut h, &mut prj, EngineOrigin::Mcp, false, false).unwrap_err();
+        assert!(e.contains("Step 6 ") && e.contains("add_text"), "{e}");
+        assert_eq!(prj, before, "nothing of the batch is left");
+        assert_eq!((h.state(), h.undo_steps(), h.redo_steps()), (state, 0, 1), "the step undone before can be redone, the batch cannot");
+        h.redo(&mut prj);
+        assert!(prj.pages.iter().any(|p| p.texts.iter().any(|t| t.text == "redone")));
+        // Steps that do not fit are refused before any runs.
+        let e = p.batch(&[json!({ "command": "add_text", "args": { "page": page } })]).err().expect("refused");
+        assert!(e.contains("Step 0 "), "{e}");
+        assert!(p.batch(&[json!({ "command": "no_such_command" })]).err().expect("refused").contains("no_such_command"));
+    }
+
+    /// A batch that fails names the kind of the error of its step (roadmap F24.5), also when it is refused before any runs.
+    #[test]
+    fn a_failing_batch_has_the_kind_of_its_step() {
+        let p = Plugins::new(Vec::<String>::new());
+        let mut prj = demo_project();
+        let page = prj.pages[schematic(&prj)].name.clone();
+        let mut h = History::new(&prj);
+        let mut run = |last: Value| {
+            let mut steps = texts(&page, 3);
+            steps.push(last);
+            let batch = p.batch(&steps).unwrap();
+            let e = p.run_batch(&batch, &mut h, &mut prj, EngineOrigin::Mcp, false, false).unwrap_err();
+            assert!(e.contains("Step 3 "), "{e}");
+            crate::kind_of(&e)
+        };
+        assert_eq!(run(json!({ "command": "rename_device", "args": { "tag": "-NOPE", "new_tag": "-K99" } })), crate::ErrorKind::NotFound);
+        assert_eq!(run(json!({ "command": "set_page", "args": { "page": page, "scale": 0.0 } })), crate::ErrorKind::OutOfRange);
+        assert_eq!(run(json!({ "command": "set_page", "args": { "page": page, "name": "" } })), crate::ErrorKind::Failed);
+        let refused = |step: Value| crate::kind_of(&p.batch(&[step]).err().expect("refused"));
+        assert_eq!(refused(json!({ "command": "no_such_command" })), crate::ErrorKind::NotFound);
+        assert_eq!(refused(json!({ "command": "add_text", "args": { "page": page, "nonsense": 1 } })), crate::ErrorKind::NotFound);
+        assert_eq!(refused(json!({ "args": {} })), crate::ErrorKind::Failed);
+    }
+}

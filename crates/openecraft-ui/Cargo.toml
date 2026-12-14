@@ -1,0 +1,49 @@
+[package]
+name = "openecraft-ui"
+version.workspace = true
+edition = "2021"
+description = "Shared egui components of OpenECraft (part editor, model previews, parts server client, file dialogs)"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+# Bundle the symbol / emoji fonts: native builds have no browser font fallback.
+egui = { version = "0.37", features = ["monochrome_emoji_fonts"] }
+log = "0.4"
+rfd = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+openecraft-client = { path = "../openecraft-client" }
+openecraft-parts = { path = "../openecraft-parts" }
+openecraft-step = { path = "../openecraft-step" }
+openecraft-jt = { path = "../openecraft-jt" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-fonts = { path = "../openecraft-fonts" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+# Catalog logos are SVG; text is drawn with egui's own font (no system fonts, also in the browser).
+resvg = { version = "0.45", default-features = false, features = ["text", "raster-images"] }
+# The local date (`io::local_today`), in the browser by its `Date`.
+chrono = { version = "0.4", default-features = false, features = ["clock", "wasmbind"] }
+
+# The colour scheme of the desktop (settings portal), see `theme`; also used by egui's accessibility.
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "5.19", default-features = false, features = ["async-io", "blocking-api"] }
+
+# The version of Windows in bug reports (`io::platform`).
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.61", features = ["Wdk_System_SystemServices", "Win32_System_SystemInformation", "Win32_Foundation", "Win32_Graphics_Gdi"] }
+
+# Settings stored before version 0.1.3 (`io::stored`); the version eframe has.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ron = "0.12"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+    "Window", "Location", "Document", "Element", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url",
+    "DomStringList", "Event", "EventTarget", "IdbDatabase", "IdbFactory", "IdbObjectStore", "IdbOpenDbRequest",
+    "IdbRequest", "IdbTransaction", "IdbTransactionMode", "IdbVersionChangeEvent", "Navigator",
+    "MessageEvent", "Response", "Worker", "WorkerOptions", "WorkerType", "HtmlElement", "HtmlInputElement",
+    "FileList", "File", "Node", "Storage",
+] }

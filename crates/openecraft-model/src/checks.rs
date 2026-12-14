@@ -1,0 +1,93 @@
+//! The settings of the project checks ("Prüfläufe"): levels, switched off checks,
+//! accepted messages and the check scheme file. The built-in checks themselves are
+//! registry entries of `openecraft-analysis`.
+
+use crate::issue::{Issue, Severity};
+use crate::model::*;
+
+/// Applies the project's check settings to the issues the checks found: changed
+/// levels (`Off` removes the message) and accepted messages. The host skips disabled
+/// checks before running them ([`is_enabled`]).
+pub fn apply_settings(prj: &Project, issues: Vec<Issue>) -> Vec<Issue> {
+    use crate::model::checks::Level;
+    let s = &prj.check_settings;
+    issues
+        .into_iter()
+        .filter_map(|mut i| {
+            match s.levels.get(&i.code()) {
+                Some(Level::Off) => return None,
+                Some(Level::Error) => i.severity = Severity::Error,
+                Some(Level::Warning) => i.severity = Severity::Warning,
+                Some(Level::Info) => i.severity = Severity::Info,
+                None => {}
+            }
+            if !s.accepted.is_empty() {
+                let id = i.fingerprint();
+                i.accepted = s.accepted.iter().any(|a| a.id == id);
+            }
+            Some(i)
+        })
+        .collect()
+}
+
+/// The check runs (not switched off in the project's check settings).
+pub fn is_enabled(prj: &Project, check: &str) -> bool {
+    !prj.check_settings.disabled.iter().any(|d| d == check)
+}
+
+/// Accepts a message as checked (or takes the acceptance back with `accept` false).
+pub fn accept(prj: &mut Project, issue: &Issue, accept: bool, note: &str, user: &str, date: &str) {
+    let id = issue.fingerprint();
+    prj.check_settings.accepted.retain(|a| a.id != id);
+    if accept {
+        prj.check_settings.accepted.push(crate::model::checks::Accepted { id, message: issue.message(), note: note.into(), user: user.into(), date: date.into() });
+    }
+}
+
+/// The check scheme of the project as a file: checks switched off and changed message
+/// levels (the accepted messages belong to the project and stay out).
+pub fn scheme_json(prj: &Project) -> String {
+    let s = &prj.check_settings;
+    let scheme = crate::model::checks::CheckSettings { disabled: s.disabled.clone(), levels: s.levels.clone(), accepted: Vec::new() };
+    serde_json::to_string_pretty(&scheme).unwrap_or_default()
+}
+
+/// Takes the checks switched off and the message levels of a scheme file; the
+/// accepted messages of the project stay.
+pub fn apply_scheme(prj: &mut Project, json: &str) -> Result<(), String> {
+    let not_scheme = |e: String| openecraft_i18n::tr_fmt!("Not a check scheme: {}", e);
+    let value: serde_json::Value = serde_json::from_str(json).map_err(|e| not_scheme(e.to_string()))?;
+    // Any other JSON object (a project, a settings scheme) would pass as an empty scheme.
+    let Some(map) = value.as_object() else {
+        return Err(not_scheme("JSON object expected".into()));
+    };
+    if let Some(key) = map.keys().find(|k| !SCHEME_KEYS.contains(&k.as_str())) {
+        return Err(not_scheme(format!("unknown field `{key}`")));
+    }
+    let scheme: crate::model::checks::CheckSettings = serde_json::from_value(value).map_err(|e| not_scheme(e.to_string()))?;
+    prj.check_settings.disabled = scheme.disabled;
+    prj.check_settings.levels = scheme.levels;
+    Ok(())
+}
+
+/// The fields of a check scheme file.
+const SCHEME_KEYS: [&str; 3] = ["disabled", "levels", "accepted"];
+
+/// Accepted messages that no check reports any more (the object changed or the
+/// problem was solved).
+pub fn stale_accepted<'a>(prj: &'a Project, issues: &[Issue]) -> Vec<&'a crate::model::checks::Accepted> {
+    let live: std::collections::HashSet<String> = issues.iter().map(Issue::fingerprint).collect();
+    prj.check_settings.accepted.iter().filter(|a| !live.contains(&a.id)).collect()
+}
+
+/// The messages as CSV (`Severity;Code;Message;Page;Item;Accepted`).
+pub fn issues_csv(prj: &Project, issues: &[Issue]) -> String {
+    let cell = |s: &str| if s.contains([';', '"', '\n']) { format!("\"{}\"", s.replace('"', "\"\"")) } else { s.to_string() };
+    let mut out = String::from("Severity;Code;Message;Page;Item;Accepted\n");
+    for i in issues {
+        let page = i.target.and_then(|t| prj.pages.get(t.0)).map(|p| p.name.clone()).unwrap_or_default();
+        let item = i.target.map(|t| t.1).filter(|id| *id != 0).map(|id| id.to_string()).unwrap_or_default();
+        out.push_str(&format!("{};{};{};{};{};{}\n", i.severity.key(), cell(&i.code()), cell(&i.message()), cell(&page), item, if i.accepted { "yes" } else { "" }));
+    }
+    out
+}

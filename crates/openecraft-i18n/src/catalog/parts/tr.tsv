@@ -1,0 +1,692 @@
+# English<TAB>Türkçe – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(renamed from {})	(önceki adı: {})
+19-inch module technology	19 inç modül teknolojisi
+2D front view from the EPLAN macro: {} elements	EPLAN makrosundan 2D ön görünüm: {} öğe
+2D front view: {} elements	2D ön görünüm: {} öğe
+3D model: {} triangles, {} × {} × {} mm	3D model: {} üçgen, {} × {} × {} mm
+A catalog id must not be empty or contain blanks	Katalog kimliği boş olamaz veya boşluk içeremez
+A directory id must not be empty or contain blanks or ':'	Dizin hizmeti kimliği boş olamaz, boşluk veya ':' içeremez
+A grant needs a user or a group	Bir yetki atamasının bir kullanıcıya veya gruba ihtiyacı vardır
+A group name must not be empty or contain ':'	Grup adı boş olamaz ve ':' içeremez
+A manufacturer user needs a manufacturer	Üretici kullanıcısı için bir üretici gerekir
+A part number must not be empty or start or end with blanks	Parça numarası boş olamaz, boşlukla başlayamaz veya bitemez
+A project names who changed it last.	Bir proje, kendisini en son kimin değiştirdiğini belirtir.
+A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Rol, bir haklar kümesidir. Yetki atamaları bir kullanıcıya veya gruba projeler üzerinde bir rol verir (joker karakter olarak * ve ?, tümü için *); reddeden bir atama, diğer atamalar ne verirse versin rolün haklarını geri alır.
+A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Rol, bir haklar kümesidir. Yetki atamaları bir kullanıcıya veya gruba bir üreticinin parçaları üzerinde bir rol verir (joker karakter olarak * ve ?, tümü için *); reddeden bir atama, diğer atamalar ne verirse versin rolün haklarını geri alır.
+A user name must not be empty or contain blanks	Kullanıcı adı boş olamaz veya boşluk içeremez
+A workspace named {} exists already	{} adlı bir çalışma alanı zaten var
+A workspace needs a name	Bir çalışma alanının adı olmalıdır
+Accept any certificate (test installations only)	Her sertifikayı kabul et (yalnızca test kurulumları)
+Access rights	Erişim hakları
+Access settings saved	Erişim ayarları kaydedildi
+Accessories: {}	Aksesuarlar: {}
+Accumulator blocks	Akümülatör blokları
+Accumulators	Akümülatörler
+Actuators, general	Aktüatörler, genel
+Adapter	Adaptör
+Adapter plates	Adaptör plakaları
+Add grant	Yetki ataması ekle
+Adds new parts and replaces existing ones on the server	Sunucuya yeni parçalar ekler ve mevcut olanları değiştirir
+Administration	Yönetim
+All manufacturers	Tüm üreticiler
+All parts	Tüm parçalar
+All parts with their data, for spreadsheets or to import them into another server. Their files are only in the database backup.	Tüm parçalar verileriyle birlikte; elektronik tablolar için veya başka bir sunucuya aktarmak için. Dosyaları yalnızca veritabanı yedeğindedir.
+All projects	Tüm projeler
+Allowed groups	İzin verilen gruplar
+Also groups of groups (Active Directory)	Grupların grupları da (Active Directory)
+Amplifiers, controllers	Yükselteçler, kontrolörler
+Analog sensor	Analog sensör
+Approval of new accounts	Yeni hesapların onayı
+Approved user {}	{} kullanıcısı onaylandı
+At least {} characters	En az {} karakter
+Attachment nut	Geçme başlık
+Auxiliary block	Yardımcı blok
+Auxiliary contact block	Yardımcı kontak bloğu
+Auxiliary switch	Yardımcı şalter
+Awaiting approval	Onay bekliyor
+Awaiting approval: {}	Onay bekleyen: {}
+Back to the part	Parçaya dön
+Back to the results	Sonuçlara dön
+Ball valve pneumatic	Pnömatik küresel vana
+Ball valves	Küresel vanalar
+Base	Kaide
+Battery monitor	Akü monitörü
+Better kept in an environment variable of the server	Sunucunun bir ortam değişkeninde tutulması daha iyi
+Bind name of a user without service account; {user} is replaced	Hizmet hesabı olmayan bir kullanıcının bağlama adı; {user} değiştirilir
+Block ball valves	Blok küresel vanalar
+Body	Gövde
+Brake motor	Frenli motor
+Built into the part	Parçaya yerleşik
+Built-in	Yerleşik
+Bundled catalogs	Birlikte gelen kataloglar
+Bunker	Bunker
+Busbar cover	Bara kapağı
+Busbars	Baralar
+C horizontal rails	C profil rayları
+CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV (dışa aktarmanın sütun adlarıyla), JSON, BMEcat veya EPLAN XML. Aynı numaralı parçalar değiştirilir; dosyaları korunur.
+Cable / tubing clamp	Kablo / hortum sabitleme
+Cable / tubing protection	Kablo / hortum koruması
+Cable / tubing tie	Kablo / hortum bağı
+Cable clamp rails	Kablo tutma rayları
+Cable ducts	Kablo kanalları
+Capacitors	Kondansatörler
+Catalog {} exists already. Change it?	{} kataloğu zaten var. Değiştirilsin mi?
+Catalogs	Kataloglar
+Catalogs shipped with the server. Installing adds their parts and updates those nobody changed on this server.	Sunucuyla birlikte gelen kataloglar. Yükleme, bunların parçalarını ekler ve bu sunucuda kimsenin değiştirmediklerini günceller.
+Central lubrication power units	Merkezi yağlama üniteleri
+Centrifugal pumps	Santrifüj pompalar
+Centrifuge	Santrifüj
+Certificate	Sertifika
+Changed last	Son değiştirilenler
+Changes allowed	Değişikliklere izin verilir
+Check control valve	Çek valf
+Check flap	Çek klape
+Chimney	Baca
+Choose logo…	Logo seç…
+Closed	Kapatıldı
+Cloudflare Access did not issue a token ({})	Cloudflare Access belirteç vermedi ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access OpenECraft'ı kaydetmedi ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access oturum açmayı reddetti: {}
+Compact	Sıkıştır
+Compact database	Veritabanını sıkıştır
+Compact database…	Veritabanını sıkıştır…
+Complete power units	Komple güç üniteleri
+Components: {}	Bileşenler: {}
+Compressed air filters	Basınçlı hava filtreleri
+Compressors	Kompresörler
+Condensate drain	Kondensat tahliyesi
+Connect to a parts server	Bir parça sunucusuna bağlan
+Connection points: {}	Bağlantı noktaları: {}
+Connection splicer / line connector	Hat dağıtıcı / hat bağlayıcı
+Contact block	Kontak bloğu
+Contact insert	Kontak ucu
+Contactors	Kontaktörler
+Container	Kap
+Container connection point	Kap bağlantı noktası
+Container pipe coil	Kap serpantini
+Container sheath	Kap ceketi
+Control blocks	Kontrol blokları
+Control cable	Kumanda kablosu
+Converters	Dönüştürücüler
+Cooling units	Soğutma üniteleri
+Coupling motor pumps	Kaplinli motor pompalar
+Couplings	Kaplinler
+Cover plates	Kapak plakaları
+Create / update the part on the server (Ctrl+S)	Parçayı sunucuda oluştur / güncelle (Ctrl+S)
+Create an account on this server	Bu sunucuda bir hesap oluştur
+Created	Oluşturuldu
+Crimp contact	Krimp kontak
+Cross-connector	Köprü
+Crusher	Kırıcı
+Cylinders	Silindirler
+DC motor	DC motor
+DC-DC converter	DC-DC dönüştürücü
+Dashboard	Pano
+Data recorder	Veri kaydedici
+Database backup	Veritabanı yedeği
+Defined roles	Tanımlı roller
+Delete catalog {} from the server?	{} kataloğu sunucudan silinsin mi?
+Delete catalog {}?	{} kataloğu silinsin mi?
+Delete directory {}? Its users can no longer sign in.	{} dizin hizmeti silinsin mi? Kullanıcıları artık oturum açamaz.
+Delete group {}? The grants to it are removed.	{} grubu silinsin mi? Gruba yapılan yetki atamaları kaldırılır.
+Delete part {} from the server? This cannot be undone.	{} parçası sunucudan silinsin mi? Bu işlem geri alınamaz.
+Delete part {}?	{} parçası silinsin mi?
+Delete parts	Parçaları sil
+Delete user {}? Their open projects are closed.	{} kullanıcısı silinsin mi? Açık projeleri kapatılır.
+Delete user {}? Their sessions and favorites are removed.	{} kullanıcısı silinsin mi? Oturumları ve sık kullanılanları kaldırılır.
+Deleted	Silindi
+Device description (GSD, ESI)	Cihaz açıklaması (GSD, ESI)
+Digital sensor, general	Dijital sensör, genel
+Directional control valves	Yön kontrol valfleri
+Directional control valves, coaxial	Yön kontrol valfleri, koaksiyel
+Directories	Dizin hizmetleri
+Directory	Dizin hizmeti
+Directory groups	Dizin hizmeti grupları
+Directory {} exists already. Change it?	{} dizin hizmeti zaten var. Değiştirilsin mi?
+Dirt trap	Pislik tutucu
+Discard the changes	Değişiklikleri at
+Discard the unsaved changes of {}?	{} öğesinin kaydedilmemiş değişiklikleri atılsın mı?
+Discontinued	Üretimi durduruldu
+Display device	Gösterge cihazı
+Document holder	Doküman cebi
+Door handle	Kapı kolu
+Download page	İndirme sayfası
+Drawings box	Çizim kutusu
+Drilling pattern: {} holes	Delik şablonu: {} delik
+Dryer	Kurutucu
+Dummy plate	Kör flanş
+Duplex switch filters	Çift değiştirmeli filtreler
+Duration	Süre
+EDZ archive (7-Zip)	EDZ arşivi (7-Zip)
+EDZ archive (ZIP)	EDZ arşivi (ZIP)
+EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN verileri (EDZ)
+EPLAN macro: {} representations, {} of them for the schematic	EPLAN makrosu: {} gösterim, bunların {} tanesi şema için
+EPLAN parts XML	EPLAN parça XML'i
+Edit catalog {}	{} kataloğunu düzenle
+Edit catalogs	Katalogları düzenle
+Edit directory {}	{} dizin hizmetini düzenle
+Edit group {}	{} grubunu düzenle
+Edit part {}	{} parçasını düzenle
+Edit parts	Parçaları düzenle
+Edit user {}	{} kullanıcısını düzenle
+Electrical engineering - special items	Elektrik mühendisliği - özel öğeler
+Electrically-operated mechanical devices	Elektrikle çalıştırılan mekanik cihazlar
+Electrolysis cell	Elektroliz hücresi
+Empty: the memberOf attribute of the user	Boş: kullanıcının memberOf özniteliği
+Empty: the search base	Boş: arama tabanı
+Empty: the usual filter of the type	Boş: türün olağan filtresi
+Enclosure cooling devices	Pano soğutma cihazları
+Enclosure heater	Pano ısıtıcısı
+Encryption	Şifreleme
+End clamp	Uç tutucu
+Ended	Sona erdi
+Ended by	Bitiş şekli
+Ends the session and forgets the token	Oturumu sonlandırır ve belirteci unutur
+Engine	Tahrik makinesi
+Enter the address of an openecraft-parts-server and click Connect.	Bir openecraft-parts-server adresini girin ve Bağlan'a tıklayın.
+Environment variable with the password of the service account	Hizmet hesabının parolasını içeren ortam değişkeni
+Evaporator	Evaporatör
+Every link needs a web address (http, https)	Her bağlantının bir web adresi olmalıdır (http, https)
+Everybody who may read the parts sees it.	Parçaları okuyabilen herkes görür.
+Excel	Excel
+Exhaust valves	Tahliye valfleri
+Expired	Süresi doldu
+Export (CSV)	Dışa aktar (CSV)
+Export and backup	Dışa aktarma ve yedekleme
+Export the parts, catalogs and settings, or download a backup of the whole database.	Parçaları, katalogları ve ayarları dışa aktarın veya tüm veritabanının yedeğini indirin.
+Exported {} parts to {}	{} parça {} konumuna aktarıldı
+Extraction hood	Davlumbaz
+Feed-through terminal	Geçiş klemensi
+Female insert	Dişi uç
+Field distribution device	Saha dağıtım cihazı
+Files and history ({} files)	Dosyalar ve geçmiş ({} dosya)
+Files larger than {} MB are not stored: {}	{} MB'tan büyük dosyalar kaydedilmez: {}
+Filter fan	Filtreli fan
+Filter projects…	Projeleri filtrele…
+Filter sessions…	Oturumları filtrele…
+Filters	Filtreler
+Fixed displacement pumps	Sabit deplasmanlı pompalar
+Flange pair	Flanş çifti
+Flanges	Flanşlar
+Flow control valves	Akış kontrol valfleri
+Flow dividing valves	Akış bölücü valfler
+Flow monitors	Akış monitörleri
+Fluid Control Terminal	Fluid Control Terminal
+Fluid motor	Akışkan motoru
+Fluid power - special items	Akışkan gücü - özel öğeler
+Fluid power components	Akışkan gücü bileşenleri
+For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	Bir kullanıcı hesabı için sunucu kullanıcı adını, rolü, grupları ve yalnızca karma (hash) olarak parolayı saklar. Bir dizin hizmetinin hesabında parolayı dizin hizmeti denetler ve grupları o bildirir.
+Former	Şekillendirici
+Front view (2D)	Ön görünüm (2D)
+Function templates: {}	Fonksiyon şablonları: {}
+Funnel	Huni
+Furnace	Fırın
+Generator	Jeneratör
+Grants	Yetki atamaları
+Grants of the server's access settings can refer to them	Sunucunun erişim ayarlarındaki yetki atamaları bunlara başvurabilir
+Grants on catalog:<id> apply to one catalog and its parts (Catalogs › Permissions).	catalog:<id> üzerindeki yetki atamaları bir katalog ve parçaları için geçerlidir (Kataloglar › İzinler).
+Ground fault current circuit breaker	Kaçak akım koruma şalteri
+Ground fault voltage circuit-breaker	Hata gerilimi koruma şalteri
+Group filter	Grup filtresi
+Group search base	Grup arama tabanı
+Group {} exists already. Change it?	{} grubu zaten var. Değiştirilsin mi?
+Groups gather users, local ones and those of a directory. Grants to a group give its members the rights of a role, on the whole server, a manufacturer or a catalog.	Gruplar yerel ve dizin hizmetindeki kullanıcıları bir araya getirir. Bir gruba yapılan yetki atamaları üyelerine bir rolün haklarını tüm sunucuda, bir üreticide veya bir katalogda verir.
+Groups of this server, next to those of the directory	Bu sunucunun grupları, dizin hizmetinin gruplarına ek olarak
+Heat exchangers	Isı eşanjörleri
+High-pressure systems	Yüksek basınç sistemleri
+High-pressure tanks	Yüksek basınç tankları
+Hook-up	Montaj düzeni
+Horn	Korna
+Housing	Gövde
+Housing accessories, external extension	Gövde aksesuarları, dış eklenti
+Housing accessories, internal extension	Gövde aksesuarları, iç eklenti
+Hydraulic motors	Hidrolik motorlar
+Hydraulic tanks	Hidrolik tanklar
+Images (PNG, JPEG, GIF, WebP, SVG)	Görüntüler (PNG, JPEG, GIF, WebP, SVG)
+Import / export	İçe / dışa aktarma
+Import parts	Parçaları içe aktar
+Imported {} parts (revision {})	{} parça içe aktarıldı (revizyon {})
+In use by	Kullanan
+In use by {}	Kullanan: {}
+Inductors	Endüktanslar
+Install	Yükle
+Install again	Yeniden yükle
+Intermediate plates	Ara plakalar
+Isolating valves	Kesme valfleri
+KNX actuator	KNX aktüatörü
+KNX system device	KNX sistem cihazı
+Key switch	Anahtarlı şalter
+Kneader	Yoğurucu
+Last activity	Son etkinlik
+Last changes per month	Aylara göre son değişiklikler
+Last sign-in	Son oturum açma
+Legend plate	Etiket plakası
+Level detector	Seviye dedektörü
+Level switches	Seviye şalterleri
+Lifter	Kaldırıcı
+Light barrier	Fotosel
+Limit switch	Limit şalteri
+Line filters	Hat filtreleri
+Line return filters	Dönüş hattı filtreleri
+Lines / conduits	Hatlar / borular
+Load all parts from the server again	Tüm parçaları sunucudan yeniden yükle
+Local	Yerel
+Lock systems	Kilit sistemleri
+Locking couplings	Kilitleme kaplinleri
+Logic item	Lojik öğe
+Logic items	Lojik öğeler
+Logos	Logolar
+Looks the users up; empty: users bind with their own name (below)	Kullanıcıları arar; boş: kullanıcılar kendi adlarıyla bağlanır (aşağıda)
+Male insert	Erkek uç
+Managers of a project give rights on it themselves (Permissions on the project).	Bir projenin yöneticileri, proje üzerindeki hakları kendileri verir (Projenin izinleri).
+Manufacturer: {}	Üretici: {}
+Measurement system	Ölçüm sistemi
+Measuring connection points	Ölçüm bağlantı noktaları
+Measuring couplings	Ölçüm kaplinleri
+Measuring instruments, test devices	Ölçü aletleri, test cihazları
+Mechanics	Mekanik
+Members	Üyeler
+Metering hopper	Dozaj haznesi
+Miscellaneous	Çeşitli
+Mixer	Karıştırıcı
+Mixing nozzle	Karıştırma memesi
+Modulators	Modülatörler
+Motor overload switch	Motor koruma şalteri
+Mounting chassis	Montaj şasisi
+Mounting panels	Montaj plakaları
+Name attribute	Ad özniteliği
+New accounts need the approval of an administrator	Yeni hesaplar bir yöneticinin onayını gerektirir
+New catalog	Yeni katalog
+New directory	Yeni dizin hizmeti
+New part	Yeni parça
+New part based on the open one	Açık olanı temel alan yeni parça
+New password	Yeni parola
+New role	Yeni rol
+New user	Yeni kullanıcı
+Newer version	Daha yeni sürüm
+Next circuit	Sonraki devre
+No 2D front view: a plain rectangle is drawn	2D ön görünüm yok: basit bir dikdörtgen çizilir
+No 3D model: a box of the mounting dimensions is drawn	3D model yok: montaj boyutlarında bir kutu çizilir
+No devices found	Cihaz bulunamadı
+No ended sessions	Sona eren oturum yok
+No file for the system dictionary: set {}	Sistem sözlüğü için dosya yok: {} ayarlayın
+No grants: the rights by manufacturer apply	Yetki ataması yok: üreticiye göre haklar geçerlidir
+No grants: the roles of the users apply	Yetki ataması yok: kullanıcıların rolleri geçerlidir
+No grants: users have the rights of their role	Yetki ataması yok: kullanıcılar rollerinin haklarına sahiptir
+No groups	Grup yok
+No open sessions	Açık oturum yok
+No projects found	Proje bulunamadı
+No settings file for the level {}	{} düzeyi için ayar dosyası yok
+No users	Kullanıcı yok
+Nobody works on a project	Hiç kimse bir proje üzerinde çalışmıyor
+Non-return valves	Çek valfler
+None (only grants)	Yok (yalnızca yetki atamaları)
+Not a workspace file: {}	Çalışma alanı dosyası değil: {}
+Not mounted	Monte edilmez
+Not saved	Kaydedilmedi
+Nothing to save	Kaydedilecek bir şey yok
+Nut	Somun
+On the front	Önde
+On the left side	Sol tarafta
+On the right side	Sağ tarafta
+On this server	Bu sunucuda
+One SQLite file with all parts, their history and files, the catalogs, the users and their favorites. It holds the password hashes of the users: keep it safe.	Tüm parçaları, geçmişlerini ve dosyalarını, katalogları, kullanıcıları ve sık kullanılanlarını içeren tek bir SQLite dosyası. Kullanıcıların parola karmalarını içerir: güvenli bir yerde saklayın.
+One line per value, e.g. Coil voltage: 24 V DC	Değer başına bir satır, ör. Bobin gerilimi: 24 V DC
+Only catalogs without parts can be deleted	Yalnızca parça içermeyen kataloglar silinebilir
+Only empty catalogs can be deleted	Yalnızca boş kataloglar silinebilir
+Only local accounts	Yalnızca yerel hesaplar
+Only their members sign in; empty: all users	Yalnızca üyeleri oturum açar; boş: tüm kullanıcılar
+Open sessions	Açık oturumlar
+Open sessions: {}	Açık oturumlar: {}
+OpenECraft data portal	OpenECraft veri portalı
+OpenECraft parts manager	OpenECraft parça yöneticisi
+OpenECraft parts server	OpenECraft parça sunucusu
+OpenECraft project server	OpenECraft proje sunucusu
+Other file	Diğer dosya
+Other labels	Diğer etiketler
+Other link	Diğer bağlantı
+Others	Diğerleri
+Outlet	Çıkış
+Outlet filter	Çıkış filtresi
+Overload	Koruma rölesi
+PE busbar	PE barası
+PLC input	PLC girişi
+PLC input card analog	PLC analog giriş kartı
+PLC input card digital	PLC dijital giriş kartı
+PLC output	PLC çıkışı
+PLC output card analog	PLC analog çıkış kartı
+PLC output card digital	PLC dijital çıkış kartı
+PV end clamp	PV uç kelepçesi
+PV middle clamp	PV ara kelepçesi
+PV module	PV modülü
+PV mounting base	PV montaj tabanı
+PV mounting rail	PV montaj rayı
+PV rail connector	PV ray bağlantısı
+Part (source)	Parça (kaynak)
+Part (target)	Parça (hedef)
+Part files (documents, images, models, macros)	Parça dosyaları (belgeler, görüntüler, modeller, makrolar)
+Part {} exists already	{} parçası zaten var
+Part {} not found	{} parçası bulunamadı
+Parts import failed: {}	Parça içe aktarma başarısız oldu: {}
+Parts per catalog	Kataloğa göre parçalar
+Parts per manufacturer	Üreticiye göre parçalar
+Parts per product group	Ürün grubuna göre parçalar
+Parts with …	Şunlara sahip parçalar …
+Password variable	Parola değişkeni
+Per page	Sayfa başına
+Permissions	İzinler
+Permissions of catalog {}	{} kataloğunun izinleri
+Permissions of project {}	{} projesinin izinleri
+Phase-out	Üretimden kalkıyor
+Pipes	Borular
+Piping part	Boru hattı parçası
+Piston distributors	Pistonlu dağıtıcılar
+Piston-type accumulators	Pistonlu akümülatörler
+Pivoting frame	Döner çerçeve
+Plug accessories	Fiş aksesuarları
+Plug connector	Konnektör
+Plug housing	Fiş gövdesi
+Plug pin	Fiş pini
+Position switch	Konum şalteri
+Power cable	Güç kablosu
+Power contactor	Güç kontaktörü
+Power switchgear	Güç şalt cihazları
+Power units and plants	Güç üniteleri ve tesisler
+Prefabricated	Önceden hazırlanmış
+Pressure accumulators	Basınç akümülatörleri
+Pressure gauge protection valves	Manometre koruma valfleri
+Pressure gauge selector switches	Manometre seçici şalterleri
+Pressure gauges	Manometreler
+Pressure intensifiers	Basınç yükselticiler
+Pressure switches	Basınç şalterleri
+Pressure valves	Basınç valfleri
+Previous	Geri
+Product page	Ürün sayfası
+Progressive feeders	Progresif dağıtıcılar
+Project {} not found	{} projesi bulunamadı
+Projects	Projeler
+Projects in use	Kullanımdaki projeler
+Protection devices	Koruma cihazları
+Proximity switches	Yaklaşım şalterleri
+Pump brackets	Pompa braketleri
+Punched rail	Delikli montaj rayı
+Pushbutton	Buton
+Rail standoff	Ray mesafe parçası
+Rails	Raylar
+Reactor	Reaktör
+Read only: sign in with a user who may change parts of this manufacturer	Salt okunur: bu üreticinin parçalarını değiştirebilen bir kullanıcıyla oturum açın
+Read parts	Parçaları oku
+Reader	Okuyucu
+Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Okuyucular sık kullanılanları saklar, üreticiler kendi üreticilerine ait parçaları ve katalogları yönetir, düzenleyiciler tüm parçaları, yöneticiler ayrıca kullanıcıları da yönetir.
+Reading Vault items ({} of {})…	Vault öğeleri okunuyor ({} / {})…
+Rear / side panel	Arka / yan panel
+Reducer	Redüksiyon
+Reducing plates	Redüksiyon plakaları
+Register	Kayıt ol
+Registered users become readers: they keep favorites and read the parts even when reading needs a sign-in. Give them more rights in Users.	Kayıtlı kullanıcılar okuyucu olur: sık kullanılanları saklar ve okuma oturum açmayı gerektirse bile parçaları okurlar. Onlara Kullanıcılar bölümünde daha fazla hak verin.
+Registration	Kayıt
+Reject the registration of {}? The account is deleted.	{} kaydı reddedilsin mi? Hesap silinir.
+Remove logo	Logoyu kaldır
+Remove the file from the part	Dosyayı parçadan kaldır
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Sunucunun sınırlarını aşan geçmiş kayıtları kaldırılsın ve veritabanı sıkıştırılsın mı? Kaldırılan sürümler geri yüklenemez; büyük bir veritabanında bu birkaç dakika sürer.
+Remove the logo	Logoyu kaldır
+Removed from the server	Sunucudan kaldırıldı
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Sunucunun sınırlarını aşan geçmiş kayıtlarını ve artık kullanılmayan dosyaları kaldırır, boş alanı geri verir
+Repeat password	Parolayı yinele
+Replace the roles and grants with those of the file?	Roller ve yetki atamaları dosyadakilerle değiştirilsin mi?
+Replaced by {}	{} ile değiştirildi
+Resistors	Dirençler
+Restore from a file	Bir dosyadan geri yükle
+Return flushing filters, all-autom.	Geri yıkamalı filtreler, tam otomatik
+Revision {} on the server	Sunucudaki revizyon: {}
+Ribbon cables	Yassı kablolar
+Roles	Roller
+Roof hook	Çatı kancası
+Routing accessories	Döşeme aksesuarları
+Routing path (topology)	Güzergâh yolu (topoloji)
+Routing point (topology)	Güzergâh noktası (topoloji)
+Safety accumulators	Emniyet akümülatörleri
+Safety devices	Koruma cihazları
+Safety fuse	Eriyen sigorta
+Safety switch	Koruma şalteri
+Save the catalog first	Önce kataloğu kaydedin
+Save the part first	Önce parçayı kaydedin
+Saved directory {}	{} dizin hizmeti kaydedildi
+Saved group {}	{} grubu kaydedildi
+Saves	Kaydetmeler
+Screw connections	Vidalı bağlantılar
+Screw pumps	Vidalı pompalar
+Screw spindle compressors	Vidalı kompresörler
+Scroll compressors	Scroll kompresörler
+Search base	Arama tabanı
+Search users	Kullanıcı ara
+Select a catalog or create a new one. Parts belong to a catalog through their catalog id (part editor, Data portal tab).	Bir katalog seçin veya yeni bir katalog oluşturun. Parçalar katalog kimlikleri aracılığıyla bir kataloğa aittir (parça düzenleyicisi, Veri portalı sekmesi).
+Select a user or create a new one.	Bir kullanıcı seçin veya yeni bir kullanıcı oluşturun.
+Selector switch	Seçici şalter
+Semiconductors	Yarı iletkenler
+Sensor NC	Sensör NK
+Sensor, switch, and pushbutton	Sensör, şalter ve buton
+Sensors - pressure gauges	Sensörler - manometreler
+Serial sub-plates	Seri alt plakalar
+Service account	Hizmet hesabı
+Sessions	Oturumlar
+Set by the start options of the server (--dashboard or OPENECRAFT_DASHBOARD).	Sunucunun başlatma seçenekleriyle ayarlandı (--dashboard veya OPENECRAFT_DASHBOARD).
+Set by the start options of the server (--registration or OPENECRAFT_REGISTRATION).	Sunucunun başlatma seçenekleriyle ayarlanmıştır (--registration veya OPENECRAFT_REGISTRATION).
+Short name without blanks; qualifies the groups (id:group)	Boşluksuz kısa ad; grupları niteler (id:grup)
+Show parts	Parçaları göster
+Show the dashboard with graphs of the parts	Parçaların grafikleriyle panoyu göster
+Shut-off accumulators	Kapatmalı akümülatörler
+Shut-off control valve	Kapatma vanası
+Shut-off flap	Kapatma klapesi
+Side panel	Yan panel
+Sifter	Eleme makinesi
+Sight glass	Gözetleme camı
+Sign in as an administrator to manage the server	Sunucuyu yönetmek için yönetici olarak oturum açın
+Sign in or connect with the access token to change parts	Parçaları değiştirmek için oturum açın veya erişim belirteciyle bağlanın
+Sign in or name the inspector in the report data first.	Oturum açın veya önce rapor verilerinde muayene edeni girin.
+Sign in to keep favorites	Sık kullanılanları saklamak için oturum açın
+Sign in to see the projects	Projeleri görmek için oturum açın
+Sign in with a user account	Kullanıcı hesabıyla oturum aç
+Sign in with the access token of the server	Sunucunun erişim belirteciyle oturum aç
+Sign out everywhere	Her yerde oturumu kapat
+Sign out {} on all devices?	{} kullanıcısının tüm cihazlardaki oturumu kapatılsın mı?
+Sign-in needed to read	Okumak için oturum açmak gerekir
+Sign-in needed to view	Görüntülemek için oturum açmak gerekir
+Sign-in with Cloudflare Access is not available on this system	Cloudflare Access ile oturum açma bu sistemde kullanılamıyor
+Signal device	Sinyal cihazı
+Signal device, acoustic	Sinyal cihazı, akustik
+Signal device, optical	Sinyal cihazı, optik
+Signature	İmza
+Signed in	Oturum açmış
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Cloudflare Access ile oturum açıldı. Bu pencereyi kapatıp OpenECraft'a dönebilirsiniz.
+Silencers	Susturucular
+Silo	Silo
+Single-phase motor	Tek fazlı motor
+Single-stage filters	Tek kademeli filtreler
+Siphon	Sifon
+Size of the files	Dosyaların boyutu
+Size: {} × {} × {} mm	Boyut: {} × {} × {} mm
+Solenoid valve	Solenoid valf
+Someone saved this meanwhile. Check the values and save again.	Biri bu arada bunu kaydetti. Değerleri kontrol edip yeniden kaydedin.
+Sorter	Ayıklayıcı
+Start a server with:  openecraft-parts-server --token <secret>	Şununla bir sunucu başlatın:  openecraft-parts-server --token <secret>
+Start openecraft-parts-server with --token to allow changes	Değişikliklere izin vermek için openecraft-parts-server'ı --token ile başlatın
+StartTLS (for ldap://)	StartTLS (ldap:// için)
+Steam boiler	Buhar kazanı
+Stirrer	Çalkalayıcı
+Storage	Depolama
+Strainer	Süzgeç
+Strip label	Şerit etiketi
+Sub-plates	Alt plakalar
+Support	Tutucu
+Support rails	Kızak rayları
+Suspension	Yataklama
+Switch / pushbutton	Şalter / buton
+Switch NC	Şalter NK
+Switch NO	Şalter NA
+Switching jumper	Anahtarlama köprüsü
+Switching lock	Anahtarlama kilidi
+Swivel drives	Döner tahrikler
+System monitoring	Sistem izleme
+Temperature sensors	Sıcaklık sensörleri
+Terminal label	Klemens etiketi
+Terminator	Sonlandırıcı
+Terminators, filters	Sonlandırıcılar, filtreler
+Test	Test et
+Test accessories	Test aksesuarları
+The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal yalnızca parça arama ve okuma sunar
+The EPLAN macro {} of the part is not in the file	Parçanın {} EPLAN makrosu dosyada yok
+The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP arşivi bir pano paketi değil: malzeme listesi içermiyor (bill-of-material.csv)
+The access settings would leave nobody who manages users	Bu erişim ayarlarıyla kullanıcıları yönetebilecek kimse kalmaz
+The access token is only needed for changes; it is not stored.	Erişim belirteci yalnızca değişiklikler için gereklidir; saklanmaz.
+The address must start with ldap:// or ldaps://	Adres ldap:// veya ldaps:// ile başlamalıdır
+The answer does not belong to this sign-in	Yanıt bu oturum açmaya ait değil
+The answer of the sign-in has no code	Oturum açma yanıtında kod yok
+The bill of materials of the enclosure package lists no parts	Pano paketinin malzeme listesinde parça yok
+The catalogs with their manufacturer, version and description.	Üreticisi, sürümü ve açıklamasıyla kataloglar.
+The checksum of {} does not match: the download is damaged	{} sağlama toplamı eşleşmiyor: indirilen dosya bozuk
+The dashboard is hidden	Pano gizli
+The dashboard is shown	Pano gösteriliyor
+The directory checks the password and sets the groups at every sign-in	Dizin hizmeti her oturum açmada parolayı denetler ve grupları ayarlar
+The favorites of a user are stored with the account.	Bir kullanıcının sık kullanılanları hesapla birlikte saklanır.
+The file holds no access settings	Dosya erişim ayarı içermiyor
+The groups would leave nobody who manages users	Gruplar, kullanıcıları yöneten kimseyi bırakmaz
+The last administrator cannot lose the right to manage users	Son yönetici, kullanıcıları yönetme hakkını kaybedemez
+The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Şirketin logosu: PNG, JPEG, GIF, WebP veya SVG, en fazla 512 kB
+The macro {} was not read completely: {}	{} makrosu tam olarak okunamadı: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Katalogdaki parçalar için üreticinin indirme sayfaları, çevrimiçi kataloğu ve EPLAN verileri
+The password needs at least {} characters	Parola en az {} karakter olmalıdır
+The passwords do not match	Parolalar eşleşmiyor
+The project has no devices	Projede cihaz yok
+The project has no pages	Projede sayfa yok
+The project has no parts	Projede parça yok
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Proje sunucusu ({}) {} dosya biçimine kadar olan dosya biçimlerini kabul eder; proje {} biçiminde. Sunucuyu güncelleyin.
+The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Rolün geçerli olduğu projeler (joker karakter olarak * ve ?), virgülle ayrılmış; boş: tümü
+The registration is closed	Kayıt kapalı
+The registration is open	Kayıt açık
+The roles given here apply to this catalog and its parts, whatever their manufacturer; deny takes the rights of the role away. Reading is a right of the whole server.	Burada verilen roller, üreticileri ne olursa olsun bu katalog ve parçaları için geçerlidir; reddet rolün haklarını alır. Okuma tüm sunucunun hakkıdır.
+The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Burada verilen roller bu proje için geçerlidir; reddet rolün haklarını alır. Bir reddi yalnızca yöneticiler kaldırabilir.
+The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Roller, yetki atamaları, gruplar ve oturum açmadan erişim, sunucunun sürümüyle. Geri yükleme rolleri ve yetki atamalarını değiştirir ve grupları ekler; dizin hizmetleri sunucuda ayarlandığı gibi kalır.
+The server cannot be reached	Sunucuya ulaşılamıyor
+The server keeps the last {} ended sessions.	Sunucu sona eren son {} oturumu saklar.
+The server offers no sign-in with Cloudflare Access ({})	Sunucu Cloudflare Access ile oturum açma sunmuyor ({})
+The server records who changed a part and when (the history of the part).	Sunucu bir parçayı kimin ne zaman değiştirdiğini kaydeder (parçanın geçmişi).
+The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Sunucu kimin hangi proje üzerinde ne zaman çalıştığını kaydeder: açık oturumlar, kilitli sayfalar ve kaydetme işlemleriyle birlikte en son sona eren oturumlar. Bir projenin diğer kullanıcıları bir sayfayı kimin kilitlediğini görür; yöneticiler oturumları görür.
+The server sent no text	Sunucu metin göndermedi
+The sign-in in the web browser was not finished in time	Web tarayıcısında oturum açma zamanında tamamlanmadı
+The sign-in server of Cloudflare Access does not register clients	Cloudflare Access oturum açma sunucusu istemci kaydetmiyor
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Cloudflare Access oturum açma sunucusu PKCE (S256) desteklemiyor
+The sign-in server of Cloudflare Access names an address that is not https: {}	Cloudflare Access oturum açma sunucusu https olmayan bir adres bildiriyor: {}
+The sign-in with Cloudflare Access cannot be saved for this server	Cloudflare Access ile oturum açma bu sunucu için kaydedilemiyor
+The test failed	Test başarısız oldu
+The test succeeded	Test başarılı oldu
+The upload is finished	Karşıya yükleme tamamlandı
+The users with their role, manufacturer, groups and last sign-in, without passwords.	Rolü, üreticisi, grupları ve son oturum açmasıyla kullanıcılar; parolalar olmadan.
+Thermometers	Termometreler
+Thermostat valves	Termostatik valfler
+This user name cannot be used	Bu kullanıcı adı kullanılamaz
+This user name is taken	Bu kullanıcı adı alınmış
+Three-phase motor	Üç fazlı motor
+Three-way control valve	Üç yollu vana
+Three-way flap	Üç yollu klape
+Three-way valve	Üç yollu valf
+Throttle plate	Kısma diski
+Timeout (s)	Zaman aşımı (s)
+Timer relay	Zaman rölesi
+To restore it, start the server with --data <file>, or copy it into a new database with --migrate-from <file>.	Geri yüklemek için sunucuyu --data <dosya> ile başlatın veya --migrate-from <dosya> ile yeni bir veritabanına kopyalayın.
+To slow down the guessing of passwords, the server remembers failed sign-ins for a short time; they are not written to disk.	Parola tahminini yavaşlatmak için sunucu başarısız oturum açma denemelerini kısa bir süre aklında tutar; bunlar diske yazılmaz.
+Too many failed sign-ins, try again later	Çok fazla başarısız oturum açma, daha sonra yeniden deneyin
+Too many registrations from this address, try again later	Bu adresten çok fazla kayıt yapıldı, daha sonra tekrar deneyin
+Top cover	Üst kapak
+Transformers	Transformatörler
+Transmission paths	İletim yolları
+Transmitter	Transmiter
+Transporter	Taşıyıcı
+Undefined	Tanımsız
+Under the part (base)	Parçanın altında (taban)
+Unknown conflict rule: {} (refuse or rename)	Bilinmeyen çakışma kuralı: {} (refuse veya rename)
+Unknown format	Bilinmeyen biçim
+Unknown workspace template: {} ({})	Bilinmeyen çalışma alanı şablonu: {} ({})
+Uploading {} to Vault ({} %)…	{} Vault'a yükleniyor ({} %)…
+Uploading {} to Vault…	{} Vault'a yükleniyor…
+User account	Kullanıcı hesabı
+User bind	Kullanıcı bağlama
+User deleted	Kullanıcı silindi
+User filter	Kullanıcı filtresi
+User or group	Kullanıcı veya grup
+User {} exists already. Change it?	{} kullanıcısı zaten var. Değiştirilsin mi?
+User-defined rail	Kullanıcı tanımlı ray
+Users may register themselves (as readers)	Kullanıcılar kendileri kayıt olabilir (okuyucu olarak)
+Users of a directory too, by the name they sign in with	Dizin hizmeti kullanıcıları da, oturum açtıkları adla
+Users per role	Role göre kullanıcılar
+Users sign in with the account of a directory (Active Directory, LDAP) when the server has no local account of their name. Grants refer to the groups of a directory as directory:group.	Sunucuda adlarına yerel bir hesap yoksa kullanıcılar bir dizin hizmetinin hesabıyla (Active Directory, LDAP) oturum açar. Yetki atamaları bir dizin hizmetinin gruplarına dizin:grup olarak başvurur.
+Vacuum pump	Vakum pompası
+Valve / distributor	Valf / dağıtıcı
+Valve coil	Valf bobini
+Valves	Valfler
+Variable displacement pumps	Değişken deplasmanlı pompalar
+Vault did not continue the upload	Vault karşıya yüklemeye devam etmedi
+Ventilation filters	Havalandırma filtreleri
+Ventilator	Vantilatör
+Viewers open projects read only, reviewers also save reviews, editors change and create projects, managers also delete them and give rights on them, administrators manage the server.	Görüntüleyiciler projeleri salt okunur açar, incelemeciler incelemeleri de kaydeder, düzenleyiciler projeleri değiştirir ve oluşturur, proje yöneticileri bunları ayrıca siler ve üzerlerinde hak verir, yöneticiler sunucuyu yönetir.
+Voltage source	Gerilim kaynağı
+Voltage source and generator	Gerilim kaynağı ve jeneratör
+Waiting accounts cannot sign in; approve or reject them in Users.	Bekleyen hesaplar oturum açamaz; onları Kullanıcılar bölümünde onaylayın veya reddedin.
+Washer	Pul
+Water traps	Su tutucular
+Wind deflector	Rüzgar saptırıcı
+Wiring material	Kablolama malzemesi
+Without a user: connects and binds with the service account. With a user: signs them in and shows their groups.	Kullanıcı olmadan: bağlanır ve hizmet hesabıyla bağlanır. Kullanıcıyla: oturumunu açar ve gruplarını gösterir.
+Without catalog	Katalogsuz
+Without sign-in	Oturum açmadan
+Wrong access token	Yanlış erişim belirteci
+Wrong user name or password	Yanlış kullanıcı adı veya parola
+You may not change parts of manufacturer {}	{} üreticisinin parçalarını değiştiremezsiniz
+You may not see any project	Hiçbir projeyi göremezsiniz
+Your account awaits the approval of an administrator	Hesabınız bir yöneticinin onayını bekliyor
+Your account was created. An administrator has to approve it before you can sign in.	Hesabınız oluşturuldu. Oturum açabilmeniz için bir yöneticinin onaylaması gerekir.
+Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Tarayıcınız seçtiğiniz dili ve sayfa ayarlarını, oturumunuz açık olduğu sürece de oturumunuzun anahtarını tutar. Oturumu kapatmak anahtarı kaldırır; tarayıcının site verilerini temizlemek bunların tümünü kaldırır.
+Your rights	Haklarınız
+ZIP package of an enclosure configurator	Bir pano yapılandırıcısının ZIP paketi
+access denied – check the personal access token	erişim reddedildi – kişisel erişim belirtecini kontrol edin
+by file name	dosya adına göre
+changed, not saved	değiştirildi, kaydedilmedi
+connection failed: {}	bağlantı başarısız oldu: {}
+directory:group	dizin:grup
+from the name	addan
+ldap:// or ldaps://, with the port if it is not the usual one	ldap:// veya ldaps://, olağan değilse bağlantı noktasıyla
+needed for changes	değişiklikler için gerekli
+new part, not saved	yeni parça, kaydedilmedi
+read-only server	salt okunur sunucu
+saved	kaydedildi
+separated by commas	virgülle ayrılmış
+the address is not a valid URL (e.g. http://server:8090)	adres geçerli bir URL değil (ör. http://server:8090)
+the server does not answer in time	sunucu zamanında yanıt vermiyor
+the server name is unknown	sunucu adı bilinmiyor
+the server refuses the connection (not started, or another port)	sunucu bağlantıyı reddediyor (başlatılmamış veya başka bir bağlantı noktası)
+unchanged if empty	boşsa değişmez
+unexpected answer: {}	beklenmeyen yanıt: {}
+you	siz
+{} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	EPLAN makrosunun {} bağlantısı sembollerinde eksik
+{} has no checksum in SHA256SUMS	{} için SHA256SUMS içinde sağlama toplamı yok
+{} parts in {} catalogs, revision {}	{} katalogda {} parça, revizyon {}
+{} parts, {} catalogs, {}	{} parça, {} katalog, {}
+{} projects	{} proje
+{} – save to upload it	{} – karşıya yüklemek için kaydedin
+{}: a logo has at most 512 kB	{}: bir logo en fazla 512 kB olabilir
+{}: the catalog is no longer open	{}: katalog artık açık değil
+{}: the part is no longer open	{}: parça artık açık değil
+{}: {} parts added, {} updated, {} kept	{}: {} parça eklendi, {} güncellendi, {} korundu
+⎘ Copy	⎘ Kopyala
+✔ Save	✔ Kaydet
+➕ New	➕ Yeni
+➕ New catalog	➕ Yeni katalog
+➕ New user	➕ Yeni kullanıcı
+➕ {} (not saved)	➕ {} (kaydedilmedi)
+⟲ Revert	⟲ Geri döndür
+⟳ Reload	⟳ Yeniden yükle
+⬆ Upload file…	⬆ Dosya yükle…
+⬆ Upload parts file (CSV / JSON)…	⬆ Parça dosyasını karşıya yükle (CSV / JSON)…
+🗑 Delete	🗑 Sil

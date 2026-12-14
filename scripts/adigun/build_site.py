@@ -1,0 +1,26 @@
+"""Package the complete verified upstream web distribution with our own landing."""
+from pathlib import Path
+import hashlib,io,json,os,shutil,urllib.request,zipfile,subprocess
+ROOT=Path(__file__).resolve().parents[2];out=ROOT/'dist';out.mkdir(exist_ok=True)
+url='https://github.com/nilres/OpenECraft/releases/download/v0.1.6/OpenECraft-0.1.6-web.zip'
+expected='cd7566b419ca904e0990c7f00eb6e02800837ea6a281aa1d486207897e0d7cf3'
+req=urllib.request.Request(url,headers={'User-Agent':'AdigunElectPlan-build'})
+data=urllib.request.urlopen(req,timeout=120).read();assert hashlib.sha256(data).hexdigest()==expected,'Native distribution checksum mismatch'
+z=zipfile.ZipFile(io.BytesIO(data));native=out/'studio';native.mkdir(exist_ok=True)
+for info in z.infolist():
+ p=Path(info.filename)
+ if p.is_absolute() or '..' in p.parts:raise ValueError('Unsafe archive path')
+ if not info.is_dir():
+  target=native/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(z.read(info))
+assert (native/'index.html').is_file(),z.namelist()[:10]
+# Preserve every native asset and licence. Only the HTML wrapper's title/loading
+# and operator configuration change; the original Wasm/JS engine is intact.
+p=native/'index.html';html=p.read_text();html=html.replace('Loading OpenECraft','Loading AdigunElectPlan').replace('<title>OpenECraft','<title>AdigunElectPlan');p.write_text(html)
+(native/'config.js').write_text('window.OPENECRAFT_SITE='+json.dumps({'partsServer':'https://hephzibahbehulahhq.github.io/AdigunElectPlan/parts','projectServer':'','legal':{'name':'Hephzibah Behulah','text':'AdigunElectPlan independently packages the OpenECraft editor. Upstream and third-party licences are preserved.','privacy':'Project files are handled in your browser. This release has no configured independent hosted parts or collaboration server.'}})+';\n')
+for p in (ROOT/'site').rglob('*'):
+ if p.is_file():
+  target=out/p.relative_to(ROOT/'site');target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,target)
+(out/'.nojekyll').write_text('')
+rev=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+receipt={'product':'AdigunElectPlan','source_commit':rev,'native_release':'0.1.6','native_source_commit':'1534b6119ed3fc464086ffbf999977f2e9b9a760','native_archive_sha256':expected,'native_engine_modified':False,'scope':'First complete released upstream editor distribution with own landing. Full fork branding, native Yoruba/Pidgin and independent hosted server integration remain in progress.','files':{p.relative_to(out).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.rglob('*')) if p.is_file()}}
+(out/'release.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'files':len(receipt['files']),'source_commit':rev,'native_release':'0.1.6'}))
