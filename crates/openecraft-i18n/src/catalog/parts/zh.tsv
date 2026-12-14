@@ -1,0 +1,689 @@
+# English<TAB>简体中文 – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(renamed from {})	（由 {} 重命名）
+19-inch module technology	19 英寸模块技术
+2D front view from the EPLAN macro: {} elements	来自 EPLAN 宏的 2D 正视图：{} 个元素
+2D front view: {} elements	2D 正视图：{} 个元素
+3D model: {} triangles, {} × {} × {} mm	3D 模型：{} 个三角形，{} × {} × {} mm
+A catalog id must not be empty or contain blanks	目录标识不能为空，也不能包含空格
+A directory id must not be empty or contain blanks or ':'	目录服务 ID 不能为空，也不能包含空格或“:”
+A grant needs a user or a group	授权需要用户或组
+A group name must not be empty or contain ':'	组名不能为空，也不能包含“:”
+A manufacturer user needs a manufacturer	制造商用户需要指定制造商
+A part number must not be empty or start or end with blanks	部件编号不能为空，也不能以空格开头或结尾
+A project names who changed it last.	项目会注明最后更改它的人。
+A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	角色是一组权限。授权为用户或组授予项目上的角色（* 和 ? 为通配符，* 表示全部）；拒绝授权会收回该角色的权限，无论其他授权给予什么。
+A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	角色是一组权限。授权为用户或组授予某个制造商的部件上的角色（* 和 ? 为通配符，* 表示全部）；拒绝授权会收回该角色的权限，无论其他授权给予什么。
+A user name must not be empty or contain blanks	用户名不能为空，也不能包含空格
+A workspace named {} exists already	名为 {} 的工作区已存在
+A workspace needs a name	工作区需要一个名称
+Accept any certificate (test installations only)	接受任何证书（仅限测试安装）
+Access rights	访问权限
+Access settings saved	访问设置已保存
+Accessories: {}	附件：{}
+Accumulator blocks	蓄能器块
+Accumulators	蓄能器
+Actuators, general	执行器，通用
+Adapter	适配器
+Adapter plates	适配板
+Add grant	添加授权
+Adds new parts and replaces existing ones on the server	在服务器上添加新部件并替换现有部件
+Administration	管理
+All manufacturers	所有制造商
+All parts	所有部件
+All parts with their data, for spreadsheets or to import them into another server. Their files are only in the database backup.	所有部件及其数据，可用于电子表格或导入其他服务器。其文件仅包含在数据库备份中。
+All projects	所有项目
+Allowed groups	允许的组
+Also groups of groups (Active Directory)	也包括组的组（Active Directory）
+Amplifiers, controllers	放大器、控制器
+Analog sensor	模拟量传感器
+Approval of new accounts	新帐户的批准
+Approved user {}	已批准用户 {}
+At least {} characters	至少 {} 个字符
+Attachment nut	插接附件
+Auxiliary block	辅助块
+Auxiliary contact block	辅助触点块
+Auxiliary switch	辅助开关
+Awaiting approval	等待批准
+Awaiting approval: {}	等待批准：{}
+Back to the part	返回部件
+Back to the results	返回结果
+Ball valve pneumatic	气动球阀
+Ball valves	球阀
+Base	底座
+Battery monitor	电池监视器
+Better kept in an environment variable of the server	建议放在服务器的环境变量中
+Bind name of a user without service account; {user} is replaced	没有服务帐户时用户的认证名称；{user} 会被替换
+Block ball valves	块式球阀
+Body	柜体
+Brake motor	制动电机
+Built-in	内置
+Bundled catalogs	随附目录
+Bunker	料仓
+Busbar cover	母线防护罩
+Busbars	母线
+C horizontal rails	C 型水平导轨
+CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV（使用导出的列名）、JSON、BMEcat 或 EPLAN XML。编号相同的部件将被替换；其文件将保留。
+Cable / tubing clamp	电缆 / 软管固定件
+Cable / tubing protection	电缆 / 软管保护
+Cable / tubing tie	电缆 / 软管扎带
+Cable clamp rails	电缆夹紧导轨
+Cable ducts	线槽
+Capacitors	电容器
+Catalog {} exists already. Change it?	目录 {} 已存在。是否更改？
+Catalogs	目录
+Catalogs shipped with the server. Installing adds their parts and updates those nobody changed on this server.	随服务器提供的目录。安装会添加其中的部件，并更新在此服务器上无人更改过的部件。
+Central lubrication power units	集中润滑单元
+Centrifugal pumps	离心泵
+Centrifuge	离心机
+Certificate	证书
+Changed last	最近更改
+Changes allowed	允许更改
+Check control valve	止回阀
+Check flap	止回挡板
+Chimney	烟囱
+Choose logo…	选择标志…
+Closed	已关闭
+Cloudflare Access did not issue a token ({})	Cloudflare Access 未提供令牌 ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access 未注册 OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access 拒绝了登录：{}
+Compact	压缩
+Compact database	压缩数据库
+Compact database…	压缩数据库…
+Complete power units	成套动力单元
+Components: {}	构件：{}
+Compressed air filters	压缩空气过滤器
+Compressors	压缩机
+Condensate drain	疏水阀
+Connect to a parts server	连接到部件服务器
+Connection points: {}	连接点：{}
+Connection splicer / line connector	线路分接器 / 线路连接器
+Contact block	触点元件
+Contact insert	触点插芯
+Contactors	接触器
+Container	容器
+Container connection point	容器接口
+Container pipe coil	容器盘管
+Container sheath	容器夹套
+Control blocks	控制块
+Control cable	控制电缆
+Converters	变换器
+Cooling units	冷却机组
+Coupling motor pumps	联轴器电机泵
+Couplings	接头
+Cover plates	盖板
+Create / update the part on the server (Ctrl+S)	在服务器上创建 / 更新部件 (Ctrl+S)
+Create an account on this server	在此服务器上创建帐户
+Created	已创建
+Crimp contact	压接触点
+Cross-connector	桥接件
+Crusher	破碎机
+Cylinders	缸
+DC motor	直流电机
+DC-DC converter	DC-DC 转换器
+Dashboard	仪表板
+Data recorder	数据记录仪
+Database backup	数据库备份
+Defined roles	已定义的角色
+Delete catalog {} from the server?	是否从服务器删除目录 {}？
+Delete catalog {}?	是否删除目录 {}？
+Delete directory {}? Its users can no longer sign in.	删除目录服务 {}？其用户将无法再登录。
+Delete group {}? The grants to it are removed.	删除组 {}？对它的授权将被删除。
+Delete part {} from the server? This cannot be undone.	要从服务器删除部件 {} 吗？此操作无法撤消。
+Delete part {}?	删除部件 {}？
+Delete parts	删除部件
+Delete user {}? Their open projects are closed.	是否删除用户 {}？其打开的项目将被关闭。
+Delete user {}? Their sessions and favorites are removed.	是否删除用户 {}？其会话和收藏夹将被删除。
+Deleted	已删除
+Device description (GSD, ESI)	设备描述 (GSD, ESI)
+Digital sensor, general	数字量传感器，通用
+Directional control valves	换向阀
+Directional control valves, coaxial	同轴换向阀
+Directories	目录服务
+Directory	目录服务
+Directory groups	目录服务的组
+Directory {} exists already. Change it?	目录服务 {} 已存在。要更改吗？
+Dirt trap	除污器
+Discard the changes	放弃更改
+Discard the unsaved changes of {}?	要放弃 {} 未保存的更改吗？
+Discontinued	已停产
+Display device	显示设备
+Document holder	文件夹
+Door handle	门把手
+Download page	下载页面
+Drawings box	图纸盒
+Drilling pattern: {} holes	钻孔图：{} 个孔
+Dryer	干燥机
+Dummy plate	盲板
+Duplex switch filters	双筒切换过滤器
+Duration	持续时间
+EDZ archive (7-Zip)	EDZ 存档 (7-Zip)
+EDZ archive (ZIP)	EDZ 存档 (ZIP)
+EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN 数据 (EDZ)
+EPLAN macro: {} representations, {} of them for the schematic	EPLAN 宏：{} 种表示，其中 {} 种用于原理图
+EPLAN parts XML	EPLAN 部件 XML
+Edit catalog {}	编辑目录 {}
+Edit catalogs	编辑目录
+Edit directory {}	编辑目录服务 {}
+Edit group {}	编辑组 {}
+Edit part {}	编辑部件 {}
+Edit parts	编辑部件
+Edit user {}	编辑用户 {}
+Electrical engineering - special items	电气工程 - 特殊元件
+Electrically-operated mechanical devices	电动机械装置
+Electrolysis cell	电解槽
+Empty: the memberOf attribute of the user	为空：用户的 memberOf 属性
+Empty: the search base	为空：搜索基准
+Empty: the usual filter of the type	为空：该类型的常用筛选器
+Enclosure cooling devices	机柜冷却装置
+Enclosure heater	机柜加热器
+Encryption	加密
+End clamp	终端固定件
+Ended	已结束
+Ended by	结束方式
+Ends the session and forgets the token	结束会话并丢弃令牌
+Engine	原动机
+Enter the address of an openecraft-parts-server and click Connect.	输入 openecraft-parts-server 的地址，然后单击“连接”。
+Environment variable with the password of the service account	包含服务帐户密码的环境变量
+Evaporator	蒸发器
+Every link needs a web address (http, https)	每个链接都需要网址 (http, https)
+Everybody who may read the parts sees it.	所有可以读取部件的人都能看到。
+Excel	Excel
+Exhaust valves	排气阀
+Expired	已过期
+Export (CSV)	导出 (CSV)
+Export and backup	导出和备份
+Export the parts, catalogs and settings, or download a backup of the whole database.	导出部件、目录和设置，或下载整个数据库的备份。
+Exported {} parts to {}	已将 {} 个部件导出到 {}
+Extraction hood	排风罩
+Feed-through terminal	直通端子
+Female insert	母头插芯
+Field distribution device	现场分配器
+Files and history ({} files)	文件和历史记录（{} 个文件）
+Files larger than {} MB are not stored: {}	大于 {} MB 的文件不会保存：{}
+Filter fan	过滤风扇
+Filter projects…	筛选项目…
+Filter sessions…	筛选会话…
+Filters	过滤器
+Fixed displacement pumps	定量泵
+Flange pair	法兰对
+Flanges	法兰
+Flow control valves	流量控制阀
+Flow dividing valves	分流阀
+Flow monitors	流量监控器
+Fluid Control Terminal	流体控制终端
+Fluid motor	流体马达
+Fluid power - special items	流体动力 - 特殊元件
+Fluid power components	流体动力组件
+For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	对于用户帐户，服务器存储用户名、角色和组，密码仅以散列形式存储。对于目录服务的帐户，由目录服务检查密码并给出组。
+Former	成型机
+Front view (2D)	正视图 (2D)
+Function templates: {}	功能模板：{}
+Funnel	漏斗
+Furnace	炉
+Generator	发电机
+Grants	授权
+Grants of the server's access settings can refer to them	服务器访问设置中的授权可以引用它们
+Grants on catalog:<id> apply to one catalog and its parts (Catalogs › Permissions).	catalog:<id> 上的授权适用于一个目录及其部件（目录 › 权限）。
+Ground fault current circuit breaker	剩余电流断路器
+Ground fault voltage circuit-breaker	故障电压断路器
+Group filter	组筛选器
+Group search base	组的搜索基准
+Group {} exists already. Change it?	组 {} 已存在。要更改吗？
+Groups gather users, local ones and those of a directory. Grants to a group give its members the rights of a role, on the whole server, a manufacturer or a catalog.	组汇集用户，包括本地用户和目录服务的用户。授予组的授权使其成员在整个服务器、某个制造商或某个目录上获得角色的权限。
+Groups of this server, next to those of the directory	本服务器的组，以及目录服务的组
+Heat exchangers	换热器
+High-pressure systems	高压系统
+High-pressure tanks	高压罐
+Hook-up	安装布置
+Horn	报警喇叭
+Housing	外壳
+Housing accessories, external extension	外壳附件，外部扩展
+Housing accessories, internal extension	外壳附件，内部扩展
+Hydraulic motors	液压马达
+Hydraulic tanks	液压油箱
+Images (PNG, JPEG, GIF, WebP, SVG)	图像（PNG、JPEG、GIF、WebP、SVG）
+Import / export	导入 / 导出
+Import parts	导入部件
+Imported {} parts (revision {})	已导入 {} 个部件（修订 {}）
+In use by	使用者
+In use by {}	正由 {} 使用
+Inductors	电感器
+Install	安装
+Install again	重新安装
+Intermediate plates	中间板
+Isolating valves	隔离阀
+KNX actuator	KNX 执行器
+KNX system device	KNX 系统设备
+Key switch	钥匙开关
+Kneader	捏合机
+Last activity	最后活动
+Last changes per month	最近更改的时间分布
+Last sign-in	上次登录
+Legend plate	铭牌
+Level detector	限值检测器
+Level switches	液位开关
+Lifter	提升机
+Light barrier	光电开关
+Limit switch	限位开关
+Line filters	管路过滤器
+Line return filters	回油过滤器
+Lines / conduits	线路 / 导管
+Load all parts from the server again	从服务器重新加载所有部件
+Local	本地
+Lock systems	锁闭系统
+Locking couplings	锁定接头
+Logic item	逻辑元件
+Logic items	逻辑元件
+Logos	标志
+Looks the users up; empty: users bind with their own name (below)	用于查找用户；为空：用户以自己的名称认证（见下方）
+Male insert	公头插芯
+Managers of a project give rights on it themselves (Permissions on the project).	项目经理自行授予其项目的权限（项目的权限）。
+Manufacturer: {}	制造商：{}
+Measurement system	测量系统
+Measuring connection points	测量接口
+Measuring couplings	测压接头
+Measuring instruments, test devices	测量仪器、测试装置
+Mechanics	机械
+Members	成员
+Metering hopper	计量料斗
+Miscellaneous	其他
+Mixer	混合机
+Mixing nozzle	混合喷嘴
+Modulators	调制器
+Motor overload switch	电机保护开关
+Mounting chassis	安装底架
+Mounting panels	安装板
+Name attribute	名称属性
+New accounts need the approval of an administrator	新帐户需要管理员批准
+New catalog	新建目录
+New directory	新建目录服务
+New part	新建部件
+New part based on the open one	基于打开的部件新建部件
+New password	新密码
+New role	新建角色
+New user	新建用户
+Newer version	有更新版本
+Next circuit	下一个回路
+No 2D front view: a plain rectangle is drawn	无 2D 正视图：绘制一个简单矩形
+No 3D model: a box of the mounting dimensions is drawn	无 3D 模型：绘制一个安装尺寸的长方体
+No devices found	未找到设备
+No ended sessions	没有已结束的会话
+No file for the system dictionary: set {}	系统词典没有文件：请设置 {}
+No grants: the rights by manufacturer apply	没有授权：按制造商的权限生效
+No grants: the roles of the users apply	没有授权：适用用户的角色
+No grants: users have the rights of their role	没有授权：用户具有其角色的权限
+No groups	没有组
+No open sessions	没有打开的会话
+No projects found	未找到项目
+No settings file for the level {}	级别 {} 没有设置文件
+No users	没有用户
+Nobody works on a project	没有人在处理项目
+Non-return valves	单向阀
+None (only grants)	无（仅授权）
+Not a workspace file: {}	不是工作区文件：{}
+Not mounted	不安装
+Not saved	未保存
+Nothing to save	没有要保存的内容
+Nut	螺母
+On the front	前面
+On the left side	左侧
+On the right side	右侧
+On this server	此服务器上
+One SQLite file with all parts, their history and files, the catalogs, the users and their favorites. It holds the password hashes of the users: keep it safe.	一个 SQLite 文件，包含所有部件及其历史和文件、目录、用户及其收藏夹。其中包含用户的密码数据：请安全保存。
+One line per value, e.g. Coil voltage: 24 V DC	每行一个值，例如 线圈电压: 24 V DC
+Only catalogs without parts can be deleted	只能删除不含部件的目录
+Only empty catalogs can be deleted	只能删除空目录
+Only local accounts	仅本地帐户
+Only their members sign in; empty: all users	只有其成员可以登录；为空：所有用户
+Open sessions	打开的会话
+Open sessions: {}	打开的会话：{}
+OpenECraft data portal	OpenECraft 数据门户
+OpenECraft parts manager	OpenECraft 部件管理器
+OpenECraft parts server	OpenECraft 部件服务器
+OpenECraft project server	OpenECraft 项目服务器
+Other file	其他文件
+Other labels	其他标签
+Other link	其他链接
+Others	其他
+Outlet	出口
+Outlet filter	出风过滤器
+Overload	过载保护
+PE busbar	PE 母线
+PLC input	PLC 输入
+PLC input card analog	PLC 模拟量输入卡
+PLC input card digital	PLC 数字量输入卡
+PLC output	PLC 输出
+PLC output card analog	PLC 模拟量输出卡
+PLC output card digital	PLC 数字量输出卡
+PV end clamp	光伏边压块
+PV middle clamp	光伏中压块
+PV module	光伏组件
+PV mounting base	光伏安装支架
+PV mounting rail	光伏安装导轨
+PV rail connector	光伏导轨连接件
+Part (source)	部件（源）
+Part (target)	部件（目标）
+Part files (documents, images, models, macros)	部件文件（文档、图像、模型、宏）
+Part {} exists already	部件 {} 已存在
+Part {} not found	未找到部件 {}
+Parts import failed: {}	部件导入失败：{}
+Parts per catalog	按目录统计部件
+Parts per manufacturer	按制造商统计部件
+Parts per product group	按产品组统计部件
+Parts with …	具有以下内容的部件…
+Password variable	密码变量
+Per page	每页
+Permissions	权限
+Permissions of catalog {}	目录 {} 的权限
+Permissions of project {}	项目 {} 的权限
+Phase-out	即将停产
+Pipes	管道
+Piping part	管道部件
+Piston distributors	活塞分配器
+Piston-type accumulators	活塞式蓄能器
+Pivoting frame	旋转框架
+Plug accessories	插头附件
+Plug connector	插接连接器
+Plug housing	插头外壳
+Plug pin	插头插针
+Position switch	位置开关
+Power cable	动力电缆
+Power contactor	功率接触器
+Power switchgear	电力开关设备
+Power units and plants	动力单元和装置
+Prefabricated	预制
+Pressure accumulators	压力蓄能器
+Pressure gauge protection valves	压力表保护阀
+Pressure gauge selector switches	压力表选择开关
+Pressure gauges	压力表
+Pressure intensifiers	增压器
+Pressure switches	压力开关
+Pressure valves	压力阀
+Previous	上一页
+Product page	产品页面
+Progressive feeders	递进式分配器
+Project {} not found	未找到项目 {}
+Projects	项目
+Projects in use	使用中的项目
+Protection devices	保护装置
+Proximity switches	接近开关
+Pump brackets	泵支架
+Punched rail	冲孔导轨
+Pushbutton	按钮
+Rail standoff	导轨支座
+Rails	导轨
+Reactor	反应器
+Read only: sign in with a user who may change parts of this manufacturer	只读：请使用可以更改该制造商部件的用户登录
+Read parts	读取部件
+Reader	读者
+Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	读者可保存收藏夹，制造商维护其所属制造商的部件和目录，编辑者维护所有部件，管理员还可维护用户。
+Reading Vault items ({} of {})…	正在读取 Vault 项（{} / {}）…
+Rear / side panel	后板 / 侧板
+Reducer	异径管
+Reducing plates	变径板
+Register	注册
+Registered users become readers: they keep favorites and read the parts even when reading needs a sign-in. Give them more rights in Users.	注册用户成为读者：他们可以保存收藏，即使读取需要登录也能读取部件。可在“用户”中授予更多权限。
+Registration	注册
+Reject the registration of {}? The account is deleted.	是否拒绝 {} 的注册？该帐户将被删除。
+Remove logo	删除标志
+Remove the file from the part	从部件中删除该文件
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	删除超出服务器限制的历史记录并压缩数据库？删除的版本无法恢复；数据库较大时需要一些时间。
+Remove the logo	删除标志
+Removed from the server	已从服务器删除
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	删除超出服务器限制的历史记录和不再使用的文件，并释放空间
+Repeat password	重复密码
+Replace the roles and grants with those of the file?	是否用文件中的角色和授权替换现有的？
+Replaced by {}	已由 {} 替代
+Resistors	电阻器
+Restore from a file	从文件恢复
+Return flushing filters, all-autom.	全自动反冲洗过滤器
+Revision {} on the server	服务器上的修订 {}
+Ribbon cables	扁平电缆
+Roles	角色
+Roof hook	屋面挂钩
+Routing accessories	布线附件
+Routing path (topology)	布线路径（拓扑）
+Routing point (topology)	布线点（拓扑）
+Safety accumulators	安全蓄能器
+Safety devices	安全装置
+Safety fuse	熔断器
+Safety switch	保护开关
+Save the catalog first	请先保存目录
+Save the part first	请先保存部件
+Saved directory {}	已保存目录服务 {}
+Saved group {}	已保存组 {}
+Saves	保存次数
+Screw connections	螺纹接头
+Screw pumps	螺杆泵
+Screw spindle compressors	螺杆压缩机
+Scroll compressors	涡旋压缩机
+Search base	搜索基准
+Search users	搜索用户
+Select a catalog or create a new one. Parts belong to a catalog through their catalog id (part editor, Data portal tab).	选择目录或新建目录。部件通过其目录 ID 归属于目录（部件编辑器，“数据门户”选项卡）。
+Select a user or create a new one.	选择用户或新建用户。
+Selector switch	选择开关
+Semiconductors	半导体
+Sensor NC	传感器 常闭触点
+Sensor, switch, and pushbutton	传感器、开关和按钮
+Sensors - pressure gauges	传感器 - 压力表
+Serial sub-plates	串联底板
+Service account	服务帐户
+Sessions	会话
+Set by the start options of the server (--dashboard or OPENECRAFT_DASHBOARD).	由服务器的启动选项设置（--dashboard 或 OPENECRAFT_DASHBOARD）。
+Set by the start options of the server (--registration or OPENECRAFT_REGISTRATION).	由服务器的启动选项设置（--registration 或 OPENECRAFT_REGISTRATION）。
+Short name without blanks; qualifies the groups (id:group)	不含空格的短名称；用于限定组（id:组）
+Show parts	显示部件
+Show the dashboard with graphs of the parts	显示带有部件图表的仪表板
+Shut-off accumulators	截止式蓄能器
+Shut-off control valve	截止阀
+Shut-off flap	截止挡板
+Side panel	侧板
+Sifter	筛分机
+Sight glass	视镜
+Sign in as an administrator to manage the server	以管理员身份登录以管理服务器
+Sign in or connect with the access token to change parts	请登录或使用访问令牌连接以更改部件
+Sign in or name the inspector in the report data first.	请先登录，或在报告数据中填写检验员。
+Sign in to keep favorites	登录以保存收藏夹
+Sign in to see the projects	登录以查看项目
+Sign in with a user account	使用用户帐户登录
+Sign in with the access token of the server	使用服务器的访问令牌登录
+Sign out everywhere	全部注销
+Sign out {} on all devices?	是否在所有设备上注销 {}？
+Sign-in needed to read	需要登录才能读取
+Sign-in needed to view	需要登录才能查看
+Sign-in with Cloudflare Access is not available on this system	此系统不支持使用 Cloudflare Access 登录
+Signal device	信号设备
+Signal device, acoustic	信号装置，声响
+Signal device, optical	信号装置，光
+Signature	签名
+Signed in	已登录
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	已使用 Cloudflare Access 登录。可以关闭此窗口并返回 OpenECraft。
+Silencers	消声器
+Silo	筒仓
+Single-phase motor	单相电机
+Single-stage filters	单级过滤器
+Siphon	虹吸管
+Size of the files	文件大小
+Size: {} × {} × {} mm	尺寸：{} × {} × {} mm
+Solenoid valve	电磁阀
+Someone saved this meanwhile. Check the values and save again.	其他人在此期间保存了此内容。请检查数值后重新保存。
+Sorter	分选机
+Start a server with:  openecraft-parts-server --token <secret>	使用以下命令启动服务器：  openecraft-parts-server --token <secret>
+Start openecraft-parts-server with --token to allow changes	使用 --token 启动 openecraft-parts-server 以允许更改
+StartTLS (for ldap://)	StartTLS（用于 ldap://）
+Steam boiler	蒸汽锅炉
+Stirrer	搅拌器
+Storage	存储
+Strainer	过滤网
+Strip label	端子排标签
+Sub-plates	底板
+Support	支架
+Support rails	支撑导轨
+Suspension	支承
+Switch / pushbutton	开关 / 按钮
+Switch NC	开关 常闭触点
+Switch NO	开关 常开触点
+Switching jumper	开关跳线
+Switching lock	开关锁
+Swivel drives	摆动驱动器
+System monitoring	系统监控
+Temperature sensors	温度传感器
+Terminal label	端子标签
+Terminator	终端器
+Terminators, filters	终端器、滤波器
+Test	测试
+Test accessories	测试附件
+The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal 仅支持搜索和读取部件
+The EPLAN macro {} of the part is not in the file	部件的 EPLAN 宏 {} 不在文件中
+The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP 压缩包不是机柜包：其中没有物料清单（bill-of-material.csv）
+The access settings would leave nobody who manages users	这些访问设置将导致没有人可以管理用户
+The access token is only needed for changes; it is not stored.	访问令牌仅在更改时需要；不会被存储。
+The address must start with ldap:// or ldaps://	地址必须以 ldap:// 或 ldaps:// 开头
+The answer does not belong to this sign-in	该响应不属于此次登录
+The answer of the sign-in has no code	登录响应中没有代码
+The bill of materials of the enclosure package lists no parts	机柜包的物料清单中没有部件
+The catalogs with their manufacturer, version and description.	目录及其制造商、版本和说明。
+The checksum of {} does not match: the download is damaged	{} 的校验和不匹配：下载已损坏
+The dashboard is hidden	仪表板已隐藏
+The dashboard is shown	仪表板已显示
+The directory checks the password and sets the groups at every sign-in	目录服务在每次登录时检查密码并设置组
+The favorites of a user are stored with the account.	用户的收藏夹与帐户一起存储。
+The file holds no access settings	该文件不包含访问设置
+The groups would leave nobody who manages users	这些组将不再留下任何管理用户的人
+The last administrator cannot lose the right to manage users	最后一个管理员不能失去管理用户的权限
+The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	公司的标志：PNG、JPEG、GIF、WebP 或 SVG，最大 512 kB
+The macro {} was not read completely: {}	宏 {} 未完整读取：{}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	制造商为目录中部件提供的下载页面、在线目录和 EPLAN 数据
+The password needs at least {} characters	密码至少需要 {} 个字符
+The passwords do not match	两次输入的密码不一致
+The project has no devices	该项目没有设备
+The project has no pages	该项目没有页
+The project has no parts	项目没有部件
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	项目服务器（{}）最多接受文件格式 {}；该项目的格式为 {}。请更新服务器。
+The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	角色适用的项目（* 和 ? 为通配符），以逗号分隔；为空：全部
+The registration is closed	注册已关闭
+The registration is open	注册已开放
+The roles given here apply to this catalog and its parts, whatever their manufacturer; deny takes the rights of the role away. Reading is a right of the whole server.	此处授予的角色适用于此目录及其部件，不论制造商；拒绝会撤销角色的权限。读取是整个服务器的权利。
+The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	此处授予的角色适用于此项目；拒绝会撤销角色的权限。只有管理员可以解除拒绝。
+The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	角色、授权、组以及无需登录的访问，附带服务器版本。恢复会替换角色和授权并添加组；目录服务保持服务器上的设置。
+The server cannot be reached	无法连接到服务器
+The server keeps the last {} ended sessions.	服务器保留最近 {} 个已结束的会话。
+The server offers no sign-in with Cloudflare Access ({})	服务器不提供 Cloudflare Access 登录 ({})
+The server records who changed a part and when (the history of the part).	服务器会记录谁在何时更改了部件（部件的历史记录）。
+The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	服务器会记录谁在何时处理哪个项目：打开的会话、已锁定的页以及最近结束的会话及其保存操作。项目的其他用户可以看到谁锁定了某一页；管理员可以看到会话。
+The server sent no text	服务器未发送文本
+The sign-in in the web browser was not finished in time	未能及时在网页浏览器中完成登录
+The sign-in server of Cloudflare Access does not register clients	Cloudflare Access 的登录服务器不注册客户端
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Cloudflare Access 的登录服务器不支持 PKCE (S256)
+The sign-in with Cloudflare Access cannot be saved for this server	无法为此服务器保存 Cloudflare Access 登录
+The test failed	测试失败
+The test succeeded	测试成功
+The upload is finished	上传已完成
+The users with their role, manufacturer, groups and last sign-in, without passwords.	用户及其角色、制造商、组和上次登录时间，不含密码。
+Thermometers	温度计
+Thermostat valves	恒温阀
+This user name cannot be used	无法使用该用户名
+This user name is taken	该用户名已被使用
+Three-phase motor	三相电机
+Three-way control valve	三通阀
+Three-way flap	三通挡板
+Three-way valve	三通阀
+Throttle plate	节流板
+Timeout (s)	超时（秒）
+Timer relay	时间继电器
+To restore it, start the server with --data <file>, or copy it into a new database with --migrate-from <file>.	要恢复它，请使用 --data <文件> 启动服务器，或使用 --migrate-from <文件> 将其复制到新数据库中。
+To slow down the guessing of passwords, the server remembers failed sign-ins for a short time; they are not written to disk.	为了减慢对密码的猜测，服务器会在短时间内记住失败的登录；它们不会被写入磁盘。
+Too many failed sign-ins, try again later	登录失败次数过多，请稍后再试
+Too many registrations from this address, try again later	来自此地址的注册过多，请稍后再试
+Top cover	顶盖
+Transformers	变压器
+Transmission paths	传输路径
+Transmitter	变送器
+Transporter	运输机
+Undefined	未定义
+Unknown conflict rule: {} (refuse or rename)	未知的冲突规则：{}（refuse 或 rename）
+Unknown format	未知格式
+Unknown workspace template: {} ({})	未知的工作区模板：{}（{}）
+Uploading {} to Vault ({} %)…	正在将 {} 上传到 Vault ({} %)…
+Uploading {} to Vault…	正在将 {} 上传到 Vault…
+User account	用户帐户
+User bind	用户认证名称
+User deleted	用户已删除
+User filter	用户筛选器
+User or group	用户或组
+User {} exists already. Change it?	用户 {} 已存在。是否更改？
+User-defined rail	用户定义导轨
+Users may register themselves (as readers)	用户可以自行注册（作为读者）
+Users of a directory too, by the name they sign in with	也包括目录服务的用户，按其登录名
+Users per role	按角色统计用户
+Users sign in with the account of a directory (Active Directory, LDAP) when the server has no local account of their name. Grants refer to the groups of a directory as directory:group.	当服务器没有与用户同名的本地帐户时，用户使用目录服务（Active Directory、LDAP）的帐户登录。授权以“目录:组”的形式引用目录服务的组。
+Vacuum pump	真空泵
+Valve / distributor	阀 / 分配器
+Valve coil	阀线圈
+Valves	阀
+Variable displacement pumps	变量泵
+Vault did not continue the upload	Vault 未继续上传
+Ventilation filters	通气过滤器
+Ventilator	风机
+Viewers open projects read only, reviewers also save reviews, editors change and create projects, managers also delete them and give rights on them, administrators manage the server.	查看者以只读方式打开项目，审阅者还可保存审阅，编辑者更改和创建项目，项目经理还可删除项目并授予其权限，管理员管理服务器。
+Voltage source	电压源
+Voltage source and generator	电压源和发电机
+Waiting accounts cannot sign in; approve or reject them in Users.	等待中的帐户无法登录；请在“用户”中批准或拒绝它们。
+Washer	垫圈
+Water traps	水分离器
+Wind deflector	挡风板
+Wiring material	接线材料
+Without a user: connects and binds with the service account. With a user: signs them in and shows their groups.	不指定用户：连接并以服务帐户认证。指定用户：使其登录并显示其组。
+Without catalog	无目录
+Without sign-in	未登录
+Wrong access token	访问令牌错误
+Wrong user name or password	用户名或密码错误
+You may not change parts of manufacturer {}	您不能更改制造商 {} 的部件
+You may not see any project	您无权查看任何项目
+Your account awaits the approval of an administrator	您的帐户正在等待管理员批准
+Your account was created. An administrator has to approve it before you can sign in.	您的帐户已创建。管理员批准后您才能登录。
+Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	您的浏览器会保存您选择的语言和页面设置，并在您登录期间保存会话的密钥。注销会删除该密钥；清除浏览器的网站数据会删除所有这些内容。
+Your rights	您的权限
+ZIP package of an enclosure configurator	机柜配置器的 ZIP 包
+access denied – check the personal access token	访问被拒绝 – 请检查个人访问令牌
+by file name	按文件名
+changed, not saved	已更改，未保存
+connection failed: {}	连接失败：{}
+directory:group	目录:组
+from the name	根据名称
+ldap:// or ldaps://, with the port if it is not the usual one	ldap:// 或 ldaps://，如端口不是常用端口则带上端口
+needed for changes	更改时需要
+new part, not saved	新部件，未保存
+read-only server	只读服务器
+saved	已保存
+separated by commas	以逗号分隔
+the address is not a valid URL (e.g. http://server:8090)	地址不是有效的 URL（例如 http://server:8090）
+the server does not answer in time	服务器未及时响应
+the server name is unknown	服务器名称未知
+the server refuses the connection (not started, or another port)	服务器拒绝连接（未启动或端口不同）
+unchanged if empty	留空则不更改
+unexpected answer: {}	意外的响应：{}
+you	您
+{} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	EPLAN 宏的 {} 个连接在其符号中缺失
+{} has no checksum in SHA256SUMS	SHA256SUMS 中没有 {} 的校验和
+{} parts in {} catalogs, revision {}	{1} 个目录中共 {0} 个部件，修订 {2}
+{} parts, {} catalogs, {}	{} 个部件，{} 个目录，{}
+{} projects	{} 个项目
+{} – save to upload it	{} – 保存后上传
+{}: a logo has at most 512 kB	{}：标志最大 512 kB
+{}: the catalog is no longer open	{}：目录已不再打开
+{}: the part is no longer open	{}：该部件已不再打开
+{}: {} parts added, {} updated, {} kept	{}：已添加 {} 个部件，已更新 {} 个，保留 {} 个
+⎘ Copy	⎘ 复制
+✔ Save	✔ 保存
+➕ New	➕ 新建
+➕ New catalog	➕ 新建目录
+➕ New user	➕ 新建用户
+➕ {} (not saved)	➕ {}（未保存）
+⟲ Revert	⟲ 还原
+⟳ Reload	⟳ 重新加载
+⬆ Upload file…	⬆ 上传文件…
+⬆ Upload parts file (CSV / JSON)…	⬆ 上传部件文件 (CSV / JSON)…
+🗑 Delete	🗑 删除

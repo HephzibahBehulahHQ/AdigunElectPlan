@@ -1,0 +1,1087 @@
+# Plugins
+
+OpenECraft wird über das Crate `openecraft-api` erweitert. Ein Plugin fügt hinzu:
+
+| Erweiterung | Was sie ist | Editor | Kommandozeile / MCP |
+| --- | --- | --- | --- |
+| Befehl | Funktion auf dem Projekt mit typisierten Parametern, liefert JSON | Bereich *Plugin-Befehle* (Registerkarte *Plugins*: jeder Befehl nach Plugin mit einer Suche; Favoriten, in der Reihenfolge, die ihnen *Nach oben* / *Nach unten* im Bereich geben, zuletzt verwendete Befehle und ein Menü je externem Plugin auf der Registerkarte; ein Formular für die Parameter) und die Befehlssuche | ein eigener Befehl / ein eigenes Werkzeug |
+| Prüfung | fügt der Projektprüfung Meldungen hinzu | Bereich *Meldungen* | `check` |
+| Bericht | aus dem Projekt erzeugte Tabelle | Bereich *Berichte*, Berichtsseiten und Auswertungsblöcke | `report --kind <name>` |
+| Exporter | aus dem Projekt erzeugte Datei | *Datei › Export* | `export --format <name>` |
+| Importer | Projektdatei eines anderen Programms, als neues Projekt gelesen | *Datei › Import › Projekt eines anderen Programms importieren…* und *Datei › Öffnen* | `import_project` |
+| Merger | Datei eines anderen Systems, deren Datensätze in das offene Projekt importiert werden, zuerst als Vorschlag gezeigt | *Datei › Import › In offenes Projekt importieren* | `import_into` |
+| Prompt | Aufgabe für einen KI-Assistenten, aus dem Projekt und den Parametern geschrieben | `/name` im Bereich *KI-Assistent* | `list_prompts`, `get_prompt`; MCP `prompts/list`, `prompts/get` |
+
+Ein Importer liest die Bytes einer Datei und antwortet mit einem eigenen Projekt und, in
+Sätzen, mit dem, was die Datei enthält und das Projekt nicht (`Registry::importer`, mit
+den Dateiendungen, die er liest); die Frontends wählen ihn nach der Endung der Datei. Die
+Parameter eines Importers (`Registry::importer_with`) sind das, was der Benutzer wählen
+kann: Der Editor fragt vor dem Import nach ihnen, die Kommandozeile nimmt sie als
+`--options`. Ein Importer kann außerdem sagen, was über eine Datei zu wissen ist, bevor
+sie importiert wird (`Registry::notes`): Der Editor zeigt diese Sätze über den
+Parametern, die Kommandozeile mit `import_project --inspect`. Das eingebaute Plugin
+`project_imports` liest die Projekte von Elektroplanung (`.epr`) und die Projektexporte von EPLAN (`.epj`); bei
+`.epr` nennt es auch die Blätter, die nicht auf ihre Seite passen.
+
+Ein Merger (`Registry::merger`) liest eine Datei eines anderen Systems in Datensätze (`interchange::Incoming`: das System und je Datensatz seine fremde ID, sein Schlüssel und seine Felder) und schreibt nie. Der Host ordnet jeden Datensatz einem Objekt des offenen Projekts zu, zuerst über den Fremdschlüssel des Systems, dann über seinen Schlüssel (das Betriebsmittelkennzeichen), sonst ist er neu; ein Datensatz, der auf mehr als eine Weise passt, wird als mehrdeutig gelistet, nie geraten. `import_into` zeigt den Vorschlag (hinzugefügt, geändert mit altem und neuem Wert, unverändert, mehrdeutig) und macht ihn mit `dry_run` false zu einem Rückgängig-Schritt, der auch die Fremdschlüssel der neuen Objekte speichert. Das eingebaute Plugin `project_imports` hat `device_list`, eine Betriebsmittelliste als CSV (Spalten `tag`, `id`, `description`, `part`). Ein Importschema des Projekts (`set_import_scheme`, `list_import_schemes`, `remove_import_scheme`; *Importschema* in der Vorschau) liest eine Datei, deren Spalten anders heißen: die Spalte des Schlüssels, der fremden ID und jedes Felds, jeweils mit einer Umrechnung (Schritte getrennt durch `|`: `trim`, `upper`, `lower`, `prefix:`, `suffix:`, `strip:`, `replace:alt=neu`), und was mit einem Objekt mit einem Schlüssel des Systems geschieht, das die Datei nicht mehr nennt (`leave`; `mark`: gelistet; `delete`: zum Löschen vorgeschlagen, erst gelöscht, wenn ausgewählt); `import_into` nimmt es als `scheme`. Ein Merger behält jede Spalte eines Datensatzes so, wie die Datei sie nennt, in `source`, das ein Schema liest. Dieselben Zeilen beschreiben zwei eingebaute Importe, die keine Merger sind: `import_integration` (ERP, PDM, PLM) antwortet mit ihnen in `rows` (ein Datensatz, der zu nichts passt, ist mehrdeutig) und speichert die Dokumentnummern der Seiten, die er ändert, als Fremdschlüssel des Connectors, sodass eine inzwischen umbenannte Seite über ihre Nummer gefunden wird; `import_automationml` mit `dry_run` antwortet mit einem Vorschlag, dessen `whole` true ist (er wird als Ganzes angewendet: Stationen, Bussysteme, Baugruppen), und speichert die ID jeder Baugruppe als Fremdschlüssel des Systems `automationml`, sodass eine Karte, deren Betriebsmittelkennzeichen sich geändert hat, wiedergefunden wird. Ein Projekt hat eine eigene ID (`ProjectInfo::id`, jedes neue Projekt bekommt eine; ein Projekt einer älteren Version hat keine): Die GUID eines Objekts in Austauschdateien wird aus ihr und der ID des Objekts abgeleitet (`objectid::guid`, `Project::guid`), bleibt also, wenn das Objekt umbenannt wird, und der Import findet das Objekt über sie, ohne einen Schlüssel zu speichern (`objectid::object_of_guid`), auch wenn es inzwischen gelöscht wurde (als mehrdeutig aufgeführt). Das System dieser IDs ist `openecraft` (`interchange::OWN`): Der Exporter `device_list` schreibt die Geräteliste standardmäßig mit ihnen (`system` nennt ein anderes System, dessen Schlüssel die Datei erhält, auch in einem Exportprofil), sodass eine anderswo bearbeitete Liste über den Merger `device_list` mit dem System `openecraft` zurückkommt; der AutomationML-Export gibt jeder Baugruppe die GUID ihres Geräts.
+
+Ein Prompt (`Registry::prompt`) ist eine häufige Aufgabe für einen KI-Assistenten: Sein
+Text, für das Modell und auf Englisch, wird aus dem Projekt und den Parametern des
+Benutzers geschrieben. Das eingebaute Plugin `assistant_prompts` hat `review_project`,
+`fix_errors`, `explain_page`, `draw_circuit` und `suggest_parts`.
+
+Namen sind snake_case und unter allen Plugins eindeutig; Befehle dürfen nicht den Namen
+eines eingebauten Werkzeugs tragen. Änderungen, die ein Befehl am Projekt vornimmt, sind
+ein Rückgängig-Schritt: Jede Oberfläche führt einen Befehl als Transaktion des
+Operationsprotokolls des Projekts aus (mit dem Namen des Befehls und der Oberfläche),
+ein fehlgeschlagener Befehl ändert nichts, und die Nacharbeiten danach (Geräte folgen
+Strukturrahmen und Regionen, Kabelverschraubungen) gehören zum selben Schritt. Das Projekt, das ein
+externes Plugin zurückgibt, wird als Unterschied zu dem Projekt aufgezeichnet, das es
+bekommen hat. Eine Änderung, die kein Rückgängig-Schritt werden kann (sie passt nicht zum
+zuletzt übernommenen Projekt), wird abgelehnt: Der Befehl schlägt fehl und das Projekt bleibt, wie es war.
+Befehle aller Plugins können als Stapel laufen (das Werkzeug `batch`, `Plugins::run_batch`): ein Schritt
+für alle, die Auswertung, die folgenden Auswertungsseiten und das Schreiben eines Projektordners einmal
+am Ende; schlägt einer fehl, wird der ganze Stapel zurückgenommen und der Fehler nennt seinen Schritt, ab 0 gezählt.
+
+Ein Rust-Plugin kann einen Befehl mit `reg.command_ctx(name, help, params, body)`
+statt `reg.command(…)` registrieren: Der Rumpf bekommt einen `Ctx` (`project`, `set`,
+`create`, `delete`, `edit`) statt eines `&mut Project`, und was er ändert, wird als
+typisierte Operationen aufgezeichnet, sodass Rückgängig und Wiederholen die Ids der
+Dinge behalten, die der Befehl angelegt, gelöscht und verschoben hat. `Command` hat ein
+neues öffentliches Feld `ctx` (`None` bei Befehlen, die `reg.command` registriert; die
+Befehle externer Plugins haben eines) und wird von der
+Registry gebaut; Code, der ein `Command { … }`-Literal baut, muss es ergänzen.
+Der Tabellentyp `builtin::Spec` und `builtin::add_commands` von `openecraft-api` sind
+entfernt: Ein eingebauter Befehl ist ein Eintrag `CtxSpec` (`add_ctx_commands`).
+`openecraft-cli plugins` listet die geladenen Plugins,
+*Werkzeuge › Plugins verwalten* im Editor aktiviert und deaktiviert sie (vom Editor
+gemerkt).
+
+Geben Sie in *Plugins › Plugins verwalten* einen Plugin-Ordner ein, der `plugin.json`
+enthält, oder einen übergeordneten Ordner, dessen Unterordner Plugins enthalten, und
+klicken Sie auf *Plugins laden*. Der Editor lädt sie für die aktuelle Sitzung und merkt
+sich brauchbare Ordner für spätere Starts. Ein fehlgeschlagenes Nachbar-Plugin
+verhindert nicht, dass geladene Plugins gemerkt werden. `OPENECRAFT_PLUGINS` bleibt für
+die Konfiguration über die Umgebung verfügbar.
+
+## Rust-Plugins
+
+Eingebaute Plugins liegen in `crates/openecraft-api/src/builtin.rs` und seinen
+Untermodulen und werden in jedes Frontend kompiliert (auch in die Web-Version): die
+Projektprüfungen, Berichte und Exporte von `openecraft-core`, Projektstatistik,
+Schaltschrankaufbau-Prüfungen, Schaltschrankfertigung, Artikel-Lebenszyklus und ein
+Plugin je Bereich von Projektbefehlen (Seiten, Blätter, Zeichnung, Geräteboxen,
+Betriebsmittel, Stecker, SPS, Potenziale, Verfahrenstechnik, Übersichtsschaltpläne,
+Tabellen, Engineering, Elektrotechnik, Schaltschrankaufbau, Räume, Gebäude, Beleuchtung,
+19-Zoll-Racks, Verlegung, Feldverdrahtung, Verdrahtung, Kabelbäume, Integration,
+Sprachen, Bibliothekselemente, Struktur, Regionen, Eigenschaften, Konfigurator, Auswertungsblöcke, Projektverwaltung).
+Ein Bereich listet seine Befehle in einer Tabelle `CTX_COMMANDS` von `CtxSpec`s
+(`builtin/<area>.rs`), Rümpfen, die über einen `Ctx` laufen; die Kommandozeile und der MCP-Server bieten sie als Werkzeuge
+neben den Sitzungswerkzeugen von `cli/` an. Die Werkzeuge, die eine Oberfläche mit
+offenem Projekt selbst ausführt, weil sie ihre Rückgängig-Historie, ihre Datei oder den Computer
+brauchen (`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`,
+`add_title_block_image`, `batch`), sind einmal in `openecraft_api::output::HOSTED` definiert, und was sie am
+Projekt ändern, ist gemeinsam; der MCP-Server und der KI-Assistent des Editors führen sie am geöffneten Projekt aus,
+jede Änderung dort ein Rückgängig-Schritt, und seine `find_tools` und `describe_tool` nennen die
+Werkzeuge des Servers ohne Oberfläche, die er auslässt, mit dem Grund. Die Projektprüfungen selbst sind
+Registry-Einträge von `openecraft_core::checks` (ein `Check` je Bereich, mit einem
+snake_case-Namen), und die Arten, Parameter und Tabellen der Registry sind in
+`openecraft_core::{ext, params, table}` definiert. Ein Plugin implementiert `Plugin`:
+
+```rust
+use openecraft_api::{param, Info, Kind, Plugin, Registry, Table, Text};
+use openecraft_core::issue::{Issue, Severity};
+use openecraft_i18n::tr_const;
+
+pub struct Spares;
+
+impl Plugin for Spares {
+    fn info(&self) -> Info {
+        Info { id: "spares".into(), name: Text::Borrowed(tr_const!("Spare parts")), version: "1.0".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.command("set_spares", tr_const!("Sets the spare quantity of a part"), vec![param("number", Kind::Str, tr_const!("Part number"))], |prj, args| {
+            // change `prj`, return JSON
+            Ok(serde_json::json!({ "part": args.req("number") }))
+        })
+        .check("spares_missing", tr_const!("Spare parts"), |prj, analysis| Ok(vec![Issue::plain(Severity::Info, "nothing missing", None)]))
+        .report("spares", tr_const!("Spare parts"), |prj, analysis| Ok(Table::new([tr_const!("Part")])))
+        .keywords(["IEC 60300-3-4", "Spares"])
+        .exporter("spares_csv", tr_const!("Spare parts (CSV)"), "csv", |prj| Ok(String::new()));
+        Ok(())
+    }
+}
+```
+
+`accepts` (nach einem `exporter_with`) gibt die Zeichen an, die das Ziel des zuletzt
+hinzugefügten Exporters in Namen annimmt (`Charset`: `Charset::iec_identifier()` für
+SPS-Variablen, `with_max_len`). Der Exporter bildet seine Namen mit `charset::Names` ab und
+gibt sie mit der Datei als `Exported { content, changed }` zurück; der Editor zeigt die
+geänderten Namen nach dem Export, `export` der Kommandozeile und von MCP listet sie unter
+`changed`, und `list_exports` nennt das `accepts` jedes Exporters.
+
+Ein Exportprofil des Projekts (`set_export_profile`, `list_export_profiles`,
+`remove_export_profile`; unter *Exportprofile des Projekts* in Datei › Exportieren) ist ein
+Export mit seinen Einstellungen für ein Ziel: der Exporter, die Sprache, die Werte seiner
+Parameter als Text und die Zeichen, die das Ziel annimmt. `export` nimmt es als `profile`
+(die anderen angegebenen Parameter haben Vorrang); ein Exporter mit `accepts` bekommt diese
+Zeichen dann als Parameter `charset` (das JSON von `accepts`; `interchange::charset_of`) und
+schreibt seine Namen in ihnen statt in seinen eigenen.
+
+`keywords` sind weitere Suchbegriffe des zuletzt hinzugefügten Berichts, nicht
+übersetzt: die Normen, denen er folgt, und andere Namen. Der Bereich *Berichte*,
+`list_reports` (`search`) und die Website finden einen Bericht über jedes Wort der Suche
+in seinem Titel wie gezeigt, seinem Namen oder einem Schlüsselwort, ohne Rücksicht auf
+Groß- und Kleinschreibung, Leerzeichen und Satzzeichen (`Report::matches`), sodass
+`VDE 0100 600` das Prüfprotokoll über `DIN VDE 0100-600` findet.
+
+Die Tabellen der Berichte sind Abfragen (`openecraft_core::report_queries`): Sie bleiben erhalten, solange Projekt und Sprache unverändert sind. Ein mit `reg.report(…)` hinzugefügter Bericht liest alles, seine Tabelle wird daher wie bisher bei jeder Analyse neu berechnet. Ein Bericht kann angeben, was er liest: `reg.report(…).reads(&[Area::Pages, Area::Rest, Area::Netlist], stamp, |rd| …)` (oder `Report::reads` und `Report::areas` eines eingebauten) gibt eine Funktion eines `Reader`, dessen `view(&[Area::Pages, Area::Rest])` das Projekt mit nur diesen Bereichen liefert (der Rest ist leer) und dessen `netlist()`, `open()`, `connections()`, `index()` und `ends()` liefern, was die Analyse abgeleitet hat; seine Tabelle bleibt dann erhalten, solange diese Bereiche, die Sprache und der optionale `stamp` (eine Zahl für das, was der Bericht außerdem liest, etwa die Gerätemodelle der Simulation) unverändert sind. Das Lesen eines nicht deklarierten Bereichs nennt `Analysis::reports_undeclared`; die Tests der Berichte prüfen, dass nichts genannt wird. Prüfungen sind ebenso Abfragen: `reg.check(…)` liest alles und läuft bei jeder Analyse; `reg.check(…).check_reads(&[Area::Pages, Area::Rest, Area::Netlist], |rd| …)` (oder `Check::reading` einer eingebauten) findet die Meldungen über denselben `Reader`, und `Check::declared` vergleicht stattdessen einen Ausschnitt des Projekts; ihre Meldungen bleiben in den `CheckQueries` der `QueryDb` der Sitzung erhalten, solange das Gelesene und die Sprache unverändert sind. `Area::Ends` (die Aderenden der Analyse), `Area::Forms`, `Area::Template`, `Area::Info` (die Projektinformationen) und `Area::Printing` (die Ebenen und Revisionen, mit denen eine Seite gedruckt wird) dienen Berichten und Prüfungen gleichermaßen. Das Lesen eines Bereichs, den eine Prüfung nicht deklariert hat, nennt `CheckQueries::undeclared`. Ein Eintrag der Registry ist die Einheit der Abfrage; kein Frontend hält daneben einen eigenen Cache. Ein Bericht eines externen Plugins gibt mit `reads` in seinem Eintrag von `describe` an, was er liest: eine Liste aus `layout`, `parts`, `pages` und `rest`. Die Anfrage `report` enthält dann das Projekt mit nur diesen Bereichen, und die Tabelle bleibt erhalten, solange sie unverändert sind; ohne `reads` oder mit einem Namen, den der Host nicht kennt, liest der Bericht alles. Ein externes Plugin hat keinen `stamp`. Eine Prüfung eines externen Plugins gibt ebenso mit `reads` in ihrem Eintrag von `describe` an, was sie liest: Die Anfrage `check` enthält dann das Projekt mit nur diesen Bereichen, und ihre Meldungen bleiben erhalten, solange diese unverändert sind.
+
+Als `&'static str` angegebene Texte sind englische Katalogeinträge (`tr_const!`, siehe
+AGENTS.md) und werden übersetzt gezeigt. Meldungen einer Prüfung tragen entweder einen
+fertigen Text (`Issue::plain`) oder, wie die eingebauten Prüfungen, einen Katalogeintrag
+mit seinen Argumenten
+(`openecraft_core::issue!(Severity::Warning, target, "Cable {} defined {} times", tag, n)`),
+den `Issue::message()` in der aktuellen Sprache ausgibt; das Werkzeug `check` meldet die
+Vorlage als `key` neben der Meldung.
+
+Ein **Schema von Kennbuchstaben** legt fest, wie die Buchstaben der
+Betriebsmittelkennzeichen geschrieben werden: den Code jeder Objektklasse von
+`openecraft_core::letter_codes::CLASSES` (`relay`, `contactor`, `fuse`, `motor`,
+`cable`, …), weitere zulässige Codes nach `|`:
+
+```rust
+use openecraft_api::LetterScheme;
+
+reg.letter_scheme(LetterScheme {
+    name: "company_x".into(),
+    title: "Company X".into(),
+    description: "Two letters, contactors as KM".into(),
+    codes: [("contactor".to_string(), "KM|QA".to_string()), ("relay".to_string(), "KA".to_string()), ("winch".to_string(), "MW".to_string())].into(),
+    classes: [("winch".to_string(), "Winch".to_string())].into(),
+    one_letter: false,
+});
+```
+
+Ein Projekt, das das Schema wählt (*Strukturkennzeichenverwaltung › Kennbuchstaben*,
+`letter_schemes`), speichert es mit seinen Codes, sodass es ohne das Plugin lesbar
+bleibt: Neue Betriebsmittel erhalten den ersten Code ihrer Klasse, die Prüfung
+*Kennbuchstaben der Betriebsmittelkennzeichen* meldet Kennzeichen, deren Buchstaben zu
+keinem der Codes passen (eine gröbere oder feinere Ebene zählt, `Q` und `QAA` passen zu
+`QA`), und die Umstellung benennt sie um. Eine Klasse ohne Code behält die Buchstaben
+des Symbols (mit `one_letter` nur den ersten). Die eingebauten Schemata (IEC
+81346-2:2009 mit einem oder zwei Buchstaben, IEC 81346-2:2019, DIN 40719-2) sind
+Einträge des Plugins `structure`; `letter_schemes` mit `codes` listet die Klassen.
+
+Ein Schema kann eigene Klassen mitbringen (`classes`, Schlüssel → Titel) samt ihren
+Codes: Betriebsmittel erhalten sie wie die eingebauten über die für sie gesetzte
+Klasse (Eigenschaft `device.letter_class`), ein Benutzersymbol oder die Produktgruppe
+ihres Artikels; die Prüfung meldet ein Betriebsmittel einer Klasse, die das Projekt
+nicht kennt.
+
+Ein **Gerätemodell** sagt der Simulation, was ein platziertes Symbol in der Schaltung
+ist: die Pfade zwischen seinen Anschlüssen (Kontakte, Verbraucher, Quellen) und was sein
+Betriebsmittel bewegt. Es ist eine Funktion vom platzierten Symbol zu seiner `Shape`,
+`None` für ein Symbol, das es nicht kennt:
+
+```rust
+use openecraft_api::DeviceModel;
+use openecraft_core::parts::FnKind;
+use openecraft_core::simulation::{Drive, Path, Shape};
+
+reg.device_model(DeviceModel::new("beacons", "Beacons of company X", |_, symbol, _| {
+    let lamp = Shape::new(FnKind::Signal, vec![Path::Load { a: 0, b: 1 }], Drive::None);
+    (symbol.sym == "x_beacon").then(|| Shape { power: Some(12.0), voltage: Some(24.0), ..lamp })
+}));
+```
+
+Die Simulation fragt das zuletzt registrierte Modell zuerst, sodass ein Plugin ersetzen
+kann, was ein eingebautes Modell aus einem Symbol macht (Plugin `simulation`: `contacts`,
+`switches`, `protective_devices`, `loads`, `sources`, `passing_devices`). `power` (W) und
+`voltage` (V) gelten, wo das Projekt keine Daten des Betriebsmittels hat. Das Kommando
+`simulate`, die Prüfung *Simulationsszenarien*, die Berichte der Simulation und das
+Werkzeug `simulation_step` bauen die Schaltung mit den Modellen aller aktivierten
+Plugins.
+
+## Externe Plugins
+
+Ein externes Plugin ist ein Programm in beliebiger Sprache in einem eigenen Ordner:
+
+```
+my_plugin/
+  plugin.json
+  main.py
+```
+
+```json
+{
+  "id": "my_plugin",
+  "name": "My plugin",
+  "version": "1.0",
+  "description": "What it does",
+  "api": 1,
+  "run": ["python3", "main.py"]
+}
+```
+
+Die Ordner, die Plugin-Ordner enthalten, werden in der Umgebungsvariable
+`OPENECRAFT_PLUGINS` (getrennt wie `PATH`) für den Editor und die Kommandozeile
+angegeben, oder mit `openecraft-cli --plugins <folder>`. Externe Plugins brauchen
+Prozesse und sind im Browser nicht verfügbar.
+
+### Protokoll
+
+Für jede Anfrage startet OpenECraft das Programm (`run`, im Plugin-Ordner), schreibt ein
+JSON-Objekt auf dessen stdin und liest ein JSON-Objekt von dessen stdout, beide in UTF-8
+(Python wird mit `PYTHONUTF8=1` und `PYTHONIOENCODING=utf-8` gestartet; wo `python3`
+nicht installiert ist, wie unter Windows, wird stattdessen `python` gestartet). Jede
+Anfrage hat `"api": 1`, eine `method` und `lang`, den Code der Sprache, in der der Host seine Texte schreibt (`en`, `de`, `fr`, …), für Texte, die ein Plugin in der Sprache des Benutzers schreibt. Eine Antwort `{"error": "message"}` (oder ein
+Exit-Code ungleich null, mit der Meldung auf stderr) ist ein Fehler. Eine Fehlerantwort kann die Art des Fehlers mit einem optionalen `code` nennen, einem der Codes der [Kommandozeile](command-line.md#fehlercodes-und-die-protokolldatei) (`{"error": "No pump P9", "code": "not_found"}`); der Host gibt ihn an die Kommandozeile, den MCP-Server und den Editor weiter, ein unbekannter oder fehlender Code ist `failed`. Ein Rust-Plugin nennt ihn mit `openecraft_api::coded(ErrorKind::NotFound, message)`, ein Frontend liest ihn mit `openecraft_api::kind_of`; `API_VERSION` bleibt gleich. `project` ist das
+Projekt wie in einer `.oec`-Datei. Ein Programm, das nach 5 Minuten nicht geantwortet
+hat, wird beendet und die Anfrage schlägt fehl. Plugins laufen mit den Rechten des
+Benutzers: Laden Sie nur Plugin-Ordner, denen Sie vertrauen.
+
+Anfragen enthalten außerdem `project_features`, ein Array, das die Modellunterstützung
+des laufenden Hosts bekannt gibt (`PROJECT_FEATURES` in `openecraft-api`); jedes Merkmal
+ist mit den Daten beschrieben, die es betrifft, zum Beispiel `directional_pin_contacts`,
+`explicit_wire_junctions`, `directed_junction_paths`, `fluid_port_roles`,
+`wire_hide_labels` und `scoped_connections`; mit `simulation_scenarios` hält das Projekt die Szenarien der
+Simulation (`simulation.scenarios`). Importer können Merkmale verlangen, bevor
+sie ein geändertes Projekt zurückgeben; die Verwendung einer getrennten aktualisierten
+CLI gibt einem älteren Editor diese Merkmale nicht.
+
+| Anfrage | Antwort |
+| --- | --- |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (alle Listen optional, `params` von Exportern und `keywords` von Berichten und `scope` von Prüfungen ebenfalls: `"local"`, wenn die Befunde nur von den abgefragten Objekten und ihren Nachbarn abhängen, `"global"` (Standard), wenn sie vom ganzen Projekt abhängen, etwa bei doppelten Namen; ein Host, der `scope` nicht kennt, ignoriert es; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet; Schemata von Kennbuchstaben sind nur Daten, es folgt keine Anfrage) |
+| `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` nur, wenn der Befehl es geändert hat |
+| `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` allein zeigt auf die Seite, eine Seite, die das Projekt nicht hat, auf nichts. Eine Prüfung, die in `describe` `"pages": true` angibt, ist lokal und wird bei einem Lauf über einige Seiten in einer Anfrage mit `"pages": [<page index>, …]` gefragt: Sie antwortet mit den Meldungen auf diesen Seiten (der Host behält nur diese) |
+| `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, eines je Zeile (`null`: keines): wohin die Zeile führt, ein Link auf der Auswertungsseite und im PDF; `item` optional, eine Seite, die das Projekt nicht hat, führt nirgendwohin |
+| `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (Text; `changed` optional: die Namen, die das Plugin geändert hat, weil das Ziel sie nicht annimmt, wie es `accepts` von `describe` angibt (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`); die Frontends zeigen sie an; `params` enthält, was das Frontend übergeben hat: nach Konvention `page`, der Name einer Seite, und `file`, der Dateiname; `charset`, die Zeichen eines Exportprofils, an einen Exporter mit `accepts`) |
+| `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` ist der Inhalt der Datei, base64-kodiert; `left_out` (optional) sagt in Sätzen, was die Datei enthält und das Projekt nicht |
+| `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – nur bei einem Importer, der mit `"notes": true` beschrieben ist: was über die Datei zu wissen ist, bevor sie importiert wird, in Sätzen; auf einen Satz können Zeilen mit Einzelheiten folgen (nach `\n`), die der Editor darunter auflistet |
+| `{"method": "merge", "name", "params": {…}, "data": "<base64>"}` | `{"system": "…", "records": [{"kind": "device", "foreign": "…", "key": "…", "fields": {"description": "…", "part": "…"}, "source": {"<column>": "…"}}], "left_out": ["…"]}` – nur an einen Merger gestellt, der unter `mergers` steht; `source` (optional): die Spalten des Datensatzes, wie die Datei sie nennt, von einem Importschema gelesen; `left_out` (optional) wie bei `import` |
+| `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "die Anfrage für das Modell"}` – nur für einen Prompt von `describe` |
+
+Parameterarten: `str`, `int`, `num`, `bool`, `ids` (Liste von Element-IDs), `points`
+(Liste von `[x, y]` in mm), `object` (JSON-Objekt), `list` (JSON-Array; ein Host davor kennt es
+nicht). `required` ist standardmäßig `true`.
+
+Ein Gerätemodell aus `device_models` besteht aus Daten: den `symbols` (Schlüssel), für
+die es steht, der `kind` der Funktion wie in den Artikeln (`Coil`, `Signal`, `No`, …),
+dem `drive` (`none`, `hand`, `sensor`, `overload`, `protection` oder `coil`: seine
+Verbraucher sind die Spule, die das Betriebsmittel bewegt), `latching` für ein von Hand
+betätigtes Betriebsmittel, das bleibt, wohin es gestellt wurde, und den `paths` zwischen
+Anschlüssen, jeweils über Index oder Bezeichnung angegeben:
+`{"type": "pole", "a": "13", "b": "14", "closes": true}` (ein Kontakt, geschlossen,
+solange das Betriebsmittel ein ist, mit `"closes": false`, solange es aus ist),
+`{"type": "link", "a", "b"}` (immer leitend), `{"type": "load", "a", "b"}`,
+`{"type": "source", "plus", "minus"}` und `{"type": "diode", "anode", "cathode"}` (nur
+von der Anode zur Kathode leitend). `power` (W) und `voltage` (V) gelten, wo das
+Projekt keine Daten des Betriebsmittels hat. Ein Symbol, dessen Anschlüsse das Modell
+nicht findet, bleibt den anderen Modellen überlassen; es folgt keine Anfrage.
+
+Ein Befehl, der mit einem Fehler antwortet, lässt das Projekt unverändert, auch im
+Editor und im MCP-Server.
+
+Die Strukturkennzeichen stehen in `project.structures` in der Textform (`entries` je Aspekt, wie in einer Strukturvorlage), ohne die versteckten IDs ihrer Ebenen. Der Host überträgt die IDs auf das Projekt, mit dem ein Befehl antwortet, nach Aspekt und Kennzeichen; ein Projekt mit `segments`-Zeilen funktioniert ebenfalls. Ein Eintrag kann einen `sort_key` haben, den manuellen Platz des Kennzeichens unter denen seiner Ebene (`move_structure`): optional, Base-62-Zeichen (`0-9A-Za-z`), die nicht auf `0` enden, verglichen in einfacher Byte-Reihenfolge (`"10"` kommt vor `"2"`); Kennzeichen mit Schlüssel kommen vor denen ohne, die nach Text folgen, und eine Ebene mit einem Schlüssel, der diese Regeln verletzt, erhält bei ihrer nächsten Verschiebung neue Schlüssel. Ein Plugin, das die Schlüssel weglässt, behält die Reihenfolge des Hosts. `API_VERSION` bleibt gleich.
+
+Jede Seite von `project` hat eine Art `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
+`"Graphic"` oder `"Document"`, und eine Seite, die etwas vom Projekt zeigt, dazu, was sie
+zeigt: `{"Report": "terminal_diagram"}` (eine Auswertung mit ihrem Namen in
+`list_reports`, auch die eines Plugins), `{"Mounting": 12}` und `{"Drilling": 12}` (die
+ID des Gehäuses). Ein Projekt, das OpenECraft nicht lesen kann, wird mit der Stelle des
+Fehlers abgelehnt (`pages[2].kind.Report: invalid type: unit variant, expected newtype variant`).
+
+Eine Auswertungsseite einer Auswertung eines Plugins wird berechnet, wann immer sie
+gezeichnet wird: im Editor und in jedem Export (PDF, SVG, DXF, DWG, das PDF eines
+Archivs) eines Hosts, der das Plugin geladen hat. Wo das Plugin nicht geladen ist, zeigt
+die Seite ihre eingefrorene Tabelle (`report.frozen` der Seite), wenn sie eine hat,
+sonst einen Hinweis, dass die Auswertung nicht verfügbar ist. Eine eingefrorene Tabelle
+behält in `links`, wohin ihre Zeilen führen: je Zeile `[<page id>, <item id>]` (Element
+0: die Seite) oder `null`.
+
+Ein Befehl, der eine Reihe von Seiten erstellt, füllt die Startseite eines neuen
+Projekts (seine einzige Seite, eine Schaltplanseite ohne Inhalt;
+`openecraft_core::ops::blank_page` in Rust) und behält ihren Namen, statt eine Seite
+daneben anzulegen. Die Seiten, die er hinzufügt, bekommen Namen, die das Projekt noch
+nicht hat: die Prüfung warnt vor einem doppelt vergebenen Seitennamen.
+
+`effect` eines Befehls sagt, was er tut: `read` (er liest nur: das Projekt bleibt, wie es
+ist), `add` (er fügt dem Projekt nur etwas hinzu) oder `change` (er kann ändern, ersetzen
+oder entfernen, was da ist; der Standard). Der MCP-Server gibt es als Annotationen des
+Werkzeugs weiter (`readOnlyHint`, `destructiveHint`), nach denen ein Client entscheidet,
+ob er seinen Benutzer vor einem Aufruf fragt; ein Plugin in Rust sagt es mit
+`.effect(Effect::Read)` nach `reg.command(…)`; `.scope(Scope::Local)` nach `reg.check(…)`
+sagt, dass eine Prüfung nur liest, was in ihrer Nähe ist, und `Check::declared(name, title,
+read, run)` macht eine Prüfung, die nur neu läuft, wenn sich ihr Ausschnitt des Projekts
+(was `read` liefert) ändert; `.check_reads(areas, run)` nach `reg.check(…)` macht eine, die nur neu
+läuft, wenn sich diese Bereiche ändern. Der Titel eines Werkzeugs ist sein Name
+in Wörtern (`set_spares`: *Set spares*).
+
+`needs_project` eines Befehls ist `false` für einen, der kein Projekt liest, nur eigene Daten
+(die mitgelieferte Bibliothek, wie `library_items`): Editor (Datei › Start), Kommandozeile und
+MCP-Server führen ihn aus, bevor ein Projekt geöffnet ist, auf einem leeren Projekt, das danach
+verworfen wird; der Standard ist `true`. Nur ein Befehl mit der Wirkung `read` darf das sagen: ein
+Plugin, das es für einen anderen Befehl angibt, wird beim Laden abgelehnt, damit keine Änderung
+wortlos verloren geht. Ein Plugin in Rust sagt es mit `.without_project()` nach `reg.command(…)` und `.effect(Effect::Read)`.
+
+Jeder eingebaute Befehl mit der Wirkung `change` hat den Parameter `start_revision` (`openecraft_api::START_REVISION`, in der
+Beschreibung des Befehls): Würde die Änderung freigegebene Seiten bearbeiten, startet der Host die nächste Revision genau
+für diese Seiten und führt den Befehl noch einmal aus, im selben Undo-Schritt; ohne ihn schlägt der Befehl mit einem Fehler
+fehl, der die Seiten und den Parameter nennt. Ein Befehl weist freigegebene Seiten mit `openecraft_core::model::released::Refusal`
+ab (`refuse()` ist der Fehlertext); ein Plugin in Rust oder ein externes Plugin hat den Parameter nur, wenn es ihn selbst deklariert.
+
+Prüfläufe mit Umfang (eine Seite, die Auswahl, ein Strukturknoten, ein Gerät, nur die akzeptierten
+Meldungen; Werkzeug `check`) führen eine lokale Prüfung mit einem Einstieg für einige Seiten in einem Aufruf nur auf den Seiten des
+Umfangs aus: `Check::on_pages(run)` oder `.check_pages(|prj, analysis, pages| …)` nach `reg.check(…)`
+geben diesen Einstieg, `Plugins::check_run(prj, analysis, &CheckRun { … }, previous)` prüft einen Umfang.
+Jede andere Prüfung läuft ganz, und nur ihre Meldungen auf den Seiten oder Objekten des Umfangs bleiben;
+eine Meldung ohne Seite gehört zu keinem Umfang außer dem ganzen Projekt.
+
+`describe` wird einmal gefragt, wenn das Plugin geladen wird; Prüfungen laufen im Editor
+nach jeder Änderung des Projekts, sollten also schnell antworten. Die
+Prüfeinstellungen des Projekts gelten auch für die Meldungen von Plugins: Eine Prüfung
+kann über ihren Namen abgeschaltet werden, und ihre einfachen Meldungen teilen sich den
+Namen der Prüfung als Code (Änderungen der Stufe gelten dann für alle) und können
+einzeln akzeptiert werden.
+
+Artikel können `symbol` auf den Schlüssel einer Symboldefinition des Projekts setzen.
+Die gemeinsame Logik zum Platzieren von Artikeln verwendet diese Definition in Editor,
+CLI und MCP. Ein leerer Schlüssel behält die bisherige vorlagenbasierte Auswahl.
+`source_data` an Artikeln und Symboldefinitionen kann Kennungen des Importers und
+Herstellereigenschaften als JSON aufbewahren. `Project.import_sources` ordnet stabilen
+Quell-IDs JSON-Datensätze zu, einschließlich Datensätzen, die keine eigene
+Bearbeitungsoberfläche haben. Diese Felder sind für ältere Dateien optional.
+
+Portable native Makro-Clips können `symbol_defs` tragen, ein Array von
+Symboldefinitionen des Projekts. Das Einfügen eines Clips installiert fehlende
+Definitionen und benennt kollidierende eingehende Schlüssel um, wobei lokale Änderungen
+erhalten bleiben und die eingehenden Instanzen aktualisiert werden. Die optionale Map
+`devices` und das Array `parts` tragen Betriebsmittelzuordnungen und Katalogdatensätze.
+Das Einfügen benennt Betriebsmittelzuordnungen mit ihren Instanzen um und installiert
+fehlende Artikel, ohne lokale Katalogdatensätze zu überschreiben. `Part.symbol` folgt
+umbenannten Definitionen. Makrovorschauen lösen mitgelieferte Definitionen auf, bevor
+sie das Zielprojekt befragen.
+Der
+Befehl `insert_macro` nimmt ein natives Makro als JSON-Zeichenkette sowie `page`, `x`
+und `y` an. Ein Makro mit `autoconnect` (ein EPLAN-Fenstermakro, das keine Verbindungen
+enthält) zeichnet die automatischen Verbindungen zwischen seinen eigenen Objekten, die zu
+seinem Makrokasten gehören; das Ergebnis zählt sie in `wires`. Editor, CLI und MCP stellen denselben Befehl bereit. Große
+CLI-Parameterobjekte können als `--json @parameters.json` übergeben werden, um die
+Grenzen für Shell-Argumente zu umgehen.
+Ein Makro kann `properties` tragen, die benutzerdefinierten Eigenschaftsdefinitionen,
+die seine Werte verwenden (optional; ältere Makros haben keine). Beim Einfügen eines
+Makros entscheidet die Projekteinstellung `accept_properties_from_macros` (`ask`,
+`always`, `never`), ob Definitionen, die dem Projekt fehlen, in seine Eigenschaftsdatenbank
+übernommen werden (nach ID, dann Schlüssel, wie `import_property_library`). `insert_macro`
+behandelt `ask` wie `always`; nur der Editor fragt. Eine Definition, deren ID schon eine
+andere Definition des Projekts hat, erhält eine neue ID. `set_accept_properties_from_macros`
+(`value`: `ask`, `always` oder `never`; ohne `value` meldet es die Einstellung) ändert
+die Einstellung.
+Anschlüsse von Benutzersymbolen können `internal: true` für Anschlussknoten von Brücken
+setzen. Sie nehmen weiterhin an lokalen Brücken teil, erscheinen aber nicht als
+physische Endpunkte des Betriebsmittels. Ein Leiter, der durch einen internen Anschluss
+läuft, verbindet sich mit ihm; andere Anschlüsse brauchen dort ein Leiterende.
+`list_nets` gibt die native Zugehörigkeit nach Symbol-ID und nullbasiertem
+Anschlussindex aus; sein Array `pins` enthält physische Endpunkte von Betriebsmitteln.
+Das zusätzliche Array `connection_points` enthält Verbindungsknoten und interne
+Anschlusspunkte von Brücken, die zu einem verdrahteten oder physischen Netz gehören,
+ohne Endpunkte von Betriebsmitteln oder leere Netze hinzuzufügen. Importer können
+Pfade, die an diesen Punkten enden, über denselben Befehl in Editor, CLI und MCP
+prüfen.
+`bridge_terminals` ist standardmäßig true und kann für einzelne Leiterzüge abgeschaltet
+werden.
+`list_connections` liefert physische Leiterziele von Anschluss zu Anschluss als Objekte
+`from` und `to`, die eine Symbol-ID und einen nullbasierten Anschlussindex enthalten,
+zusammen mit Potenzial, Leiternummer, Farbe, Querschnitt, Kabel und Ader. Interne
+Brücken von Betriebsmitteln erhalten die elektrische Durchgängigkeit, ohne externe
+Fertigungsleiter zu erzeugen.
+Benutzersymbole für Verbindungsknoten können `directed_junction: true` setzen: Ihre
+`bridges` beschreiben dann auch physische Zielpfade zwischen auseinanderliegenden
+Anschlüssen. `set_symbol_junction_paths` nimmt einen Symbolschlüssel und
+`paths: {"links": [[0, 1], [0, 2]], "directed": true}` an; der Symboleditor stellt
+dieselben Pfade bereit. Die Seiteneigenschaft `page.use_drawn_wire_targets` erhält
+explizite Abzweige an Anschlusspunkten von Betriebsmitteln und verfolgt Leiter durch die
+internen Brücken von Betriebsmitteln. Auf solchen Seiten und auf Seiten mit expliziten
+Verbindungsknoten zählen Anschlüsse eines Symbols an derselben Position als ein
+Anschluss.
+Benutzersymbole können `pin_directions` angeben, eine Map von nullbasierten
+Anschlussindizes auf lokale Richtungsmasken (oben 1, rechts 2, unten 4, links 8).
+Ausgelassene Einträge erlauben jede Seite; null schaltet automatische Seitenkontakte ab.
+Richtungen folgen der Drehung und Spiegelung der Instanz. Gespeicherte Leiterendpunkte
+verbinden immer. `set_pin_connection_directions` nimmt `symbol`, `pin` und `directions`
+an (`"up,right"`, `"all"` oder `"none"`); der Symboleditor stellt dieselben Richtungen
+bereit. Neue automatische Leiter verwenden diese Richtungen.
+Benutzersymbole können außerdem `pin_label_sides` angeben, eine Map von nullbasierten
+Anschlussindizes auf die Seite (`left`, `right`, `above`, `below`, in der eigenen
+Ausrichtung des Symbols), die die automatische Platzierung für die Bezeichnung dieses
+Anschlusspunkts zuerst versucht; ist sie belegt, folgen die anderen Seiten.
+`set_pin_designation_side` nimmt `symbol`, `pin` und `side` an (eine davon oder `auto`);
+der Symboleditor stellt dieselben Seiten bereit.
+Die Seiteneigenschaft `page.explicit_wire_junctions` macht Kreuzungen von Endpunkt zu
+Leiterinnerem nichtleitend, sofern kein Verbindungsknoten sie verbindet, und Anschlüsse
+von Betriebsmitteln verbinden nur mit gezeichneten Leiterendpunkten. Interne
+Schienenanschlüsse und Anschlüsse von Verbindungsknoten behalten Seitenkontakte.
+Verbindungspunkte und Prüfungen offener Enden verwenden dieselben Regeln.
+`device_box_roles` fügt Geräteboxen `SymbolInst.box_role` hinzu: `extension` fügt dem
+Betriebsmittel des Kennzeichens der Box Anschlusspunkte hinzu, `view` zeigt Anschlusspunkte, die es schon hat, und verbindet sie über
+Seiten hinweg nach Betriebsmittel und Bezeichnung; der Standard `device` wird in der Datei ausgelassen.
+Eine Instanz eines Unterbrechungspunkts kann `function.connection_scope` in ihren
+`values` speichern. Punkte verbinden und querverweisen nur andere mit demselben
+Geltungsbereich und derselben Beschriftung; ein leerer Geltungsbereich behält das
+bisherige projektweite Verhalten. Die Beschriftung bleibt der gezeigte Name. Diese
+Eigenschaft ist über die Eigenschaftsdatenbank im Editor und die gemeinsamen
+Eigenschaftsbefehle von CLI/MCP bearbeitbar.
+Benutzersymbole können `fluid_ports` angeben, eine Map von nullbasierten
+Anschlussindizes auf `supply`, `pressure`, `working`, `exhaust`, `return`, `pilot`,
+`suction`, `leakage`, `measuring` oder `passage`. Ein ausgelassener Eintrag behält die
+Ableitung aus der Bezeichnung. Diese Rollen überstehen Bibliothekskopien, portable
+Makros und die Serialisierung des Projekts; `list_symbols` gibt sie aus und
+`set_fluid_port_role` bearbeitet oder leert einen Eintrag (`role: "automatic"`) über den
+Bereich Plugins des Editors, CLI und MCP. Der Symboleditor bietet die Rolle auch am
+gewählten Fluidanschlusspunkt an.
+`FieldKind::TagName` zeigt den Betriebsmittelnamen ohne geerbte Struktur und bleibt
+dabei mit dem Kennzeichen der Instanz verknüpft. Plotrahmen können `visible: false`
+setzen, wenn importierte Grafik ihren eigenen Rand und ihr eigenes Schriftfeld enthält;
+die Papiergeometrie bleibt verfügbar. `ZeroBasedNumbers` wird für Spaltenbeschriftungen
+von Quellzeichnungen unterstützt. PNG-Zeichnungsbilder, einschließlich Palettenbildern
+und Transparenz, werden mit einer weichen Bildmaske nach PDF exportiert.
+`Func::Graphic` hält dekorative Grafik aus der Betriebsmittelkennzeichnung und der
+Netzlistenauswertung heraus und behält dabei bearbeitbare Symbolprimitive.
+
+Symboldefinitionen des Projekts können ein Zeichnungsprimitiv `Image` enthalten. Es
+trägt einen Datei-`name`, base64-kodierte `data` und vier `corners` in lokalen
+Symbolkoordinaten, geordnet oben links, oben rechts, unten rechts, unten links.
+Der Editor und die SVG-/PDF-Ausgabe wenden die Drehung und Spiegelung des Symbols auf
+diese Ecken an. Bestehende Darstellungen von Zeichnungsprimitiven werden neben Bildern
+unterstützt.
+
+Benutzersymbole können eine `domain` von `Electrical`, `Fluid` oder `Process` angeben.
+Ältere Symboldateien haben standardmäßig `Electrical`. Fluid- und Prozessanschlusspunkte
+nehmen an Fluidnetzen teil, und ihre Verbindung mit einem elektrischen Anschluss wird
+als gemischtes Netz gemeldet.
+
+`Field`-Primitive nehmen einen optionalen `angle` in Grad an, mit derselben Konvention
+wie Symboltext. Wird er ausgelassen, bleibt das bisherige Verhalten waagerechter
+Beschriftungen. Ihr `kind` kann auch `{"Pin": 0}` sein (nullbasierter Anschlussindex),
+das der Anschlussbezeichnung der platzierten Instanz folgt. Die gezeigte Bezeichnung
+einer Klemme verwendet `Label`.
+
+Die Funktion `Auxiliary` stellt eine zusätzliche Betriebsmittelfunktion mit elektrischen
+Anschlüssen und einem Querverweis auf ihre Hauptfunktion dar, ohne einen Kontakttyp zu
+erfinden. `Junction` hat kein Betriebsmittelkennzeichen und verbindet nur die in seinen
+Brücken aufgeführten Pfade. Seine Anschlusspunkte sind lokale Routing-Knoten und sind
+von den Endpunkten der Betriebsmittel in der Netzliste ausgenommen.
+
+Leiter können `hide_labels: true` setzen, wenn ihre Leiternummern und
+Kabel-/Aderbeschriftungen bereits als getrennte Anmerkungen gezeichnet sind. Elektrische
+Eigenschaften und Berichte bleiben verfügbar. Das Feld der Leitereigenschaften und der
+Befehl `update_wire` können die automatischen Beschriftungen wiederherstellen; neue
+Leiter zeigen standardmäßig Beschriftungen.
+
+Ein vollständiges Beispiel liegt in [`examples/plugins/page_notes`](../../examples/plugins/page_notes).
+
+### CAD-Zeichnungskoordinaten
+
+Die CLI/MCP-Werkzeuge `import_dxf` und `import_dwg` liefern `source_bounds` (Punkte
+`min` und `max` in dekodierten Zeichnungsmillimetern, Y nach oben) und `page_origin`
+(die Seitenposition der oberen linken Grenze der Quelle), neben `scale`. Für einen
+importierten Seitenpunkt `p` sind seine Quellkoordinaten `source_bounds.min.x +
+(p.x - page_origin.x) / scale` und `source_bounds.max.y -
+(p.y - page_origin.y) / scale`. Dies schließt die Einheitenumrechnung der Zeichnung ein
+und erlaubt externen Importern, ein gestaltetes Ansichtsfenster anzuwenden. Die
+bestehende Seitenplatzierung und die Standardwerte der Parameter bleiben unverändert.
+
+### EPLAN-Fenstermakros
+
+Das Zeichnungs-Plugin nimmt PXF-Fenstermakro-XML mit `import_ema` an (Parameter `xml`). Sein Ergebnis listet native Symboldefinitionen, Funktionstypen, Varianten-IDs, Makros mit mehreren Betriebsmitteln und nicht aufgelöste Verweise. Ein erneuter Import erhält lokal bearbeitete Definitionen. Der Befehl `place_part` nimmt einen optionalen Symbolschlüssel `variant` an: eine importierte Variante des Artikels oder ein beliebiges Symbol des Projekts (gezeichnet oder aus KiCad importiert), dessen Anschlusspunkte die einer Funktion des Artikels sind. Das Dateiwerkzeug `import_eplan_symbols` von CLI und MCP liest ein EMA, ein EDZ, ein begleitendes Artikel-XML oder einen Herstellerordner mit einer gewählten Artikelnummer; ohne Artikelnummer importiert es jedes Fenstermakro unterhalb des Ordners, mit einem Bericht je Datei. Die Symbolbibliothek enthält keine 3D-Modelle: Ein 3D-Fenstermakro allein gibt sein Modell dem mit `part` genannten Projektartikel, sonst wird nur seine Größe gemeldet. Ein 2D-Fenstermakro verwendet `part` nicht.
+
+`import_eplan_symbol_definitions` (Zeichnungs-Plugin) liest die Symboldefinitionen `user:eplan-lib:LIBRARY:NUMBER:VARIANT` eines EPLAN-Projektexports (Parameter `xml`, der PXF-Text). `symbols` nennt sie (`IEC_symbol/20/0`, `IEC_symbol/20` für alle Varianten); ohne Angabe liest der Befehl die Master, die die Makros der Artikel des Projekts nicht zuordnen konnten und die noch keine Definition haben, und mit `refresh` auch die Definitionen des Projekts. Sein Ergebnis nennt die gelesenen `keys`, die Anzahl `added`, die ersetzten Schlüssel `replaced` und die nicht gefundenen Symbole `not_found`. `import_eplan_symbols` gibt ihm eine Projektexportdatei weiter.
+
+`product_designation_fields` gibt die Art `{"Product":N}` von `Prim::Field` bekannt. Sie zeigt die letzten N Ebenen der Produktkennzeichnung des aktuellen Instanzkennzeichens, ohne Funktions- und Ortsaspekt; null verhält sich wie eins. Das Feld aktualisiert sich nach dem Umbenennen und übersteht die Serialisierung von Symbolbibliothek und Projekt. Der Symboleditor stellt die Anzahl der Ebenen bereit; Plugins verwenden dasselbe serialisierte Primitiv über Symboldefinitionen. Hosts ohne dieses Merkmal können diese Feldvarianten nicht laden.
+
+`function_text_fields` gibt die Art `"FunctionText"` von `Prim::Field` und den optionalen `default_function_text` von Benutzersymbolen bekannt. Das gemeinsame Platzieren initialisiert den nativen Funktionstext der Instanz aus dem Standard der Bibliothek. Felder geben den aktuellen Wert der Instanz aus, einschließlich transformiertem mehrzeiligem Text; der automatische Kennzeichenblock lässt einen doppelten Funktionstext aus, wenn ein explizites Feld existiert. `list_symbols` liefert den Standard der Bibliothek.
+
+`function_part_selection` gibt funktionsspezifische Verweise auf zugewiesene Artikel bekannt. Die Eigenschaft `function.part_index` wählt eine einsbasierte Position in den Artikeln des Betriebsmittels und hält deren Artikelnummer in `SymbolInst.values["function.part_number"]` fest. Das Entfernen früherer Artikel ändert diesen Verweis nicht. Ein entfernter gewählter Artikel ergibt eine leere Auswahl, Position null und eine Projektmeldung; das Setzen einer vorhandenen Position repariert dies, während das Leeren der Position die automatische Auswahl des ersten Artikels zurücksetzt. Eigenschaften `part.*` an einer Funktion lesen nur ihren gewählten Artikel; Eigenschaften des Betriebsmittels behalten ihr aggregiertes Verhalten. `function.manufacturer` unterstützt eine explizite bearbeitbare Überschreibung mit Rückfall auf den gewählten Artikel, und `function.selection_text` behält gestalteten Auswahltext unabhängig von den Typnummern des Katalogs. Der registrierte Befehl `list_function_parts` liefert den gewählten Artikel und die bearbeitbaren Attributwerte jeder Funktion zur Stapelprüfung.
+
+`property_blocks` gibt `Prim::PropertyBlock` bekannt, mit geordneten Zeilen `Property(key)`, `Field(FieldKind)` und `Text(value)`, lokalen Vektoren `pos` und `step`, Schrift-`size`, waagerechtem `anchor`, Text-`angle`, `align` (`Start`, `Middle`, `End`) und optionaler RGB-`color`. Der gemeinsame Renderer von Zeichenfläche und Export löst Eigenschaften an der ursprünglichen Funktion mit vollem Kennzeichen auf, überspringt leere Werte und lässt jede Zeile fließen, bevor er Symboltransformationen anwendet. `default_values` von Benutzersymbolen initialisiert bearbeitbare Instanzeigenschaften beim gemeinsamen Platzieren; `list_symbols` gibt Standardwerte und Blöcke aus. Der Symboleditor unterstützt das Erstellen und Bearbeiten von Blöcken und Standardeigenschaften.
+
+Das Projektmerkmal `wire_type` erhält den Leiteraufbau in `Wire.wire_type`.
+`update_wire` nimmt `wire_type` an; `list_connections` liefert ihn für jede physische
+Verbindung. Die bearbeitbare Verbindungstabelle hängt Leitertyp nach ihren
+ursprünglichen neun Spalten an; Verbindungsberichte enthalten denselben Wert. Leer
+bedeutet nicht angegeben.
+
+Verbindungsklassen (`Project.connection_classes`: `name`, `color`, `cross_section`,
+`wire_type`, `description`) geben Verbindungen gemeinsame Werte, ohne ihre Netze zu
+verbinden. Eine Verbindung bezieht sich über den Namen auf eine Klasse (`Wire.class`), ein
+Verbindungsdefinitionspunkt gibt seiner Verbindung die Klasse, die er trägt
+(`ConnDef.class`); beide sind leer und fehlen in der Datei, solange keine Klasse verwendet
+wird. Farbe und Querschnitt einer Verbindung kommen aus der Projektvorgabe, dann dem
+Potenzial, dann der Klasse (der eigenen, sonst der einer mit ihr verbundenen
+Verbindung), dann dem, was an der Verbindung, einer mit ihr verbundenen Verbindung oder
+ihrem Definitionspunkt gesetzt ist; das Nächste gewinnt. Das Umbenennen oder Entfernen
+einer Klasse, deren Verbindungen auf freigegebenen Seiten liegen, wird ohne
+`start_revision` abgelehnt. `get_page` (`resulting_color`,
+`resulting_cross_section`), die Verbindungsliste, die Verbindungsfarben auf den Seiten und die Farb- und Querschnittsbeschriftungen der Verbindungen lesen
+sie ebenso, und `list_connections` nimmt den `wire_type` der Klasse, wo die Verbindung
+keinen hat. Kabeladern behalten die Werte ihres Kabels. `list_connection_classes` listet
+die Klassen mit der Zahl ihrer Verbindungen auf, `set_connection_class` legt eine an oder
+ändert sie (`new_name` benennt sie samt ihren Verbindungen um), `remove_connection_class`
+entfernt eine: Ihre Verbindungen und Definitionspunkte verlieren die Klasse und
+übernehmen ihre Werte wieder vom Potenzial oder der Vorgabe (`wires_released`).
+`update_wire` und `add_connection_definition` nehmen `class` an (leer: keine; ein
+unbekannter Name wird abgelehnt).
+
+Das Merkmal `physical_wire_routes` gibt die kontaktbewusste Leiterverfolgung bekannt.
+`list_connections` enthält `route_traced` und `wires` (native Seiten-ID und Leiter-ID).
+Wenn `route_traced` false ist, ist die Leiterliste der bisherige netzweite
+Geltungsbereich der Eigenschaften, kein nachgewiesener Pfad von Punkt zu Punkt. Seiten
+mit expliziten Verbindungsknoten halten leiterlokale Eckpunkte getrennt, bis ein
+gültiger Endpunkt, Verbindungsknoten oder gerichteter Anschlusskontakt sie verbindet.
+Diese Regeln gelten auch, wenn eine Kreuzung über einen anderen Weg zu einem Netz
+gehört.
+
+`trace_wire_routes` nimmt `routes: {"pairs": [{"from": {"symbol": 12, "pin": 0},
+"to": {"symbol": 34, "pin": 0}}]}` an und liefert ein geordnetes Ergebnis für jedes
+Paar. Es verfolgt exakte lokale gezeichnete Endpunkte, einschließlich virtueller
+Unterbrechungspunkte, ohne zwischen gleichen Potenzial- oder Unterbrechungsnamen zu
+springen. Jedes Ergebnis hat `route_traced` und `wires` mit nativen Seiten-/Segment-IDs
+und ihren Leitereigenschaften. Dies prüft einen bestimmten Abzweig, auch wenn die
+physische Verdrahtungsliste einen anderen gültigen Pfad durch ein benanntes Netz wählt.
+Ein ungültiger oder nicht verbundener Endpunkt hat keinen verfolgten Weg.
+
+### Vollständige SPS-Modulkanäle
+
+Das Projektmerkmal `multi_channel_plc` gibt `UserSymbol.plc_channels` bekannt, das auch `list_symbols` ausgibt. Jede Kanaldefinition enthält einen stabilen `key`, einen nullbasierten richtungsbezogenen `index`, eine optionale Richtung `input`, `analog`, `data_type`, `designation`, nullbasierte physische `pins` und einen optionalen `signal_pin`. Bestehende einkanalige Metadaten `plc_channel` werden weiter unterstützt. Ein einzelner SPS-Anschlusspunkt ohne Kanäle (`plc_in`, `plc_out`, `plc_ai`, `plc_ao` und ihre Kopien) gibt Richtung und Signal in `UserSymbol.plc_point` an: `digital_input`, `digital_output`, `analog_input` oder `analog_output`, das auch `list_symbols` ausgibt.
+
+Instanzwerte von Kanälen verwenden die einsbasierten Eigenschaftsschlüssel `function.plc_address[1]`, `function.plc_symbol[1]`, `function.plc_comment[1]` und `function.plc_data_type[1]`. Bibliotheksdefinitionen sollten konfigurierte Adressen und Signalnamen leer lassen. Eigenschaftsblöcke können auf diese Schlüssel verweisen, um die aktuelle Konfiguration zu zeigen. `get_plc_points` liefert eine Zeile je Kanal mit seinen physischen Anschlussindizes; `set_plc_channel` bearbeitet einen Kanal über eine Symbol-ID und einen nullbasierten Kanalindex. Zeilenschlüssel der SPS-Tabelle verwenden `symbol_id:channel_index` für vollständige Module und behalten numerische Symbol-IDs für einzelne Punkte alter Art. Leere und richtungslose Kanäle sind von SPS-Variablenexporten ausgenommen.
+
+### Verknüpfte Darstellungen von SPS-Kanälen
+
+Das Merkmal `linked_plc_channels` fügt `SymbolInst.plc_bindings` hinzu, eine Map von nullbasierten Kanalindizes auf `{group, primary}`. Eine nicht leere Gruppe kennzeichnet denselben logischen Kanal über Darstellungen mit demselben vollen Betriebsmittelkennzeichen hinweg. Setzen Sie `primary` an der elektrischen Darstellung, deren physische Anschlüsse und Ort für die E/A-Navigation verwendet werden sollen. Verschiedene volle Betriebsmittelkennzeichen halten kopierte Betriebsmittel unabhängig.
+
+Die SPS-Übersicht, Hardwarezählungen, Tabellen und Variablenexporte verwenden logische Kanäle. Kanalbearbeitungen, Bearbeitungen indizierter Kanaleigenschaften, die Neuadressierung von Karten und der Import von Symboltabellen aktualisieren alle verknüpften Ansichten; eine freigegebene Ansicht weist die ganze Kanalbearbeitung zurück. Bestehende gestaltete Werte bleiben an jeder Ansicht gespeichert. Leere gezeigte Felder können auf eine andere verknüpfte Ansicht zurückfallen. `get_plc_points` liefert standardmäßig logische E/A-Zeilen; `representations:true` liefert alle Schaltplandarstellungen mit ihren eigenen gespeicherten Werten, physischen Anschlussindizes und Bindungsmetadaten zur verlustfreien Importprüfung.
+
+Das Merkmal `plc_channel_indices` fügt den optionalen `ChannelBinding.index` hinzu, die kartenbezogene Hardware-Kanalnummer. Speichern Sie die Hardwarenummer der Modulübersicht an jeder verknüpften Ansicht, auch wenn eine elektrische Ansicht nur einen lokalen Kanal enthält. `get_plc_points.hardware_index` gibt diese Nummer getrennt vom symbollokalen Index `channel` aus, den `set_plc_channel` verwendet. Die Neuadressierung und die logische Kanalbezeichnung verwenden die Hardwarenummer. Ältere Bindungen ohne explizite Nummer fallen auf die vollständigste verknüpfte Moduldefinition zurück, sodass fortgeführte Projekte nach dem Umordnen von Blättern nutzbar bleiben.
+
+Artikel, die vollständige SPS-Module darstellen, verwenden ein `FunctionTemplate` je Kanal, mit `PlcInput`, `PlcOutput`, `PlcAnalogInput` oder `PlcAnalogOutput` und den physischen Anschlussbezeichnungen dieses Kanals. Lassen Sie wiederverwendbare Signalbeschreibungen leer. Die native Funktionsverwendung und Reserveberechnungen zählen verknüpfte Schaltplankanäle einmal und schließen Schaltschrankgrafik aus. `list_device_descriptions` enthält analoge Funktionskapazitäten; `list_unplaced` erkennt belegte Modulkanäle über die Hardware-Identität, unabhängig vom konfigurierten Adresstext.
+
+`set_plc_card` erhält gestaltete Kanaladressen bei Änderungen, die nur Metadaten betreffen. Die Angabe von `start_byte`, `output_byte`, `readdress:true` oder eines Rockwell-`slot` baut die Adressen aus der Konfiguration neu auf. Eine importierte Kopfbeschreibung mit leeren Ports und ohne konfigurierten Bus behält eine leere Portliste; sie erhält keine abgeleitete PROFINET-Schnittstelle.
+
+Die Umwandlung des Stationsschemas schließt digitale Kanäle vollständiger Module und ihre verknüpften Darstellungen ein. Sie behält jeden konfigurierten Adressversatz und Signalnamen. Eigener Adresstext, der keine unterstützte digitale Adresse ist, bleibt unverändert.
+
+Das Merkmal `explicit_panel_mounts` unterstützt `EnclosureKind::Assembly`, eine offene Montagefläche ohne implizite Hüllen- oder Plattengeometrie, und `ItemKind::MountingPlate`, ein explizites Element mit gestalteter Position, Größe und Dicke. Explizite Plattenelemente unterdrücken auch die Standardplatte eines Schaltschranks. Koordinaten bleiben im gemeinsamen Bezugssystem des Gehäuses. `PanelItem.mounted_on` verweist auf ein anderes Element im selben Gehäuse; `mounting_explicit:true` unterscheidet ein explizit freies Element von der abgeleiteten Schienenplatzierung alter Art. `rail_mount_override:true` behält den Bezugspunkt der Instanz über das native Laden und die Artikelaktualisierung hinweg. `rail_vertical:true` misst den Bezugspunkt quer zur Schiene entlang x statt y.
+
+Verwenden Sie `add_enclosure` / `set_enclosure` mit `assembly:true`, `place_mounting_plate` und `set_panel_item` mit `mounted_on`, Abmessungen, `rail_offset`, `clip_on`, `rail_vertical` und `rail_mount_override`. Verschiebungen und Tiefenänderungen des Trägers nehmen Nachkommen einmal mit, einschließlich verschachtelter Träger. Explizit gelöste Elemente behalten ihre Position. Elementlisten geben die Montagefelder aus. Portable Kopien und Musterkopien ordnen interne Montageverweise neu zu; das Löschen eines Trägers löst überlebende Kinder. Sowohl waagerechte als auch senkrechte Schienen unterstützen Fangen und Anordnen. Ursprüngliche Projektdaten ohne diese optionalen Felder behalten das Verhalten alter Art.
+
+Das Merkmal `individual_panel_terminals` fügt `PanelItem.terminal` hinzu: Eine nicht leere Bezeichnung bindet eine Grundfläche und ihren eigenen Artikel an eine Klemme einer Leiste. Leer behält das Layout der ganzen Leiste. Physische Punkte, 3D-Netze, virtuelle Verdrahtung und 3D-Kabelendpunkte lösen jede Klemme getrennt auf; mehrdeutige wiederholte Platzierungen wählen kein beliebiges Element. Funktionsspezifisch gewählte Artikel bestimmen auch das Layout der Klemmenleiste. `place_panel_device` erstellt ein explizit bemaßtes Betriebsmittel oder eine Klemme; `set_panel_item` kann seine Klemmenbezeichnung bearbeiten. `get_panel_points` gibt erzeugte oder exakte physische Punkte über die gemeinsame API aus.
+
+Das Merkmal `explicit_panel_geometry` behält `PanelItem.single_part`: Die Grundfläche stellt nur ihren eigenen Katalogartikel dar, auch ohne Klemmenbezeichnung. Fehlende Katalogabmessungen können mit der Grundfläche der Instanz nicht exakte Anschlusspunkte erzeugen, ohne den Katalog umzuschreiben. Mehrere physische Ansichten werden nur dann über den gewählten Artikel aufgelöst, wenn er eindeutig ist. `Enclosure.no_implicit_plate` unterdrückt die Standardplatte, während `mounting_origin: [x,y,z]` einen expliziten Bezugspunkt der Montagefläche in Gehäusekoordinaten angibt. Offene Baugruppen haben standardmäßig den Bezugspunkt null und die volle Ausdehnung der Fläche; ihre Verlegeräume haben keine Schaltschrankwände. Die Befehle zum Hinzufügen/Setzen von Gehäusen stellen `implicit_plate`, `mounting_origin` (Objekt mit x/y/z; leer setzt zurück), `mounting_size` (Objekt mit width/height für eine Platte, die nicht zentriert ist; leer setzt zurück) und `door_hinge` (`left` oder `right`, die Kante, an der die Tür von vorn gesehen angeschlagen ist) bereit, und die Befehle zum Platzieren/Bearbeiten von Betriebsmitteln stellen `single_part` bereit. Explizite Platten tragen ihren eigenen Artikel zur Materialliste bei.
+
+Das Merkmal `mounting_planes` behält `Enclosure.planes`, die Montageebenen eines Schaltschranks (`id`, `name`, `kind` `plate`, `partition` oder `swing_frame`, die Fläche `base`, zu der sie parallel liegen, `x`, `y`, `w`, `h`, `distance`, `thickness`, `part`, `standoff` (leer: der Katalog-Abstandsbolzen in der Länge von `distance`), `hinge`), und den Flächenwert `{"Plane":[id, side]}` der Elemente auf Seite 0 oder 1 einer solchen Ebene; ihre Koordinaten werden auf dem Blech gemessen, wie diese Seite gesehen wird. Verwenden Sie `add_mounting_plane`, `set_mounting_plane`, `remove_mounting_plane` und `list_mounting_planes` sowie die Flächenschlüssel `plane1a`, `plane1b`, … überall, wo ein Befehl eine `face` annimmt; `mount_in_rack` nimmt `side` `rear` für die hinteren Schienen eines 19-Zoll-Racks an. Ein Host ohne das Merkmal kann ein Projekt mit Montageebenen nicht lesen.
+
+Das Merkmal `internal_separation` ergänzt die Ebenenart `barrier` (eine Abdeckung aus Isolierstoff, die den Schrank wie eine `partition` unterteilt) und `Enclosure.separation`, die Form der inneren Unterteilung eines Schranks nach IEC 61439-2 (`Form1`, `Form2a`, `Form2b`, `Form3a`, `Form3b`, `Form4a`, `Form4b`; fehlt: nicht angegeben). Dazu dienen `set_enclosure` mit `separation` (`2b`, leer zum Entfernen) und `list_compartments`; die Prüfung `separation` meldet, was die Form nicht zulässt. Ein Host ohne das Merkmal kann ein Projekt mit Abdeckungen nicht lesen.
+
+
+Das Merkmal `cached_impossible_routes` fügt `layout.routing.reuse_failed_searches` hinzu (Standard false), das auch der Befehl `routing_rules` bereitstellt. Ein Projekt kann unmögliche Ergebnisse der Vorabsuche nach Änderungen der Kanalfüllung ausdrücklich behalten, statt erschöpfende Suchen zu wiederholen. Gewöhnliche Projekte behalten das bisherige Wiederholungsverhalten. Erfolgreiche zwischengespeicherte Wege erfordern weiterhin Kapazitäts- und Abstandsprüfungen.
+
+Das Merkmal `literal_part_quantities` fügt `PartRef.total` hinzu. Ein Wert true macht
+`count` zur wörtlichen Menge für das ganze Betriebsmittel bzw. die ganze Leiste
+(einschließlich einer expliziten Null), statt Klemmenartikel mit den Positionen der
+Leiste zu multiplizieren. Der Standard false erhält die Zählung alter Art,
+einschließlich des alten Standards, null als eins zu werten. Primäre automatische und
+zusätzliche wörtliche Verweise können dieselbe Artikelnummer verwenden; ihre Mengen
+addieren sich, sodass neu gezeichnete Klemmen weiterhin das primäre Material erhöhen,
+ohne Reserven zu multiplizieren. Wörtliche reine Materialbetriebsmittel erscheinen auch
+in `list_devices` und der Stückliste. Die gemeinsamen Befehle `add_device_part` und
+`set_device_part_quantity` stellen sowohl Anzahl als auch Modus bereit; letzterer
+verwendet einen 1-basierten Zuordnungsindex. Der Editor der Betriebsmittelartikel stellt
+auch das Kennzeichen Gesamtmenge bereit. Wörtliche Verweise mit null tragen keine
+Funktionskapazität, Stücke, Gewicht, Verlustleistung oder Materialmenge bei.
+
+`Enclosure.device_tag` bindet einen physischen Körper an seine primäre
+Betriebsmittelzuordnung, wie das `tag` an einem strukturellen Element des
+Schaltschrankaufbaus. Ihr primärer automatischer Artikel wird vom physischen Layout
+gezählt, zusätzliche wörtliche Artikel werden getrennt gezählt. Das Ändern des
+physischen Artikels über `set_enclosure`, `set_panel_item` oder den Profilaustausch
+aktualisiert seine primäre Zuordnung und die Artikelbindungen der Funktionen und behält
+dabei wörtliche Reserven. Die Befehle zum Hinzufügen/Setzen von Gehäusen stellen
+`device_tag` bereit; Elementbearbeitungen stellen `part` bereit.
+
+Das Merkmal `material_ownership` fügt Elementen des Schaltschrankaufbaus und Gehäusen
+`owner_device` und `bom_excluded` hinzu, bereitgestellt von den Abfrage- und
+Bearbeitungsbefehlen des Schaltschrankaufbaus. Die Eigentümerschaft hält das
+Betriebsmittel fest, das einen Artikel verbucht, und ändert nie `mounted_on`. Ein
+Ausschluss einer Platzierung unterdrückt nur ihren physischen Materialeintrag; die
+bearbeitbaren Betriebsmitteleigenschaften `device.material_owner` und
+`device.exclude_from_bom` behalten reine Materialbetriebsmittel und können alles einem
+Betriebsmittel zugewiesene Material unterdrücken. Eigentümerverweise folgen dem
+Umbenennen von Betriebsmitteln. Wiederverwendbare Schaltschrankmakros leeren externe
+Eigentümerkennzeichen und behalten den expliziten Ausschluss der Platzierung. Abfragen
+des Schaltschrankaufbaus geben `mounting_height` über dem expliziten Träger aus (null,
+wenn unbekannt); erzeugte Abstandshalter von Schienen auf einem expliziten Träger
+verwenden diese Höhe und erfordern
+`layout.hardware`, statt die Dicke des Trägers als Abstandshalter zu behandeln.
+
+Betriebsmittelbindungen des Schaltschranks nehmen auch an `list_devices` und der
+Materialliste teil, wenn keine Schaltplanfunktion gezeichnet ist, unabhängig von
+zusätzlichen Artikeln. Eine einzeln platzierte Klemme, die noch nicht im Schaltplan
+dargestellt ist, trägt ihren primären Artikel einmal je Klemmenbezeichnung bei.
+Wiederholte physische Ansichten und das neue Zeichnen derselben Klemme fügen kein
+weiteres Stück hinzu. Die bestehende Platzierung ganzer Leisten behält ihre Erweiterung
+um die Schaltplanklemmen.
+
+Das Merkmal `portable_macro_materials` garantiert, dass das Einfügen portabler Makros
+Eigenschaftswerte von Betriebsmitteln und getrennte automatische
+und wörtliche Verweise auf denselben Artikel erhält, einschließlich null. Beim Erweitern
+eines vorhandenen Betriebsmittels werden fehlende Verweismodi und Eigenschaften
+aufgefüllt, während lokale Mengen und Eigenschaftswerte unverändert bleiben. Artikel,
+die das Betriebsmittel nicht verwendet, werden
+nur hinzugefügt, wenn es noch keine hat oder wenn eine Funktion des Clips sie wählt, sofern unten nicht ausdrücklich zugestimmt wird. Materialeigentümer innerhalb eines Clips
+folgen der Seitenstruktur des Ziels und dem Umbenennen bei Kollisionen; externe
+Eigentümer werden geleert. Eingehende Betriebsmittelkennzeichen werden reserviert, bevor
+Ersatz vergeben wird, einschließlich vorhandener reiner Materialkennzeichen. Leitende
+Hilfsansichten folgen ihrem Hauptkennzeichen. Platzhalter für
+Betriebsmitteleigenschaften werden zusammen mit Makrokennzeichen und Artikelnummern
+aufgelöst.
+
+Das Merkmal `explicit_macro_part_additions` fügt die optionalen `Clip.device_part_additions` hinzu, eine Map von Betriebsmittelkennzeichen auf Arrays von Artikelnummern. Sie fordert ausdrücklich an, fehlende **wörtliche** Zubehörverweise hinzuzufügen, die in den passenden `devices[tag].parts` des Clips bereits vorhanden sind. Sie kann keinen nicht zugewiesenen Artikel und keinen automatischen Verweis hinzufügen, keinen vorhandenen Artikel ersetzen und keine lokale Menge überschreiben. Ohne diese Map behalten Einfügen und Makroeinfügung die obigen Regeln für vorhandene Betriebsmittel. Kennzeichen und Nummern unterstützen Makroparameter, Zielstruktur und Umbenennen bei Kollisionen. Dies ist eine Einfügeabsicht, keine Anweisung, die gewöhnlichen Standardwerte des Projekts für Kopieren/Einfügen zu ändern.
+
+Das Merkmal `per_wire_junctions` fügt die optionalen `Wire.explicit_junctions` hinzu:
+ausgelassen erbt `page.explicit_wire_junctions`, true erfordert gezeichnete
+Verbindungsknotenkontakte, und false erlaubt implizite T-Kontakte. Implizite
+Verbindungen von Leiter zu Leiterinnerem erfordern, dass beide Leiter sie erlauben;
+explizite Verbindungsknoten und gespeicherte Endpunkte verbinden weiterhin. Anschlüsse
+an der Anschlussseite verwenden die Regel des einzelnen Leiters. Ein expliziter Leiter
+aktiviert außerdem gezeichnete physische Ziele in seinem elektrischen Netz.
+Die gemeinsamen Befehle add_wire, connect, route und update_wire nehmen
+`junction_policy: inherit|explicit|implicit` an. update_wire liefert diese Regel;
+Seitenabfragen und portable Clips behalten das optionale native Feld. Der Editor bietet
+dieselben Wahlmöglichkeiten in den Leitereigenschaften. Das Einfügen eines expliziten
+Makros ändert nie die Seiteneinstellung oder andere Leiter. Das Zwischenspeichern der
+Abtastung verfolgt Regeländerungen, und das Bereinigen von Leitern sowie das
+Zusammenführen kollinearer Leiter erhalten unterschiedliche Regeln und Eigenschaften.
+
+`apply_cable_part` (`cable`, `part`) wendet einen Artikel des Projekts oder des
+eingebauten Katalogs auf ein vorhandenes Kabel an. Es verwendet dieselbe Operation wie
+der Editor, einschließlich Typ, gelieferter Adernamen und Querschnitt, und
+`Outer diameter` aus den technischen Daten in Millimetern. Fehlende oder ungültige
+Durchmesser setzen die Überschreibung auf null zurück, sodass die Verlegung ihre
+Schätzung verwendet. Es liefert die konfigurierten Kabelfelder und `diameter_mm` (null
+bedeutet geschätzt) und weist unbekannte Kabel- oder Artikelnamen zurück, ohne den
+Zustand zu ändern.
+
+`list_cable_parts` nimmt keine Parameter und liefert die verfügbaren Kabelartikel aus
+den Projektartikeln und dem eingebauten Katalog, nach Nummer sortiert und ohne
+Duplikate. Projektdefinitionen haben Vorrang, einschließlich einer lokalen Änderung der
+Produktgruppe. Zeilen enthalten Nummer, Typ, Beschreibung, Hersteller, gelieferte Adern
+und Querschnitt sowie einen positiven angegebenen `diameter_mm` oder null. Der Editor
+verwendet denselben Vorrang mit seiner konfigurierten Artikeldatenbank.
+
+Das Merkmal `portable_cables` trägt Kabelbestände und ihre referenzierten lokalen
+Artikel in `Clip.cables`. Kopieren/Einfügen und Makroeinfügung vergeben frische
+Kabel-IDs und kollisionsfreie Kennzeichen in der Zielstruktur und ordnen
+Markierungssymbole, Leiter, Verbindungsdefinitionen und Kabeldefinitionslinien
+einheitlich neu zu. Aderzuordnungen werden nur für Kabel behalten, die dem Clip
+gehören. Clips alter Art ohne Kabeldefinitionen leeren weiterhin Leiter-/Aderverweise.
+Kabeltextfelder unterstützen auch native Makroplatzhalter. Dieses Verhalten teilen sich
+alle Frontends.
+
+Ein expliziter Verweis auf einen Funktionsartikel kann den passenden Kabelartikel
+auflösen, wenn dasselbe Kennzeichen auch einen gewöhnlichen Materialdatensatz eines
+Betriebsmittels hat. Der gewählte Artikel muss zu einer tatsächlichen Zuordnung passen;
+unbekannte Verweise bleiben ungültig. Kabelmaterial bleibt im Kabelbestand, statt in der
+gewöhnlichen Stückliste der Betriebsmittel doppelt geführt zu werden.
+
+Ergebnisse physischer Verbindungen können dasselbe Endpunktpaar mehr als einmal
+enthalten, wenn getrennte Kabeladern unterschiedliche einfache gezeichnete Wege haben.
+Jede Verbindung behält ihre eigenen Leiter-IDs und Kabel-/Adereigenschaften für Berichte
+und Verlegung. Ein loser Stich wird nicht als zusätzliche vollständige Verbindung
+behandelt. Die bestehenden Verbindungsbefehle und die Berichts-Registry stellen dieses
+Verhalten in jedem Frontend bereit.
+
+Der gemeinsame Befehl `apply_cable_part` aktualisiert explizite Verweise platzierter
+Funktionen, die nur zum vorherigen Kabelartikel gehörten. Verweise auf einen
+gewöhnlichen Betriebsmittelartikel unter demselben Kennzeichen sowie ungültige oder
+nicht zugehörige explizite Verweise bleiben erhalten. Der Kabeleditor verwendet dieselbe
+Kernoperation für Verweise bei der Katalogauswahl und bei direkten Bearbeitungen der
+Artikelnummer. Länge und Leiterzuordnungen bleiben beim Anwenden von Katalogkabeldaten
+erhalten.
+
+Das Host-Merkmal `macro_definition_parameters` erweitert native Makroplatzhalter auf
+Buchstaben portabler Symboldefinitionen, Standardbeschriftungen, Standardfunktionstexte
+und Standardeigenschaften, Anschlussbeschriftungen, Textprimitive und wörtliche Zeilen von
+Attributblöcken. Symbolschlüssel, Eigenschaftsschlüssel, kodierte Bilder und rohe
+Quellmetadaten behalten ihre Identität. Die Auflösung arbeitet vor der Installation auf
+einer Kopie des Clips und wird von Desktop, CLI und MCP geteilt. Importer, die
+Parameter von Quellvorlagen umwandeln, sollten dieses Merkmal verlangen, damit ältere
+Hosts keine statische Grafik hinterlassen, die nicht zu den aufgelösten Instanzen passt.
+
+`insert_macro` nimmt optionale `values` an, ein Objekt, das Platzhalternamen auf
+Zeichenketten abbildet. Es löst Instanzfelder und Felder portabler Definitionen vor dem
+Einfügen zusammen auf; unbekannte Platzhalter bleiben wörtlich. Ungültige Werte, die
+keine Zeichenketten sind, schlagen vor jeder Bearbeitung fehl. Wird der Parameter
+ausgelassen, bleibt bestehender nicht aufgelöster Vorlagentext erhalten. Diese Option
+ist über die gemeinsame Registry in jedem Frontend verfügbar.
+
+`macro` kann auch eine Makrobibliothek sein (der JSON-Export des Editors): `name` wählt
+das Makro, das entfallen kann, wenn die Bibliothek nur eines enthält, und `variant` eine
+seiner Varianten (Standard die erste). Ein Fenstermakro wird bei `x` / `y` eingefügt und
+als Makrokasten festgehalten (`macro_box` der Antwort), wie beim Platzieren im Editor;
+ein Seitenmakro wird als neue Seite nach `page` eingefügt (`page` der Antwort).
+`make_macro` gibt das Makro aus Elementen einer Seite (`ids`) oder der ganzen Seite mit
+den Symboldefinitionen, Betriebsmitteln, Kabeln und Artikeln zurück, die es verwendet,
+ohne das Projekt zu ändern.
+
+Das Host-Merkmal `parallel_cable_cores` bestätigt, dass Verbraucher physischer
+Verbindungen getrennte gestaltete parallele Aderwege behalten. Importer müssen den
+laufenden Host ebenso prüfen wie eine getrennte Prüf-CLI, bevor sie Stromkreise mit
+zugewiesenen Kabeladern annehmen; ein neuerer Prüfer kann die Berichts-Engine eines
+älteren Editors nicht aktualisieren.
+
+Das Merkmal `page_property_blocks` löst Projekt-/Seiteneigenschaften in
+Attributblöcken von Symbolen über ihren platzierten Zeichnungskontext auf. Andere Felder
+behalten die Funktionsauswahl, einschließlich des gewählten Artikels. Das
+schreibgeschützte `page.local_name` liefert die Seitennummer ohne ihr Abschnittspräfix;
+`page.section_pages` zählt die Seiten im selben Abschnitt (Seiten der obersten Ebene
+bilden Abschnitt null). Beide aktualisieren sich nach Bearbeitungen.
+
+Das Merkmal `page_template_values` behält die Map `values` einer Seitenvorlage beim
+Speichern, Austauschen und Einfügen. Leere Maps alter Art bleiben kompatibel. Der
+gemeinsame Befehl list_page_templates liefert diese Standardwerte, und jedes Frontend
+wendet sie über dieselbe Einfügeoperation an. Importer sollten beide Merkmale prüfen,
+bevor sie wiederverwendbare Quellrahmen mit bearbeitbaren Kontextfeldern liefern.
+
+Das Merkmal `page_frame_fields` fügt die berechneten Eigenschaften
+`page.section_last_number`, `page.previous_local_name` und `page.next_local_name` hinzu.
+Die letzte Nummer verwendet die natürliche Sortierung; benachbarte Seiten folgen der
+bearbeitbaren Reihenfolge ihres Abschnitts, mit leeren Werten an beiden Enden. Für die
+Blätter 11 bis 23 ist die Seitenzahl 13, während die letzte Nummer 23 ist. Einfügungen,
+Löschungen und Neunummerierung aktualisieren diese Felder. `page.function_designation`
+und `page.location_designation` enthalten die Aspektzeichen `=` und `+`, einschließlich
+bloßer Zeichen für einen nicht konfigurierten Aspekt.
+Diese schreibgeschützten Eigenschaften sind über die gemeinsame Eigenschafts-Registry,
+Attributblöcke von Symbolen, Freitext-Platzhalter und Schriftfeldformulare verfügbar.
+
+
+Das Host-Merkmal `function_cable_references` stellt die bearbeitbare Eigenschaft
+`function.cable` der Klasse Funktion bereit, die das volle Kabelkennzeichen für eine
+platzierte Markierung enthält. Das Umbenennen des Kabels über die Kabeltabelle oder den
+Editor aktualisiert diese Verweise, passende Markierungskennzeichen, Leiterzuordnungen,
+Anschlusspunkte und Definitionslinien, einschließlich inaktiver Modelloptionen.
+Gewöhnliche Betriebsmittelsymbole mit demselben Kennzeichen bleiben getrennt. Das
+Löschen des Bestandseintrags leert seine explizite Markierungszuordnung und seine
+Aderzuordnungen, entfernt seine eigenen Weg- und Zubehördefinitionen und behält
+gewöhnliche Endpunktstellen von Betriebsmitteln. Portabler Makro-/Zwischenablageinhalt trägt das referenzierte Kabel
+und bildet die Zuordnung auf das frisch eingefügte Kabelkennzeichen ab. Verwenden Sie
+`set_properties` auf `function:<symbol id>`, um die Zuordnung zu bearbeiten; bestehende
+Registry-Operationen gelten gleichermaßen für Desktop, CLI und MCP.
+
+
+Zellen mit Kabelkennzeichen (`table_set`, Tabelle `cables`, Spalte `Cable`) und die
+Kabelverwaltung verwenden dieselbe atomare Operation `ops::rename_project_cable`. Sie
+kürzt das eingegebene Kennzeichen, prüft seine Bezeichnung, lehnt Duplikate und
+Änderungen an freigegebenen Zeichnungen ab und aktualisiert Verweise erst nach der
+Prüfung. Die Kabelverwaltung hält Entwurfstext außerhalb des Projekts bis zur
+Eingabetaste oder zum Verlust des Fokus; Esc verwirft den Entwurf.
+
+Eine Funktion mit einem expliziten Verweis `function.cable` löst ihren gewählten und
+zugewiesenen primären Artikel über diesen Eintrag des Kabelbestands auf. Ein geänderter,
+geleerter oder fehlender Kabelartikel wird sofort wiedergegeben, einschließlich direkter
+Bearbeitungen von Kabeleigenschaften und Tabellen. Zwischengespeicherte Artikelauswahlen
+von Funktionen verdecken diese Zuordnung nicht. Die gewöhnliche Artikelauswahl von
+Funktionen behält ihre bestehenden Regeln für explizite Verweise.
+
+
+Das Merkmal `cable_property_blocks` löst Zeilen der Klasse Kabel in Attributblöcken von
+Symbolen gegen den expliziten Verweis `function.cable` des Symbols auf. Ein fehlendes
+explizites Ziel bleibt unaufgelöst; Symbole ohne diesen Verweis behalten den
+Kabelkontext alter Art über dasselbe Kennzeichen. Dieser Kontext gilt auch für
+platzierte Kabeleigenschaften und wird von Zeichenfläche und Exporten geteilt. Der
+Symboleditor bietet Eigenschaften der Klasse Kabel an. Platzierte Eigenschaften der
+Klasse Artikel lösen den gewählten Katalogartikel der Funktion auf, einschließlich des
+aktuell verknüpften Kabelartikels und nicht primärer Betriebsmittelzuordnungen.
+
+Hosts, die `placed_wire_labels` bekannt geben, behalten `Wire.labels`, auch wenn
+`hide_labels` automatische Beschriftungen unterdrückt. Jedes Layout enthält `kind`
+(`Core`, `Cable`, `Number`, `Color` oder `CrossSection`), den Befestigungsanteil `along` (0..1 von a
+nach b), `offset` in Zeichnungs-mm, `size`, `anchor`, `angle` und optionale RGB-`color`.
+Der Text kommt vom aktuell besitzenden Leiter; `Color` und `CrossSection` zeigen den
+resultierenden Wert, `resulting_color` und `resulting_cross_section` von `get_page`:
+den des Leiters selbst, sonst einen an einem anderen Leiter seines Zugs gesetzten, sonst
+bei einer Kabelader den aus Kabel und Aderbezeichnung, sonst den des Potentials, sonst
+die Leitervorgaben (PE nimmt nie die Vorgabefarbe, und ein definiertes Potential ohne
+Farbe fällt nicht auf die Vorgaben zurück). Hosts, die `wire_cross_section_labels`
+bekannt geben, kennen die Art `CrossSection` und zeichnen diese resultierenden Werte;
+Hosts ohne diese Funktion können ein Projekt mit dieser Art nicht laden. Eine sonst
+unbekannte Art wird als `Unknown` geladen und zeichnet nichts. `update_wire` nimmt
+`labels: {"items": [...]}` an, um die Layouts zu ersetzen, oder ein leeres Array items,
+um sie zu entfernen. Ungültige Layouts weisen den ganzen Befehl zurück. Beschriftungen
+folgen ihrem Leiter beim Bearbeiten und werden einmal neu verteilt, wenn die Verlegung
+neue Abschnitte erzeugt.
+
+Nicht angehängte Adermarkierungen können unabhängigen bearbeitbaren Text in den
+indizierten Eigenschaften `function.cable_core[1]` bis `[64]` behalten. Importer sollten
+platzierte Leiterbeschriftungen für Markierungen verwenden, die auf einen tatsächlichen
+physischen Leiter verweisen, sodass Bearbeitungen der Leiterader den gezeigten Text
+automatisch ändern.
+
+`rename_symbol_device` nimmt die `id` eines platzierten Symbols und `new_tag` an. Ein
+expliziter Verweis `function.cable`, der zu seinem gezeigten Kennzeichen passt, wählt
+den Kabelbestand; gewöhnliche Betriebsmittel mit geteiltem Kennzeichen bleiben
+unabhängig. Fehlende Kabelziele, doppelte Kabelkennzeichen und Verweise auf freigegebene
+Zeichnungen weisen die Operation zurück. Das Umbenennen der gewählten Funktion im Editor
+verwendet dieselbe Operation. `rename_device` folgt dem Kabelbestand, wenn keine
+gewöhnliche Betriebsmittelidentität dieses Kennzeichen teilt. Verweise auf
+Materialeigentümer folgen Kabelbearbeitungen nur, solange das alte Kennzeichen keine
+gewöhnliche Betriebsmittelidentität hat.
+Das Umbenennen eines Betriebsmittels oder Kabels kann ein unverändertes importiertes
+Präfix mit Leerzeichen behalten; der neue endgültige Betriebsmittelname folgt weiterhin
+den normalen Prüfregeln für Kennzeichen.
+
+`delete_device` nimmt das Kennzeichen `tag` eines Betriebsmittels an und löscht es aus
+dem ganzen Projekt: seine Funktionen auf allen Seiten, seine Plätze im Aufbau und seine
+Betriebsmitteldaten. Seiten, die nicht bearbeitet werden können, behalten ihre Funktionen
+(`kept`). Vollständig löschen im Editor (Ctrl+Delete) verwendet dieselbe Operation; eine
+dort gewählte Klemme wird allein gelöscht.
+
+### Explizite Ausrichtung im Schaltschrank
+
+Hosts, die `explicit_panel_rotations` bekannt geben, erhalten optionale numerische Werte
+`PanelItem.rotation` von 0, 90, 180 und 270 (im Uhrzeigersinn in der Ebene der Fläche).
+Negative Vielfache von 90 werden angenommen und normalisiert. Fehlende Werte erhalten
+die Ableitung aus den Abmessungen alter Art; eine explizite Null unterdrückt diese
+Ableitung. Die gespeicherten `x`, `y`, `w`, `h` bleiben die bereits ausgerichtete
+Grundfläche. Importer dürfen diese Abmessungen nicht ein zweites Mal drehen. Grafik,
+3D-Netze, Positionen und Austrittsrichtungen von Anschlusspunkten, Montagezubehör und
+exakte Bohrbilder folgen dem Winkel.
+
+`set_panel_item(rotation: ...)` ändert die Ausrichtung, ohne die Grundfläche zu
+verschieben oder in der Größe zu ändern. `infer_rotation: true` leert den expliziten
+Winkel; beides anzugeben ist ein Fehler. Elementabfragen liefern `rotation` und
+`effective_rotation`.
+`arrange_panel_items(action: "rotate")` dreht gewählte Elemente um 90 Grad um ihre
+Mittelpunkte und tauscht Breite und Höhe, passend zur Aktion Drehen des Editors.
+
+Optionale boolesche Parameter im Editor bieten Plugin-Standard verwenden, Aktiviert und
+Deaktiviert an. Das erste lässt das Argument aus, sodass externe Plugins ihre
+dokumentierten Standardwerte behalten; ein explizites false bleibt in jedem Frontend von
+der Auslassung verschieden.
+
+### Revisionen von Symboldefinitionen
+
+`merge_symbol_definitions` nimmt `definitions: {"items": [<UserSymbol>, ...]}` an.
+Der vollständige Stapel wird vor jeder Änderung deserialisiert und geprüft. Es liefert
+`keys`, einen aufgelösten Schlüssel je Eingabe in Quellreihenfolge, und `added`, die
+Anzahl neuer Definitionen. Identische typisierte Definitionen verwenden ihren
+vorhandenen Schlüssel wieder. Konflikte versuchen `<original>_import_1`, `_import_2`
+und so weiter und verwenden eine gleiche vorhandene Revision wieder. Vorhandene
+Definitionen und Seiteninstanzen bleiben unverändert. Zwei Eingaben mit demselben
+ursprünglichen Schlüssel können verschiedene Revisionsschlüssel liefern, daher sollten
+Importer Verweise innerhalb jedes eingehenden Clips abbilden, statt eine globale Map der
+ursprünglichen Schlüssel aufzubauen.
+
+Editor, CLI, MCP und externe Plugins verwenden alle denselben registrierten Befehl.
+Die native Typisierung normalisiert Standardfelder und numerische Genauigkeit vor dem
+Vergleich; Importer sollten diese Operation verwenden, statt rohe gespeicherte
+JSON-Objekte zu vergleichen. Dies ist dieselbe Kernoperation, die beim Einfügen
+portabler Makrodefinitionen verwendet wird.
+
+### Selbst gestaltete Plotrahmen
+
+Hosts, die `plot_frame_artwork` bekannt geben, nehmen `forms.frames[].artwork` an, ein
+Array von Symbol-Zeichnungsprimitiven in Papiermillimetern. Nicht leere Grafik ersetzt
+den erzeugten Rand und das erzeugte Schriftfeld; `visible` steuert die gesamte
+Rahmenzeichnung. Eigenschaftsblöcke lösen aktuelle Projekt- und Seiteneigenschaften für
+jede Seite auf, die ihn verwendet. Die Grafik gehört zum wiederverwendbaren Rahmen und
+ist kein auswählbarer Schaltungsinhalt. Primitive mit einer `color` (Pfade, Kreise, Texte, Eigenschaftsblöcke: ein farbiges Logo) behalten sie; die anderen werden in der Rahmenfarbe gezeichnet.
+Der gemeinsame Befehl `set_frame` nimmt optionales JSON `artwork: {"items": [...]}` an; ein leeres Array items
+stellt den erzeugten Rahmen wieder her. `list_frames` enthält die Grafik. Zeichenfläche,
+Rahmenvorschau und Exporte verwenden denselben Renderer. Ältere Projektdateien behalten
+erzeugte Rahmen.
+Texte der Grafik füllen die Platzhalter der Schriftfelder und `{frame.column}` /
+`{frame.row}` (Spalte und Zeile am Text). Hosts, die `plot_frame_numbering` bekannt geben,
+nehmen `forms.frames[].column_numbering` an: `"page"`
+(weggelassen), `"project"` oder `{"structure": "Function"}` (ein Aspekt: Die Spalten zählen
+über die Seiten mit denselben Kennzeichen dieses Aspekts und der Aspekte darüber weiter);
+`set_frame` und `list_frames` nehmen und geben es als `page`, `project` oder den Schlüssel
+eines Aspekts (`function`, `location` …). Das Feld ist optional; `API_VERSION` bleibt
+unverändert.
+
+### Schriftfeldbilder und Textstile
+
+Hosts, die `title_block_images` bekannt geben, nehmen Elemente `Image` in Schriftfeldern
+(`forms.title_blocks[].items`) und in gezeichneten Auswertungsformularen
+(`layout.header`, `layout.row`) an:
+`{"type": "Image", "a": {…}, "b": {…}, "picture": {"file": {"name", "data"}, "px": [w, h]}}`
+mit einem base64-kodierten PNG oder JPEG, das unter Beibehaltung seines
+Seitenverhältnisses in das Rechteck `a`..`b` eingepasst wird. Ohne `picture` zeigt das
+Element `info.logo` (gleiche Form wie `picture`), das Projektlogo, das auch das
+Deckblatt zeigt: über dem Projektnamen oder eingepasst in `info.cover_logo` (`x`, `y`,
+`width`, `height` in mm von der oberen linken Ecke der Zeichenfläche; Befehl
+`set_cover_logo`). Elemente `Text` nehmen optional `bold`, `italic`, `angle` (Grad,
+gegen den Uhrzeigersinn) und `width_factor` an (0,1 … 10, weggelassen: 1). Die Platzhalter `{page.previous}`, `{page.next}` und
+`{rev.N.name|date|author|description}` (N-letzte freigegebene Revision) werden wie die
+anderen gefüllt. Die gemeinsamen Befehle `list_title_blocks`, `set_title_block`
+(Elemente als `items: {"items": [...]}`), `rename_title_block` (die Seiten, Seitenvorlagen, Plotrahmen und Seitentypen, die
+das Schriftfeld gewählt haben, folgen), `delete_title_block` (sie erhalten den
+Standard), `set_default_title_block`, `title_block_from_dxf` (gelesen aus dem `content` einer
+DXF-Zeichnung) und `set_page` (`title_block`) bearbeiten sie; die Kommandozeile fügt
+`add_title_block_image` und `set_project_info` (`logo`) für Bilddateien und
+`title_block_from_file` für ein aus einer DXF- oder DWG-Datei gelesenes Schriftfeld
+hinzu.
+
+### Formularbedingungen, Stile, QR-Codes und Stempel
+
+Hosts, die `form_customization` bekannt geben, nehmen diese weiteren Felder von
+`forms` an (alle optional, ältere Dateien und Plugins lassen sie aus):
+
+- Jedes Element eines Schriftfelds oder gezeichneten Formulars nimmt
+  `show: {"filled": "…", "page_types": [...]}` an: Es wird nur gezeichnet, wenn `filled`
+  (mit Platzhaltern) nicht leer ist, und nur auf Seiten der angegebenen Typen
+  (`schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`).
+  `Line`, `Rect` und `Text` nehmen `color: [r, g, b]` an, `Line` und `Rect` `dashed`.
+  `{"type": "Qr", "a": {…}, "size": mm, "text": "…"}` zeichnet einen QR-Code
+  (Byte-Modus, Stufe M) des gefüllten Texts.
+- `forms.page_type_title_blocks` ordnet Seitentypen Schriftfeldnamen zu, und
+  `forms.frames[].title_block` nennt das Schriftfeld eines Plotrahmens. Eine Seite
+  verwendet ihr eigenes Schriftfeld, sonst das ihres Typs, ihres Rahmens, den
+  Projektstandard, Standard.
+  `forms.frames[].title_height` ist die Höhe, die der Rahmen für sein Schriftfeld
+  freihält, in mm bei 400 mm Rahmenbreite (fehlt oder 0: 32 mm), z. B. 16 für ein
+  einzeiliges Schriftfeld.
+  `forms.frames[].margin_y` ist der Abstand des Rahmens vom oberen und unteren
+  Papierrand (fehlt: `margin`, dann der Abstand auf allen Seiten); `right_strip` und
+  `bottom_strip` wiederholen die Zeilenbeschriftung rechts der Zeichenfläche und die
+  Spaltenbeschriftung darunter (fehlt: false). `set_frame` speichert für null oder den
+  Wert von `margin` kein `margin_y`, und `list_frames` gibt für einen Rahmen ohne es null an.
+- `forms.stamp` (`draft`, `review`, `approved`, `released`, `size`, `angle`, `color`)
+  ist ein Text, der je nach Zustand des Revisionsablaufs quer über jede Seite gezeichnet
+  wird; die Platzhalter `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` und
+  `{rev.N.approved_by|approved_date}` geben den Zustand an und wer eine Revision
+  freigegeben hat.
+- Auswertungsformulare nehmen `totals` (unter der letzten Zeile summierte Spalten),
+  `hide_sums` (lässt die Summen weg, die die Auswertung selbst bildet, die Preise der
+  Stückliste je Währung; sonst nimmt ein Formular sie anstelle der eigenen Summenzeilen
+  der Auswertung in seine Summenzeile auf), `shade_rows` und `align` (`{column: "Left" | "Center" | "Right"}`) an; eingefrorene
+  Berichtsseiten behalten sie in `totals`, `shade_rows` und `align` ihrer Tabelle.
+
+Befehle: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
+(`title_block`, `title_height`, `margin_y`, `right_strip`, `bottom_strip`); `set_title_block` nimmt die neuen Elementfelder an. Die
+Formularbibliothek (Datei und die Bibliothek `forms` des Artikelservers, `GET` /
+`PUT /api/v1/libraries/forms`) trägt auch `frames`; die Kommandozeile lädt und
+veröffentlicht sie mit `parts_company_forms` (mit `publish`).
+
+### Live-Felder für Funktionsverweise
+
+Hosts, die `function_cross_references` bekannt geben, lösen die schreibgeschützte
+Eigenschaft `function.cross_references` aus dem aktuellen nativen Index der
+Betriebsmittel und Unterbrechungspunkte und den Verweiseinstellungen auf. Zeilen von
+Eigenschaftsblöcken behalten die gestaltete Platzierung und den Fluss, während ihr Text
+umbenannten Seiten, Abschnitten und geänderten Betriebsmittelzielen folgt.
+Ihre Links auf die Zielseite je Zeile überstehen den PDF-Export; Text auf der
+Zeichenfläche und im SVG verwendet denselben Resolver. Ein explizites Feld ersetzt
+den automatischen Verweistext; gewöhnliche Symbole behalten automatische Anmerkungen.
+Bibliotheks-/Geistervorschauen ohne Projektkontext lassen die Verweiszeile leer.
+
+Der gemeinsame Befehl `list_cross_references` liefert für jede Funktion `id`, `page`,
+`tag`, mehrzeiligen `text` und `references` (Text und Zielseite, null für fehlende
+Ziele). Die optionalen Filter `id` und `page` verwenden native Symbol-IDs und
+Seitennamen. Die Eigenschaft ist auch über `get_properties` und Eigenschaftsauswahlen
+verfügbar; `set_properties` weist Versuche zurück, ihren berechneten Wert einzufrieren.
+
+### Eigenschaftspfade und Abfragen
+
+Ein Eigenschaftspfad benennt eine Eigenschaft eines Objekts: `device.rated_power` (vollständiger Name), `rated_power` (Kurzname innerhalb der Objektart), `device.supplementary[2]` (Index) oder `device.part.manufacturer` (Sprünge `.part.` und `.device.` zum zugehörigen Artikel oder Gerät). Eine fehlende Beziehung hat keinen Wert; ein Name, den keine Eigenschaft hat, ist ein Fehler.
+
+`query_property` liefert die Objekte einer `kind` (Vorgabe: der erste Name des `path`), deren Eigenschaft einen Wert hat oder `compare` erfüllt: ein Operator (`=`, `!=`, `<`, `<=`, `>`, `>=`, `~` für enthält) und ein Wert, der im Typ der Eigenschaft gelesen wird. Eine Größe nimmt eine Einheit ihrer Gruppe (`> 5 kW`; ohne Einheit die SI-Basiseinheit) und wird in SI verglichen; eine Einheit einer anderen Gruppe ist ein Fehler.
+
+```json
+{"path": "device.drive_power", "compare": "> 5 kW", "kind": "device"}
+```
+
+Jedes Ergebnis hat `object` (wie `get_properties` es liest), `title` und `value`. `define_property` nimmt auch `id` (diese Eigenschaft ändern), `kinds` (Objektklassen durch Kommas getrennt), `unit_group` (z. B. `power`), `bounds` (`min..max`) und `pattern` sowie den Typ `quantity`; `list_property_definitions` zeigt `id`, `kinds` und `unit_group`; `rename_property` gibt einer Benutzereigenschaft einen neuen Schlüssel und behält `id`, Werte und Platzierungen. Die Erweiterungen sind abwärtskompatibel; `API_VERSION` bleibt gleich. Später ergänzt: `define_property` nimmt `overrides` (die Ebenen, auf denen ein Wert gesetzt werden darf, durch Kommas getrennt: `project`, `function`, `object`; standardmäßig alle, `library` für keine), `set_properties` und `define_function` weisen einen Wert auf einer nicht erlaubten Ebene zurück, `set_project_defaults` setzt Werte für das ganze Projekt (die Ebene zwischen Teil und Vorgabe der Definition; `get_properties` zeigt `origin` `project` und `overridden`), und `reset_property` entfernt den Wert eines Objekts, sodass wieder der geerbte angezeigt wird. Blockeigenschaften: `define_property` nimmt `format` (den Text eines Formats, das den Wert berechnet, in der Formatsprache; eine neue Definition ohne `format` behält das Format, ein leerer Text entfernt es), `list_property_definitions` zeigt es, `get_properties` zeigt `error`, wo ein Format fehlschlägt (der Wert ist dann `#ERR`), und der Befehl `eval_format` (`object`, `text`) liefert den Wert als `text`, seinen `type`, die benötigten `steps`, die gelesenen Eigenschaften `reads` und die `errors`. Der Befehl `check_format` (`text`, `class` der Eigenschaft, standardmäßig `device`) prüft den Text eines Formats, ohne es auszuwerten: `ok`, die `errors` (ein Syntaxfehler mit seiner Stelle, ein Name, den keine Eigenschaft hat), die gelesenen Eigenschaften `reads` und seine `cost`, die geschätzten Schritte (der aufwendigste Weg durch das übersetzte Format, ein Pfad durch eine Menge zählt mit der Größe, die die Menge im Projekt haben kann); `expensive` sagt, dass die Kosten über dem `limit` von 2000 Schritten liegen, was die Prüfung `expensive_formats` für die Formate der Eigenschaftsdefinitionen meldet. Jedes Format läuft übersetzt, und sein Programm wird nach dem gebundenen Text aufbewahrt. Ein Wert auf einer Überschreibungsebene, die die Definition erlaubt, gilt vor dem Format; ohne eine solche (`overrides` `library`) lehnt `set_properties` ihn ab. Formate, die einander lesen, teilen ein Budget von 10000 Schritten und schachteln höchstens 16 tief; ein Zyklus gibt jeder Eigenschaft darin einen Fehler. Reguläre Ausdrücke und Ersetzungstabellen: Formate haben `regex_match`, `regex_find`, `regex_find_all`, `regex_replace`, `regex_split` und `regex_captures` (auch Muster mit Rückverweisen und Look-arounds; ein Muster, das über die verbleibenden Schritte hinaus zurückläuft, gibt den Fehler eines Formats über seinem Budget) und `replace(value, table)`. Die Befehle `define_replacement_table` (`name`, `entries` als Objekt aus Werten und den Texten, die sie ersetzen, `level` `project` oder `global`, `fallback`) und `remove_replacement_table` (`name`, `level`) verwalten die Tabellen: die globalen werden mit der Eigenschaftsbibliothek exportiert und importiert, die des Projekts nicht. Eine Tabelle, die ein Format nennt, lässt sich nicht entfernen, solange sie die letzte ihres Namens ist, und `check_format` meldet ein Format, das eine Tabelle nennt, die keine Ebene hat. Die Ergänzungen sind abwärtskompatibel. Formaterweiterungen: Die Adressfunktionen `address_byte`, `address_bit`, `address_add(a, bits[, startbit, bitsize])`, `address_byte_add`, `address_word_add` und `address_next_even_byte` arbeiten mit SPS-Adressen der Form `byte.bit` (`2.3`, auch nach einem Operanden wie `I0.6` oder `%IX1.7`, den das Ergebnis behält; eine Zahl nur, wenn sie ganz ist; das Ergebnis ist eine Adresse als Text), `error(text)` beendet ein Format mit einem Fehlerwert (`#ERR`, der Text als Fehler der Eigenschaft: ihr Tooltip im Eigenschaftenfenster und `error` in `get_properties`; `on_error` fängt ihn ab), und der Befehl `freeze_property` (`object`, `keys`) schreibt den Wert, den das Format einer Eigenschaft berechnet, in einem Rückgängig-Schritt als eigenen Wert des Objekts, wo die Definition einen eigenen Wert an einem Objekt erlaubt und kein Wert des Objekts oder des Projekts Vorrang vor dem Format hat (`reset_property` lässt das Format wieder gelten). Die Ergänzungen sind abwärtskompatibel. `define_function` nimmt `through`, die Paare von Anschlusspunkten, durch die der Strom fließt (`1:2 3:4 5:6 N:N'`, getrennt durch Leerzeichen, Kommas oder Semikolons; ein Paar, das nicht aus zwei durch genau einen `:` verbundenen Bezeichnungen besteht, wird abgelehnt), und die Funktionsdefinitionen, die `list_function_definitions` auflistet und `define_function` zurückgibt, zeigen es; ein leerer Wert gibt keine an. Ein Paar, das einen Anschlusspunkt nennt, den die Bezeichnungen der Definition, sonst ihr Symbol, nicht haben, wird abgelehnt (ein Anschlusspunkt ohne Bezeichnung lässt sich nicht nennen: Die Definition braucht dann eigene Bezeichnungen), ebenso ein Paar aus einem Punkt, ein Punkt in zwei Paaren und Paare einer Definition, deren Funktionsvorlage kein Messgerät und keine generische Funktion ist (Paare, die sie schon hat, bleiben ungenutzt, bis ihre Vorlage den Strom wieder durchlässt). Ohne `through` behält eine Definition die Paare ihrer Grundlage, auch Paare, die nicht mehr passen; ein Aufruf, der `symbol` oder `pins` setzt, verwirft diese (gibt keine an) und lehnt in `through` angegebene Paare ab, die nicht passen; Paare, die die eingebauten des Symbols der Grundlage sind, folgen einem neuen Symbol mit eigenen eingebauten Paaren oder neuen Anschlusspunkten. `through_inherited` ist `true` für eine Zähler- oder generische Definition ohne eigene Paare (eine eingebaute außer den Energiezählern `fn.energy_meter` und `fn.energy_meter_ct`, die eigene Paare haben, eine Kopie davon oder eine, die gespeichert wurde, bevor sie Paare angab; sie erbt weiter, wenn sich ihr Symbol oder ihre Anschlusspunkte ändern): Sie übernimmt die der eingebauten Definition des Symbols, auf dem sie platziert ist, die die Anschlusspunkte nach den Beschriftungen dieses Symbols benennen, welche Bezeichnungen die Definition auch hat, und `through` zeigt die ihres eigenen Symbols. Eigene Paare benennen die Bezeichnungen der Definition: Werden die Bezeichnungen in anderer Reihenfolge geschrieben, müssen die Paare neu geschrieben werden. Wandlerzähler (`kwh3_ct`) haben eine eigene eingebaute Definition, `fn.energy_meter_ct`. Die Ergänzungen sind abwärtskompatibel. Prüfung: `set_properties` und `set_project_defaults` weisen einen Wert außerhalb der `bounds` seiner Definition zurück (eine Größe in SI verglichen) und einen, der nicht ganz zu ihrem `pattern` passt; `define_property` weist ein `pattern` zurück, das kein regulärer Ausdruck ist, und nimmt `protection` (`none`, `read_only`: nur Importe, Skripte und Plugins ändern die Werte, der Editor zeigt sie als nicht bearbeitbar; `locked`: jede Änderung eines Werts wird abgewiesen; eine neue Definition ohne diesen Parameter behält den Schutz), das `list_property_definitions` zeigt. Die Ergänzungen sind abwärtskompatibel. Schutz: Der Befehl `set_protection` (`object`: `page:<name>`, `function:<id>` oder `device:<tag>`; `off`; `source` `manual` oder `automatic`) schützt eine Seite, eine Funktion oder ein Betriebsmittel oder hebt den Schutz auf; ein Befehl oder eine Bearbeitung, die eine geschützte Seite (mit allem darauf) oder Funktion ändert oder löscht, die Artikel eines geschützten Betriebsmittels ändert oder eine seiner Funktionen löscht, wird mit dem Grund abgelehnt und ändert nichts; nur `set_protection` ändert den Schutz, und ein `automatic` hebt nie einen `manual` Schutz auf. Die Erweiterung ist abwärtskompatibel.
+
+Regionen (Roadmap 2.37): Das eingebaute Plugin `regions` hat die Befehle `add_region` (`page`, `points`, `name`, `kind`, die sechs Aspekte, `values`), `update_region`, `delete_region`, `list_regions` und `get_regions_at` (`x` und `y` oder `symbol`). `define_property` nimmt `inherit_from_region`: Ein Objekt ohne eigenen Wert erhält den Wert der innersten umgebenden Region, die einen hat. Weggelassen behält eine Neudefinition das Merkmal; verlangt wird es abgelehnt für andere Klassen als Betriebsmittel, Funktion, Klemme und SPS-Anschluss, für ein Format und für eine Definition, die keinen Wert je Objekt erlaubt, und eine Neudefinition, die es behält, wo es nicht mehr gelten kann, lässt es fallen. `list_property_definitions` zeigt `inherit_from_region`, `get_properties` zeigt `origin` `region`, und `get_page` listet die `regions` der Seite. Ein leerer Wert in `values` entfernt den Wert immer; ein Array oder Objekt als Wert wird abgelehnt. `points` darf die erste Ecke am Ende wiederholen (sie wird weggelassen); eine Ecke mehr als 1000000 mm vom Ursprung wird abgelehnt. `assign_model_option` lässt Regionen aus (sie folgen ihrer Seite) und antwortet mit `skipped_regions` und einer `note`. Die Erweiterungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
+Fehlende Wörter (Roadmap 2.35): Das eingebaute Plugin `languages` hat den Befehl `missing_words` (optional `language`): je Zielsprache des Projekts (oder der angegebenen) `language` und `words`, die verschiedenen Zeilen der Projekttexte ohne Übersetzung, jede mit ihren `places` (`kind`: `project`, `page`, `symbol`, `text`, `device`, `cable`, `plc_card`, `harness`, `potential`, `pct_loop` oder `revision`; `page`; `object`, ihre ID oder ihr Kennzeichen; `field`). `define_property` nimmt `translate`: Die Werte einer Text- oder mehrzeiligen Texteigenschaft sind Texte in der Quellsprache, die das Wörterbuch in Ausgaben einer anderen Sprache übersetzt und `missing_words` auflistet. Für einen anderen Typ wird es abgelehnt, eine Neudefinition ohne es behält die Markierung, und eine Definition, die einen anderen Typ bekommt, verliert sie. `list_property_definitions` zeigt `translate`. Die Prüfung `translations` gibt an, was sie liest. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
+Systemwörterbuch (Roadmap 3.11): ein Wörterbuch, das alle Projekte eines Rechners teilen, im CSV des Wörterbuchexports (erste Spalte die Quellzeile, eine Spalte je Sprachcode, Semikolons oder Tabulatoren) in der Datei, die `OPENECRAFT_DICTIONARY` nennt, sonst `dictionary.csv` im Datenordner des Editors; Editor und Befehlszeile lesen es beim Start. `OPENECRAFT_DICTIONARY` muss einen absoluten Pfad nennen; ein Schreiben ersetzt die Datei als Ganzes durch Umbenennen, sodass ein Programm, das sie währenddessen liest, das alte oder das neue Wörterbuch sieht. Der Sprachcode über der ersten Spalte bleibt bei jeder Zeile (`import_system_dictionary` zählt Zeilen als `imported`): eine Zeile, die das Wörterbuch in einer anderen Sprache und nicht in der Quellsprache des Projekts hat, bekommt keine Übersetzung. Es ändert kein Projekt von sich aus: `missing_words` gibt jeder Zeile die Übersetzung, die es hat, als `system` (ein Code mit Region, `de-de`, dient `de` und umgekehrt), und der Befehl `take_system_translations` von `languages` übernimmt diese als ein Rückgängig-Schritt in das Projektwörterbuch (`taken`). Die Befehlszeilenwerkzeuge `import_system_dictionary` (`path` oder `csv`, optional `file`) fügen ihm die Übersetzungen eines CSV hinzu, wobei die neuen gewinnen, und `system_dictionary` (optional `file`) zeigt seine `file`, `entries` und `languages`; der MCP-Server des Editors überlässt beide dem kopflosen. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
+Platzierte Eigenschaftstexte: Der Befehl `remove_placed_property` (`id`, `key`) des eingebauten Plugins `properties` entfernt den Text des Schlüssels, jede Kopie davon, und antwortet mit `removed` und `placed`; ein Schlüssel, der am Symbol nicht platziert ist, und ein Schlüssel, an den ein anderer Text des Symbols angedockt ist, werden abgelehnt. `get_page` listet die `placed_properties` jedes Symbols: `key`, `dx`, `dy`, `size`, `hidden` und `dock_to`. `place_property` und `remove_placed_property` ignorieren Leerzeichen um `key`. Die Erweiterungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
+### Geordnete Normen
+
+Hosts, die `library_standards` bekannt geben, halten `standards` im Projekt: `order` (die Normen vor General, die erste mit einem Schlüssel gewinnt), `kinds` (Listen einzelner Arten), `pins` (nach Art und Schlüssel die Norm, bei der ein Element bleibt) und `libraries` (nach Norm ihre `plot_frame`, `macro`, `page_template` und `plot_style_table`). Ein Plotrahmen, ein 3D-Makro, eine Seitenvorlage oder die Plotstiltabelle wird über seinen Schlüssel in den Normen der Liste bis hinunter zu General, den eigenen Elementen des Projekts, gesucht. Ein Projekt, dessen Normen Elemente enthalten, wird im Dateiformat 9 geschrieben, eines ohne im Format 8. Ein Plugin, das mit einem Projekt antwortet, behält `standards`, wie es sie bekommen hat; Felder und Arten, die der Host nicht kennt, bleiben ebenfalls erhalten.
+
+Das eingebaute Plugin `standards` hat die Befehle `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (ein leeres `standard` nimmt das Anheften zurück; abgelehnt, wenn es keines gibt) und `resolve_library_item` (`kind`, `key`). `set_standards` und `remove_library_item` werden unter Nennung der Seiten abgelehnt, wenn ein Plotrahmen, den die Seiten verwenden, nicht mehr gefunden würde. Das Bearbeiten oder Löschen eines Elements, das eine Norm verdeckt, lehnen `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` und `import_plot_styles` ab; `list_page_templates` gibt `standard` an (die Norm, aus der eine Vorlage kommt) und zählt eine Vorlage nur als `builtin`, solange keine Norm sie hat; `parts_company_forms` lässt die Plotrahmen aus, die eine Norm verdeckt, und nennt sie in `shadowed`. Die Prüfung `standards` listet die Plotrahmen der Seiten, die aus einer Norm weiter unten in der Liste kommen als die erste, die ihre Art hat. Namen von Normen werden kleingeschrieben und enthalten nur Buchstaben, Ziffern, `_`, `-` und `.`; Namen in einer Projektdatei werden beim Lesen ebenso vereinheitlicht (`general` ist General: seine Elemente in `libraries` entfallen). `copy_library_item` kopiert nur in eine Norm der Liste der Art. Ein geteiltes Projekt geht auf dem Projektserver nur in das Format 9 über, solange keine andere Sitzung es geöffnet hat (das Speichern wird abgelehnt, bis sie schließen), da Sitzungen älterer Versionen die Änderung nicht bemerken würden. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
+### Hashes der Bibliothekselemente
+
+`list_library_items` (Plugin `library`, nur lesend) listet die Bibliothekselemente des
+Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschemata und die
+übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit `kind`,
+`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`; ein
+anderer Name ist ein Fehler, der diese aufzählt.
+
+Der Hash ist der BLAKE3-Hash, in 64 Hexadezimalziffern, des Inhalts des Elements in einer
+Normalform: das `item` seiner Datei als JSON ohne Leerraum, die Schlüssel jedes Objekts nach
+ihren UTF-8-Bytes sortiert. In Zeichenketten werden nur `"` und `\` maskiert (`\"`, `\\`)
+und die Steuerzeichen U+0000 bis U+001F als `\b`, `\f`, `\n`, `\r`, `\t` oder sonst
+`\u00xx` mit kleinen Hexadezimalziffern; jedes andere Zeichen bleibt UTF-8. Eine ganze Zahl
+von 64 Bit (eine Zahl ohne `.` und Exponent, von -2^63 bis 2^64-1) wird genau mit ihren
+Ziffern geschrieben, auch über 2^53. Eine ganze Gleitkommazahl innerhalb von 2^53 wird als
+ganze Zahl geschrieben (`60.0` als `60`), außer -0.0, die ihr Vorzeichen behält und als
+`-0.0` geschrieben wird. Jede andere Gleitkommazahl wird in der kürzesten Form geschrieben,
+die als derselbe Wert zurückgelesen wird, wie serde_json 1.0.154 sie schreibt (mit zmij):
+mit Dezimalpunkt, wenn ihre erste Ziffer zwischen 10^-5 und 10^15 liegt (`0.00001`,
+`123.456`), sonst mit einem Exponenten mit Vorzeichen und ohne führende Nullen (`1e-7`,
+`1e+21`, `1.5e+300`).
+
+ID, Schlüssel und Name der Hülle werden nicht gehasht. Wo das Element seinen Namen enthält
+(`key` eines Symbols, `number` eines Artikels, `name` eines Schriftfelds), ändert ein
+Umbenennen dieses Feld und damit den Hash; das Formular einer Auswertungsart (`report_form`)
+enthält die Auswertung nicht, für die es gilt, daher behält es beim Umbenennen seinen Hash.
+Die ID sagt, dass zwei Elemente dasselbe sind. Der Hash ist der des Elements in seiner Datei,
+und ein Speichern, das nichts ändert, behält ihn.
+
+Ein Eintrag wird nicht gelistet, wenn sein Schlüssel leer ist, wenn ein anderer Eintrag seiner
+Art denselben Schlüssel hat oder wenn sein Schlüssel den Dateinamen eines anderen Eintrags
+ergibt; jeder solche Eintrag steht unter `skipped` mit `kind`, `key` und `reason`
+(`empty_key`, `repeated_key`, `same_file`), ein wiederholter Schlüssel also einmal für jeden
+Eintrag, der ihn teilt. Ein wiederholter Schlüssel oder ein geteilter Dateiname behält die
+ganze Art in ihrer Datendatei statt einer Datei je Element, ebenso ein leerer Schlüssel bei
+den Arten, die in einer Datendatei stehen; Artikel und Symbole schreiben einen Eintrag mit
+leerem Schlüssel in eine eigene Datei. Die übrigen Einträge einer Art in ihrer Datendatei
+werden trotzdem gelistet, mit dem Hash, den ihre eigene Datei hätte. Die Erweiterung ist
+abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
+```json
+{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+```
+
+### Quelle und Ziel von Verbindungen
+
+Hosts, die `connection_source_target` bekannt geben, geben jeder Verbindung von
+`list_connections` ihre Quelle als `from` und ihr Ziel als `to`. Die erste Regel, die
+entscheidet, gewinnt: ein Vertauschen der Enden (`layout.connection_sources`, Paare aus
+`source` und `target` als Anschlüsse wie `-K1:13`), eine Vorgabe an einem Anschluss einer
+platzierten Funktion (`pin_ends` des Symbols, Anschlussindex auf `Source` oder `Target`; zwei
+Enden mit derselben Vorgabe entscheiden nichts), die Quelle, die eine Zeichnung angibt
+(gerichtete T-Verbindungen, gezeichnete Leitungsziele, die Kabel einer Seite mit einem Kabel
+je Verbindung), danach die Projekteinstellung `wire_settings.source_by`: `Placement`
+(Standard, das zuerst platzierte Ende: Seite, dann von links nach rechts, von oben nach
+unten) oder `TagOrder` (das Ende, dessen BMK mit seinen Strukturkennzeichen zuerst kommt,
+danach der Anschluss; Enden ohne BMK behalten die Platzierung). `wire_settings` nimmt
+`source_by` (`placement` oder `tag_order`). `exchange_connection_ends` (Plugin `wiring`,
+`from`, `to`) vertauscht die Enden einer Verbindung als ein Schritt; Abschlüsse und die
+übrigen Daten jedes Endes werden je Anschluss gespeichert und wechseln so mit ihm die Rolle.
+`set_connection_point_end` (`id`, `pin`, `end`: `source`, `target` oder `none`) setzt die
+Vorgabe. Alte Dateien laden unverändert; die Erweiterungen sind abwärtskompatibel und
+`API_VERSION` bleibt unverändert.
+
+```json
+{"source": "-K2:A1", "target": "-K1:A1"}
+```

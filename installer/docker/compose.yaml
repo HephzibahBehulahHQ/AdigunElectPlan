@@ -1,0 +1,120 @@
+# Both OpenECraft servers and the web editor with the images CI publishes
+# (docs/installation.md):
+#
+#   OPENECRAFT_TOKEN=<secret> OPENECRAFT_PROJECT_TOKEN=<secret> docker compose -f installer/docker/compose.yaml up -d
+#
+# The servers speak plain HTTP: keep them on 127.0.0.1 behind a TLS reverse proxy when
+# other machines reach them (docs/project-server.md). Set OPENECRAFT_TAG to a version
+# (0.1.0) instead of latest to pin the images. OPENECRAFT_ADMIN_USER and
+# OPENECRAFT_ADMIN_PASSWORD (OPENECRAFT_PROJECT_ADMIN_USER / _PASSWORD for the project
+# server) create an administrator account, or reset its password, at every start. The
+# web editor is on http://127.0.0.1:8080; in it the servers are http://127.0.0.1:8090 and
+# http://127.0.0.1:8091, as the browser reaches them. The website with its live demos
+# (docs/website.md) is on http://127.0.0.1:8088; it brings a web editor of its own at
+# /editor/, so a public site needs only this service.
+#
+# The legal notice (Impressum) of the operator, the same for all four: shown when a name
+# is set, by the footer of the website and of the servers' web pages and by Help > Legal
+# and privacy of the web editor. Lines of the address and the texts are separated by
+# "|"; OPENECRAFT_LEGAL_PRIVACY is added to the privacy notices (the hosting, the logs).
+x-legal: &legal
+  OPENECRAFT_LEGAL_NAME: ${OPENECRAFT_LEGAL_NAME:-}
+  OPENECRAFT_LEGAL_ADDRESS: ${OPENECRAFT_LEGAL_ADDRESS:-}
+  OPENECRAFT_LEGAL_EMAIL: ${OPENECRAFT_LEGAL_EMAIL:-}
+  OPENECRAFT_LEGAL_PHONE: ${OPENECRAFT_LEGAL_PHONE:-}
+  OPENECRAFT_LEGAL_REPRESENTATIVE: ${OPENECRAFT_LEGAL_REPRESENTATIVE:-}
+  OPENECRAFT_LEGAL_REGISTER: ${OPENECRAFT_LEGAL_REGISTER:-}
+  OPENECRAFT_LEGAL_VAT_ID: ${OPENECRAFT_LEGAL_VAT_ID:-}
+  OPENECRAFT_LEGAL_RESPONSIBLE: ${OPENECRAFT_LEGAL_RESPONSIBLE:-}
+  OPENECRAFT_LEGAL_TEXT: ${OPENECRAFT_LEGAL_TEXT:-}
+  OPENECRAFT_LEGAL_PRIVACY: ${OPENECRAFT_LEGAL_PRIVACY:-}
+
+services:
+  parts-server:
+    image: ghcr.io/nilres/openecraft-parts-server:${OPENECRAFT_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:8090"
+    environment:
+      <<: *legal
+      OPENECRAFT_TOKEN: ${OPENECRAFT_TOKEN:?administrator token of the parts server}
+      OPENECRAFT_ADMIN_USER: ${OPENECRAFT_ADMIN_USER:-}
+      OPENECRAFT_ADMIN_PASSWORD: ${OPENECRAFT_ADMIN_PASSWORD:-}
+      # Path behind a reverse proxy that sends the whole address on (/parts).
+      OPENECRAFT_BASE_PATH: ${OPENECRAFT_PARTS_BASE_PATH:-}
+    volumes:
+      - parts:/data
+    # Installs or updates the bundled manufacturer catalogs at every start:
+    # command: ["--install-catalogs", "all"]
+
+  project-server:
+    image: ghcr.io/nilres/openecraft-project-server:${OPENECRAFT_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8091:8091"
+    environment:
+      <<: *legal
+      OPENECRAFT_PROJECT_TOKEN: ${OPENECRAFT_PROJECT_TOKEN:?access token of the project server}
+      OPENECRAFT_PROJECT_ADMIN_USER: ${OPENECRAFT_PROJECT_ADMIN_USER:-}
+      OPENECRAFT_PROJECT_ADMIN_PASSWORD: ${OPENECRAFT_PROJECT_ADMIN_PASSWORD:-}
+      # Path behind a reverse proxy that sends the whole address on (/projects).
+      OPENECRAFT_PROJECT_BASE_PATH: ${OPENECRAFT_PROJECT_BASE_PATH:-}
+    volumes:
+      - projects:/data
+
+  editor-web:
+    image: ghcr.io/nilres/openecraft-web:${OPENECRAFT_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      <<: *legal
+      # The public address of the editor (https://…/) for search engines and link
+      # previews: canonical address, preview image, sitemap.
+      OPENECRAFT_SITE_URL: ${OPENECRAFT_EDITOR_SITE_URL:-}
+      # Path behind a reverse proxy that sends the whole address on (/editor).
+      OPENECRAFT_BASE_PATH: ${OPENECRAFT_EDITOR_BASE_PATH:-}
+      # The servers the editor starts with (an address or a path on its host).
+      OPENECRAFT_PARTS_SERVER_URL: ${OPENECRAFT_PARTS_SERVER_URL:-}
+      OPENECRAFT_PROJECT_SERVER_URL: ${OPENECRAFT_PROJECT_SERVER_URL:-}
+
+  website:
+    image: ghcr.io/nilres/openecraft-website:${OPENECRAFT_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:8080"
+    # Where the links of the page lead (docs/website.md): the web editor (a folder
+    # beside the page or an address), the repository, and optionally the downloads,
+    # the documentation folder and the issues, which default to those of the repository.
+    environment:
+      <<: *legal
+      # The public address of the site (https://…/) for search engines and link
+      # previews: canonical address, preview image, sitemap.
+      OPENECRAFT_SITE_URL: ${OPENECRAFT_SITE_URL:-}
+      # A key of your own choice (openssl rand -hex 16) lets the site tell search
+      # engines of the pages that changed with a new image (IndexNow); empty: nothing.
+      OPENECRAFT_INDEXNOW_KEY: ${OPENECRAFT_INDEXNOW_KEY:-}
+      # The stars and contributors of the repository are asked from GitHub every hour;
+      # seconds, 0: never.
+      OPENECRAFT_NUMBERS_INTERVAL: ${OPENECRAFT_NUMBERS_INTERVAL:-3600}
+      OPENECRAFT_EDITOR_URL: ${OPENECRAFT_EDITOR_URL:-editor/}
+      OPENECRAFT_REPOSITORY_URL: ${OPENECRAFT_REPOSITORY_URL:-https://github.com/nilres/OpenECraft}
+      OPENECRAFT_DOWNLOADS_URL: ${OPENECRAFT_DOWNLOADS_URL:-}
+      OPENECRAFT_DOCUMENTATION_URL: ${OPENECRAFT_DOCUMENTATION_URL:-}
+      OPENECRAFT_ISSUES_URL: ${OPENECRAFT_ISSUES_URL:-}
+      # The chat of the community (Discord); empty hides the links.
+      OPENECRAFT_COMMUNITY_URL: ${OPENECRAFT_COMMUNITY_URL:-https://discord.gg/hC4FRJt2fk}
+      # The channel with the videos of the project: its address for the links, and its
+      # id for the page /videos/, whose list is fetched four times a day (seconds, 0:
+      # never; an empty id: no videos).
+      OPENECRAFT_VIDEOS_URL: ${OPENECRAFT_VIDEOS_URL:-https://www.youtube.com/@OpenECraft}
+      OPENECRAFT_VIDEOS_CHANNEL: ${OPENECRAFT_VIDEOS_CHANNEL:-UCyqRmnEuKZZSQcZ8HSqmewA}
+      OPENECRAFT_VIDEOS_INTERVAL: ${OPENECRAFT_VIDEOS_INTERVAL:-21600}
+      # The servers the web editor of the site starts with (an address or a path on
+      # this host); empty: the public parts server and no project server.
+      OPENECRAFT_PARTS_SERVER_URL: ${OPENECRAFT_PARTS_SERVER_URL:-}
+      OPENECRAFT_PROJECT_SERVER_URL: ${OPENECRAFT_PROJECT_SERVER_URL:-}
+
+volumes:
+  parts:
+  projects:

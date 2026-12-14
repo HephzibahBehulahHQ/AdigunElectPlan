@@ -1,0 +1,20 @@
+/target
+# trunk output (also of a trunk run in the repository root)
+/dist
+/openecraft/dist
+/openecraft/target
+/parts-manager/dist
+/website/dist
+# The screen recording of the website (docs/website.md)
+/website/tour.webm
+/website/tour.jpg
+/website/pages.tsv
+/.idea/
+/.claude/worktrees/
+# Local parts server databases
+parts-db.json
+parts-db.sqlite
+parts-db.sqlite-*
+*.tmp
+# Python caches
+__pycache__/

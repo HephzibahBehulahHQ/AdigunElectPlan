@@ -1,0 +1,127 @@
+use super::*;
+use crate::builtin::testing::*;
+
+#[test]
+fn plugs_are_listed_with_their_pins() {
+    let mut s = new_session();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "pot_24", "x": 100, "y": 76 })).unwrap();
+    let pin = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "plug_pair", "x": 100, "y": 100, "tag": "-X10" })).unwrap();
+    assert_eq!(pin["label"], "1");
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 100, "y": 120 })).unwrap();
+    run(&mut s, "add_wire", json!({ "page": "1", "points": [[100, 80], [100, 96]] })).unwrap();
+    run(&mut s, "add_wire", json!({ "page": "1", "points": [[100, 104], [100, 116]] })).unwrap();
+
+    let list = run(&mut s, "list_plugs", json!({})).unwrap();
+    assert_eq!(list, json!([{ "plug": "-X10", "pins_used": 1, "pin_count": null, "parts": [] }]));
+    let plug = run(&mut s, "get_plug", json!({ "plug": "-X10" })).unwrap();
+    let p = &plug["pins"][0];
+    assert_eq!((p["pin"].as_str(), p["socket_side"].as_str(), p["pin_side"].as_str()), (Some("1"), Some("=+24V"), Some("-K1:A1")));
+    assert_eq!(p["symbols"][0]["kind"], "pair");
+    assert!(run(&mut s, "get_plug", json!({ "plug": "-X99" })).unwrap_err().contains("No plug"));
+}
+
+#[test]
+fn the_pinout_and_flat_cables_are_commands() {
+    let mut s = new_session();
+    for (i, x) in [100, 120].into_iter().enumerate() {
+        let label = (i + 1).to_string();
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "plug_pair", "x": x, "y": 100, "tag": "-X20", "label": label })).unwrap();
+        run(&mut s, "add_wire", json!({ "page": "1", "points": [[x, 80], [x, 96]] })).unwrap();
+    }
+    s.project_mut().unwrap().devices.entry("-X20".into()).or_default().parts.push(openecraft_core::parts::PartRef { number: "GEN.CON-IDC-10F".into(), count: 1, total:false });
+    s.project_mut().unwrap().cables.push(openecraft_core::model::Cable { id: 77, tag: "-W20".into(), cores: "1 2 3 4 5 6 7 8 9 10".into(), part: "GEN.CBL-FLAT-10".into(), ..Default::default() });
+
+    let po = run(&mut s, "get_pinout", json!({ "plug": "-X20" })).unwrap();
+    assert_eq!(po["layout"], "zigzag 10");
+    assert_eq!(po["pins"].as_array().map(Vec::len), Some(10));
+    assert_eq!((po["pins"][0]["spare"].as_bool(), po["pins"][2]["spare"].as_bool()), (Some(false), Some(true)));
+    assert!(po["pins"][0]["at"][1].as_f64().unwrap() < po["pins"][1]["at"][1].as_f64().unwrap());
+
+    let done = run(&mut s, "connect_flat_cable", json!({ "cable": "-W20", "plug": "-X20" })).unwrap();
+    assert_eq!(done["wires"], 2);
+    let po = run(&mut s, "get_pinout", json!({ "plug": "-X20" })).unwrap();
+    assert_eq!((po["pins"][0]["socket_side"]["color"].as_str(), po["pins"][1]["socket_side"]["core"].as_str()), (Some("RD"), Some("-W20:2")));
+    assert!(run(&mut s, "connect_flat_cable", json!({ "cable": "-W20", "plug": "-X20", "side": "top" })).unwrap_err().contains("Unknown side"));
+    assert!(run(&mut s, "get_pinout", json!({ "plug": "-X99" })).unwrap_err().contains("No plug"));
+}
+
+#[test]
+fn connecting_a_flat_cable_is_a_typed_step_that_undoes() {
+    use crate::builtin::step_testing::{setup, step};
+    let mut s = new_session();
+    for (i, x) in [100, 120].into_iter().enumerate() {
+        let label = (i + 1).to_string();
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "plug_pair", "x": x, "y": 100, "tag": "-X20", "label": label })).unwrap();
+        run(&mut s, "add_wire", json!({ "page": "1", "points": [[x, 80], [x, 96]] })).unwrap();
+    }
+    s.project_mut().unwrap().devices.entry("-X20".into()).or_default().parts.push(openecraft_core::parts::PartRef { number: "GEN.CON-IDC-10F".into(), count: 1, total: false });
+    s.project_mut().unwrap().cables.push(openecraft_core::model::Cable { id: 77, tag: "-W20".into(), cores: "1 2 3 4 5 6 7 8 9 10".into(), part: "GEN.CBL-FLAT-10".into(), ..Default::default() });
+    let (p, _) = setup();
+    step(&p, s.project().unwrap(), "connect_flat_cable", json!({ "cable": "-W20", "plug": "-X20" }), true, &[]);
+}
+
+/// Plug -X20 with pins 1, 2 and 3.
+fn three_pins() -> Session {
+    let mut s = new_session();
+    for (i, x) in [100, 120, 140].into_iter().enumerate() {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "plug_pair", "x": x, "y": 100, "tag": "-X20", "label": (i + 1).to_string() })).unwrap();
+    }
+    s
+}
+
+#[test]
+fn pins_are_moved_and_sorted_by_commands() {
+    let mut s = three_pins();
+    let order = |plug: &Value| plug["pins"].as_array().unwrap().iter().map(|p| p["pin"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    let plug = run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "3", "before": "1" })).unwrap();
+    assert_eq!(order(&plug), ["3", "1", "2"]);
+    let plug = run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "1" })).unwrap();
+    assert_eq!(order(&plug), ["3", "2", "1"]);
+    assert!(run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "1", "before": "" })).unwrap_err().contains("No pin"));
+    assert!(run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "9" })).unwrap_err().contains("No pin 9 on plug -X20"));
+    assert!(run(&mut s, "move_plug_pin", json!({ "plug": "-X99", "pin": "1" })).unwrap_err().contains("No plug"));
+    let plug = run(&mut s, "sort_plug_pins", json!({ "plug": "-X20" })).unwrap();
+    assert_eq!(order(&plug), ["1", "2", "3"]);
+    assert!(run(&mut s, "sort_plug_pins", json!({ "plug": "-X99" })).unwrap_err().contains("No plug"));
+}
+
+#[test]
+fn moving_and_sorting_pins_are_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let s = three_pins();
+    let (p, _) = setup();
+    for name in ["move_plug_pin", "sort_plug_pins"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+    let moved = step(&p, s.project().unwrap(), "move_plug_pin", json!({ "plug": "-X20", "pin": "3", "before": "1" }), true, &[]);
+    step(&p, &moved, "sort_plug_pins", json!({ "plug": "-X20" }), true, &[]);
+}
+
+/// Adds a pin with designation `label` to -X20 of the session.
+fn add_pin(s: &mut Session, label: &str) {
+    let prj = s.project_mut().unwrap();
+    let p = plugs::pins(prj, "-X20")[0].clone();
+    let mut sym = prj.pages[p.page].symbols[p.sym].clone();
+    sym.id = prj.new_id();
+    sym.label = label.into();
+    sym.pos.x += 300.0;
+    prj.pages[p.page].symbols.push(sym);
+}
+
+/// #561 review: the plug pane named an empty designation as `before`, which the command
+/// took for the end, and lost designations with blanks around them.
+#[test]
+fn pins_without_designation_or_with_blanks_are_moved_as_written() {
+    let mut s = three_pins();
+    add_pin(&mut s, "");
+    let order = |plug: &Value| plug["pins"].as_array().unwrap().iter().map(|p| p["pin"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    let (pin, before) = plugs::step(s.project().unwrap(), "-X20", 1, true).unwrap();
+    assert_eq!((pin.as_str(), before.as_deref()), ("1", Some("")));
+    let plug = run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": pin, "before": before })).unwrap();
+    assert_eq!(order(&plug), ["1", "", "2", "3"]);
+    add_pin(&mut s, " 7");
+    let plug = run(&mut s, "move_plug_pin", json!({ "plug": "-X20", "pin": "7", "before": "1" })).unwrap();
+    assert_eq!(order(&plug)[0], " 7");
+    assert_eq!(plugs::step(s.project().unwrap(), "-X20", 4, false), None);
+    assert_eq!(plugs::step(s.project().unwrap(), "-X20", 3, false), Some(("2".into(), None)));
+}

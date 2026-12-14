@@ -1,0 +1,86 @@
+# Configuration of the OpenECraft parts server:
+#   openecraft-parts-server --config parts-server.toml
+# or OPENECRAFT_PARTS_SERVER_CONFIG=parts-server.toml. Every setting is optional and has
+# the name of its command line option (`admin_user` for `--admin-user`); options on the
+# command line or in the environment win. Relative paths are relative to this file.
+
+# Address to listen on.
+bind = "0.0.0.0:8090"
+
+# Database file; created with the example and the bundled catalogs if missing.
+data = "parts-db.sqlite"
+
+# Storage backend: "sqlite" or "json". Default: from the extension of the data file.
+# storage = "sqlite"
+
+# Administrator token. Better kept out of this file: OPENECRAFT_TOKEN.
+# token = "change-me"
+
+# Administrator account created (or reset) at startup (or OPENECRAFT_ADMIN_USER); its
+# password is read from OPENECRAFT_ADMIN_PASSWORD.
+# admin_user = "admin"
+
+# Bundled manufacturer catalogs installed or updated at startup: ["all"] or ids.
+# install_catalogs = ["siemens", "phoenix_contact"]
+
+# Access settings (directories, roles, grants). Default: <data>.access.json.
+# access = "parts-db.access.json"
+
+# Users may register themselves as readers on the web page (or OPENECRAFT_REGISTRATION,
+# --registration true|false). Without it, administrators switch it on the web page
+# (Administration > Access rights).
+# registration = true
+
+# The dashboard (graphs of the parts) on the web page: true or false (or
+# OPENECRAFT_DASHBOARD, --dashboard true|false). Without it, administrators switch it on
+# the web page (Administration > Overview); it is shown by default.
+# dashboard = false
+
+# The search index (or OPENECRAFT_SEARCH_INDEX, --search-index true|false). Searches,
+# lists, the dashboard and the accessories of a part are answered from the parts reduced
+# to what a search reads, kept in memory: about 1.5 to 2 kB a part (some 0.5 to 0.7 GB for
+# 350,000 parts, a few MB for the bundled catalogs). On a host with little memory, false builds
+# it for each such request and drops it afterwards: little memory at rest, but every
+# search reads all parts (seconds to minutes for large catalogs).
+# search_index = false
+
+# Reverse proxies whose CF-Connecting-IP or X-Forwarded-For header names the client, so
+# that failed sign-ins are counted per client (or --trusted-proxy). For cloudflared on
+# this machine: ["127.0.0.1"]. Sign-in through Cloudflare Access itself is set up in the
+# access settings (cloudflare_access, see docs/access-control.md).
+# trusted_proxies = ["127.0.0.1"]
+
+# Path the server is also reached under behind a reverse proxy that sends the whole
+# address on (or --base-path, OPENECRAFT_BASE_PATH), e.g. a Cloudflare Tunnel with
+# https://example.com/parts. The root keeps working for clients on the network; in the
+# clients the server is https://example.com/parts.
+# base_path = "/parts"
+
+# History kept per part (--history-keep, --history-max-age-days). Every change of a part
+# stores a full copy of it; with large imports (EPLAN macros) the history can make up most
+# of the database. Lowering the values removes older entries at the next start; the
+# newest entry of a part always stays. To give the space back to the file system (and to
+# compress the data of databases of earlier versions), an administrator compacts the
+# database (parts manager: Users > Compact database, or the command line tool
+# parts_compact).
+# history_keep = 20
+# history_max_age_days = 365
+
+# The legal notice of who runs the server, shown by the web page (in Germany the
+# Impressum): a link "Legal notice" below the page when a name is set. Lines of the
+# address and of the texts are separated by "|". Each field is also set by a variable:
+# OPENECRAFT_LEGAL_NAME, _ADDRESS, _EMAIL, _PHONE, _REPRESENTATIVE, _REGISTER, _VAT_ID,
+# _RESPONSIBLE, _TEXT, _PRIVACY (a variable wins over this file).
+# [legal]
+# name = "ACME Automation GmbH"
+# address = "Example Street 1 | 12345 Example City | Germany"
+# email = "info@example.com"
+# phone = "+49 123 456789"
+# representative = "Jane Doe"
+# register = "Amtsgericht Example, HRB 12345"
+# vat = "DE123456789"
+# responsible = "Jane Doe, address as above"
+# Further text: disclaimers, dispute resolution.
+# text = "We are not obliged to take part in dispute resolution proceedings."
+# Added to the privacy notice of the page: the hosting, the logs, whom to ask.
+# privacy = "Hosted by Example Hosting GmbH. | Questions: privacy@example.com"
