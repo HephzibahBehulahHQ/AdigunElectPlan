@@ -52,6 +52,10 @@
     "openecraft/src/app/project_windows_ui/tests.rs": {
       "sha256": "8b218a48e1e03d640c42d87d54cb01d959aa5f7eaaa69e02d1c1d70e40c46674",
       "reason": "Detached window tests assert own native product identity"
+    },
+    "openecraft/src/conventions/tests.rs": {
+      "sha256": "58b56d8c6f750847ced2f54ca424ea85818d694fea85926ddaac341ecb6aaf80",
+      "reason": "Retain original release invariant checks against archived upstream workflows and add mandatory gates for actual own publishing workflow"
     }
   }
 }
