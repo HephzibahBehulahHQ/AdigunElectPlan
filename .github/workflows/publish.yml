@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: electplan-${{ github.ref }}
+  group: electplan-${{ github.ref }}-${{ github.event.pull_request.head.sha || 'main' }}
   cancel-in-progress: false
 jobs:
   native-tests:
