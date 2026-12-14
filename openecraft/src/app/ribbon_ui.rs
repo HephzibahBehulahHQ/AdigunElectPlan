@@ -29,8 +29,7 @@ impl App {
         if !self.shown_tabs().contains(&self.ribbon.tab) {
             self.ribbon.tab = TabId::Home;
         }
-        self.quick_access(ui);
-        self.tab_row(ui);
+        if self.shell.adigun_canvas { self.tab_row(ui); self.quick_access(ui); } else { self.quick_access(ui); self.tab_row(ui); }
         let peek = matches!(self.ribbon.tips, Some(Tips::Commands(_)));
         if (!self.shell.ribbon_minimized || peek) && self.backstage.is_none() {
             ui.add_space(2.0);
@@ -51,12 +50,14 @@ impl App {
             self.title_bar_drag(ui);
             // The logo and the name, as on the website and the servers' web pages.
             let logo = logos::show_openecraft(ui, ui.spacing().interact_size.y);
-            let name = ui.add(egui::Label::new(RichText::new(tr("OpenECraft")).strong()).sense(egui::Sense::click()));
+            let name_text = if ui.available_width() > 760.0 { tr("OpenECraft") } else { "" };
+            let name = ui.add(egui::Label::new(RichText::new(name_text).strong()).sense(egui::Sense::click()));
             if logo.union(name).on_hover_text(tr("About OpenECraft")).clicked() {
                 self.run(&ui.ctx().clone(), Cmd::About);
             }
             ui.separator();
-            for &cmd in ribbon::QUICK_ACCESS.iter().filter(|c| **c != Cmd::Backstage) {
+            let narrow = ui.available_width() < 600.0;
+            for &cmd in ribbon::QUICK_ACCESS.iter().filter(|c| **c != Cmd::Backstage && (!narrow || !matches!(**c, Cmd::PreviousPage | Cmd::NextPage))) {
                 self.icon_cmd(ui, cmd);
                 if cmd == Cmd::Undo && self.session.history.undo_steps() > 1 {
                     let r = icons::button(ui, Icon::ChevronDown, tr("Undo list"));
@@ -89,6 +90,19 @@ impl App {
             }
             ui.separator();
             let current = self.workspace;
+            if narrow {
+                ui.add_enabled_ui(!self.closed, |ui| {
+                    let response = icons::button(ui, Icon::Panes, tr("Workspaces"));
+                    egui::Popup::menu(&response).show(|ui| {
+                        for workspace in Workspace::ALL {
+                            if ui.selectable_label(workspace == current, tr(workspace.title())).clicked() {
+                                self.set_workspace(workspace);
+                                ui.close();
+                            }
+                        }
+                    });
+                });
+            } else {
             ui.add_enabled_ui(!self.closed, |ui| egui::ComboBox::from_id_salt("workspace").selected_text(tr(current.title())).width(130.0).show_ui(ui, |ui| {
                 for w in Workspace::ALL {
                     if ui.selectable_label(w == current, tr(w.title())).clicked() {
@@ -98,6 +112,7 @@ impl App {
             })
             .response
             .on_hover_text(tr("Workspaces")));
+            }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 self.caption_buttons(ui);
                 // On a narrow window the project name goes first, then the search text
@@ -136,6 +151,10 @@ impl App {
 
     fn tab_row(&mut self, ui: &mut egui::Ui) {
         let shown = self.shown_tabs();
+        if self.shell.adigun_canvas {
+            self.adigun_menu_row(ui, &shown);
+            return;
+        }
         ui.horizontal(|ui| {
             let tips_on_tabs = self.ribbon.tips == Some(Tips::Tabs);
             let file = ui.add(egui::Button::new(RichText::new(tr("File")).strong().color(ui.visuals().selection.stroke.color)).selected(self.backstage.is_some()));
@@ -573,6 +592,83 @@ impl App {
                     self.run(ctx, cmds[at]);
                 }
             }
+        }
+    }
+}
+
+impl App {
+    /// The actual native command surface floats over the native canvas. Area bounds
+    /// stop at this iframe's viewport, which already reserves the company chrome.
+    pub(super) fn floating_ribbon(&mut self, ctx: &egui::Context) {
+        let bounds = ctx.content_rect().shrink2(egui::vec2(36.0, 8.0));
+        egui::Area::new(egui::Id::unique("adigun_native_toolbar"))
+            .order(egui::Order::Foreground).default_pos(bounds.left_top())
+            .constrain_to(bounds).movable(true).show(ctx, |ui| {
+                egui::Frame::NONE.fill(ui.visuals().panel_fill).stroke(ui.visuals().window_stroke).inner_margin(5.0).show(ui, |ui| {
+                    ui.set_width((bounds.width() - 10.0).max(100.0));
+                    self.ribbon_bar(ui);
+                });
+            });
+    }
+
+    fn adigun_menu_row(&mut self, ui: &mut egui::Ui, tabs: &[TabId]) {
+        egui::ScrollArea::horizontal().id_salt("adigun_native_menus").auto_shrink([false, true]).show(ui, |ui| {
+            ui.horizontal(|ui| {
+                self.adigun_hover_menu(ui, tr("File"), None);
+                for &id in tabs {
+                    self.adigun_hover_menu(ui, tr(ribbon::tab(id).title), Some(id));
+                }
+            });
+        });
+    }
+
+    fn adigun_hover_menu(&mut self, ui: &mut egui::Ui, label: &str, tab: Option<TabId>) {
+        let state = egui::Id::unique("adigun_open_native_menu");
+        let mut open = ui.data(|d| d.get_temp::<Option<Option<TabId>>>(state)).flatten() == Some(tab);
+        let response = ui.button(label);
+        let popup = egui::Popup::menu(&response).gap(0.0);
+        let pointer = ui.ctx().pointer_hover_pos();
+        let over_popup = open && popup.get_popup_rect().is_some_and(|rect| pointer.is_some_and(|p| rect.expand(2.0).contains(p)));
+        if response.hovered() || response.clicked() { open = true; }
+        else if ui.input(|i| i.pointer.delta() != egui::Vec2::ZERO) && !over_popup { open = false; }
+        if ui.input(|i| i.key_pressed(egui::Key::Escape)) { open = false; }
+        let height = (ui.ctx().content_rect().height() - response.rect.bottom() - 16.0).max(80.0);
+        popup.open_bool(&mut open).show(|ui| {
+            ui.set_min_width(210.0);
+            egui::ScrollArea::vertical().max_height(height).show(ui, |ui| {
+                if let Some(id) = tab {
+                    let definition = ribbon::tab(id);
+                    let mut groups: Vec<(String, Vec<Item>)> = definition.groups.iter().filter(|g| !self.ribbon.custom.is_hidden(definition, g)).map(|g| (tr(g.title).to_string(), g.items.to_vec())).collect();
+                    for (_, group, commands) in self.ribbon.custom.groups_of(definition) {
+                        groups.push((group.title.clone(), commands.into_iter().map(Item::Small).collect()));
+                    }
+                    for (title, items) in groups {
+                        ui.strong(title);
+                        for item in items { self.adigun_command(ui, item.cmd()); }
+                        ui.separator();
+                    }
+                    if id == TabId::Plugins { self.plugin_tab(ui); }
+                } else {
+                    for command in [Cmd::NewProject, Cmd::Open, Cmd::Save, Cmd::SaveAs, Cmd::SaveAsSplit, Cmd::ShareLink, Cmd::ImportProject, Cmd::PrintAll, Cmd::ProjectProperties, Cmd::CloseProject, Cmd::Backstage] {
+                        self.adigun_command(ui, command);
+                    }
+                }
+            });
+        });
+        if open { ui.data_mut(|d| d.insert_temp(state, Some(tab))); }
+        else if ui.data(|d| d.get_temp::<Option<Option<TabId>>>(state)).flatten() == Some(tab) {
+            ui.data_mut(|d| d.insert_temp::<Option<Option<TabId>>>(state, None));
+        }
+    }
+
+    fn adigun_command(&mut self, ui: &mut egui::Ui, command: Cmd) {
+        let definition = commands::def(command);
+        if definition.kind == Kind::Menu {
+            ui.add_enabled_ui(self.cmd_enabled(command), |ui| {
+                egui::containers::menu::SubMenuButton::new(tr(definition.title)).ui(ui, |ui| self.cmd_menu(ui, command));
+            });
+        } else {
+            self.cmd_button(ui, command);
         }
     }
 }

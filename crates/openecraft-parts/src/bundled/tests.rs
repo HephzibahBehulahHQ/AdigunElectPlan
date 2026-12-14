@@ -297,3 +297,15 @@ fn bundled_catalogs_link_to_the_manufacturer() {
     assert_eq!(gira.parts[0].datasheet_url(), format!("https://api.katalog.gira.de/api/datasheet/getPDF/de_DE/{}", gira.parts[0].order_number));
     assert!(load("dehn").unwrap().catalog.links.iter().any(|l| l.kind == crate::LinkKind::Edz));
 }
+
+#[test]
+fn missing_local_manufacturer_parts_are_added_without_overwriting_existing_parts() {
+    let mut db = crate::PartsDb::default();
+    let mut custom = load("wago").unwrap().parts.into_iter().find(|p| p.number == "WAGO.221-412").unwrap();
+    custom.description = "User edited part — preserve me".into();
+    db.upsert(custom);
+    assert!(install_missing(&mut db) > 0);
+    assert_eq!(db.get("WAGO.221-412").unwrap().description, "User edited part — preserve me");
+    assert!(db.get("WAGO.221-413").is_some());
+    assert_eq!(install_missing(&mut db), 0);
+}

@@ -116,6 +116,8 @@ pub const SERVER_PROJECT_KEY: &str = "project_server_project";
 #[serde(default)]
 pub struct ShellState {
     pub ribbon_minimized: bool,
+    /// Own floating-workspace migration; project data and pin locations are unchanged.
+    pub adigun_canvas: bool,
     pub ui_scale: f32,
     /// Strength of the text of the user interface (0 the colours of egui, 1 the strongest).
     pub text_contrast: f32,
@@ -207,6 +209,7 @@ impl Default for ShellState {
     fn default() -> Self {
         ShellState {
             ribbon_minimized: false,
+            adigun_canvas: false,
             ui_scale: 1.0,
             text_contrast: 0.0,
             tablet: false,

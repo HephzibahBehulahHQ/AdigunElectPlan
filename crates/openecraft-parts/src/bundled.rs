@@ -123,5 +123,19 @@ pub fn default_parts() -> Vec<Part> {
     parts
 }
 
+/// Add the bundled manufacturer catalogue to an editor without replacing any
+/// existing or user-edited part. Repeating this operation is a no-op.
+pub fn install_missing(db: &mut crate::PartsDb) -> usize {
+    let mut added = 0;
+    for part in default_parts() {
+        if db.get(&part.number).is_none() {
+            db.parts.push(part);
+            added += 1;
+        }
+    }
+    if added > 0 { db.sort(); }
+    added
+}
+
 #[cfg(test)]
 mod tests;

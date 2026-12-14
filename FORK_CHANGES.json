@@ -6,8 +6,8 @@
       "reason": "Keep native identity and synchronize real native language/theme state from own same-origin shell without reloading user projects"
     },
     "openecraft/src/app.rs": {
-      "sha256": "dcca1be53807794083dbfd49a8e8348f1bbbba5576e233783075fb56797fa851",
-      "reason": "Native document title; project labels and formats unchanged"
+      "sha256": "099872dfc5f91b210e5d5bb0fb4deb2bb631a4b4a2a8a04e1ebf4fe813196101",
+      "reason": "Use real floating native toolbar and reversible edge drawers, auto-open actual selected-instance inspector, and load bundled manufacturer parts without a server"
     },
     "openecraft/src/app/pane_windows_ui.rs": {
       "sha256": "70a127e00597fe0e2511142c0b338b39d108a33b279a398834f4acf6c1711725",
@@ -72,6 +72,22 @@
     "openecraft/Cargo.toml": {
       "sha256": "5ebffa179d6a25c57d4db26cc9ba46f6dbeca652cc23a89dd558f17aea53422b",
       "reason": "Use typed native browser storage events for own language/theme controls"
+    },
+    "crates/openecraft-panes/src/app.rs": {
+      "sha256": "2d0c2dfed7b19041be2f59f8067ec52497bdd8b50e9c46d1dc7da186ed5e78a3",
+      "reason": "Track reversible native floating-layout adoption separately from original saved geometry"
+    },
+    "openecraft/src/app/ribbon_ui.rs": {
+      "sha256": "93ab3295cc6d45bff359d8839e2220be785cc062f97aa6e21288736af46d62a1",
+      "reason": "Floating native toolbar, named hover/dropdown menus bound to all existing command groups, custom/plugin commands, keyboard and native enabled states"
+    },
+    "crates/openecraft-parts/src/bundled.rs": {
+      "sha256": "590c05800917459802bcc6737ad2e85852281089dd6c4ef2e9c7caddf88b632b",
+      "reason": "Make the actual manufacturer parts and generated physical models locally available without overwriting user-edited records or requiring an online server"
+    },
+    "crates/openecraft-parts/src/bundled/tests.rs": {
+      "sha256": "94bd5a47bdf6cf0c93e3e86c1889bf4ad51a710c0f49b3ba8b084fc6bf7d0c51",
+      "reason": "Verify local library initialization is additive, preserves user data, and is idempotent"
     }
   }
 }
