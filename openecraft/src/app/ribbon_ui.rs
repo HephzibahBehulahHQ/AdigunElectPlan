@@ -140,6 +140,7 @@ impl App {
                     ui.add(egui::Label::new(RichText::new(format!("{}{}", self.session.prj.info.name, dirty)).weak()).truncate());
                     ui.separator();
                 }
+                self.adigun_account(ui);
                 let hint = tr_fmt!("Find a command ({})", self.editor.shortcuts.cmd_text(Cmd::CommandSearch));
                 let r = if room > 240.0 { icons::text_button(ui, Icon::Find, &hint) } else { icons::button(ui, Icon::Find, &hint) };
                 if r.clicked() {
@@ -672,5 +673,35 @@ impl App {
         } else {
             self.cmd_button(ui, command);
         }
+    }
+}
+
+impl App {
+    /// A genuine session control: uses the same client and credentials as the parts
+    /// portal. Without a configured service it cannot manufacture a signed-in state.
+    fn adigun_account(&mut self, ui: &mut egui::Ui) {
+        let title = self.parts_ui.server.user().map(|u| format!("{}: {}", tr("User"), u.name)).unwrap_or_else(|| tr("User").to_string());
+        let icon = if self.parts_ui.server.user().is_some() { Icon::Unlock } else { Icon::Lock };
+        let response = icons::button(ui, icon, &title);
+        let state = egui::Id::unique("adigun_native_account_open");
+        let mut open = ui.data(|d| d.get_temp::<bool>(state)).unwrap_or(false);
+        let popup = egui::Popup::menu(&response).gap(0.0);
+        let over_popup = open && popup.get_popup_rect().is_some_and(|rect| ui.ctx().pointer_hover_pos().is_some_and(|p| rect.expand(2.0).contains(p)));
+        if response.hovered() || response.clicked() { open = true; }
+        else if ui.input(|i| i.pointer.delta() != egui::Vec2::ZERO) && !over_popup { open = false; }
+        if ui.input(|i| i.key_pressed(egui::Key::Escape)) { open = false; }
+        let height = (ui.ctx().content_rect().height() - response.rect.bottom() - 16.0).max(80.0);
+        popup.open_bool(&mut open).show(|ui| {
+            ui.set_width(240.0);
+            egui::ScrollArea::vertical().max_height(height).show(ui, |ui| {
+                ui.strong(tr("User"));
+                ui.label(tr("Server URL"));
+                ui.add(egui::TextEdit::singleline(&mut self.parts_ui.server.url).desired_width(230.0));
+                ui.horizontal_wrapped(|ui| {
+                    openecraft_ui::portal::account(ui, &mut self.parts_ui.server, &mut self.parts_ui.portal.user_name, &mut self.parts_ui.portal.password);
+                });
+            });
+        });
+        ui.data_mut(|d| d.insert_temp(state, open));
     }
 }

@@ -110,8 +110,8 @@
       "reason": "Track reversible native floating-layout adoption separately from original saved geometry"
     },
     "openecraft/src/app/ribbon_ui.rs": {
-      "sha256": "46856887cafdb384f6d8bc8b04ffbd3e2a21bf41925915f0f5bd4d7a68d23080",
-      "reason": "Keep native floating toolbar away from edge tabs/status and record its actual measured rectangle for overlay placement"
+      "sha256": "f42db8cc1ff536eadb4b9fffbfdc2fabb94b9b289decae2f827f0d2bb8e5e136",
+      "reason": "Real floating native controls, bounded overlay placement and own support; account popup is wired to the existing native client/session/sign-in state, never a mock account"
     },
     "crates/openecraft-parts/src/bundled.rs": {
       "sha256": "590c05800917459802bcc6737ad2e85852281089dd6c4ef2e9c7caddf88b632b",
