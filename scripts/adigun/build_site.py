@@ -17,7 +17,7 @@ assert (native/'index.html').is_file(),z.namelist()[:10]
 # notice verbatim inside its documented email_off block rather than letting the
 # edge replace licence email addresses and inject a decoding script.
 for legal in native.glob('*LICENSES.html'):
- text=legal.read_text()
+ text=legal.read_text().replace('href="http://github.com/', 'href="https://github.com/')
  legal.write_text(text.replace('<body>', '<body><!--email_off-->').replace('</body>', '<!--/email_off--></body>'))
 # Preserve every native asset and licence. Only the HTML wrapper's title/loading
 # and operator configuration change; the original Wasm/JS engine is intact.
@@ -37,4 +37,6 @@ shutil.copy2(ROOT/'CNAME',out/'CNAME')
 (out/'.nojekyll').write_text('')
 rev=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
 receipt={'product':'AdigunElectPlan','source_commit':rev,'native_release':'0.1.6','native_source_commit':'1534b6119ed3fc464086ffbf999977f2e9b9a760','native_archive_sha256':expected,'native_engine_modified':False,'scope':'First complete released upstream editor distribution with own landing. Full fork branding, native Yoruba/Pidgin and independent hosted server integration remain in progress.','files':{p.relative_to(out).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.rglob('*')) if p.is_file()}}
+# Cloudflare removes its two email_off markers after preserving legal text.
+receipt['edge_files']={p.relative_to(out).as_posix():hashlib.sha256(p.read_bytes().replace(b'<!--email_off-->',b'').replace(b'<!--/email_off-->',b'')).hexdigest() for p in native.glob('*LICENSES.html')}
 (out/'release.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'files':len(receipt['files']),'source_commit':rev,'native_release':'0.1.6'}))
