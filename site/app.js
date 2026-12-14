@@ -12,10 +12,10 @@ fetch('assets/navigation.json').then(r=>{if(!r.ok)throw Error('Navigation unavai
 
 // Floating preference shells: hover on a mouse, click on touch, keyboard-native details.
 for(const menu of document.querySelectorAll('.drop')){
- const summary=menu.querySelector('summary');
- menu.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){for(const other of document.querySelectorAll('.drop'))if(other!==menu)other.open=false;menu.open=true}});
+ const summary=menu.querySelector('summary');const place=()=>{const panel=menu.querySelector('.drop-panel');panel.style.top=matchMedia('(max-width:680px)').matches?summary.getBoundingClientRect().bottom+'px':''};
+ menu.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){place();for(const other of document.querySelectorAll('.drop'))if(other!==menu)other.open=false;menu.open=true}});
  menu.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')menu.open=false});
- summary.addEventListener('click',e=>{if(e.detail>0&&matchMedia('(hover:hover)').matches){e.preventDefault();menu.open=true}});
+ summary.addEventListener('click',e=>{place();if(e.detail>0&&matchMedia('(hover:hover)').matches){e.preventDefault();menu.open=true}});
 }
 document.addEventListener('click',e=>{for(const menu of document.querySelectorAll('.drop'))if(!menu.contains(e.target))menu.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of document.querySelectorAll('.drop'))if(menu.open){const focused=menu.contains(document.activeElement);menu.open=false;if(focused)menu.querySelector('summary').focus()}});
