@@ -364,7 +364,7 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
         "creator" => info.creator.clone(),
         "date" => info.date.clone(),
         "revision" => info.revision.clone(),
-        "software" => "OpenECraft".into(),
+        "software" => "AdigunElectPlan".into(),
         "page" => crate::structure::page_full_name(page),
         "page.name" => page.name.clone(),
         "page.description" => page.description.clone(),

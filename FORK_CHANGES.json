@@ -228,6 +228,10 @@
     "crates/openecraft-shell/src/style/tests.rs": {
       "sha256": "ff65f94638b887a9c081f146e3d63a9736e6f26a28d2c919bcc7364451eaba12",
       "reason": "Apply locally adopted HB navy/cyan and light shell palettes while retaining native drawing colours, themes, contrast settings and semantic states"
+    },
+    "crates/openecraft-core/src/forms.rs": {
+      "sha256": "ca142f504485a75ff8e45e7f5542f5a5ad17c7b43af13ce838e25d3037c635e5",
+      "reason": "The computed software title-block field identifies this application; preserve stored and user-authored project fields"
     }
   }
 }
