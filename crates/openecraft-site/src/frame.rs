@@ -152,7 +152,7 @@ pub const COPYRIGHT: &str = "Copyright (c) 2026 OpenECraft contributors";
 /// The title of a page: `full`, or, where that is longer than search results show,
 /// the `name` of what the page is about with the name of the project.
 pub fn title(full: String, name: &str) -> String {
-    const PROJECT: &str = " – OpenECraft";
+    const PROJECT: &str = " – AdigunElectPlan";
     if full.chars().count() <= TITLE {
         return full;
     }

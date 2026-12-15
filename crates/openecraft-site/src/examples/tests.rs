@@ -22,7 +22,7 @@ fn an_example_shows_its_sheets_its_pages_and_its_link_into_the_demo() {
     let project = (lamp.build)();
     let english = openecraft_i18n::with_lang(Lang::En, || page(lamp, Lang::En));
     assert_eq!(english.folder, "examples/lamp-circuit");
-    assert_eq!(english.title, "First circuit: push buttons and lamps – example project | OpenECraft");
+    assert_eq!(english.title, "First circuit: push buttons and lamps – AdigunElectPlan");
     assert!(english.main.contains("<h1>First circuit: push buttons and lamps</h1>"));
     assert!(english.main.contains("href=\"../../?example=lamp_circuit#studio\"") && english.main.contains("href=\"lamp-circuit.pdf\" download"));
     assert_eq!(english.main.matches("<img loading=\"lazy\" src=\"page-").count(), project.pages.len().min(SHEETS));
@@ -31,7 +31,7 @@ fn an_example_shows_its_sheets_its_pages_and_its_link_into_the_demo() {
     assert_eq!(english.main.matches("<h1").count(), 1);
     let german = openecraft_i18n::with_lang(Lang::De, || page(lamp, Lang::De));
     assert!(german.main.contains("href=\"../../de.html?example=lamp_circuit#studio\"") && german.main.contains("href=\"../../examples/conveyor/de.html\""));
-    assert!(german.title.ends_with("– Beispielprojekt | OpenECraft") && german.description != english.description);
+    assert!(german.title == "Erster Stromkreis: Taster und Leuchten – AdigunElectPlan" && german.description != english.description);
 }
 
 #[test]
@@ -54,7 +54,7 @@ fn the_overview_lists_every_example() {
     for example in &EXAMPLES {
         assert!(page.main.contains(&format!("href=\"../examples/{}/\"", slug(example))), "{}", example.key);
     }
-    assert!(page.main.contains(&format!("{} projects that come with OpenECraft", EXAMPLES.len())));
+    assert!(page.main.contains(&format!("{} projects that come with AdigunElectPlan", EXAMPLES.len())));
 }
 
 #[test]

@@ -12,7 +12,7 @@ fn every_language_has_a_page_beside_the_main_one() {
     assert!(files.iter().all(|file| !file.path.contains('/')));
     let german = text(&files[1]);
     assert!(german.starts_with("<!DOCTYPE html>\n<html lang=\"de\">\n"));
-    assert!(german.contains("<h1>Seite nicht gefunden</h1>") && german.contains("<title>Seite nicht gefunden – OpenECraft</title>"));
+    assert!(german.contains("<h1>Seite nicht gefunden</h1>") && german.contains("<title>Seite nicht gefunden – AdigunElectPlan</title>"));
     for lang in Lang::REQUIRED.into_iter().filter(|lang| *lang != Lang::En) {
         for english in ["Page not found", "Page not found – OpenECraft", "Error 404", "Start page"] {
             assert!(openecraft_i18n::translation(english, lang).is_some(), "{english} in {}", lang.code());

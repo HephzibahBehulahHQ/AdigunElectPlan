@@ -84,7 +84,7 @@ pub fn overview(lang: Lang) -> Page {
     Page {
         folder: FOLDER.to_string(),
         title: tr("Property catalog – OpenECraft").to_string(),
-        description: tr("The properties of projects, pages, devices, terminals, cables and parts of OpenECraft, the free open source electrical CAE: key, data type and unit of each.").to_string(),
+        description: shortened(tr("The properties of projects, pages, devices, terminals, cables and parts of OpenECraft, the free open source electrical CAE: key, data type and unit of each."), DESCRIPTION.end - 1),
         main,
         kind: Kind::Plain,
         langs: Langs::All,

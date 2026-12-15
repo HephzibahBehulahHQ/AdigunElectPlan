@@ -444,6 +444,38 @@
     "crates/openecraft-i18n/src/catalog/website/hu.tsv": {
       "sha256": "136db8474c563cdd034bb8c1d5155c59cfc86b30c51c033fa98f23dd05ee71c2",
       "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-site/src/frame.rs": {
+      "sha256": "6f46f9cd0ebe9b2fe3bd51464f4fe41d695e6ebed11174a8ba52b1aafe5e3075",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/frame/tests.rs": {
+      "sha256": "f0f70c40d2a47c4b1ea52ed990d6c70ae9db7c82aaca6aec8f78e5603b8f42b3",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/examples/tests.rs": {
+      "sha256": "f60a88356f8f1c5954f25f9af204bfc21e3ccf9942dc2eb33286d5126b568a9d",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/missing/tests.rs": {
+      "sha256": "835eb919773773466c1225eb078889a1e9f6433e20906af18f9bbf2d2162fdfc",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/properties.rs": {
+      "sha256": "3f86f924a62bd727af30d68b576ec37f8393d96585206b54c90deb0428821354",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/properties/tests.rs": {
+      "sha256": "c61155f01d9c547481c6087b3284c6dced241d02ba73a0c8a9e0b17a7c2f107a",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/symbols.rs": {
+      "sha256": "2ab365a9d53a7c557669a7eb732b61798c31d05f3463444b5bcdc44728cef102",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/symbols/tests.rs": {
+      "sha256": "5511bf6692c7ef021ae84a774c6232809009ee3f62ce5868c98f0b64297dcd42",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
     }
   }
 }

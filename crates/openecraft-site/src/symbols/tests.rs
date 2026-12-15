@@ -35,7 +35,7 @@ fn a_category_shows_its_symbols_in_the_language_of_the_page() {
     let english = openecraft_i18n::with_lang(Lang::En, || category_page(Category::Contacts, Lang::En));
     let symbols = of(Category::Contacts);
     assert_eq!(english.folder, "symbols/contacts");
-    assert_eq!(english.title, "Contacts – schematic symbols | OpenECraft");
+    assert_eq!(english.title, "Contacts – schematic symbols | AdigunElectPlan");
     assert_eq!(english.main.matches("<article class=\"card symbol\"").count(), symbols.len());
     assert!(english.main.contains("id=\"no\"") && english.main.contains("src=\"../../symbols/art/no.svg\""));
     assert!(english.main.contains(&format!("<h2>{} symbols</h2>", symbols.len())));
@@ -44,7 +44,7 @@ fn a_category_shows_its_symbols_in_the_language_of_the_page() {
     // The other categories, in the language of the page.
     assert_eq!(english.main.matches("<a class=\"button\" href=\"../../symbols/").count(), categories().len() - 1);
     let german = openecraft_i18n::with_lang(Lang::De, || category_page(Category::Contacts, Lang::De));
-    assert_eq!(german.title, "Kontakte – Schaltplansymbole | OpenECraft");
+    assert_eq!(german.title, "Kontakte – Schaltplansymbole | AdigunElectPlan");
     assert!(german.main.contains("href=\"../../symbols/coils-relays/de.html\"") && german.main.contains("href=\"../../de.html#studio\""));
     // Every symbol leads to its own page, where the page has the language.
     assert!(english.main.contains(&format!("<h3><a href=\"../../symbols/{}/\">{}</a></h3>", symbol_slug(symbols[0]), symbols[0].name)));
@@ -75,7 +75,7 @@ fn the_overview_lists_every_category() {
     for category in categories() {
         assert!(page.main.contains(&format!("href=\"../symbols/{}/\"", slug(category))), "{}", slug(category));
     }
-    assert!(page.main.contains(&format!("The {} symbols that come with OpenECraft", library().len())));
+    assert!(page.main.contains(&format!("The {} symbols that come with AdigunElectPlan", library().len())));
 }
 
 #[test]
@@ -115,7 +115,7 @@ fn a_symbol_has_a_page_with_its_drawing_to_download() {
     let english = openecraft_i18n::with_lang(Lang::En, || symbol_page(def, Lang::En));
     assert_eq!(english.folder, "symbols/no-contact");
     assert_eq!(english.langs, Langs::Required);
-    assert_eq!(english.title, "NO contact – electrical symbol, SVG, DXF and KiCad | OpenECraft");
+    assert_eq!(english.title, "NO contact – electrical symbol, SVG, DXF and KiCad | AdigunElectPlan");
     assert_eq!(english.main.matches("<h1").count(), 1);
     assert!(english.main.contains("<h1>NO contact</h1>"));
     assert!(english.main.contains("href=\"../../symbols/art/no.svg\" download>") && english.main.contains("href=\"../../symbols/art/no.dxf\" download>") && english.main.contains("href=\"../../symbols/art/no.kicad_sym\" download>"));

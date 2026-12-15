@@ -301,7 +301,7 @@ pub fn overview(lang: Lang) -> Page {
     Page {
         folder: FOLDER.to_string(),
         title: tr("Electrical symbols for schematics – OpenECraft").to_string(),
-        description: tr("The symbol library of OpenECraft, the free open source electrical CAE: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plan symbols.").to_string(),
+        description: shortened(tr("The symbol library of OpenECraft, the free open source electrical CAE: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plan symbols."), DESCRIPTION.end - 1),
         main,
         kind: Kind::Plain,
         langs: Langs::All,
