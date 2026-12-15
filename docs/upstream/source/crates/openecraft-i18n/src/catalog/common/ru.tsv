@@ -1,0 +1,964 @@
+# English<TAB>Русский – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(all)	(все)
+(no entries)	(нет записей)
+(no structure)	(без структуры)
+(optional)	(необязательно)
+--json needs a JSON object	--json требует объект JSON
+3D	3D
+3D model	3D-модель
+3D routing	3D-прокладка
+3D view	3D-вид
+A connection class needs a name	Классу соединения нужно имя
+A luminaire is calculated from its luminous flux alone: give its part a light distribution	Светильник рассчитывается только по световому потоку: задайте его изделию светораспределение
+A motion named {} already exists	Движение с именем {} уже существует
+A routing path needs {} points at least	Пути прокладки нужно не менее {} точек
+A scenario named {} already exists	Сценарий с именем {} уже существует
+A section cannot be moved into itself	Раздел нельзя переместить в самого себя
+Above	Сверху
+Above {} V: no SELV or PELV	Выше {} В: не БСНН и не ЗСНН
+Access token	Маркер доступа
+Accessories	Принадлежности
+Accessory	Принадлежность
+Actuated	Задействовано
+Add	Добавить
+Add a PDF of all pages	Добавить PDF всех листов
+Add an item	Добавить пункт
+Add cable glands for new cables	Добавлять кабельные вводы для новых кабелей
+Add link	Добавить ссылку
+Add to favorites	Добавить в избранное
+Address	Адрес
+Administrator	Администратор
+Aluminium	Алюминий
+Ambient temperature	Температура окружающей среды
+Angle	Угол
+Apply	Применить
+Approve	Утвердить
+Approvers	Утверждающие
+Archive	Архив
+Area	Область
+As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Как и на любом сайте, сервер, отдающий эту страницу, получает IP-адрес вашего устройства, чтобы ответить.
+Aspect	Аспект
+At rest	В покое
+Automatic	Автоматически
+Automation	Автоматизация
+Aux	Вспом.
+Average illuminance	Средняя освещённость
+Barrier	Ограждение
+Below	Снизу
+Bill of materials	Спецификация
+Bold	Полужирный
+Bottom	Дно
+Bottom with removable gland plate	Дно со съёмной фланцевой панелью
+Brake	Тормоз
+Breaking capacity	Отключающая способность
+Breaking capacity of {} below the fault current at the origin	Отключающая способность {} ниже тока КЗ на вводе
+Bridge	Мост
+Building	Здание
+Buildings	Здания
+Built-in scheme: copy it to change it.	Встроенная схема: чтобы изменить, скопируйте её.
+Bundles	Пучки
+Busbar	Шина
+Busbar holder	Держатель сборных шин
+Cable	Кабель
+Cable clamp rail	Шина крепления кабелей
+Cable core	Жила кабеля
+Cable duct	Кабельный канал
+Cable overview	Обзор кабелей
+Cable tag	Обозначение кабеля
+Cable tag, e.g. -W20	Обозначение кабеля, напр. -W20
+Cables	Кабели
+Calculate	Рассчитать
+Calculating …	Расчёт …
+Cancel	Отмена
+Cannot read {}: {}	Не удаётся прочитать {}: {}
+Cannot start {}: {}	Не удаётся запустить {}: {}
+Cannot write {}: {}	Не удаётся записать {}: {}
+Catalog	Каталог
+Catalog id	ID каталога
+Category	Категория
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категория; \" / \" разделяет её уровни, например, Двигатели / Звезда-треугольник
+Centre point	Центр
+Centred	По центру
+Certificates	Сертификаты
+Change	Изменение
+Changing the data or the results afterwards takes the signature away.	Последующее изменение данных или результатов снимает подпись.
+Channel	Канал
+Characteristic	Характеристика
+Check settings	Настройки проверки
+Check {} failed: {}	Сбой проверки {}: {}
+Checking the project	Идёт проверка проекта
+Checks	Проверки
+Circuit	Цепь
+Circuit breaker	Автоматический выключатель
+Circuits	Цепи
+Class	Класс
+Classes	Классы
+Clear filters	Сбросить фильтры
+Clearance bottom	Зазор снизу
+Clearance top	Зазор сверху
+Clearances	Зазоры
+Client	Заказчик
+Close	Закрыть
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access требует входа: используйте Войти через Cloudflare Access
+Code	Код
+Coding: {}	Кодировка: {}
+Coil voltage	Напряжение катушки
+Collision class	Класс коллизий
+Colour	Цвет
+Comment	Комментарий
+Commercial data	Коммерческие данные
+Compacting the database…	Сжатие базы данных…
+Company	Организация
+Component	Деталь
+Components (assembly)	Компоненты (сборка)
+Conductor	Проводник
+Conductor material	Материал проводника
+Configurator	Конфигуратор
+Connect	Подключиться
+Connected to	Соединено с
+Connecting…	Подключение…
+Connection class	Класс соединения
+Connection class {} already exists	Класс соединения {} уже существует
+Connection point	Точка подключения
+Connection points	Точки подключения
+Connections	Соединения
+Connector	Разъём
+Contact voltage UB (V)	Напряжение прикосновения UB (В)
+Contactor	Контактор
+Contacts bounce when they close	Контакты дребезжат при замыкании
+Content	Содержимое
+Control	Управление
+Control voltage	Напряжение управления
+Controller	Контроллер
+Cooling	Охлаждение
+Copper	Медь
+Copper bars	Медные шины
+Core	Жила
+Cores	Жилы
+Corner	Угол
+Cost of running closer than the segregation distance	Штраф за прохождение ближе расстояния разделения
+Count	Количество
+Cover sheet	Титульный лист
+Created by	Создал
+Cross reference text	Текст перекрёстной ссылки
+Cross references	Перекрёстные ссылки
+Cross-section	Сечение
+Crossing	Пересечение
+Currency	Валюта
+Current	Ток
+Current (A)	Ток (A)
+Custom	Пользовательский
+Cutout	Вырез
+Cutouts	Вырезы
+DCavg (%)	DCavg (%)
+DWG drawing	Чертёж DWG
+DXF drawing	Чертёж DXF
+Dark	Тёмная
+Data portal	Портал данных
+Data type	Тип данных
+Datasheet	Техническое описание
+Date	Дата
+Daylight factor	Коэффициент естественной освещённости
+Default value	Значение по умолчанию
+Degree of protection	Степень защиты
+Delete	Удалить
+Deny	Запретить
+Depth	Глубина
+Descending	По убыванию
+Description	Описание
+Description (page macros: default the page description)	Описание (макросы листов: по умолчанию описание листа)
+Designation	Обозначение
+Device	Устройство
+Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Устройство (фотоэлектрический генератор), к которому относятся модули; его изделия тогда учитывают их в спецификации
+Device connection box three-phase	Соединительная коробка для подключения прибора трёхфазная
+Device connection point	Точка подключения устройства
+Device description	Описание устройства
+Device tag	Обозначение устройства
+Device tag of the board (default: the next free one)	Обозначение устройства платы (по умолчанию: следующее свободное)
+Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Устройство, к которому идёт заземляющий проводник конструкции (шина заземления или уравнивания потенциалов); пусто: нет
+Device {}	Устройство {}
+Devices	Устройства
+Diameter (mm)	Диаметр (мм)
+Dimensions	Размеры
+Diode	Диод
+Direction	Направление
+Discard	Отменить
+Discard changes	Отменить изменения
+Disconnector, main switch	Разъединитель, главный выключатель
+Display	Отображение
+Document	Документ
+Documentation	Документация
+Documents	Документы
+Done	Выполнено
+Door	Дверь
+Door cutout	Вырез в двери
+Download	Скачать
+Download the report as an Excel workbook	Скачать протокол как книгу Excel
+Downloading {}…	Скачивание {}…
+Drag to turn the model	Перетащите, чтобы повернуть модель
+Drawing	Чертёж
+Drawings	Чертежи
+EMC clearance	Зазор ЭМС
+EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal и другие названия являются товарными знаками их владельцев. OpenECraft — независимый проект.
+Earth electrode resistance RA (Ω)	Сопротивление заземлителя RA (Ом)
+Edit	Правка
+Editor	Редактор
+Electrical engineering	Электротехника
+Electrical separation	Электрическое разделение
+Electro-fluid cross reference	Перекрёстные ссылки электрика – гидропневматика
+Email	Эл. почта
+Emergency stop	Аварийный останов
+Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Пусто: значение по умолчанию. Задайте другие значения там, где издание стандарта, по которому проверяется установка, отличается.
+Enclosure	Корпус
+Enclosures	Корпуса
+Engineering	Проектирование
+Enterprise integration	Интеграция с корпоративными системами
+Equipotential bonding	Уравнивание потенциалов
+Error	Ошибка
+Errors	Ошибки
+Escape route	Эвакуационный путь
+Export as CSV…	Экспортировать в CSV…
+Export as JSON…	Экспортировать в JSON…
+Export failed: {}	Ошибка экспорта: {}
+External (top)	Внешняя (сверху)
+External loop impedance Ze (Ω)	Внешнее сопротивление петли Ze (Ом)
+Face	Поверхность
+Failed	Сбой
+Fastening	Крепление
+Favorites	Избранное
+Field wiring	Полевой монтаж
+File	Файл
+Files	Файлы
+Fill level	Степень заполнения
+Filter	Фильтр
+Filter circuits…	Фильтр цепей…
+Filter devices…	Фильтр устройств…
+First fault current Id (A)	Ток первого замыкания Id (А)
+Fit	Вписать
+Fits	Подходит к
+Fitting at the end	Фитинг в конце
+Fitting at the start	Фитинг в начале
+Floor plan	План помещения
+Fluid device	Устройство гидропневматики
+Fluid device groups	Группы устройств гидропневматики
+Fluid netlist	Список цепей гидропневматики
+Format	Формат
+Frame	Рамка
+Frequency	Частота
+Frequency converter	Преобразователь частоты
+From	От
+Full page name	Полное имя листа
+Function	Функция
+Function (=)	Функциональное назначение (=)
+Function definition	Определение функции
+Function template	Шаблон функции
+Function test	Проверка функционирования
+Function text	Текст функции
+Functional safety	Функциональная безопасность
+Functions	Функции
+Fuse	Предохранитель
+General	Общие
+Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторная соединительная коробка (устройство), к которой идут стринги, оттуда главный кабель DC к каждому инвертору; пусто: нет
+Gives up a subproject: its pages are unlocked again	Отменяет подпроект: его листы снова разблокируются
+Gland plate	Кабельный ввод (фланец)
+Glare rating	Оценка блескости
+Graphics	Графика
+Group	Группа
+Group the pages by structure	Группировать листы по структуре
+Groups	Группы
+Harness	Жгут
+Harness data	Данные жгута
+Harness tag, e.g. -WH1	Обозначение жгута, например -WH1
+Harness {} has no wires	У жгута {} нет проводов
+Harnesses	Жгуты
+Heating	Обогрев
+Height	Высота
+Height above floor	Высота над полом
+Highest short-circuit current	Наибольший ток короткого замыкания
+History	История
+Hose no.	№ шланга
+How faint it is drawn, per cent towards the paper (0: in its own colours)	Насколько блёкло он рисуется, в процентах в сторону бумаги (0: в собственных цветах)
+IT system	Система IT
+Identifier	Идентификатор
+Identifying letter	Буквенный код
+Illuminance of the ceiling	Освещённость потолка
+Illuminance of the walls	Освещённость стен
+Image	Изображение
+Import	Импорт
+Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Импортирует аппаратную конфигурацию ПЛК из AutomationML (например, экспортированную из TIA Portal): станции, модули, адреса, подсети, соединения портов и комментарии тегов
+Incomplete	Не завершено
+Input	Вход
+Insert after this page (default: at the end)	Вставить после этого листа (по умолчанию: в конец)
+Inspection and test report	Протокол осмотра и испытаний
+Inspector	Проверяющий
+Installation	Установка
+Installation site	Объект установки
+Installer	Монтажная организация
+Insulating floors and walls (kΩ)	Изолирующие полы и стены (кОм)
+Insulation	Изоляция
+Insulation L–N (MΩ)	Изоляция L–N (МОм)
+Insulation L–PE (MΩ)	Изоляция L–PE (МОм)
+Insulation N–PE (MΩ)	Изоляция N–PE (МОм)
+Insulation monitoring device	Устройство контроля изоляции
+Insulation resistance (MΩ)	Сопротивление изоляции (МОм)
+Insulation test voltage (V)	Испытательное напряжение изоляции (В)
+Integration	Интеграция
+Internal (bottom)	Внутренняя (снизу)
+Internal separation	Внутреннее разделение
+Interruption point	Точка разрыва
+It is not affiliated with, endorsed by or sponsored by the owners of these names.	Он не связан с владельцами этих названий, не одобрен и не спонсируется ими.
+Italic	Курсив
+Item ids (default: the whole page as a page macro)	ID элементов (по умолчанию: весь лист как макрос листа)
+Its MPP tracker (input), from 1	Его MPP-трекер (вход), с 1
+Job	Задание
+Join the Discord server	Присоединиться к серверу Discord
+Jumper	Перемычка
+Junction box with terminals	Распределительная коробка с клеммами
+Junction box with terminals three-phase	Распределительная коробка с клеммами трёхфазная
+Key	Ключ
+Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настройки, например project.warn_moved или warn_moved
+Kind	Вид
+Language	Язык
+Languages	Языки
+Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Наибольшая допустимая оценка блескости (UGR), от 10 до 40; 0: как у назначения
+Largest illuminance	Наибольшая освещённость
+Last change	Последнее изменение
+Last changed	Последнее изменение
+Last changed by	Последнее изменение внёс
+Layer	Слой
+Layers	Слои
+Leave out stored baselines and wiring marks	Не включать сохранённые базовые версии и отметки проводки
+Left	Слева
+Left side	Левая сторона
+Legal and privacy	Правовая информация и конфиденциальность
+Legal notice	Выходные данные
+Legal notice of the operator, disclaimer and privacy notice	Выходные данные оператора, отказ от ответственности и уведомление о конфиденциальности
+Length	Длина
+Letter-code class	Класс буквенного кода
+Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Буквы от A до Z, другие допустимые коды после | (QA|FC); пусто: буквы символов
+Level	Уровень
+Lifecycle	Жизненный цикл
+Light	Светлая
+Light distribution	Светораспределение
+Lighting	Освещение
+Limit (%)	Предел (%)
+Limit of the glare rating	Предел оценки блескости
+Limits	Пределы
+Line	Линия
+Linear motor	Линейный двигатель
+Lines	Линии
+Link	Связь
+Linked	Связано
+Links	Ссылки
+Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Ссылки на страницы и файлы производителя: страница продукта, руководства, сертификаты, 3D-модели, данные EPLAN (EDZ), описания устройств. Файлы остаются на сайте производителя и всегда актуальны.
+Load	Нагрузка
+Loaded circuits bunched together	Нагруженные цепи, проложенные пучком
+Loading…	Загрузка…
+Location	Место установки
+Location (+)	Место установки (+)
+Locked	Заблокирован
+Locked by {}	Заблокировано: {}
+Logo	Логотип
+Loop impedance Zs (Ω)	Сопротивление петли Zs (Ом)
+Luminaires	Светильники
+Luminaires without a light distribution and without a luminous flux stay dark: {}	Светильники без светораспределения и без светового потока остаются тёмными: {}
+Luminous flux	Световой поток
+MTTFd (years)	MTTFd (лет)
+Machine	Машина
+Macro name	Имя макроса
+Macro of the library (default: its only macro)	Макрос библиотеки (по умолчанию: её единственный макрос)
+Main	Главн.
+Main earthing busbar (device) it is connected to; empty: none	Главная заземляющая шина (устройство), к которой он подключён; пусто: нет
+Main earthing terminal	Главная заземляющая шина
+Main equipotential bonding (Ω)	Основная система уравнивания потенциалов (Ом)
+Maintenance factor	Коэффициент эксплуатации
+Manufacturer	Производитель
+Manufacturers	Производители
+Manufacturing	Изготовление
+Marking	Маркировка
+Match case	С учётом регистра
+Material	Материал
+Measured at the origin	Измерено на вводе
+Median {} %	Медиана {} %
+Medium	Среда
+Metal carriers meeting at a node are connected	Металлические кабельные конструкции, сходящиеся в узле, соединены
+Minimum digits of the counter (leading zeros)	Минимальное число разрядов счётчика (ведущие нули)
+Missing parameter: {}	Отсутствует параметр: {}
+Missing value for --{}	Отсутствует значение для --{}
+Model import failed: {}	Ошибка импорта модели: {}
+Module	Модуль
+Modules	Модули
+Modules in series	Модули последовательно
+Modules side by side in a row	Модули рядом в ряду
+Motor	Двигатель
+Motor protection switch	Автомат защиты двигателя
+Mounted	Смонтировано
+Mounting	Монтаж
+Mounting data	Монтажные данные
+Mounting holes	Крепежные отверстия
+Mounting layout {}	Монтажный план {}
+Mounting plate	Монтажная панель
+Mounting rail	Монтажная рейка
+NC contact	Размыкающий контакт
+NO contact	Замыкающий контакт
+Name	Имя
+Name (default: the name of the file)	Имя (по умолчанию: имя файла)
+Name of the block	Имя блока
+Name of the copy	Имя копии
+Name of the plot, e.g. the cadastral parcel	Название участка, напр. кадастровый участок
+Name of the point, e.g. a survey point	Название точки, напр. геодезический пункт
+Name of the scheme	Имя схемы
+Name of the template	Имя шаблона
+Net	Цепь
+Never	Никогда
+New group	Новая группа
+New installation	Новая установка
+New name	Новое имя
+Next	Далее
+Next inspection	Следующая проверка
+Next page	Следующий лист
+No	Нет
+No Vault item matches a part of the project	Ни один элемент Vault не соответствует изделию проекта
+No cable {}	Нет кабеля {}
+No circuit {}	Нет цепи {}
+No circuits found	Цепи не найдены
+No connection point {}	Нет точки подключения {}
+No device {}	Нет устройства {}
+No enclosure {}	Нет корпуса {}
+No escape route {}	Нет эвакуационного пути {}
+No fixing {}	Нет крепления {}
+No furniture {}	Нет мебели {}
+No item with id {}	Нет элемента с ID {}
+No item {}	Нет элемента {}
+No items to save in {}	Нет элементов для сохранения в {}
+No labeling scheme named {}	Нет схемы маркировки с именем {}
+No machine {}	Нет станка {}
+No macro named {}	Нет макроса с именем {}
+No observer {}	Нет наблюдателя {}
+No page named {}	Нет листа с именем {}
+No page with id {}	Нет листа с идентификатором {}
+No page {}	Нет листа {}
+No part {}	Нет изделия {}
+No part {} in the project	Нет изделия {} в проекте
+No parts found	Изделия не найдены
+No planned device {}	Нет запланированного устройства {}
+No plug {}	Нет штекера {}
+No project is open: use open_project or new_project first	Проект не открыт: сначала используйте open_project или new_project
+No protection {}	Нет защиты {}
+No protective measure of its own	Без собственной меры защиты
+No report block named {}	Нет блока отчёта с именем {}
+No report block {}	Нет блока отчёта {}
+No room named {}	Нет помещения с именем {}
+No routed wire {} – {}	Нет проложенного провода {} – {}
+No rule {}	Нет правила {}
+No scenario named {}	Нет сценария с именем {}
+No segment {}	Нет сегмента {}
+No station {}	Нет станции {}
+No such PV array	Нет такого фотоэлектрического поля
+No such building	Нет такого здания
+No such level	Нет такого уровня
+No such object: {}	Объект не найден: {}
+No such page	Такого листа нет
+No such roof	Нет такой крыши
+No such section	Нет такого раздела
+No symbol with id {}	Нет символа с ID {}
+No task area {}	Нет рабочей зоны {}
+No terminal strip {}	Нет клеммной колодки {}
+No terminal {} on strip {}	Нет клеммы {} на колодке {}
+No title block named {}	Нет основной надписи с именем {}
+No title block of the project named {}	Нет основной надписи проекта с именем {}
+No user defined property {}	Нет пользовательского свойства {}
+No wire with id {}	Нет провода с ID {}
+No workspace named {}	Нет рабочего пространства с именем {}
+Nominal size	Условный проход
+None	Нет
+Not OK	Не OK
+Not a check scheme: {}	Не схема проверки: {}
+Not a language code: {}	Не код языка: {}
+Not a macro file: {}	Не файл макросов: {}
+Not a settings file: {}	Не файл настроек: {}
+Not a symbol id: {}	Не идентификатор символа: {}
+Not a title block file: {}	Не файл основных надписей: {}
+Not a valid rule set file: {}	Недопустимый файл набора правил: {}
+Not applicable	Не применимо
+Not in the schematic	Нет на схеме
+Not passed	Не пройдено
+Not rated	Не оценивается
+Not signed	Не подписано
+Not tested	Не проверено
+Note	Примечание
+Notes	Примечания
+Number	Номер
+Number of cables	Число кабелей
+Number of down conductors (0: as many as the class needs for the walls)	Число токоотводов (0: столько, сколько требует класс для стен)
+Number the sections 1, 2, 3 … on every level first	Сначала пронумеровать разделы 1, 2, 3 … на каждом уровне
+Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Нумерует обозначения устройств по структуре и буквенному коду в порядке схемы (лист, столбец, сверху вниз)
+OK	OK
+Off	Откл.
+On	Вкл.
+Only rows containing this text	Только строки с этим текстом
+Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
+OpenECraft	OpenECraft
+OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft предоставляется без гарантий. Его расчёты и проверки помогают при проектировании; квалифицированный специалист должен проверить результаты на соответствие действующим стандартам и нормам.
+Operating pressure	Рабочее давление
+Option {}: {} is not one of its choices	Параметр {}: {} не входит в его варианты выбора
+Order number	Номер для заказа
+Orientation	Ориентация
+Other	Прочее
+Other aspect	Прочий аспект
+Outer diameter	Наружный диаметр
+Output	Выход
+Output file; without it the content is returned	Выходной файл; без него возвращается содержимое
+Output voltage (V)	Выходное напряжение (В)
+Overview	Обзор
+Own item of the visual inspection	Собственный пункт осмотра
+PCT loop	Контур КИПиА
+PCT loop overview	Обзор контуров КИПиА
+PELV	ЗСНН
+PL	PL
+PLC	ПЛК
+PLC address {} used on several cards: {}	Адрес ПЛК {} используется на нескольких платах: {}
+PLC address {} used {} times on card {}	Адрес ПЛК {} используется {} раз на плате {}
+PLC card	Плата ПЛК
+PV array	Фотоэлектрическое поле
+PVC (70 °C)	ПВХ (70 °C)
+Packaging quantity	Количество в упаковке
+Page	Лист
+Page description	Описание листа
+Page name as shown by list_pages	Имя листа, как его показывает list_pages
+Page name as shown by list_pages (default: all pages)	Имя листа, как показывает list_pages (по умолчанию: все листы)
+Page name {} is used more than once: cross references are ambiguous	Имя листа {} используется несколько раз: перекрёстные ссылки неоднозначны
+Page names, separated by ','	Имена листов через ','
+Page properties	Свойства листа
+Page templates	Шаблоны листов
+Page to put it under	Страница, под которую его поместить
+Page type	Тип листа
+Page {}	Страница {}
+Page {} of {}	Страница {} из {}
+Page {}: {}	Лист {}: {}
+Pages	Листы
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Листы: имена и диапазоны, например 1-3, 5 (по умолчанию: все листы)
+Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Пары точек подключения, через которые проходит ток, напр. 1:2 3:4 5:6 N:N' (счётчик прямого включения); пусто: нет
+Panel layout	Компоновка шкафа
+Parameter {} has the wrong type	Параметр {} имеет неверный тип
+Part	Изделие
+Part data	Данные изделия
+Part data is maintained in the parts management	Данные изделий ведутся в управлении изделиями
+Part number	Номер изделия
+Part number already exists	Номер изделия уже существует
+Part number of the luminaire	Номер изделия светильника
+Part picture	Изображение изделия
+Part {}	Изделие {}
+Partition	Разделительная пластина
+Parts	Изделия
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Passed	Пройдено
+Password	Пароль
+Phase sequence	Чередование фаз
+Phases	Фазы
+Phone	Телефон
+Photovoltaics	Фотовольтаика
+Picture	Изображение
+Pieces	Штук
+Pin	Контакт разъёма
+Pin layout: {}	Расположение контактов: {}
+Pin side	Сторона штырей
+Place	Место
+Placement	Размещение
+Placement scheme	Схема размещения
+Plate on stand-offs	Панель на стойках
+Plate standoff	Стойка панели
+Plinth	Цоколь
+Plot	Участок
+Plot frame	Рамка листа
+Plug	Штекер
+Plug diagram	Схема штекеров
+Plugins	Плагины
+Plugs	Штекеры
+Polarity	Полярность
+Poles	Полюсы
+Ports	Порты
+Position	Позиция
+Position switch, proximity sensor	Позиционный выключатель, бесконтактный датчик
+Position switches	Позиционные выключатели
+Potential	Потенциал
+Potential name	Имя потенциала
+Potential overview	Обзор потенциалов
+Potentials	Потенциалы
+Power	Мощность
+Power (kW)	Мощность (kW)
+Power loss	Потери мощности
+Power supply unit	Блок питания
+Pre-planning	Предварительное планирование
+Press	Пресс
+Previous page	Предыдущий лист
+Price	Цена
+Price unit	Единица цены
+Privacy	Конфиденциальность
+Problems	Проблемы
+Process engineering	Технология процессов
+Product	Продукт
+Product group	Группа продуктов
+Product subgroup	Подгруппа продуктов
+Product top group	Основная группа продуктов
+Profile	Профиль
+Project	Проект
+Project data	Данные проекта
+Project languages	Языки проекта
+Project logo	Логотип проекта
+Project management	Управление проектами
+Project manager	Руководитель проекта
+Project name	Имя проекта
+Project properties	Свойства проекта
+Properties	Свойства
+Property	Свойство
+Prospective fault current at the origin (kA)	Ожидаемый ток КЗ на вводе (кА)
+Protection	Защита
+Protective conductor (Ω)	Защитный проводник (Ом)
+Protective device	Защитное устройство
+Protective measure	Мера защиты
+Pump	Насос
+Push button, switch	Кнопка, выключатель
+Quantity	Количество
+Quantity unit	Единица количества
+RCD	УЗО
+RCD trip current (mA)	Ток срабатывания УЗО (мА)
+RCD trip time (ms)	Время срабатывания УЗО (мс)
+RCD trip time at 5 × IΔn (ms)	Время срабатывания УЗО при 5 × IΔn (мс)
+Rack	Стойка
+Rail	Рейка
+Range	Диапазон
+Rated current	Номинальный ток
+Rated diversity factor	Номинальный коэффициент разновременности
+Rated power	Номинальная мощность
+Rated voltage	Номинальное напряжение
+Read only	Только чтение
+Rear	Сзади
+Rear wall	Задняя стенка
+Reason for the test	Причина испытания
+Rectangle	Прямоугольник
+Rectangular	Прямоугольный
+Redo	Повторить
+Reference drawings	Опорные чертежи
+References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Обозначения (J1) или префиксы обозначений (J) компонентов, контакты которых становятся точками подключения, через запятую (по умолчанию: разъёмы)
+Reflectance of the ceiling	Коэффициент отражения потолка
+Reflectance of the floor	Коэффициент отражения пола
+Reflectance of the walls	Коэффициент отражения стен
+Refresh	Обновить
+Register entry	Запись в реестре
+Reject	Отклонить
+Relative humidity	Относительная влажность
+Relay	Реле
+Relay, time relay, counter	Реле, реле времени, счётчик
+Released	Выпущено
+Released pages cannot be moved	Выпущенные листы нельзя перемещать
+Remark	Примечание
+Remove	Удалить
+Remove from favorites	Удалить из избранного
+Remove the boundary	Удалить границу
+Remove the level	Удалить уровень
+Remove the lightning protection system	Удалить молниезащиту
+Remove the reference point	Удалить опорную точку
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Удалено записей истории: {}, файлов: {}; база данных занимает {} МБ вместо {} МБ
+Rename the devices whose letters do not fit the scheme	Переименовать устройства, буквы которых не соответствуют системе
+Repair	Ремонт
+Report	Отчёт
+Report blocks	Блоки отчётов
+Report data and visual inspection	Данные протокола и визуальный осмотр
+Report: {}	Отчёт: {}
+Reports	Отчёты
+Represented by	Представитель
+Required	Требуется
+Required illuminance	Требуемая освещённость
+Required uniformity	Требуемая равномерность
+Reserve	Резерв
+Resistor	Резистор
+Resolution	Разрешение
+Responsible for the content	Ответственный за содержание
+Result	Результат
+Reviewer	Рецензент
+Revision	Ревизия
+Revision {}	Ревизия {}
+Rework	Доработка
+Right	Справа
+Right side	Правая сторона
+Role	Роль
+Roof	Крыша
+Room	Помещение
+Room (location, e.g. +ROOM1); without: every room	Помещение (место установки, напр. +ROOM1); без указания: каждое помещение
+Rooms	Помещения
+Rotation	Поворот
+Round	Круглый
+Route	Обход
+Routing	Прокладка
+Rows of modules (east-west: rows of pairs)	Ряды модулей (восток-запад: ряды пар)
+Rule	Правило
+Rule set	Набор правил
+SELV	БСНН
+SELV, PELV and separation	БСНН, ЗСНН и разделение
+Safety function	Функция безопасности
+Save	Сохранить
+Saved	Сохранено
+Saved catalog {}	Каталог {} сохранён
+Saved user {}	Пользователь {} сохранён
+Saved {}	Сохранено: {}
+Scale	Масштаб
+Scenarios	Сценарии
+Schematic	Схема
+Screw	Винт
+Search	Поиск
+Search parts	Поиск изделий
+Searching…	Поиск…
+Section	Раздел
+Segment	Участок
+Select	Выбрать
+Select a part in the tree or create a new one.	Выберите изделие в дереве или создайте новое.
+Selection list	Список выбора
+Sensor	Датчик
+Sensors, switches, pushbuttons	Датчики, выключатели, кнопки
+Server	Сервер
+Service space	Зона обслуживания
+Settings	Настройки
+Shape	Форма
+Sheets	Оформление листов
+Short-circuit current	Ток короткого замыкания
+Short-circuit voltage	Напряжение короткого замыкания
+Show history	Показать историю
+Show the logos of the catalogs	Показывать логотипы каталогов
+Show the page that was open last in the reopened project	Показывать в снова открытом проекте страницу, открытую последней
+Show the row after the column	Показывать строку после столбца
+Side	Сторона
+Sign in	Войти
+Sign in with Cloudflare Access	Войти через Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Вход через Cloudflare Access в веб-браузере…
+Sign out	Выйти
+Sign the report	Подписать протокол
+Signal lamp	Сигнальная лампа
+Signal type	Тип сигнала
+Signed	Подписано
+Signed by {} on {}	Подписал {} {}
+Signed in as {}	Вход выполнен как {}
+Signed in as {} ({})	Вход выполнен как {} ({})
+Signed in with Cloudflare Access	Выполнен вход через Cloudflare Access
+Signed out	Выход выполнен
+Signing in…	Вход…
+Simulation	Симуляция
+Single-line / multi-line	Однолинейная / многолинейная
+Single-line diagram	Однолинейная схема
+Site	Участок
+Site plan	Генплан
+Size	Размер
+Smallest illuminance	Наименьшая освещённость
+Socket side	Сторона гнёзд
+Solenoid not linked	Катушка не связана
+Sort by	Сортировать по
+Source	Источник
+Stairs	Лестницы
+Stand-offs	Дистанционные стойки
+Standard	Стандарт
+Standards	Стандарты
+Start	Начало
+Start page	Начальная страница
+Started	Начато
+State	Состояние
+Status	Состояние
+Step {} of the batch ({}) failed, the batch was taken back: {}	Шаг {} пакета ({}) не выполнен, пакет отменён: {}
+Stop	Стоп
+String	Цепочка
+Strip	Клеммник
+Structure	Структура
+Subproject name	Имя подпроекта
+Subsystem	Подсистема
+Successor	Преемник
+Summary	Краткое описание
+Supplier	Поставщик
+Supply	Снабжение
+Supply system	Питающая сеть
+Swing frame	Поворотная рама
+Symbol	Символ
+Symbol key	Ключ символа
+Symbolic address	Символьный адрес
+Symbols	Символы
+System	Система
+T-junction	Т-образный узел
+Table of contents	Содержание
+Tables	Таблицы
+Tag	Обозначение
+Target	Цель
+Task area	Рабочая зона
+Technical data	Технические данные
+Temperature-rise verification (IEC 61439-1)	Проверка превышения температуры (IEC 61439-1)
+Terminal	Клемма
+Terminal diagram	Схема клемм
+Terminal level	Ярус клеммы
+Terminal number	Номер клеммы
+Terminal strip	Клеммная колодка
+Terminal strips	Клеммные колодки
+Terminal type	Тип клеммы
+Terminals	Клеммы
+Test instrument	Измерительный прибор
+Test instruments (IEC 61557)	Измерительные приборы (IEC 61557)
+Tested by	Проверил
+Text	Текст
+Text to find	Искомый текст
+Texts	Тексты
+The PLC plugin is switched off	Плагин ПЛК отключён
+The change could not be made an undo step and was not made	Изменение не удалось сделать шагом отмены, и оно не выполнено
+The doors shown closed (otherwise they are left out and the inside shows)	Двери показаны закрытыми (иначе они не показываются и видно внутреннее пространство)
+The freestanding PV array {} stands outside the plot boundary	Наземное фотоэлектрическое поле {} стоит за границей участка
+The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Блескость оценивается на предполагаемых местах: на сетке, сидя, глядя вдоль обеих осей помещения
+The glare rating UGR {} is above its limit of {}	Оценка блескости UGR {} выше предела {}
+The identifier must not be empty	Идентификатор не может быть пустым
+The long side of the modules along the rows	Длинная сторона модулей вдоль рядов
+The macro needs a name	Макросу нужно имя
+The month is 1 to 12 and the day one of that month	Месяц от 1 до 12, а день — один из дней этого месяца
+The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритные ширина и высота образмерены (глубина на виде сверху; не на изометрическом виде)
+The plugin Project management is switched off	Плагин «Управление проектами» отключён
+The plugin Sheets is switched off	Плагин «Оформление листов» отключён
+The plugin of the lighting calculation is switched off	Плагин расчёта освещения выключен
+The project changed: the simulation starts at rest again	Проект изменён: симуляция снова начинается из состояния покоя
+The project has no circuits fed from the mains	В проекте нет цепей, питаемых от сети
+The project name is empty	Имя проекта пустое
+The reference drawing {} has no linked file	У опорного чертежа {} нет связанного файла
+The reference point of the plot has no latitude and longitude: the sun cannot be placed	У опорной точки участка нет широты и долготы: солнце нельзя разместить
+The required values are not reached	Требуемые значения не достигнуты
+The required values are reached	Требуемые значения достигнуты
+The scheme names columns the report does not have: {}	Схема называет столбцы, которых нет в отчёте: {}
+The scheme needs a name	Для схемы требуется имя
+The sign-in was cancelled	Вход отменён
+The template has no parameter {}	У шаблона нет параметра {}
+There is a connection symbol at this point already	В этой точке уже есть символ соединения
+Thermal	Тепловой режим
+This page sets no cookies, uses no tracking and loads nothing from other servers.	Эта страница не устанавливает файлы cookie, не использует отслеживание и ничего не загружает с других серверов.
+Thyristor, triac, transistor	Тиристор, симистор, транзистор
+Time	Время
+Title block	Основная надпись
+To	К
+To check	Проверить
+Tools	Инструменты
+Top	Сверху
+Total	Итого
+Total weight	Общая масса
+Transformer	Трансформатор
+Tutorial	Учебник
+Type	Тип
+Type number	Номер типа
+UGR	UGR
+UGR {}	UGR {}
+Underline	Подчеркнутый
+Undo	Отменить
+Unexpected argument: {}	Непредвиденный аргумент: {}
+Uniformity	Равномерность
+Unit	Единица
+Unknown column: {}	Неизвестный столбец: {}
+Unknown command: {}	Неизвестная команда: {}
+Unknown connector: {}	Неизвестный коннектор: {}
+Unknown device: {}	Неизвестное устройство: {}
+Unknown enclosure system: {}	Неизвестная система корпусов: {}
+Unknown face: {}	Неизвестная поверхность: {}
+Unknown field: {}	Неизвестное поле: {}
+Unknown format: {}	Неизвестный формат: {}
+Unknown function definition: {}	Неизвестное определение функции: {}
+Unknown language: {}	Неизвестный язык: {}
+Unknown macro box	Неизвестная рамка макроса
+Unknown node: {}	Неизвестный узел: {}
+Unknown option {}	Неизвестный параметр {}
+Unknown parameter: {}	Неизвестный параметр: {}
+Unknown part: {}	Неизвестное изделие: {}
+Unknown property: {}	Неизвестное свойство: {}
+Unknown report scheme: {}	Неизвестная схема отчёта: {}
+Unknown report: {}	Неизвестный отчёт: {}
+Unknown scheme: {}	Неизвестная схема: {}
+Unknown segment	Неизвестный сегмент
+Unknown segment: {}	Неизвестный участок: {}
+Unknown setting: {}	Неизвестная настройка: {}
+Unknown symbol {}	Неизвестный символ {}
+Unknown symbol: {}	Неизвестный символ: {}
+Update	Обновить
+Uploading {}…	Выгрузка {}…
+Use	Назначение
+User	Пользователь
+User name	Имя пользователя
+Users	Пользователи
+VAT ID	Номер плательщика НДС
+Value	Значение
+Variant	Вариант
+Variant of the macro (default: its first)	Вариант макроса (по умолчанию: первый)
+Version	Версия
+Viewer	Наблюдатель
+Visual inspection	Визуальный осмотр
+Voltage	Напряжение
+Voltage (V)	Напряжение (V)
+Voltage drop	Падение напряжения
+Voltage drop (%)	Падение напряжения (%)
+Wall	Стена
+Wall zone	Зона у стен
+Warning	Предупреждение
+Warnings	Предупреждения
+Weather file (EPW)	Файл погоды (EPW)
+Weight	Масса
+Width	Ширина
+Width and height must be greater than 0	Ширина и высота должны быть больше 0
+Window	Окно
+Wire	Провод
+Wire colour code {} is used {} times (wires, potentials, wire default)	Код цвета провода {} используется {} раз (провода, потенциалы, по умолчанию)
+Wire colours	Цвета проводов
+Wire number	Номер провода
+Wire numbering	Нумерация проводов
+Wired	Смонтирован
+Wires	Провода
+Wiring	Монтаж проводов
+Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Там выполняется работа, опасная в темноте: зона сохраняет в аварийном режиме десятую часть своей освещённости, не менее 15 lx
+Working plane	Рабочая плоскость
+X position in mm (window macros)	Положение по X в мм (макросы окон)
+Y position in mm, downwards (window macros)	Положение по Y в мм, вниз (макросы окон)
+Yes	Да
+Zs max (Ω)	Zs макс. (Ом)
+access denied	доступ запрещён
+approved	утверждено
+bonded	подключён
+file or folder not found	файл или папка не найдены
+landscape	альбомная
+left	влево
+missing	отсутствует
+mm	мм
+none	нет
+normal	обычный
+not bonded	не подключён
+not connected	не подключено
+open	открыто
+page {}	лист {}
+pcs	шт.
+portrait	книжная
+rejected	отклонено
+right	вправо
+spare	резерв
+strip {} mm, {}	зачистить {} мм, {}
+the disk is full	диск заполнен
+the file exists already	файл уже существует
+this is a folder	это папка
+yes	да
+{} %	{} %
+{} ({})	{} ({})
+{} already has a mounting plane {}	У {} уже есть монтажная плоскость {}
+{} cannot be operated by hand	{} нельзя привести в действие вручную
+{} circuits	Цепей: {}
+{} does not stand on the floor: choose a part marked for floor mounting	{} не устанавливается на пол: выберите изделие с отметкой напольного монтажа
+{} exists already	{} уже существует
+{} exists already: pass overwrite to replace it	{} уже существует: укажите overwrite, чтобы заменить
+{} is missing at this revision	{} отсутствует в этой ревизии
+{} is not a PNG or JPEG image	{} не является изображением PNG или JPEG
+{} is not defined	{} не определён
+{} lx	{} lx
+{} lx, uniformity {}	{} lx, равномерность {}
+{} mm	{} мм
+{} must not be negative	{} не может быть отрицательным
+{} parts	Изделий: {}
+{} symbols	Символов: {}
+{} users	Пользователей: {}
+{} wires	Проводов: {}
+{} × {} × {} mm	{} × {} × {} мм
+{}, together with the wire to {}	{}, вместе с проводом к {}
+{}: {}	{}: {}
+{}: {} does not stand on the floor, choose a floor-standing part	{}: {} не устанавливается на пол, выберите напольное изделие
+➕ Add accessory	➕ Добавить принадлежность
