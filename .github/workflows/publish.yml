@@ -55,9 +55,17 @@ jobs:
         with:
           name: adigunelectplan-site
           path: public
-      - uses: actions/upload-pages-artifact@v3
+      - name: Package public Pages output including discovery metadata
+        run: |
+          test -s public/.well-known/hb-product.json
+          python3 -m json.tool public/.well-known/hb-product.json > /dev/null
+          tar --dereference --hard-dereference --directory public -cf "$RUNNER_TEMP/artifact.tar" .
+      - uses: actions/upload-artifact@v4
         with:
-          path: public
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          compression-level: 0
       - uses: actions/deploy-pages@v4
         id: deploy
 
