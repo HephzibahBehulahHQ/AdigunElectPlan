@@ -7,7 +7,7 @@
 use super::*;
 
 pub const TUTORIAL: &str = include_str!("../../../../docs/tutorial.md");
-pub const PRODUCT: &str = "OpenECraft";
+pub const PRODUCT: &str = "AdigunElectPlan";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Section {

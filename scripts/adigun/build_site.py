@@ -26,8 +26,10 @@ for legal in native.glob('*LICENSES.html'):
  legal.write_text(text.replace('<body>', '<body><!--email_off-->').replace('</body>', '<!--/email_off--></body>'))
 # Preserve every native asset and licence. Only the HTML wrapper's title/loading
 # and operator configuration change; the original Wasm/JS engine is intact.
-p=native/'index.html';html=p.read_text();html=html.replace('Loading OpenECraft','Loading AdigunElectPlan').replace('<title>OpenECraft','<title>AdigunElectPlan');p.write_text(html)
-(native/'config.js').write_text('window.OPENECRAFT_SITE='+json.dumps({'partsServer':'https://adigunelectplan.hephzibahbehulah.com/parts','projectServer':'','legal':{'name':'Hephzibah Behulah','text':'AdigunElectPlan independently packages the OpenECraft editor. Upstream and third-party licences are preserved.','privacy':'Project files are handled in your browser. This release has no configured independent hosted parts or collaboration server.'}})+';\n')
+p=native/'index.html';html=p.read_text();html=html.replace('OpenECraft','AdigunElectPlan').replace('href="icon.svg" type="image/svg+xml"','href="hb.jpg" type="image/jpeg"');p.write_text(html)
+shutil.copy2(ROOT/'site/assets/hb.jpg',native/'hb.jpg')
+shutil.copy2(ROOT/'site/assets/hb.jpg',native/'social.jpg')
+(native/'config.js').write_text('window.OPENECRAFT_SITE='+json.dumps({'partsServer':'https://adigunelectplan.hephzibahbehulah.com/parts','projectServer':'','legal':{'name':'Hephzibah Behulah','text':'AdigunElectPlan by Hephzibah Behulah. Required software notices are retained in the source and distribution files.','privacy':'Project files are handled in your browser. This release has no configured independent hosted parts or collaboration server.'}})+';\n')
 for p in (ROOT/'site').rglob('*'):
  if p.is_file():
   target=out/p.relative_to(ROOT/'site');target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,target)

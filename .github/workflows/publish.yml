@@ -28,8 +28,9 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
-      - run: cargo test --workspace --locked
-      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked --no-fail-fast
+      - if: ${{ !cancelled() }}
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
   native-web:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -57,7 +58,7 @@ jobs:
           path: openecraft/dist
           include-hidden-files: true
   package:
-    needs: [native-tests, native-web]
+    needs: native-web
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -90,7 +91,7 @@ jobs:
           path: evidence
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: package
+    needs: [package, native-tests]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:

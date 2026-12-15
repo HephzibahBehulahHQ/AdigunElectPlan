@@ -1444,7 +1444,7 @@ impl App {
     /// floating there).
     fn page_list_worked_in(&self) -> bool {
         let list = Pane::Navigator(LeftTab::Pages);
-        self.active_pane == Some(list) && self.backstage.is_none() && (crate::dock::find(&self.dock, list).is_some() || self.floating.contains(&list))
+        self.active_pane == Some(list) && self.backstage.is_none() && (crate::dock::find(&self.dock, list).is_some() || self.floating.contains(&list) || self.peek.pane() == Some(list))
     }
 
     /// Ctrl+C and Ctrl+V while the page list is worked in copy and paste its pages. A

@@ -34,6 +34,9 @@ pub struct Autosave {
 }
 
 impl Autosave {
+    /// Whether the asynchronous stored parts read has finished.
+    pub fn parts_ready(&self) -> bool { self.awaiting_parts.is_none() }
+
     /// Transfers the outstanding write to the closing worker; never joins on the UI.
     pub fn closing(&mut self) -> (Option<std::thread::JoinHandle<()>>, Store, bool) {
         (self.writing.take(), self.store.clone(), !self.awaiting_project && self.awaiting_parts.is_none())

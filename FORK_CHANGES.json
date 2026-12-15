@@ -6,8 +6,8 @@
       "reason": "Keep native identity and synchronize real native language/theme state from own same-origin shell without reloading user projects"
     },
     "openecraft/src/app.rs": {
-      "sha256": "dcca1be53807794083dbfd49a8e8348f1bbbba5576e233783075fb56797fa851",
-      "reason": "Native document title; project labels and formats unchanged"
+      "sha256": "974884ed6ccbe5435a2ff34e75d7faaabefe345deadb9ae5caac2253a7ece36e",
+      "reason": "Seed missing bundled manufacturer records once after actual async stored-data recovery; preserve current and saved user edits and avoid per-frame model rebuilding"
     },
     "openecraft/src/app/pane_windows_ui.rs": {
       "sha256": "70a127e00597fe0e2511142c0b338b39d108a33b279a398834f4acf6c1711725",
@@ -18,8 +18,8 @@
       "reason": "Own product repository; upstream legal notices retained"
     },
     "crates/openecraft-ui/src/bug_report.rs": {
-      "sha256": "81a0f6e2ce6a9359772d1dd4d83dd5d85759d007b269f7f480ec29d6f3e63acc",
-      "reason": "Report issues to own product"
+      "sha256": "2a4693b7c02d0013bc0e3ebbe3655e776d430c3ac56a02e291d98cc4f4255025",
+      "reason": "All product support destinations lead to own issue tracker, not upstream community"
     },
     "crates/openecraft-client/src/update.rs": {
       "sha256": "ed4a90f7ae12f5c0dc8b0e91b6ccf0d43900d9c92eeabb82af0f230906428ea5",
@@ -46,16 +46,16 @@
       "reason": "Retain the native test with expected own product identity/issue destination"
     },
     "openecraft/src/app/pane_windows_ui/tests.rs": {
-      "sha256": "ce778003ce397eedc209e068d80bb091ea3d0205e072d65bf9a0f33571b3f241",
-      "reason": "Retain the native test with expected own product identity/issue destination"
+      "sha256": "1b9ffac01a0128fca59de003b48a51776ee7b93960e2205e37d456361058a7a9",
+      "reason": "Preserve docked layout acceptance and route page clipboard commands through the actual visible overlay navigator; add overlay open/closed regression coverage"
     },
     "openecraft/src/app/project_windows_ui/tests.rs": {
       "sha256": "8b218a48e1e03d640c42d87d54cb01d959aa5f7eaaa69e02d1c1d70e40c46674",
       "reason": "Detached window tests assert own native product identity"
     },
     "openecraft/src/conventions/tests.rs": {
-      "sha256": "58b56d8c6f750847ced2f54ca424ea85818d694fea85926ddaac341ecb6aaf80",
-      "reason": "Retain original release invariant checks against archived upstream workflows and add mandatory gates for actual own publishing workflow"
+      "sha256": "120ff331d2dedd06e08857be0dda6939d57f2583a6ca47abe9e71d692a10a105",
+      "reason": "Keep both full native tests and browser-verified package mandatory for deployment while allowing browser diagnostics to run after a native assertion failure"
     },
     "crates/openecraft-i18n/src/catalog/cli/nl.tsv": {
       "sha256": "ae5632390b6eca16878d9c9fd372f6c174ba8ae4355a65470033b6dc9ce63909",
@@ -204,6 +204,302 @@
     "installer/docker/website-site.sh": {
       "sha256": "995d0fad4e6e3ff6d457a907faa797f9e80c1a483609540f5b82bbc1d3cc0100",
       "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
+    "crates/openecraft-panes/src/app.rs": {
+      "sha256": "2d0c2dfed7b19041be2f59f8067ec52497bdd8b50e9c46d1dc7da186ed5e78a3",
+      "reason": "Track reversible native floating-layout adoption separately from original saved geometry"
+    },
+    "openecraft/src/app/ribbon_ui.rs": {
+      "sha256": "f42db8cc1ff536eadb4b9fffbfdc2fabb94b9b289decae2f827f0d2bb8e5e136",
+      "reason": "Real floating native controls, bounded overlay placement and own support; account popup is wired to the existing native client/session/sign-in state, never a mock account"
+    },
+    "crates/openecraft-parts/src/bundled.rs": {
+      "sha256": "590c05800917459802bcc6737ad2e85852281089dd6c4ef2e9c7caddf88b632b",
+      "reason": "Make the actual manufacturer parts and generated physical models locally available without overwriting user-edited records or requiring an online server"
+    },
+    "crates/openecraft-parts/src/bundled/tests.rs": {
+      "sha256": "94bd5a47bdf6cf0c93e3e86c1889bf4ad51a710c0f49b3ba8b084fc6bf7d0c51",
+      "reason": "Verify local library initialization is additive, preserves user data, and is idempotent"
+    },
+    "crates/openecraft-parts/src/api.rs": {
+      "sha256": "58797e1b8a6c99fc8dc4114b983d56ca58d923fbbdd045ff89472859ebaeb5e1",
+      "reason": "Native applications default to this independent product, never the upstream public service; offline catalogues do not need this optional endpoint"
+    },
+    "openecraft/src/app/bug_report_ui.rs": {
+      "sha256": "ad89b137bacfb85b12cb127150a33285d9651da8d152d76b791fe9b84bf1103b",
+      "reason": "Own product name in reviewable bug-report diagnostics"
+    },
+    "openecraft/src/app/settings_ui.rs": {
+      "sha256": "b928a6853a424366d67288b39aa15d5a0f900677aee7bd2d10a8b8020b049125",
+      "reason": "Expose genuine own help/support control rather than an upstream community label"
+    },
+    "crates/openecraft-panes/src/app/help_pane.rs": {
+      "sha256": "44da5041f051f2ad4c7fd18135b538cea1c57a6bf9b7b3006ee06d7e6efe737a",
+      "reason": "Own native About heading; original help/tutorial structure retained"
+    },
+    "docs/tutorial.md": {
+      "sha256": "c98cd3fac54abd8b00285e866791224f5227a2b362d406abd1eb0ea9a41d9c37",
+      "reason": "Own product name in the native embedded tutorial; commands, units and lesson structure retained"
+    },
+    "crates/openecraft-core/src/sample.rs": {
+      "sha256": "6046336045df301226ee7f1ffeae196f62b31d726b4684cc12189cbdce38ee60",
+      "reason": "Brand supplied example title blocks as adaptations; original author/licence retained in source, electrical models and user files unchanged"
+    },
+    "crates/openecraft-core/src/sample/lamp.rs": {
+      "sha256": "9c5c84bb4f93980fa4be252488719eadf951660641c056ce84a240c17fccb7c3",
+      "reason": "Brand supplied example title blocks as adaptations; original author/licence retained in source, electrical models and user files unchanged"
+    },
+    "crates/openecraft-core/src/sample/building.rs": {
+      "sha256": "32a65092efa09a449d3f52641e26427303bdd6f21c3a59cef79f2e2a4310b887",
+      "reason": "Brand supplied example title blocks as adaptations; original author/licence retained in source, electrical models and user files unchanged"
+    },
+    "crates/openecraft-core/src/sample/connectors.rs": {
+      "sha256": "687bce79cc87a0d78b286d928f1ae728376b067e3d751ae23c2f1355f461a753",
+      "reason": "Brand supplied example title blocks as adaptations; original author/licence retained in source, electrical models and user files unchanged"
+    },
+    "crates/openecraft-core/src/sample/press.rs": {
+      "sha256": "a1258dc0239eb71bdac371e5f1ea99e287ac23f8432a682c1227344c0325ea5a",
+      "reason": "Brand supplied example title blocks as adaptations; original author/licence retained in source, electrical models and user files unchanged"
+    },
+    "crates/openecraft-core/src/sample/plant.rs": {
+      "sha256": "db3a14d4f9b610ebd4cb7cebe230fa02af8115bd7862dfa0855d1cdc4e07836e",
+      "reason": "Brand supplied example title blocks as adaptations; original author/licence retained in source, electrical models and user files unchanged"
+    },
+    "crates/openecraft-core/src/sample/relay.rs": {
+      "sha256": "e84d7b63f1aae0f734a87b213f64103b4864d6947dbe6f6105952b11edb60020",
+      "reason": "Brand supplied example title blocks as adaptations; original author/licence retained in source, electrical models and user files unchanged"
+    },
+    "crates/openecraft-core/src/sample/metering.rs": {
+      "sha256": "adb322d87f86f42ffeb35002699af460b398adacf30cf5365a2e3f4645141b2a",
+      "reason": "Brand supplied example title blocks as adaptations; original author/licence retained in source, electrical models and user files unchanged"
+    },
+    "crates/openecraft-core/src/sample/bench.rs": {
+      "sha256": "930d7ced538b9296e80df71290409ead5447218802499b213bd601f75509421e",
+      "reason": "Brand supplied example title blocks as adaptations; original author/licence retained in source, electrical models and user files unchanged"
+    },
+    "crates/openecraft-core/src/sample/office_lighting.rs": {
+      "sha256": "54a6af51f5e4ad2a6beccc5e3fbe32e7e602ab407f9c7f3ad9bedb9927dacb6f",
+      "reason": "Brand supplied example title blocks as adaptations; original author/licence retained in source, electrical models and user files unchanged"
+    },
+    "crates/openecraft-core/src/sample/nshv.rs": {
+      "sha256": "7964e29378587d520c5e9296e658dd0643ad8eedf192be854cb1dd66c7626d0e",
+      "reason": "Brand supplied example title blocks as adaptations; original author/licence retained in source, electrical models and user files unchanged"
+    },
+    "crates/openecraft-core/src/sample/star_delta.rs": {
+      "sha256": "f7252e1e7fd1a4771a67d3322178aae5ea645f174a7a4fdb672ab6f614d46bb5",
+      "reason": "Brand supplied example title blocks as adaptations; original author/licence retained in source, electrical models and user files unchanged"
+    },
+    "crates/openecraft-core/src/forms/tests.rs": {
+      "sha256": "1700302f96863959b626683a04811d7821f8b45eea584dc2bf81dfba853c7f2a",
+      "reason": "Preserve title-block interpolation test with the deliberately adapted built-in example company"
+    },
+    "crates/openecraft-ui/src/legal.rs": {
+      "sha256": "4d80e1237953d55075fb0637dab99ffeeaf122cd6b1d4b5a8c44c33d806f7b14",
+      "reason": "Accurate native privacy text for local components and this product's optional own hosted service; no upstream public-server claims"
+    },
+    "crates/openecraft-i18n/src/catalog/ui/required.tsv": {
+      "sha256": "bdcb91832729ac2b85a217ef976a9c878e80f8ac18d1e7c0f9689c90fefc71f5",
+      "reason": "Translate new truthful own-service privacy statement into all four original required languages"
+    },
+    "openecraft/src/app/edge_tabs_ui.rs": {
+      "sha256": "28a319ef36e232aff0cfc7b8317f19a772f34db556de2594747a0b6ad20608b4",
+      "reason": "Position real overlay inspectors/drawers around the measured floating toolbar; never hide its buttons or shrink the native drawing canvas"
+    },
+    "crates/openecraft-panes/src/autosave.rs": {
+      "sha256": "d77c12e61a6ab5985c3696b30623543579bd3ec81ce519f99ec41c67af316725",
+      "reason": "Expose actual parts-restore readiness so an additive library migration runs after IndexedDB recovery, not before it"
+    },
+    "openecraft/src/app/commands_ui.rs": {
+      "sha256": "0ccb8a4eeb9d3e742c08ff2092cc2eca42219c5a0d8a1aef67f43fbfbb805c01",
+      "reason": "Preserve docked layout acceptance and route page clipboard commands through the actual visible overlay navigator; add overlay open/closed regression coverage"
+    },
+    "openecraft/src/app/workspaces_ui/tests.rs": {
+      "sha256": "9a3396ba8636417ecc82669866ef0ea8c266d923b4dc44fab2e66e6549f45178",
+      "reason": "Preserve docked layout acceptance and route page clipboard commands through the actual visible overlay navigator; add overlay open/closed regression coverage"
+    },
+    "openecraft/src/app/commands_ui/tests.rs": {
+      "sha256": "8609269f398c06e069830e7648ceb5e46cbadaaac1380de46542fba02766cd4c",
+      "reason": "Preserve docked layout acceptance and route page clipboard commands through the actual visible overlay navigator; add overlay open/closed regression coverage"
+    },
+    "crates/openecraft-shell/src/style.rs": {
+      "sha256": "eeddb762407c6f62ea3241a73c88f306b3baaa66624e56c924acf399ee680c37",
+      "reason": "Apply locally adopted HB navy/cyan and light shell palettes while retaining native drawing colours, themes, contrast settings and semantic states"
+    },
+    "crates/openecraft-shell/src/style/tests.rs": {
+      "sha256": "ff65f94638b887a9c081f146e3d63a9736e6f26a28d2c919bcc7364451eaba12",
+      "reason": "Apply locally adopted HB navy/cyan and light shell palettes while retaining native drawing colours, themes, contrast settings and semantic states"
+    },
+    "crates/openecraft-core/src/forms.rs": {
+      "sha256": "ca142f504485a75ff8e45e7f5542f5a5ad17c7b43af13ce838e25d3037c635e5",
+      "reason": "The computed software title-block field identifies this application; preserve stored and user-authored project fields"
+    },
+    "crates/openecraft-i18n/src/catalog/common/nl.tsv": {
+      "sha256": "fb995f9e1ea413490082ab0690427b4dd114661e712fbba532e87c1767c23c94",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/nl.tsv": {
+      "sha256": "8df5f9a672c6de799a5f76b390f19436e56c540eba182dc1fc3520099dcbff34",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/cs.tsv": {
+      "sha256": "2782861eaa970109b40fb7513a0d96a12c6694d340e96f1fda7cf485e15c0cf1",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/cs.tsv": {
+      "sha256": "98db42d7b08da073410062d0d2ceae4c48b7c18a2c7cb3961754fff847f32930",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/fi.tsv": {
+      "sha256": "9338af1b740fe3203bea07c0683f8236f6ae6341e3318c0d40631d7accec6e95",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/fi.tsv": {
+      "sha256": "9bba1bef4e82add6cb4b3e3bd8683a63aded62657667cafc7642d014e1d11dd6",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/zh.tsv": {
+      "sha256": "c132e3082f09c2616e0a98805a35b8d08b65e756183353309dc817e00b376e2b",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/zh.tsv": {
+      "sha256": "ddbd5d59602d47073715826107ea724623e786d49d33f97f4a142e5f2d786b54",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/ro.tsv": {
+      "sha256": "da8600e0f868adae0ff77859c46e085ef9fec58e1d8d8905d856a526496f11c6",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/ro.tsv": {
+      "sha256": "fd3aabe3ea903aeacdc404a4f8c2d2ab365934379eba27243c1c83753a613832",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/sv.tsv": {
+      "sha256": "69d67d7255100ab6484ddecf5c3313c6cf01815c96fe1b51da2334fd73382de5",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/sv.tsv": {
+      "sha256": "ad639e39cea2d28d1ec4bd3b296e93e62e5599c078d46d224c2884d804e28028",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/pt.tsv": {
+      "sha256": "b2994a6d0b60ad599c97f00ede16c53f8ae2f93421a896a2d792a6aa869e37df",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/pt.tsv": {
+      "sha256": "5c6b83eabe3bf525f97864e436bf1517a2c55c9956628ee6a429456c4bedb9c2",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/ru.tsv": {
+      "sha256": "000e3eb3318aafc1340e745199ce66c3166ca9d6e0a667ef3e8d6838c69969bb",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/ru.tsv": {
+      "sha256": "e00394944877dcce2edb4ac853cc8f4215adc4f93bf2bdcdce9dc1aae3958471",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/uk.tsv": {
+      "sha256": "6bda38f18d3ec1c4b0f158710cc057a081cf4e5ba768448c371634b41ca01cb8",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/uk.tsv": {
+      "sha256": "833b77f2593e07ac1408968236153480767257d5783b6520924e8303194f6155",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/required.tsv": {
+      "sha256": "9bd023b089ce1eda396e8b421c884d427168bd6e4b22c2e7343066a06c333f9a",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/required.tsv": {
+      "sha256": "3cce5dcc28245bf363023998973670e8cc52ed47d092c2cbddcbed5389ec0e51",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/tr.tsv": {
+      "sha256": "183fed2717d102c5d302a10119672a61bf2a614f507129c53e2e5694859fd4f0",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/tr.tsv": {
+      "sha256": "9b809b89419d887cb3cba2f13930e2964cc8cc7f64b18a9dc7490f621eea812c",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/ja.tsv": {
+      "sha256": "fcf3932ea18d516c3e162b113bcfb4f0681ad9eccc78dab1fe343126c8e80b4f",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/ja.tsv": {
+      "sha256": "b149ca44449af7c200696478dca8f01f7acfcead8b17dc229da582221a5af104",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/da.tsv": {
+      "sha256": "c4fe763aeee00258e015e24867cfb0def595c6acc2d286e51930434f9944ee0d",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/da.tsv": {
+      "sha256": "2817b92972b9ebcac92130089bc3ab8a07a14cf32ef89e342ae0f02fdffc2ed1",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/ko.tsv": {
+      "sha256": "c73ba176db28530752641f4ea47f50b4e4e8e579c1098dab1c6cd92cf73a1c37",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/ko.tsv": {
+      "sha256": "cadbcb940bfd2ac6019ea481d62e8dbbf84dd3a755b3210f07ba8fd0c98d30f4",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/it.tsv": {
+      "sha256": "c5c227b578a32fde2c282f897dbb8638a7c0d9cde98f4543824aefe8a6fc6565",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/it.tsv": {
+      "sha256": "f111d6ccbcb0fa380a1d6864cec8f01f25065cca385f00b2a49db1dd78e95c7b",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/pl.tsv": {
+      "sha256": "b96b400c250234fcae4950565ab1ddd3bbfdb3dc9d44ff5de37269dadff3d1da",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/pl.tsv": {
+      "sha256": "bb97e4ec72898ede3a1b2ee88f44524060170ddeb6afa7d9e7e513ac96ff1a0c",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/common/hu.tsv": {
+      "sha256": "8f17d42bd5b7266f4930a217ae7fdad0b3b625f2b7f15f8b252e7fb78c915f38",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-i18n/src/catalog/website/hu.tsv": {
+      "sha256": "136db8474c563cdd034bb8c1d5155c59cfc86b30c51c033fa98f23dd05ee71c2",
+      "reason": "Move retained community text and its translations to the website catalogue, its sole remaining source consumer; native product uses own support destination"
+    },
+    "crates/openecraft-site/src/frame.rs": {
+      "sha256": "6f46f9cd0ebe9b2fe3bd51464f4fe41d695e6ebed11174a8ba52b1aafe5e3075",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/frame/tests.rs": {
+      "sha256": "f0f70c40d2a47c4b1ea52ed990d6c70ae9db7c82aaca6aec8f78e5603b8f42b3",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/examples/tests.rs": {
+      "sha256": "f60a88356f8f1c5954f25f9af204bfc21e3ccf9942dc2eb33286d5126b568a9d",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/missing/tests.rs": {
+      "sha256": "835eb919773773466c1225eb078889a1e9f6433e20906af18f9bbf2d2162fdfc",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/properties.rs": {
+      "sha256": "3f86f924a62bd727af30d68b576ec37f8393d96585206b54c90deb0428821354",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/properties/tests.rs": {
+      "sha256": "c61155f01d9c547481c6087b3284c6dced241d02ba73a0c8a9e0b17a7c2f107a",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/symbols.rs": {
+      "sha256": "2ab365a9d53a7c557669a7eb732b61798c31d05f3463444b5bcdc44728cef102",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
+    },
+    "crates/openecraft-site/src/symbols/tests.rs": {
+      "sha256": "5511bf6692c7ef021ae84a774c6232809009ee3f62ce5868c98f0b64297dcd42",
+      "reason": "Retain native site generator acceptance with own product presentation while preserving copyright, translation keys, download formats and strict metadata length limits"
     }
   }
 }

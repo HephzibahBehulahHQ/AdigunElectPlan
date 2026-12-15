@@ -10,8 +10,8 @@ pub(super) fn project() -> Project {
     prj.info = ProjectInfo {
         name: "Connector handling".into(),
         description: "Circular, D-sub and IDC connectors\nwith ribbon cable".into(),
-        company: "OpenECraft".into(),
-        creator: "OpenECraft".into(),
+        company: "AdigunElectPlan".into(),
+        creator: "AdigunElectPlan adaptation".into(),
         date: "2026-10-31".into(),
         revision: "A".into(),
         ..Default::default()

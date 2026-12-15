@@ -1,0 +1,814 @@
+use super::*;
+use crate::commands;
+use crate::gestures::{self, Binding, Clash, MouseAction, Role, View};
+use openecraft_ui::nav::Mod;
+use crate::ribbon::{self, CustomGroup, TABS};
+use crate::shortcuts;
+pub(crate) use openecraft_panes::app::settings_ui::*;
+use openecraft_panes::app::settings_ui::Section;
+
+impl App {
+    pub(super) fn settings_window(&mut self, ctx: &egui::Context) {
+        if !self.settings.open {
+            self.recording = None;
+            self.settings.recording = None;
+            return;
+        }
+        // One size for every node: the close button stays where it is.
+        let screen = ctx.content_rect();
+        let size = egui::vec2(860.0f32.min(screen.width() - 40.0), 560.0f32.min(screen.height() - 120.0));
+        let (window, esc) = self.dialogs.window(ctx, tr("Settings"), "settings", None);
+        let mut open = !esc;
+        self.settings.node = self.settings.node.shown(!self.closed);
+        window.open(&mut open).fixed_size(size).show(ctx, |ui| {
+            let nodes: Vec<Node> = if self.closed { Node::USER.to_vec() } else { Node::PROJECT.iter().chain(Node::USER.iter()).copied().collect() };
+            if let Some(back) = self.tab_step(super::commands_ui::Tabbed::Settings) {
+                self.settings.node = openecraft_ui::tabs::cycle(&nodes, self.settings.node, back);
+            }
+            egui::Panel::left("settings_tree").resizable(true).default_size(200.0).show(ui, |ui| {
+                ui.label(RichText::new(tr("Project")).strong());
+                for n in Node::PROJECT {
+                    let r = ui.add_enabled(!self.closed, egui::Button::selectable(self.settings.node == n, n.title()));
+                    if r.on_disabled_hover_text(tr("Open or create a project first")).clicked() {
+                        self.settings.node = n;
+                    }
+                }
+                ui.add_space(8.0);
+                ui.label(RichText::new(tr("User")).strong());
+                for n in Node::USER {
+                    if ui.selectable_label(self.settings.node == n, n.title()).clicked() {
+                        self.settings.node = n;
+                    }
+                }
+            });
+            egui::CentralPanel::default().show(ui, |ui| {
+                ui.heading(self.settings.node.title());
+                ui.separator();
+                egui::ScrollArea::vertical().id_salt("settings_body").auto_shrink([false, false]).show(ui, |ui| match self.settings.node {
+                    Node::WireNumbering => self.wire_numbering_body(ui),
+                    Node::DeviceTags => self.device_tags_body(ui),
+                    Node::CrossReferences => self.xref_body(ui),
+                    Node::Wires => self.wires_body(ui),
+                    Node::Checks => self.check_settings_body(ui),
+                    Node::Marking => self.marking_body(ui),
+                    Node::Scheme => self.scheme_settings(ui),
+                    Node::ProjectTools => self.project_tool_links(ui),
+                    Node::Appearance => self.appearance_settings(ui),
+                    Node::Startup => self.startup_settings(ui),
+                    Node::Shortcuts => self.input_settings(ui),
+                    Node::Ribbon => self.ribbon_settings(ui),
+                    Node::Servers => self.server_links(ui),
+                    Node::Assistant => self.assistant_settings(ui),
+                    Node::Updates => self.update_settings(ui),
+                });
+            });
+        });
+        self.settings.open = open;
+    }
+
+    fn scheme_settings(&mut self, ui: &mut egui::Ui) {
+        ui.label(tr(commands::def(Cmd::ExportSettings).tip));
+        ui.horizontal(|ui| {
+            for c in [Cmd::ExportSettings, Cmd::ImportSettings] {
+                let d = commands::def(c);
+                if icons::text_button(ui, d.icon, tr(d.title)).clicked() {
+                    self.run(&ui.ctx().clone(), c);
+                }
+            }
+        });
+    }
+
+    /// The tools that hold further project settings, as links.
+    fn project_tool_links(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::properties::AcceptProperties;
+        ui.strong(tr("Property definitions of inserted macros"));
+        let mut accept = self.session.prj.accept_properties_from_macros;
+        let on = accept_properties_on(&self.plugins);
+        ui.add_enabled_ui(on, |ui| {
+            for a in AcceptProperties::ALL {
+                let title = match a {
+                    AcceptProperties::Ask => tr("Ask"),
+                    AcceptProperties::Always => tr("Take over"),
+                    AcceptProperties::Never => tr("Do not take over"),
+                };
+                ui.radio_value(&mut accept, a, title);
+            }
+        });
+        if !on {
+            ui.weak(management_off());
+        }
+        if accept != self.session.prj.accept_properties_from_macros {
+            if let Err(e) = set_accept_properties(&mut self.session, &self.plugins, accept) {
+                self.notify_error(&ui.ctx().clone(), e);
+            }
+        }
+        ui.separator();
+        ui.weak(tr("These settings are edited in their panes:"));
+        for c in [Cmd::Potentials, Cmd::Structure, Cmd::PropertyDatabase, Cmd::ProjectLanguages, Cmd::Forms, Cmd::Process, Cmd::Configurator, Cmd::ProjectProperties] {
+            let d = commands::def(c);
+            ui.horizontal(|ui| {
+                // The pane opens beside the dialog, which stays open.
+                if icons::text_button(ui, d.icon, tr(d.title)).clicked() {
+                    self.run(&ui.ctx().clone(), c);
+                }
+                if !d.tip.is_empty() {
+                    ui.weak(tr(d.tip));
+                }
+            });
+        }
+    }
+
+    fn server_links(&mut self, ui: &mut egui::Ui) {
+        ui.strong(tr("Project server"));
+        self.server_autosave_setting(ui);
+        ui.weak(tr("The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server."));
+        ui.add_space(8.0);
+        ui.weak(tr("Addresses and sign-in of the servers are set in their panes:"));
+        for c in [Cmd::DataPortal, Cmd::ProjectServer, Cmd::Vault, Cmd::ManagePlugins] {
+            let d = commands::def(c);
+            ui.horizontal(|ui| {
+                // The pane opens beside the dialog, which stays open.
+                if icons::text_button(ui, d.icon, tr(d.title)).clicked() {
+                    self.run(&ui.ctx().clone(), c);
+                }
+                if !d.tip.is_empty() {
+                    ui.weak(tr(d.tip));
+                }
+            });
+        }
+    }
+
+    /// What opens when the editor starts: the start page, the last project, the project
+    /// server or a chosen local file or server project.
+    fn startup_settings(&mut self, ui: &mut egui::Ui) {
+        use crate::startup::{Mode, ServerProject, Startup, Target, MODES};
+        use openecraft_core::settings;
+        let local = FileIo::can_save_in_place();
+        ui.weak(tr("A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking."));
+        ui.add_space(4.0);
+        // The user's value, the user's choice here, then the workstation and the company
+        // (roadmap F01.1, `startup::Reopen`).
+        let reopen = crate::startup::Reopen::installed();
+        let mode = crate::startup::effective(&self.shell.startup, self.shell.startup_chosen, &reopen).mode();
+        // The level whose value decides is shown under the choice it makes: reopening, or the
+        // start page in place of a stored *Reopen last project*.
+        let deciding = reopen.deciding(&self.shell.startup, self.shell.startup_chosen);
+        let switched_off = deciding.filter(|(on, _)| !on && self.shell.startup.mode() == Mode::ReopenLast).map(|(_, level)| level);
+        let files = openecraft_ui::io::has_file_system();
+        for (m, title, tip) in MODES {
+            if ui.radio(mode == m, tr(title)).clicked() {
+                // A specific project starts as the open one.
+                let target = match (self.remote.project(), &self.session.file_name) {
+                    (Some(p), _) => Target::Server(p),
+                    (None, Some(f)) if local => Target::File(f.clone()),
+                    _ => Target::Server(ServerProject { url: self.remote.url.clone(), name: String::new() }),
+                };
+                let (before, chosen) = (self.shell.startup.clone(), self.shell.startup_chosen);
+                self.shell.startup.set_mode(m, target);
+                // A choice made here wins over the workstation and the company from now on.
+                self.shell.startup_chosen = true;
+                // The user level is written only when whether the last project reopens changes.
+                if let Some(value) = reopen.user_value(&before, chosen, &self.shell.startup).filter(|_| files) {
+                    if let Err(e) = crate::io::set_user_setting(settings::REOPEN_PROJECT, value) {
+                        self.notify_error(ui.ctx(), e);
+                    }
+                }
+            }
+            ui.indent(("startup_tip", title), |ui| {
+                ui.weak(tr(tip));
+                if m == Mode::ReopenLast && mode == m {
+                    self.reopen_page_row(ui, deciding.map(|(_, level)| level), files);
+                } else if mode == m {
+                    if let Some(level) = switched_off {
+                        ui.weak(origin_text(level));
+                    }
+                }
+            });
+        }
+        // The controls of a specific project only while that is what the start does.
+        if crate::startup::effective(&self.shell.startup, self.shell.startup_chosen, &crate::startup::Reopen::installed()).mode() != Mode::Project {
+            return;
+        }
+        let Startup::Project(target) = &mut self.shell.startup else { return };
+        ui.separator();
+        ui.horizontal(|ui| {
+            let file = matches!(target, Target::File(_));
+            if local && ui.radio(file, tr("Local file")).clicked() && !file {
+                *target = Target::File(self.session.file_name.clone().unwrap_or_default());
+            }
+            if ui.radio(!file, tr("Project on the project server")).clicked() && file {
+                *target = Target::Server(ServerProject { url: self.remote.url.clone(), name: String::new() });
+            }
+        });
+        let mut list = false;
+        egui::Grid::new("startup_target").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| match target {
+            Target::File(path) => {
+                ui.label(tr("File"));
+                ui.horizontal(|ui| {
+                    ui.add(egui::TextEdit::singleline(path).desired_width(360.0));
+                    let r = ui.add_enabled(!self.recent.is_empty(), egui::Button::new(tr("Recent projects")));
+                    egui::Popup::menu(&r).show(|ui| {
+                        for r in &self.recent {
+                            if ui.button(r.path.as_str()).clicked() {
+                                *path = r.path.clone();
+                            }
+                        }
+                    });
+                });
+                ui.end_row();
+            }
+            Target::Server(p) => {
+                ui.label(tr("Server"));
+                ui.add(egui::TextEdit::singleline(&mut p.url).desired_width(360.0));
+                ui.end_row();
+                ui.label(tr("Project"));
+                ui.horizontal(|ui| {
+                    ui.add(egui::TextEdit::singleline(&mut p.name).desired_width(200.0).hint_text(tr("Name on the server")));
+                    let r = ui.add_enabled(!self.remote.projects.is_empty(), egui::Button::new(tr("Projects on the server")));
+                    egui::Popup::menu(&r).show(|ui| {
+                        for s in &self.remote.projects {
+                            if ui.button(s.name.as_str()).clicked() {
+                                p.name = s.name.clone();
+                            }
+                        }
+                    });
+                    list = icons::button(ui, Icon::Rotate, tr("List projects")).clicked();
+                });
+                ui.end_row();
+            }
+        });
+        if list {
+            if let Startup::Project(Target::Server(p)) = &self.shell.startup {
+                if self.remote.shared.is_none() {
+                    if self.remote.url != p.url { self.reconnect = None; }
+                    self.remote.select_server(&p.url);
+                }
+            }
+            self.remote.list();
+        }
+    }
+
+    /// Under *Reopen last project*: the level the choice comes from and whether the last
+    /// page is shown too, kept as the user's setting (desktop: the browser has no levels).
+    fn reopen_page_row(&mut self, ui: &mut egui::Ui, level: Option<openecraft_core::settings::SettingLevel>, files: bool) {
+        use openecraft_core::settings;
+        if let Some(level) = level {
+            ui.weak(origin_text(level));
+        }
+        if !files {
+            return;
+        }
+        let (mut on, page_level) = match settings::outer(settings::REOPEN_PAGE) {
+            Some((v, l)) => (v == "true", l),
+            None => (false, settings::SettingLevel::Default),
+        };
+        ui.horizontal(|ui| {
+            if ui.checkbox(&mut on, tr("Show the page that was open last in the reopened project")).changed() {
+                if let Err(e) = crate::io::set_user_setting(settings::REOPEN_PAGE, if on { "true" } else { "false" }) {
+                    self.notify_error(ui.ctx(), e);
+                }
+            }
+            ui.weak(origin_text(page_level));
+        });
+    }
+
+    fn appearance_settings(&mut self, ui: &mut egui::Ui) {
+        let ctx = ui.ctx().clone();
+        egui::Grid::new("appearance").num_columns(2).spacing([16.0, 8.0]).show(ui, |ui| {
+            ui.label(tr("Theme"));
+            ui.horizontal(|ui| self.cmd_menu(ui, Cmd::Theme));
+            ui.end_row();
+            ui.label(tr("UI scale"));
+            ui.horizontal_wrapped(|ui| {
+                for s in SCALES {
+                    ui.selectable_value(&mut self.shell.ui_scale, s, format!("{:.0} %", s * 100.0));
+                }
+            });
+            ui.end_row();
+            ui.label(tr("Text contrast"));
+            ui.horizontal(|ui| self.cmd_menu(ui, Cmd::TextContrast));
+            ui.end_row();
+            ui.label(tr("Tablet mode"));
+            let mut tablet = self.shell.tablet();
+            if ui.checkbox(&mut tablet, tr(commands::def(Cmd::TabletMode).tip)).changed() {
+                self.shell.set_tablet(tablet);
+            }
+            ui.end_row();
+            ui.label(tr("Ribbon"));
+            ui.checkbox(&mut self.shell.ribbon_minimized, tr("Minimize the ribbon"));
+            ui.end_row();
+            ui.label(tr("Title bar"));
+            ui.vertical(|ui| {
+                ui.checkbox(&mut self.shell.frame_stats, tr("Show the frame time and the frames per second"));
+                ui.checkbox(&mut self.shell.discord_button, tr("Show the button of the Discord server"));
+                if self.title_bar_choice() && self.driver_frame {
+                    ui.add_enabled(false, egui::Checkbox::new(&mut true, tr("Use the title bar of the system")))
+                        .on_disabled_hover_text(tr("This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it"));
+                } else if self.title_bar_choice() {
+                    ui.checkbox(&mut self.shell.system_title_bar, tr("Use the title bar of the system"))
+                        .on_hover_text(tr("Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted"));
+                }
+            });
+            ui.end_row();
+            ui.label(tr("Schematic crosshair"));
+            ui.checkbox(&mut self.shell.full_crosshair, tr("Extend guides to canvas edges"));
+            ui.end_row();
+            ui.label(tr("3D view"));
+            ui.horizontal(|ui| {
+                let r = ui.checkbox(&mut self.shell.gpu_3d, tr("Draw with the graphics card"));
+                r.on_hover_text(tr("Draws the 3D view of the panel layout with OpenGL 3 / WebGL 2, much faster for large rooms; off: drawn by the processor"));
+                if self.shell.gpu_3d && self.panel_ui.gpu_failed() {
+                    ui.colored_label(crate::style::warning(), tr("not available, drawn by the processor"));
+                }
+            });
+            ui.end_row();
+            ui.label(tr("Data portal"));
+            ui.checkbox(&mut self.shell.catalog_logos, tr("Show the logos of the catalogs"))
+                .on_hover_text(tr("The logos of the manufacturers' catalogs on the parts server, beside the details of a part"));
+            ui.end_row();
+            ui.label(tr("Wall opacity"));
+            let mut percent = self.shell.wall_opacity * 100.0;
+            let r = ui.add(egui::Slider::new(&mut percent, 0.0..=100.0).step_by(5.0).suffix(" %"));
+            if r.on_hover_text(tr("Walls, ceilings and doors seen from the outside in the 3D view of the panel layout")).changed() {
+                self.shell.wall_opacity = percent / 100.0;
+            }
+            ui.end_row();
+            ui.label(tr("Door opening angle"));
+            let prefs = &mut self.panel_ui.prefs_3d;
+            let r = ui.add(egui::Slider::new(&mut prefs.door_angle, crate::panel_ui::DOOR_ANGLES).step_by(5.0).suffix(" °"));
+            r.on_hover_text(tr("How far the enclosure door opens in the 3D view of the panel layout"));
+            ui.end_row();
+            ui.label(tr("Orbit direction"));
+            ui.horizontal(|ui| {
+                ui.checkbox(&mut prefs.invert_x, tr("Invert horizontally")).on_hover_text(tr("A drag to the side turns the 3D view the other way round"));
+                ui.checkbox(&mut prefs.invert_y, tr("Invert vertically")).on_hover_text(tr("A drag up or down tilts the 3D view the other way round"));
+            });
+            ui.end_row();
+            ui.label(tr("View buttons"));
+            ui.checkbox(&mut prefs.view_bar, tr("Show a row of buttons for the view settings at the top of the 3D view"))
+                .on_hover_text(tr("Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click"));
+            ui.end_row();
+            ui.label(tr("Language"));
+            // All languages at once: a list that scrolls hid most of them.
+            ui.horizontal_wrapped(|ui| {
+                ui.set_max_width(420.0);
+                for l in openecraft_i18n::Lang::ALL {
+                    if ui.selectable_label(openecraft_i18n::lang() == l, l.native_name()).clicked() {
+                        openecraft_i18n::set_lang(l);
+                        openecraft_ui::fonts::follow_language(&ctx);
+                    }
+                }
+            });
+            ui.end_row();
+        });
+    }
+
+    /// Keyboard shortcuts, modifier keys, mouse gestures, wheel and touch.
+    fn input_settings(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal_wrapped(|ui| {
+            for s in Section::ALL {
+                if ui.selectable_value(&mut self.settings.section, s, s.title()).changed() {
+                    self.recording = None;
+                    self.settings.recording = None;
+                }
+            }
+        });
+        ui.separator();
+        match self.settings.section {
+            Section::Keys => self.shortcut_settings(ui),
+            Section::Modifiers => self.modifier_settings(ui),
+            Section::Mouse => self.mouse_settings(ui),
+            Section::WheelTouch => self.navigation_settings(ui),
+        }
+    }
+
+    /// The modifier of every function done with one held: a choice of Shift, Ctrl, Alt
+    /// or off, and the default.
+    fn modifier_settings(&mut self, ui: &mut egui::Ui) {
+        ui.weak(tr("Held while clicking, moving or scrolling. Ctrl is Cmd on macOS."));
+        let conflicts = self.editor.gestures.conflicts();
+        let error = crate::style::colors(self.dark).error;
+        let name = |m: Option<Mod>| m.map_or_else(|| tr("Off").to_string(), |m| m.name().to_string());
+        let g = &mut self.editor.gestures;
+        egui::Grid::new("modifier_grid").num_columns(3).striped(true).spacing([10.0, 4.0]).show(ui, |ui| {
+            for r in Role::ALL {
+                ui.label(tr(r.title()));
+                let now = g.modifier(r);
+                let mut chosen = now;
+                let clash = conflicts.iter().any(|(_, ids)| ids.contains(&r.id()));
+                let shown = RichText::new(name(now)).monospace();
+                egui::ComboBox::from_id_salt(("modifier", r.id())).selected_text(if clash { shown.color(error) } else { shown }).show_ui(ui, |ui| {
+                    ui.selectable_value(&mut chosen, None, tr("Off"));
+                    for m in Mod::ALL {
+                        ui.selectable_value(&mut chosen, Some(m), m.name());
+                    }
+                });
+                if chosen != now {
+                    g.set_modifier(r, chosen);
+                }
+                if ui.add_enabled(!g.modifier_is_default(r), egui::Button::new(tr("Default")).small()).clicked() {
+                    g.set_modifier(r, r.default());
+                }
+                ui.end_row();
+            }
+        });
+        self.gesture_conflicts(ui, &conflicts, |c| matches!(c, Clash::Modifier(_)));
+        ui.separator();
+        if ui.button(tr("Reset all to the defaults")).clicked() {
+            self.editor.gestures.reset_modifiers();
+        }
+    }
+
+    /// The buttons of every mouse action, grouped by the views: record, add, clear,
+    /// default.
+    fn mouse_settings(&mut self, ui: &mut egui::Ui) {
+        ui.weak(tr("Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu."));
+        let conflicts = self.editor.gestures.conflicts();
+        ui.add_space(6.0);
+        ui.label(RichText::new(tr("Double-click on a device, a cable or a wire")).strong());
+        ui.radio_value(&mut self.shell.double_click_other, false, tr("Opens its properties (in the 3D view: turns the view to it)"));
+        ui.radio_value(&mut self.shell.double_click_other, true, tr("Shows it in the other view: the panel layout or the schematic"));
+        for (title, view) in [(tr("Pages, panel layout and plans"), View::Flat), (tr("3D view"), View::Spatial)] {
+            ui.add_space(6.0);
+            ui.label(RichText::new(title).strong());
+            for a in MouseAction::ALL.into_iter().filter(|a| a.view() == view) {
+                ui.separator();
+                self.mouse_row(ui, a, &conflicts);
+            }
+        }
+        if self.settings.refused {
+            ui.colored_label(crate::style::warning(), tr("Not taken: the left button alone selects, draws and moves; hold a modifier or use another button."));
+        }
+        self.gesture_conflicts(ui, &conflicts, |c| matches!(c, Clash::Mouse(..)));
+        ui.separator();
+        if ui.button(tr("Reset all to the defaults")).clicked() {
+            self.editor.gestures.reset_mouse();
+            self.settings.recording = None;
+        }
+    }
+
+    /// A mouse action: its title, then how it is done, its gestures and the buttons,
+    /// wrapping in narrow dialogs and long languages; the recording field below.
+    fn mouse_row(&mut self, ui: &mut egui::Ui, a: MouseAction, conflicts: &[(Clash, Vec<&'static str>)]) {
+        let recording = self.settings.recording.filter(|(r, _)| *r == a);
+        let g = &mut self.editor.gestures;
+        let bindings = g.mouse(a);
+        ui.label(tr(a.title()));
+        let text = bindings.iter().map(Binding::text).collect::<Vec<_>>().join(" / ");
+        let shown = if recording.is_some() {
+            RichText::new(tr("Do the gesture…")).italics()
+        } else if text.is_empty() {
+            RichText::new("–").weak()
+        } else {
+            RichText::new(text).monospace()
+        };
+        let clash = conflicts.iter().any(|(_, ids)| ids.contains(&a.id()));
+        let shown = if clash { shown.color(crate::style::colors(self.dark).error) } else { shown };
+        ui.horizontal_wrapped(|ui| {
+            ui.weak(tr(a.kind().title()));
+            ui.label(shown);
+            ui.add_space(8.0);
+            if ui.small_button(tr("Record")).clicked() {
+                self.settings.recording = Some((a, false));
+                self.settings.refused = false;
+            }
+            if ui.small_button(tr("Add")).on_hover_text(tr("Another gesture for the same function")).clicked() {
+                self.settings.recording = Some((a, true));
+                self.settings.refused = false;
+            }
+            if ui.add_enabled(!bindings.is_empty(), egui::Button::new(tr("Clear")).small()).on_hover_text(tr("No gesture")).clicked() {
+                g.set_mouse(a, Vec::new());
+            }
+            if ui.add_enabled(!g.mouse_is_default(a), egui::Button::new(tr("Default")).small()).clicked() {
+                g.set_mouse(a, a.defaults());
+            }
+        });
+        if let Some((a, add)) = recording {
+            self.gesture_pad(ui, a, add);
+        }
+    }
+
+    /// The field a mouse gesture is recorded on.
+    fn gesture_pad(&mut self, ui: &mut egui::Ui, a: MouseAction, add: bool) {
+        let size = egui::vec2(ui.available_width().min(560.0), 80.0);
+        let (resp, painter) = ui.allocate_painter(size, egui::Sense::click_and_drag());
+        let v = ui.visuals();
+        painter.rect(resp.rect, 6.0, v.extreme_bg_color, v.selection.stroke, egui::StrokeKind::Inside);
+        let text = tr_fmt!("{} – {} here (Esc cancels)", tr(a.title()), tr(a.kind().title()));
+        painter.text(resp.rect.center(), egui::Align2::CENTER_CENTER, text, egui::FontId::proportional(13.0), v.text_color());
+        let (events, mods, esc) = ui.input(|i| (i.events.clone(), i.modifiers, i.key_pressed(Key::Escape)));
+        if esc {
+            self.settings.recording = None;
+            return;
+        }
+        let Some(b) = gestures::recorded(a.kind(), &resp, &events, mods) else { return };
+        self.settings.refused = !a.accepts(&b);
+        if self.settings.refused {
+            return;
+        }
+        if add {
+            self.editor.gestures.add_mouse(a, b);
+        } else {
+            self.editor.gestures.set_mouse(a, vec![b]);
+        }
+        self.settings.recording = None;
+    }
+
+    /// The conflicts of the gestures `of` picks, as on the keyboard page.
+    fn gesture_conflicts(&self, ui: &mut egui::Ui, conflicts: &[(Clash, Vec<&'static str>)], of: impl Fn(&Clash) -> bool) {
+        for (clash, ids) in conflicts.iter().filter(|(c, _)| of(c)) {
+            let names: Vec<&str> = ids.iter().map(|id| tr(gestures::title(id))).collect();
+            ui.colored_label(crate::style::colors(self.dark).error, tr_fmt!("{} is used by: {}", clash.text(), names.join(", ")));
+        }
+    }
+
+    /// What the wheel, a trackpad and a touch screen do in the 2D and 3D views.
+    fn navigation_settings(&mut self, ui: &mut egui::Ui) {
+        use openecraft_ui::nav::{Fingers, Scroll, WheelSourcePolicy};
+        let nav = &mut self.shell.nav;
+        // One block per setting: its name, then its options indented, a line between.
+        let block = |ui: &mut egui::Ui, title: &str, first: bool, body: &mut dyn FnMut(&mut egui::Ui)| {
+            if !first {
+                ui.add_space(4.0);
+                ui.separator();
+            }
+            ui.label(RichText::new(title).strong());
+            ui.indent(title, |ui| body(ui));
+        };
+        block(ui, tr("Scrolling"), true, &mut |ui| {
+            for s in Scroll::ALL {
+                ui.radio_value(&mut nav.scroll, s, tr(s.title()));
+            }
+            ui.weak(match nav.scroll {
+                Scroll::Auto => tr("Automatic mode pans with identified trackpad input, zooms with mouse-wheel input, and uses the wheel-source policy below for unknown sources."),
+                Scroll::Zoom => tr("Scrolling up and down zooms at the pointer, sideways (horizontal wheel, Shift + wheel) pans."),
+                Scroll::Pan => tr("Scrolling pans in every direction; pinch or Ctrl + scroll to zoom."),
+            });
+        });
+        block(ui, tr("Wheel source"), false, &mut |ui| {
+            for policy in WheelSourcePolicy::ALL {
+                ui.radio_value(
+                    &mut nav.wheel_source_policy,
+                    policy,
+                    tr(policy.title()),
+                );
+            }
+            ui.weak(tr("Assume Windows trackpad (default) pans unknown point-based or fractional-line scrolling; whole-line and page scrolling zoom. Strict treats every unknown source as a mouse wheel."));
+        });
+        block(ui, tr("Direction"), false, &mut |ui| {
+            ui.checkbox(&mut nav.invert, tr("Invert the direction of panning by scrolling"));
+        });
+        block(ui, tr("Two fingers"), false, &mut |ui| {
+            for f in Fingers::ALL {
+                ui.radio_value(&mut nav.two_fingers, f, tr(f.title()));
+            }
+            ui.weak(tr("On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button."));
+        });
+        block(ui, tr("Three fingers"), false, &mut |ui| {
+            ui.radio_value(&mut nav.three_fingers, None, tr("Like two fingers"));
+            for f in Fingers::ALL {
+                ui.radio_value(&mut nav.three_fingers, Some(f), tr(f.title()));
+            }
+            ui.weak(tr("On a touch screen; trackpads leave three-finger gestures to the system."));
+        });
+        ui.add_space(4.0);
+        ui.separator();
+        ui.weak(tr("The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys."));
+        ui.separator();
+        if ui.button(tr("Reset all to the defaults")).clicked() {
+            self.shell.nav = Default::default();
+        }
+    }
+
+    /// Every command and key of the page editor with its keys: record, clear, default.
+    fn shortcut_settings(&mut self, ui: &mut egui::Ui) {
+        ui.weak(tr("Record: press the new key with its modifiers (Esc cancels). Esc and copy / cut / paste stay fixed."));
+        ui.add(egui::TextEdit::singleline(&mut self.settings.filter).hint_text(tr("Filter…")));
+        let conflicts = self.editor.shortcuts.conflicts();
+        let f = self.settings.filter.to_lowercase();
+        // Grouped like the ribbon; a filter opens every group with a match.
+        for (gi, (group, ids)) in shortcuts::groups().into_iter().enumerate() {
+            let ids: Vec<&str> = ids
+                .into_iter()
+                .filter(|id| f.is_empty() || tr(shortcuts::title(id)).to_lowercase().contains(&f) || self.editor.shortcuts.text(id).to_lowercase().contains(&f))
+                .collect();
+            if ids.is_empty() {
+                continue;
+            }
+            egui::CollapsingHeader::new(RichText::new(tr(group)).strong()).id_salt(("shortcut_group", gi)).default_open(gi == 0).open((!f.is_empty()).then_some(true)).show(ui, |ui| {
+                egui::Grid::new(("shortcut_grid", gi)).num_columns(3).striped(true).spacing([10.0, 4.0]).show(ui, |ui| {
+                    for id in ids {
+                        self.shortcut_row(ui, id, &conflicts);
+                    }
+                });
+            });
+        }
+        for (key, ids) in &conflicts {
+            let names: Vec<&str> = ids.iter().map(|id| tr(shortcuts::title(id))).collect();
+            ui.colored_label(crate::style::colors(self.dark).error, tr_fmt!("{} is used by: {}", key.text(), names.join(", ")));
+        }
+        ui.separator();
+        if ui.button(tr("Reset all to the defaults")).clicked() {
+            self.editor.shortcuts.reset_all();
+        }
+    }
+
+    /// A binding of the shortcut editor: title, keys, Record / Clear / Default.
+    fn shortcut_row(&mut self, ui: &mut egui::Ui, id: &'static str, conflicts: &[(shortcuts::Shortcut, Vec<&'static str>)]) {
+        let text = self.editor.shortcuts.text(id);
+        ui.label(tr(shortcuts::title(id)));
+        let clash = conflicts.iter().any(|(_, v)| v.contains(&id));
+        let shown = if self.recording == Some(id) {
+            RichText::new(tr("Press a key…")).italics()
+        } else if text.is_empty() {
+            RichText::new("–").weak()
+        } else {
+            RichText::new(text.clone()).monospace()
+        };
+        ui.label(if clash { shown.color(crate::style::colors(self.dark).error) } else { shown });
+        if shortcuts::fixed(id).is_some() {
+            ui.weak(tr("(fixed)"));
+            ui.end_row();
+            return;
+        }
+        ui.horizontal(|ui| {
+            if ui.small_button(tr("Record")).clicked() {
+                self.recording = Some(id);
+            }
+            if ui.add_enabled(!text.is_empty(), egui::Button::new(tr("Clear")).small()).on_hover_text(tr("No shortcut")).clicked() {
+                self.editor.shortcuts.set(id, Vec::new());
+            }
+            if ui.add_enabled(!self.editor.shortcuts.is_default(id), egui::Button::new(tr("Default")).small()).clicked() {
+                self.editor.shortcuts.reset(id);
+            }
+        });
+        ui.end_row();
+    }
+
+    /// Hide groups, own groups of commands, export and import of the customisation.
+    #[allow(clippy::too_many_lines)]
+    fn ribbon_settings(&mut self, ui: &mut egui::Ui) {
+        let ctx = ui.ctx().clone();
+        ui.weak(tr("Hide the groups you do not need and put the commands you use most into own groups."));
+        ui.horizontal(|ui| {
+            if icons::text_button(ui, Icon::Upload, tr("Export…")).clicked() {
+                let json = self.ribbon.custom.to_json();
+                self.export(&ctx, "ribbon.json".into(), (tr("Ribbon (JSON)"), "json"), json);
+            }
+            if icons::text_button(ui, Icon::Download, tr("Import…")).clicked() {
+                self.io.open(&ctx, Purpose::Ribbon);
+            }
+            if ui.button(tr("Reset the ribbon")).clicked() {
+                self.ribbon.custom = Default::default();
+            }
+        });
+        ui.separator();
+        let tabs: Vec<&ribbon::Tab> = TABS.iter().filter(|t| !t.groups.is_empty()).collect();
+        ui.horizontal_wrapped(|ui| {
+            for (i, t) in tabs.iter().enumerate() {
+                ui.selectable_value(&mut self.settings.ribbon_tab, i, tr(t.title));
+            }
+        });
+        let tab = tabs[self.settings.ribbon_tab.min(tabs.len() - 1)];
+        ui.label(RichText::new(tr("Groups shown")).strong());
+        for g in tab.groups {
+            let mut shown = !self.ribbon.custom.is_hidden(tab, g);
+            if ui.checkbox(&mut shown, tr(g.title)).changed() {
+                self.ribbon.custom.set_hidden(tab, g, !shown);
+            }
+        }
+        ui.separator();
+        ui.label(RichText::new(tr("Own groups")).strong());
+        let mut remove = None;
+        let mut add: Option<(usize, String)> = None;
+        let mut drop: Option<(usize, usize)> = None;
+        for (gi, g, cmds) in self.ribbon.custom.groups_of(tab) {
+            ui.group(|ui| {
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new(&g.title).strong());
+                    if icons::button(ui, Icon::Delete, tr("Delete the group")).clicked() {
+                        self.settings.confirm_group = Some(gi);
+                    }
+                });
+                if self.settings.confirm_group == Some(gi) {
+                    ui.horizontal(|ui| {
+                        ui.colored_label(crate::style::warning(), tr_fmt!("Delete the group {}?", g.title));
+                        if ui.button(tr("Delete")).clicked() {
+                            remove = Some(gi);
+                        }
+                        if ui.button(tr("Cancel")).clicked() {
+                            self.settings.confirm_group = None;
+                        }
+                    });
+                }
+                for (ci, c) in cmds.iter().enumerate() {
+                    ui.horizontal(|ui| {
+                        icons::show(ui, commands::def(*c).icon, 16.0);
+                        ui.label(tr(commands::def(*c).title));
+                        if icons::button(ui, Icon::Close, tr("Remove from the group")).clicked() {
+                            drop = Some((gi, ci));
+                        }
+                    });
+                }
+                let r = icons::text_button(ui, Icon::Plus, tr("Add a command"));
+                egui::Popup::menu(&r).show(|ui| {
+                    ui.add(egui::TextEdit::singleline(&mut self.settings.add_filter).hint_text(tr("Filter…")));
+                    let f = self.settings.add_filter.to_lowercase();
+                    egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
+                        for d in commands::ALL.iter().filter(|d| f.is_empty() || tr(d.title).to_lowercase().contains(&f)) {
+                            if ui.button(tr(d.title)).clicked() {
+                                add = Some((gi, d.id.to_string()));
+                                ui.close();
+                            }
+                        }
+                    });
+                });
+            });
+        }
+        if let Some(gi) = remove {
+            self.ribbon.custom.groups.remove(gi);
+            self.settings.confirm_group = None;
+        }
+        if let Some((gi, id)) = add {
+            if !self.ribbon.custom.groups[gi].commands.contains(&id) {
+                self.ribbon.custom.groups[gi].commands.push(id);
+            }
+        }
+        if let Some((gi, ci)) = drop {
+            // The visible commands skip unknown ids; remove by the shown index.
+            let known: Vec<usize> = self.ribbon.custom.groups[gi].commands.iter().enumerate().filter(|(_, id)| commands::by_id(id).is_some()).map(|(i, _)| i).collect();
+            if let Some(&i) = known.get(ci) {
+                self.ribbon.custom.groups[gi].commands.remove(i);
+            }
+        }
+        ui.horizontal(|ui| {
+            ui.add(egui::TextEdit::singleline(&mut self.settings.new_group).hint_text(tr("name")).desired_width(160.0));
+            if ui.add_enabled(!self.settings.new_group.trim().is_empty(), egui::Button::new(tr("New group"))).clicked() {
+                self.ribbon.custom.groups.push(CustomGroup { tab: tab.key.to_string(), title: self.settings.new_group.trim().to_string(), commands: Vec::new() });
+                self.settings.new_group.clear();
+            }
+        });
+    }
+
+    /// A ribbon customisation file was opened.
+    pub(super) fn import_ribbon(&mut self, ctx: &egui::Context, text: &str) {
+        match ribbon::Custom::from_json(text) {
+            Ok(c) => {
+                self.ribbon.custom = c;
+                self.notify(ctx, tr("Ribbon imported"));
+            }
+            Err(e) => self.notify_error(ctx, tr_fmt!("Import failed: {}", e)),
+        }
+    }
+}
+
+/// What a click in a [`App::setting_row`] asks for.
+enum SettingClick {
+    Set(bool),
+    Reset,
+    MyDefault(String),
+}
+
+impl App {
+    /// A yes / no setting of the project (`openecraft_core::settings`): its checkbox, the
+    /// level its value comes from, and buttons to fall back to the level above and to keep
+    /// the value as the user's default for every project. A change is a command of the
+    /// registry, one undo step.
+    pub(super) fn setting_row(&mut self, ui: &mut egui::Ui, key: &str, text: &str) {
+        use openecraft_core::settings::{self, SettingLevel};
+        let (value, level) = settings::resolve(&self.session.prj, key);
+        let mut on = value == "true";
+        let mut click = None;
+        ui.horizontal(|ui| {
+            if ui.checkbox(&mut on, text).changed() {
+                click = Some(SettingClick::Set(on));
+            }
+            ui.weak(origin_text(level));
+        });
+        ui.horizontal(|ui| {
+            if ui.add_enabled(level == SettingLevel::Project, egui::Button::new(tr("Reset to level above"))).clicked() {
+                click = Some(SettingClick::Reset);
+            }
+            if openecraft_ui::io::has_file_system() && ui.button(tr("Use as my default")).on_hover_text(tr("Every project without a value of its own takes this one")).clicked() {
+                click = Some(SettingClick::MyDefault(if on { "true" } else { "false" }.into()));
+            }
+        });
+        let done = match click {
+            None => return,
+            Some(SettingClick::Set(v)) => super::plugins_ui::run_named(&mut self.session, &self.plugins, "set_setting", serde_json::json!({ "key": key, "value": v.to_string() })).map(|_| ()),
+            Some(SettingClick::Reset) => super::plugins_ui::run_named(&mut self.session, &self.plugins, "reset_setting", serde_json::json!({ "key": key })).map(|_| ()),
+            Some(SettingClick::MyDefault(v)) => crate::io::set_user_setting(key, &v),
+        };
+        if let Err(e) = done {
+            self.notify_error(ui.ctx(), e);
+        }
+    }
+}
+
+/// The level a setting's value comes from, as a [`App::setting_row`] names it.
+pub(super) fn origin_text(level: openecraft_core::settings::SettingLevel) -> String {
+    tr_fmt!("From: {}", tr(level.title()))
+}
+
+#[cfg(test)]
+mod tests;

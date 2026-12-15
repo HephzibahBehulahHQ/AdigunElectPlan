@@ -249,7 +249,7 @@ fn a_long_text_is_cut_at_a_word() {
     // A title that is too long keeps the name of the project.
     assert_eq!(title("Contacts – schematic symbols | OpenECraft".to_string(), "Contacts"), "Contacts – schematic symbols | OpenECraft");
     let long = "Main low-voltage distribution of an industrial plant with everything";
-    assert_eq!(title(format!("{long} – example project | OpenECraft"), long), "Main low-voltage distribution of an industrial plant… – OpenECraft");
+    assert_eq!(title(format!("{long} – example project | OpenECraft"), long), "Main low-voltage distribution of an industrial… – AdigunElectPlan");
     assert!(title("x".repeat(80), &"word ".repeat(30)).chars().count() <= TITLE);
 }
 

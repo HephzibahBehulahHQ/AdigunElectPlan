@@ -41,7 +41,7 @@ fn the_overview_links_every_property_by_class_and_category() {
     for def in builtin() {
         assert!(page.main.contains(&format!("href=\"../../{}/\"", folder(def))), "{}", def.key);
     }
-    assert!(page.main.contains(&format!("The {} properties that come with OpenECraft", builtin().len())));
+    assert!(page.main.contains(&format!("The {} properties that come with AdigunElectPlan", builtin().len())));
     assert!(page.main.contains("<h2>Device</h2>") && page.main.contains("<h3>Electrical data</h3>"));
     let german = openecraft_i18n::with_lang(Lang::De, || overview(Lang::De));
     assert!(german.main.contains("href=\"../../reference/property-device-rated-voltage/de.html\""));

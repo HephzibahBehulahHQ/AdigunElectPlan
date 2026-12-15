@@ -153,7 +153,29 @@ pub fn text_ratio(dark: bool, amount: f32) -> f32 {
 }
 
 /// Spacing of the shell (applied once at start).
+/// HB shell colours only: project paper, wires, model materials and exports stay native.
+pub fn product_visuals(v: &mut egui::Visuals) {
+    let (panel, window, line, accent) = if v.dark_mode {
+        (Color32::from_rgb(11, 18, 32), Color32::from_rgb(16, 30, 48), Color32::from_rgb(48, 71, 90), Color32::from_rgb(34, 211, 238))
+    } else {
+        (Color32::from_rgb(248, 250, 252), Color32::from_rgb(233, 241, 246), Color32::from_rgb(156, 177, 192), Color32::from_rgb(0, 105, 130))
+    };
+    v.panel_fill = panel;
+    v.window_fill = window;
+    v.window_stroke.color = line;
+    v.widgets.noninteractive.bg_stroke.color = line;
+    v.widgets.inactive.bg_fill = window;
+    v.widgets.inactive.weak_bg_fill = window;
+    v.widgets.inactive.bg_stroke.color = line;
+    v.widgets.hovered.bg_stroke.color = accent;
+    v.widgets.active.bg_stroke.color = accent;
+    v.hyperlink_color = accent;
+}
+
 pub fn apply(ctx: &egui::Context) {
+    for theme in [egui::Theme::Dark, egui::Theme::Light] {
+        ctx.style_mut_of(theme, |s| product_visuals(&mut s.visuals));
+    }
     ctx.all_styles_mut(|s| {
         s.spacing.item_spacing = egui::vec2(6.0, 4.0);
         s.spacing.button_padding = egui::vec2(6.0, 3.0);

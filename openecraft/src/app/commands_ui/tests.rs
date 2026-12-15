@@ -669,6 +669,8 @@ fn keys_left(app: &mut App, ctx: &egui::Context, events: Vec<egui::Event>) -> Ve
 fn objects_copied_after_pages_are_pasted_as_objects_from_the_page_list() {
     let (prj, page) = demo_with(|_| {});
     let (mut app, ctx) = app_with(prj);
+    app.shell.adigun_canvas = false;
+    app.reset_layout();
     let list = Pane::Navigator(LeftTab::Pages);
     app.show_pane(list);
     app.session.page = page;
@@ -755,4 +757,20 @@ fn ctrl_tab_switches_the_tabs_of_the_dialog_in_front_before_the_page_tabs() {
     app.active_pane = Some(Pane::Navigator(LeftTab::Pages));
     app.dialogs.top = None;
     assert_eq!(app.tabbed_front(), None, "Ctrl+Tab stays with the page tabs");
+}
+
+/// The floating navigator uses the same page clipboard routing as a docked navigator.
+#[test]
+fn overlay_page_list_routes_copy_only_while_open() {
+    let (prj, page) = demo_with(|_| {});
+    let (mut app, ctx) = app_with(prj);
+    let list = Pane::Navigator(LeftTab::Pages);
+    assert!(app.shell.hidden.contains(list));
+    app.show_pane(list);
+    app.session.page = page;
+    assert_eq!(app.peek.pane(), Some(list));
+    assert!(keys_left(&mut app, &ctx, vec![egui::Event::Copy]).is_empty());
+    assert!(app.page_clip.is_some());
+    app.peek.close();
+    assert_eq!(keys_left(&mut app, &ctx, vec![egui::Event::Copy]), vec![egui::Event::Copy]);
 }

@@ -4,7 +4,7 @@
 //! the application. Keep the privacy texts true: a change that stores or sends
 //! something else changes them too.
 
-use openecraft_i18n::tr;
+use openecraft_i18n::{tr, tr_fmt};
 use openecraft_parts::legal::LegalNotice;
 
 /// The application the privacy notice is about.
@@ -73,11 +73,11 @@ pub fn sections(notice: &LegalNotice, desktop: bool, program: Program) -> Vec<(&
             tr("As with every website, the server that delivers this page receives the IP address of your device in order to answer."),
         ],
     };
-    privacy.insert(2, tr("The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead."));
     if program == Program::Editor {
         privacy.push(tr("Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before."));
     }
     let mut privacy: Vec<String> = privacy.into_iter().map(String::from).collect();
+    privacy.insert(2, tr_fmt!("Built-in parts work locally. The configured parts-service address is {}. Online parts services require a separately hosted server.", openecraft_parts::api::PUBLIC_URL));
     privacy.extend(notice.lines("privacy").into_iter().map(String::from));
     out.push((tr("Privacy"), privacy));
     out

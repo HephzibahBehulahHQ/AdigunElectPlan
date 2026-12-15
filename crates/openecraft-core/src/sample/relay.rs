@@ -7,8 +7,8 @@ pub(super) fn project() -> Project {
     prj.info = ProjectInfo {
         name: "Self-holding relay".into(),
         description: "Start / stop circuit\nwith terminal strip".into(),
-        company: "OpenECraft".into(),
-        creator: "OpenECraft".into(),
+        company: "AdigunElectPlan".into(),
+        creator: "AdigunElectPlan adaptation".into(),
         date: "2026-10-27".into(),
         revision: "A".into(),
         ..Default::default()

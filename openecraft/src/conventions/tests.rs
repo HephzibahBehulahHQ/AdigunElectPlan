@@ -1593,7 +1593,7 @@ fn a_ratchet_list_names_its_file_and_takes_a_tab() {
 #[test]
 fn adigun_publication_keeps_native_and_live_acceptance_gates() {
     let workflow = std::fs::read_to_string(root().join(".github/workflows/publish.yml")).unwrap();
-    for gate in ["cargo test --workspace --locked", "cargo clippy --workspace --all-targets --locked -- -D warnings", "--target wasm32-unknown-unknown --locked -- -D warnings", "trunk build --release", "scripts/adigun/audit_source.py", "scripts/adigun/verify_live.py", "tests/adigun/site.cjs", "needs: [native-tests, native-web]", "cancel-in-progress: false"] {
+    for gate in ["cargo test --workspace --locked", "cargo clippy --workspace --all-targets --locked -- -D warnings", "--target wasm32-unknown-unknown --locked -- -D warnings", "trunk build --release", "scripts/adigun/audit_source.py", "scripts/adigun/verify_live.py", "tests/adigun/site.cjs", "needs: native-web", "needs: [package, native-tests]", "cancel-in-progress: false"] {
         assert!(workflow.contains(gate), "missing publication gate: {gate}");
     }
 }

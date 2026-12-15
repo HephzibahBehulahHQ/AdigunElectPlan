@@ -339,8 +339,8 @@ pub fn demo_project() -> Project {
     prj.info = ProjectInfo {
         name: "Demo conveyor".into(),
         description: "Direct-on-line motor starter\nwith PLC controlled valve".into(),
-        company: "OpenECraft".into(),
-        creator: "OpenECraft".into(),
+        company: "AdigunElectPlan".into(),
+        creator: "AdigunElectPlan adaptation".into(),
         date: "2026-10-19".into(),
         revision: "A".into(),
         ..Default::default()

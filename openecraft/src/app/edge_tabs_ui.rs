@@ -134,7 +134,17 @@ impl App {
         }
         let Some(pane) = self.peek.pane() else { return };
         let Some(edge) = self.shell.hidden.edge_of(pane) else { return };
-        let dock = self.dock_rect;
+        let mut dock = self.dock_rect;
+        if self.shell.adigun_canvas && self.backstage.is_none() {
+            if let Some(toolbar) = ctx.data(|d| d.get_temp::<egui::Rect>(egui::Id::unique("adigun_toolbar_bounds"))) {
+                if toolbar.intersects(dock) {
+                    let below = dock.bottom() - toolbar.bottom() - 6.0;
+                    let above = toolbar.top() - dock.top() - 6.0;
+                    if below >= above { dock.min.y = toolbar.bottom() + 6.0; }
+                    else { dock.max.y = toolbar.top() - 6.0; }
+                }
+            }
+        }
         let [w, h] = match pane {
             Pane::Tool(t) => t.window_size(),
             _ => [300.0, 240.0],

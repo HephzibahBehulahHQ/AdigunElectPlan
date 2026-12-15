@@ -196,6 +196,7 @@ pub struct App {
     report_kind: ReportId,
     show_project: bool,
     parts_db: PartsDb,
+    bundled_ready: bool,
     parts_ui: PartsUi,
     workspace: Workspace,
     panel_ui: PanelUi,
@@ -632,6 +633,7 @@ impl App {
             report_kind: ReportKind::DeviceList.into(),
             show_project: false,
             parts_db,
+            bundled_ready: false,
             parts_ui,
             workspace,
             panel_ui: PanelUi::default(),
@@ -822,6 +824,12 @@ impl App {
         app.views.stored = app.shell.page_views.clone();
         // A stored tree that could not be read is the default one, which has them.
         app.shell.hidden.tidy(&app.dock);
+        if !app.shell.adigun_canvas {
+            app.shell.adigun_canvas = true;
+            app.shell.ribbon_minimized = true;
+            app.shell.discord_button = false;
+            app.compact_native_panes();
+        }
         app.active_doc = crate::dock::panes(&app.dock).into_iter().find(|p| p.is_document()).unwrap_or(Pane::Page);
         app.shell.started = true;
         app.shell.seen_version = whats_new::VERSION.to_string();
@@ -832,6 +840,7 @@ impl App {
         }
         // On the desktop the stored values are there at once.
         app.autosave.poll(&mut app.session, &mut app.parts_db);
+        app.seed_local_catalogue();
         app.tell_refused_copy(&cc.egui_ctx);
         app
     }
@@ -1547,6 +1556,7 @@ impl App {
     }
 
     fn swap_workspace(&mut self, w: Workspace) {
+        let first_layout = !self.docks.contains_key(&w);
         let tree = self.docks.remove(&w).unwrap_or_else(|| crate::dock::default_tree_for(w));
         let old = std::mem::replace(&mut self.dock, tree);
         self.docks.insert(self.workspace, old);
@@ -1556,6 +1566,7 @@ impl App {
         let projects = side.windows.take_projects();
         self.shell.sides.switch(self.workspace, w, &mut side);
         self.put_side(side);
+        if first_layout && self.shell.adigun_canvas { self.compact_native_panes(); }
         self.shell.windows.adopt(projects);
         // The windows got new ids: the focus orders them again.
         self.projects.forget_raised();
@@ -1804,6 +1815,7 @@ impl eframe::App for App {
         });
         self.poll_update(&ctx);
         self.autosave.poll(&mut self.session, &mut self.parts_db);
+        self.seed_local_catalogue();
         self.tell_refused_copy(&ctx);
         let actions = self.parts_ui.poll_server(&ctx, &mut self.parts_db);
         self.parts_actions(&ctx, actions);
@@ -1829,6 +1841,9 @@ impl eframe::App for App {
         let now = (self.session.page, self.editor.selection.iter().copied().collect::<Vec<u64>>());
         self.scroll_nav = now != self.last_selection;
         self.last_selection = now;
+        if self.shell.adigun_canvas && self.scroll_nav && !self.editor.selection.is_empty() && self.shell.hidden.contains(Pane::Properties) {
+            self.peek.open(Pane::Properties);
+        }
         let idx = std::mem::take(&mut self.session.index);
 
         self.load_languages(&ctx);
@@ -1842,7 +1857,11 @@ impl eframe::App for App {
         // Show in panel layout and Show in 3D view in the ribbon follow the selection.
         self.page_pick();
         self.drawing_window = Some(crate::pane_windows::MAIN_WINDOW);
-        egui::Panel::top("ribbon").show(ui, |ui| self.ribbon_bar(ui));
+        if self.shell.adigun_canvas && !self.closed && self.backstage.is_none() {
+            self.floating_ribbon(&ctx);
+        } else {
+            egui::Panel::top("ribbon").show(ui, |ui| self.ribbon_bar(ui));
+        }
         self.drawing_window = None;
         egui::Panel::bottom("status").show(ui, |ui| self.status_bar(ui));
         match self.backstage_page() {
@@ -2059,3 +2078,24 @@ fn ordered_page_tabs(prj: &Project, opened: &[u64]) -> Vec<u64> {
 mod test_steps;
 #[cfg(test)]
 mod tests;
+
+impl App {
+    fn compact_native_panes(&mut self) {
+        for pane in crate::dock::panes(&self.dock) {
+            if !pane.is_document() {
+                self.shell.hidden.hide(&mut self.dock, pane);
+            }
+        }
+    }
+}
+
+impl App {
+    /// Run once after the real stored database arrives. It is never rebuilt on each
+    /// animation frame and later user removals/edits are not undone by this bootstrap.
+    fn seed_local_catalogue(&mut self) {
+        if !self.bundled_ready && self.autosave.parts_ready() {
+            parts::bundled::install_missing(&mut self.parts_db);
+            self.bundled_ready = true;
+        }
+    }
+}
