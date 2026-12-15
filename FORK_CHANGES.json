@@ -2,8 +2,8 @@
   "upstream_source": "10d038a154ef8fba2be48c95fdcb4b24cfd72364",
   "changes": {
     "openecraft/src/main.rs": {
-      "sha256": "13f17a6a009c318da32607f0ec2e5a430d00fc827cc815d76f740c1cdc5f02ee",
-      "reason": "Native product title, startup identity and official local icon; compatible canvas and binary names retained"
+      "sha256": "79cfe681799095a4b7ee22301c7ee9c6a19c07efc7add0e3a44cdbaef2ae2541",
+      "reason": "Keep native identity and synchronize real native language/theme state from own same-origin shell without reloading user projects"
     },
     "openecraft/src/app.rs": {
       "sha256": "dcca1be53807794083dbfd49a8e8348f1bbbba5576e233783075fb56797fa851",
@@ -38,8 +38,8 @@
       "reason": "Product text rendering module; unchanged translation keys and catalogs"
     },
     "crates/openecraft-i18n/src/translate.rs": {
-      "sha256": "fe6824eaaecfcb48b17ff089844bb0d530eb7a9da9a3a70c3cc5c744836e9b37",
-      "reason": "Brand only explicitly listed native application identity labels, before interpolation; never rewrite user text, formats, attribution or service/provider names"
+      "sha256": "6bce2783f12f39463df6ff85e8d84ca643d626914538ce8584dee95cd7814ec4",
+      "reason": "Add actual native Yoruba and Nigerian Pidgin language states while retaining all existing languages"
     },
     "crates/openecraft-ui/src/bug_report/tests.rs": {
       "sha256": "59fc51c4bc296ef7634975c8650596a12de476ade1067c6c8500c100a2e6417c",
@@ -126,8 +126,84 @@
       "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
     },
     "website/src/seo/tests.rs": {
-      "sha256": "2bd4a6494440f50fd6ee5c7045ff4f8094d1e8840db58a98fd1a70c317e8e895",
-      "reason": "Retain the upstream sitemap workflow assertions against the byte-preserved archived workflow location"
+      "sha256": "01507d86909affa8c61fd97cb93794aefa69a3746afcd29800803a47cfda0147",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
+    "crates/openecraft-i18n/src/catalog.rs": {
+      "sha256": "0dd32b6740399f50f7bee59ed1529d8e19403ea5f67f6559923d1497d7bc149d",
+      "reason": "Native embedded and lazy catalogue support for Yoruba/Pidgin"
+    },
+    "crates/openecraft-i18n/src/hyphen.rs": {
+      "sha256": "9de6385f049d3c66371639f3ff0b646ce98a8cb8fd0bf032ff878ceee6f66c30",
+      "reason": "Do not apply unrelated language hyphenation rules to Yoruba/Pidgin"
+    },
+    "crates/openecraft-ui/src/language.rs": {
+      "sha256": "b59800c909bb040225d384a4813606f436ff43bb4a21b3cb7ffec7ed774cddeb",
+      "reason": "Use product-owned language namespace shared with company chrome"
+    },
+    "openecraft/Cargo.toml": {
+      "sha256": "5ebffa179d6a25c57d4db26cc9ba46f6dbeca652cc23a89dd558f17aea53422b",
+      "reason": "Use typed native browser storage events for own language/theme controls"
+    },
+    "crates/openecraft-fonts/src/lib.rs": {
+      "sha256": "9d9bdbb37d08580b6d1b32e652fe1a23010e249909dcd1e03d33e07b8c833cc5",
+      "reason": "Add a provenance-verified, unmodified OFL Yoruba-capable font while retaining the original CJK API"
+    },
+    "crates/openecraft-fonts/src/order.rs": {
+      "sha256": "b3d33e62fad735fe8d2278d17b79b7ce975ba0af7891e18ed300189b2e7f7441",
+      "reason": "Apply native language-aware fallback ordering to the Yoruba font and keep all existing CJK/system priorities"
+    },
+    "crates/openecraft-fonts/src/order/tests.rs": {
+      "sha256": "5602a52c48c72c4205b68cc82f08a18e45e1fa598628c507ab0400b373b90cfa",
+      "reason": "Verify all old fallback ordering plus Yoruba priority and all four TrueType binaries"
+    },
+    "crates/openecraft-ui/src/fonts/tests.rs": {
+      "sha256": "bcbe03a7e33a5c98d1b4917709608690d8b60062fbce8096e545a63eea6b4708",
+      "reason": "Retain UI font-family ordering assertions including the added Yoruba fallback"
+    },
+    "crates/openecraft-pdf/src/pdf.rs": {
+      "sha256": "76a82c7322475fb76a67c712206d2e3ffeaf215e78a552514b44985488c1a1c8",
+      "reason": "Use the same complete native font set in actual PDF exports, preserving existing PDF font slots"
+    },
+    "crates/openecraft-pdf/src/pdf/tests.rs": {
+      "sha256": "4578ad9e0c74d1d924ecdeb91f067d5961b1b462c29cbfd2a09d759fe9b8c7a6",
+      "reason": "Exercise exact missing Yoruba glyphs and genuine PDF text export rather than dropping tone marks or relaxing glyph checks"
+    },
+    "installer/web/licenses.sh": {
+      "sha256": "9c3e776bcb0222da50323678f7374fefe006641c6c63e2705747e9fe59a2718e",
+      "reason": "Ship the exact additional Noto font licence with browser distributions"
+    },
+    "installer/web/licenses.ps1": {
+      "sha256": "e437b6528a10f11715d4882ce95ff05544721e616f6ab153a9b90dc9bc732a4a",
+      "reason": "Ship the same additional font licence in Windows web builds"
+    },
+    "website/index.html": {
+      "sha256": "bc36a604becb69cd6745541271eba97aaac4329cab9f9733708ab38e21c4e389",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
+    "website/compare/index.html": {
+      "sha256": "c3ea50be91ba23b772320120b1f9ecdc037421dc81434e5c8d5e00d44452a1ba",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
+    "website/education/index.html": {
+      "sha256": "71e0d52158e37bfd8746aaa96f92e5e49bb3cd0a6f909951597fc579d7903554",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
+    "website/panel-builders/index.html": {
+      "sha256": "24ec81b8f8a70e1e5824a42ede55e5654e0a49712480b830a47cfab414a76052",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
+    "website/electricians/index.html": {
+      "sha256": "33132d58bfc0382459ac26d351e6cc8c31bb9c67bd91512b115be6a86bd583f5",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
+    "installer/docker/website.conf": {
+      "sha256": "f375ede117c037da8f9554ed087996818b06dfd62a5cfaea8bce50d0365d520e",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
+    "installer/docker/website-site.sh": {
+      "sha256": "995d0fad4e6e3ff6d457a907faa797f9e80c1a483609540f5b82bbc1d3cc0100",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
     }
   }
 }

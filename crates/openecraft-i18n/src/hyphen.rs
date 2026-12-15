@@ -59,7 +59,7 @@ fn rules(lang: Lang) -> Option<Rules> {
         Lang::Nl | Lang::Sv | Lang::Da | Lang::Fi | Lang::Hu | Lang::Pl | Lang::Cs | Lang::Tr => {
             Rules { units: &["ch", "sz", "cz", "rz", "sch"], onsets: &[], left: 2, right: 2 }
         }
-        Lang::Ru | Lang::Uk | Lang::Zh | Lang::Ja | Lang::Ko => return None,
+        Lang::Ru | Lang::Uk | Lang::Zh | Lang::Ja | Lang::Ko | Lang::Yo | Lang::Pcm => return None,
     })
 }
 

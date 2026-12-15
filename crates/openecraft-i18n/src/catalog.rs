@@ -45,7 +45,7 @@ const FURTHER: [(&str, [(&str, &str); AREAS.len()]); 0] = [];
 
 /// The catalogs of the further languages by ISO code: `(area, file)` per area.
 #[cfg(not(feature = "lazy"))]
-const FURTHER: [(&str, [(&str, &str); AREAS.len()]); 16] = [
+const FURTHER: [(&str, [(&str, &str); AREAS.len()]); 18] = [
     with_areas!(further_files, "pt"),
     with_areas!(further_files, "it"),
     with_areas!(further_files, "nl"),
@@ -62,6 +62,8 @@ const FURTHER: [(&str, [(&str, &str); AREAS.len()]); 16] = [
     with_areas!(further_files, "zh"),
     with_areas!(further_files, "ja"),
     with_areas!(further_files, "ko"),
+    with_areas!(further_files, "yo"),
+    with_areas!(further_files, "pcm"),
 ];
 
 /// The catalog areas: one folder `catalog/<area>/` each (`required.tsv` and one

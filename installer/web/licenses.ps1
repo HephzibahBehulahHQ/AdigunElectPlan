@@ -10,6 +10,7 @@ if (-not $dir) { throw 'run by trunk' }
 
 Copy-Item "$root\LICENSE-MIT", "$root\LICENSE-APACHE" $dir
 Copy-Item "$root\crates\openecraft-fonts\fonts\OFL.txt" "$dir\OFL-NotoSans.txt"
+Copy-Item "$root\crates\openecraft-fonts\fonts\OFL-NotoSansLatin.txt" $dir
 if ($env:TRUNK_PROFILE -eq 'release') {
     if (-not (Get-Command cargo-about -ErrorAction SilentlyContinue)) {
         throw 'cargo-about not found: cargo install cargo-about@0.9.3 --locked --features cli'

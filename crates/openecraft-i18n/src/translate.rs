@@ -30,10 +30,12 @@ pub enum Lang {
     Zh,
     Ja,
     Ko,
+    Yo,
+    Pcm,
 }
 
 impl Lang {
-    pub const ALL: [Lang; 20] = [
+    pub const ALL: [Lang; 22] = [
         Lang::En,
         Lang::De,
         Lang::Fr,
@@ -54,6 +56,8 @@ impl Lang {
         Lang::Zh,
         Lang::Ja,
         Lang::Ko,
+        Lang::Yo,
+        Lang::Pcm,
     ];
 
     /// The languages every text must be translated into (see `AGENTS.md`); the others
@@ -63,7 +67,7 @@ impl Lang {
     /// ISO 639-1 code, also used for persisting the choice.
     /// The language writes decimals with a comma.
     pub fn decimal_comma(self) -> bool {
-        !matches!(self, Lang::En | Lang::Zh | Lang::Ja | Lang::Ko)
+        !matches!(self, Lang::En | Lang::Zh | Lang::Ja | Lang::Ko | Lang::Yo | Lang::Pcm)
     }
 
     pub fn code(self) -> &'static str {
@@ -88,6 +92,8 @@ impl Lang {
             Lang::Zh => "zh",
             Lang::Ja => "ja",
             Lang::Ko => "ko",
+            Lang::Yo => "yo",
+            Lang::Pcm => "pcm",
         }
     }
 
@@ -114,6 +120,8 @@ impl Lang {
             Lang::Zh => "简体中文",
             Lang::Ja => "日本語",
             Lang::Ko => "한국어",
+            Lang::Yo => "Yorùbá",
+            Lang::Pcm => "Nigerian Pidgin",
         }
     }
 
