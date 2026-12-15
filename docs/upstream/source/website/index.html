@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The page loads and sends nothing beyond its own address (docs/website.md). -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <title data-t>OpenECraft – open source electrical CAE</title>
+    <meta name="description" content="OpenECraft is an open source electrical CAE editor: schematics, reports, panel layout in 3D, a command line and an MCP server. Try it live in the browser." />
+    <meta name="theme-color" content="#070b14" />
+    <!-- What search engines and link previews show; the tags that need the public
+         address of the site go between the two markers (docs/website.md). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenECraft" />
+    <meta property="og:title" content="OpenECraft – open source electrical CAE" />
+    <meta property="og:description" content="OpenECraft is an open source electrical CAE editor: schematics, reports, panel layout in 3D, a command line and an MCP server. Try it live in the browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- site address (installer/docker/website-site.sh) -->
+    <!-- /site address -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "OpenECraft",
+        "description": "OpenECraft is an open source electrical CAE editor: schematics, reports, panel layout in 3D, a command line and an MCP server. Try it live in the browser.",
+        "url": "./",
+        "image": "./social.jpg",
+        "applicationCategory": "DesignApplication",
+        "applicationSubCategory": "Electrical CAE",
+        "operatingSystem": "Windows, Linux, macOS, web browser",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "license": "./LICENSE-MIT",
+        "downloadUrl": "https://github.com/nilres/OpenECraft/releases/latest",
+        "sameAs": ["https://github.com/nilres/OpenECraft"],
+        "screenshot": [
+            { "@type": "ImageObject", "name": "Screenshot of the schematic editor of OpenECraft",
+              "contentUrl": "./images/schematic.webp" },
+            { "@type": "ImageObject", "name": "Screenshot of two bayed enclosures in the 3D panel layout",
+              "contentUrl": "./images/panel-3d.webp" },
+            { "@type": "ImageObject", "name": "Screenshot of the heat map of a mounting plate",
+              "contentUrl": "./images/heat-map.webp" },
+            { "@type": "ImageObject", "name": "Screenshot of the wiring assistant in the 3D view",
+              "contentUrl": "./images/wiring-assistant.webp" },
+            { "@type": "ImageObject", "name": "Screenshot of a pneumatic circuit linked to the schematic",
+              "contentUrl": "./images/pneumatics.webp" },
+            { "@type": "ImageObject", "name": "Screenshot of a graphical terminal diagram",
+              "contentUrl": "./images/terminal-diagram.webp" }
+        ],
+        "inLanguage": ["en", "de", "fr", "es", "pt-BR", "it", "nl", "pl", "cs", "ru", "uk", "tr", "sv", "da", "fi", "hu", "ro", "zh-CN", "ja", "ko"],
+        "keywords": "electrical CAE, electrical CAD, schematic editor, wiring diagram, control panel design, panel layout in 3D, installation plan, IEC 81346, terminal diagram, open source, free"
+    }
+    </script>
+    <!-- The site and the project behind it: the name search results show for the site.
+         The addresses of the site start at its folder ("./"); website-site.sh writes
+         them whole where the public address is known. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "OpenECraft",
+        "url": "./",
+        "publisher": {
+            "@type": "Organization",
+            "name": "OpenECraft",
+            "url": "./",
+            "logo": "./apple-touch-icon.png",
+            "sameAs": ["https://github.com/nilres/OpenECraft", "https://www.youtube.com/@OpenECraft"]
+        }
+    }
+    </script>
+    <!-- The module: trunk names it here (pattern_script of Trunk.toml), site.js loads
+         it once the page is shown. -->
+    <link data-trunk rel="rust" href="Cargo.toml" data-bin="openecraft-website" data-cargo-profile-release="web" data-wasm-opt="2" />
+    <link data-trunk rel="css" href="site.css" />
+    <link data-trunk rel="copy-file" href="site.js" />
+    <link data-trunk rel="copy-file" href="config.js" />
+    <link data-trunk rel="copy-file" href="worker.js" />
+    <link data-trunk rel="copy-file" href="tools.js" />
+    <link data-trunk rel="copy-file" href="../assets/icon.svg" />
+    <link data-trunk rel="copy-file" href="apple-touch-icon.png" />
+    <link data-trunk rel="copy-file" href="favicon.ico" />
+    <link data-trunk rel="copy-file" href="sheet.svg" />
+    <link data-trunk rel="copy-dir" href="images" />
+    <link data-trunk rel="copy-file" href="social.jpg" />
+    <link data-trunk rel="copy-file" href="robots.txt" />
+    <!-- The pages beside this one (src/pages.rs), plain HTML with the style sheet as
+         it is; the build writes them in every language (pages.sh). -->
+    <link data-trunk rel="copy-file" href="site.css" />
+    <link data-trunk rel="copy-dir" href="panel-builders" />
+    <link data-trunk rel="copy-dir" href="electricians" />
+    <link data-trunk rel="copy-dir" href="education" />
+    <link data-trunk rel="copy-dir" href="compare" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <!-- What the build knows (build.js, written after trunk by crates/openecraft-site):
+         the recording of the first screen, if any. numbers.js: the stars and the
+         contributors of the project, kept current by the Docker image of the site. -->
+    <script src="config.js"></script>
+    <script src="build.js"></script>
+    <script src="numbers.js"></script>
+    <script src="site.js" defer></script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="nav">
+    <a class="brand" href="#top"><img src="icon.svg" alt="" width="30" height="30" /><span>OpenECraft</span></a>
+    <!-- On a narrow screen the links are a menu this button opens (site.js). -->
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" hidden><span class="bars" aria-hidden="true"></span><span class="sr" data-t>Menu</span></button>
+    <nav id="nav-links">
+        <a href="#features" data-t>Features</a>
+        <a href="#studio" data-t>Live demo</a>
+        <a href="#layout" data-t>3D</a>
+        <a href="#reports" data-t>Reports</a>
+        <a href="#automation" data-t>Automation</a>
+        <a href="#uses" data-t>Uses</a>
+        <a href="#get" data-t>Get it</a>
+        <a class="menu-only" data-link="repository" href="#" data-t>Source code</a>
+    </nav>
+    <div class="nav-right">
+        <select id="language" aria-label="Language" hidden></select>
+        <a class="button ghost" data-link="repository" href="#" data-t>Source code</a>
+    </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+    <div class="hero-text">
+        <p class="eyebrow" data-t>Open source electrical CAE</p>
+        <h1 data-t>From the first schematic page to the panel in 3D.</h1>
+        <p class="lead" data-t>OpenECraft plans electrical systems: device-oriented schematics, live reports, panel layout with routed wiring and the documentation for the customer. One code base for Windows, Linux, macOS and the browser.</p>
+        <div class="actions">
+            <a class="button primary" href="#studio" data-t>Try the live demo</a>
+            <a class="button" data-link="editor" href="#" data-t>Open the web editor</a>
+            <a class="button ghost" href="#get" data-t>Download</a>
+        </div>
+        <ul class="facts">
+            <li><b>20</b> <span data-t>languages</span></li>
+            <li><b id="fact-examples">16</b> <span data-t>example projects</span></li>
+            <li><b id="fact-commands">300+</b> <span data-t>commands for scripts and AI agents</span></li>
+            <li><b>MIT / Apache-2.0</b></li>
+            <li id="fact-stars" hidden><b></b> <span data-t>stars on GitHub</span></li>
+            <li id="fact-contributors" hidden><b></b> <span data-t>contributors</span></li>
+        </ul>
+    </div>
+    <div class="hero-art">
+        <!-- The first sheet of the demo as a picture (sheet.svg), until the module is loaded and draws it. -->
+        <div class="sheet" id="hero-sheet"><img src="sheet.svg" width="420" height="297" alt="A schematic page of the demo project, drawn by OpenECraft" data-t-alt="A schematic page of the demo project, drawn by OpenECraft" /></div>
+        <p class="sheet-note" hidden data-t>This page is drawn right now by the editor's own code, running in your browser.</p>
+        <!-- A screen recording of the editor, when the site has one (website/tour.webm). -->
+        <figure class="tour" id="tour" hidden><video controls preload="none" playsinline></video><figcaption data-t>A minute with OpenECraft: from the schematic to the panel in 3D</figcaption></figure>
+    </div>
+</section>
+
+<section id="features" class="band">
+    <h2 data-t>Everything an electrical project needs</h2>
+    <p class="sub" data-t>One project file holds the schematics, the parts, the panel and the documents. Every function is also a command, so scripts and AI agents can do what you can.</p>
+    <div class="cards">
+        <article class="card"><div class="icon i-schematic"></div><h3 data-t>Device-oriented schematics</h3><p data-t>Coils and contacts form one device with live cross references and contact images, structure identifiers after IEC 81346, macros with variants.</p></article>
+        <article class="card"><div class="icon i-symbols"></div><h3 data-t>Symbol libraries</h3><p data-t>About 330 IEC 60617 symbols, NFPA, GB, GOST and JIS sets, fluid power, P&amp;ID and installation plans, and an editor for your own symbols.</p></article>
+        <article class="card"><div class="icon i-wires"></div><h3 data-t>Wires, cables, potentials</h3><p data-t>Potentials with colours and cross-sections, cables with cores, automatic wire, device and page numbering.</p></article>
+        <article class="card"><div class="icon i-reports"></div><h3 data-t>Reports and checks</h3><p data-t>Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.</p></article>
+        <article class="card"><div class="icon i-panel"></div><h3 data-t>Panel layout in 3D</h3><p data-t>Devices at real size on rails and plates, virtual wiring with duct fill levels, drilling data, enclosure climate, rooms and buildings.</p></article>
+        <article class="card"><div class="icon i-plc"></div><h3 data-t>Terminals, plugs, PLC</h3><p data-t>Multi-level terminals, plugs and PLC cards with tag tables for TIA Portal, Studio 5000, TwinCAT, CODESYS and more.</p></article>
+        <article class="card"><div class="icon i-calc"></div><h3 data-t>Engineering calculations</h3><p data-t>Conductor sizing, short circuit and selectivity, load calculation, EMC and safety functions after ISO 13849-1.</p></article>
+        <article class="card"><div class="icon i-fluid"></div><h3 data-t>Fluid power and harnesses</h3><p data-t>Pneumatic and hydraulic circuits linked to the electrics, wire harnesses with KBL export and nailboards.</p></article>
+        <article class="card"><div class="icon i-parts"></div><h3 data-t>Parts and data portal</h3><p data-t>A parts database with mounting data and 3D models, imports from EDZ, BMEcat and STEP, shared through the parts server.</p></article>
+        <article class="card"><div class="icon i-team"></div><h3 data-t>Teams and revisions</h3><p data-t>Shared projects with page locks and roles, released pages, approval workflow, comments and redlining.</p></article>
+        <article class="card"><div class="icon i-exchange"></div><h3 data-t>Data exchange</h3><p data-t>PDF, DXF, DWG and SVG; the panel as glTF, STEP, IGES, IFC and JT; connectors for ERP, PDM and PLM systems.</p></article>
+        <article class="card"><div class="icon i-plugin"></div><h3 data-t>Open and extensible</h3><p data-t>A command line, an MCP server for AI agents and plugins in any language add checks, reports, exports and commands.</p></article>
+    </div>
+</section>
+
+<section id="studio" class="band">
+    <h2 data-t>Try it: the schematic editor, live</h2>
+    <p class="sub" data-t>No screenshots: this is the page editor of OpenECraft. Select and move symbols, draw wires, place a contact and watch cross references, checks and reports follow.</p>
+    <div class="examples" id="examples"></div>
+    <div class="studio">
+        <aside class="pane">
+            <h3 data-t>Pages</h3>
+            <ul class="list" id="pages"></ul>
+        </aside>
+        <div class="stage-wrap">
+            <div class="toolbar" id="tools">
+                <button data-tool="select" data-t>Select</button>
+                <button data-tool="wire" data-t>Wire</button>
+                <button data-tool="no" data-t>NO contact</button>
+                <button data-tool="nc" data-t>NC contact</button>
+                <button data-tool="coil" data-t>Coil</button>
+                <button data-tool="lamp" data-t>Lamp</button>
+                <button data-tool="pb_no" data-t>Push button</button>
+                <button data-tool="text" data-t>Text</button>
+                <button data-call="simulate" id="simulate" data-t>Simulate</button>
+                <span class="gap"></span>
+                <button data-call="undo" id="undo" data-t>Undo</button>
+                <button data-call="redo" id="redo" data-t>Redo</button>
+                <button data-call="fit" data-t>Fit</button>
+                <button data-share="studio" data-t>Copy link</button>
+            </div>
+            <div class="stage" data-view="schematic">
+                <canvas id="canvas-schematic"></canvas>
+                <button class="veil"><span class="for-mouse" data-t>Click to work in the editor</span><span class="for-touch" data-t>Tap to work in the editor</span></button>
+            </div>
+            <p class="hint" id="hint"></p>
+            <p class="tip for-touch" data-t>On a touch screen one finger works like the left mouse button; two fingers move and zoom the view.</p>
+        </div>
+        <aside class="pane">
+            <div id="check">
+                <h3><span data-t>Project check</span> <span class="count" id="issue-count"></span></h3>
+                <ul class="list issues" id="issues"></ul>
+                <div class="stats">
+                    <div><b id="stat-devices">–</b><span data-t>Devices</span></div>
+                    <div><b id="stat-connections">–</b><span data-t>Connections</span></div>
+                    <div><b id="stat-pages">–</b><span data-t>Pages</span></div>
+                </div>
+                <p class="tip" data-t>Tip: delete a wire and see the check react. Undo brings it back.</p>
+                <p class="tip" data-t>Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.</p>
+            </div>
+            <div id="simulation" hidden>
+                <h3><span data-t>Simulation</span> <span class="count" id="sim-time"></span></h3>
+                <ul class="list states" id="sim-devices"></ul>
+                <ul class="list states" id="sim-motions"></ul>
+                <h3 data-t>Scenarios</h3>
+                <ul class="list states" id="sim-scenarios"></ul>
+                <p class="tip" data-t>Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.</p>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section id="layout" class="band">
+    <h2 data-t>The panel in 3D</h2>
+    <p class="sub" data-t>The same project, seen in the workshop: enclosure, rails, ducts and devices at real size, with the wires routed through the ducts. Switch between the enclosures, the rooms and the site of an example.</p>
+    <div class="examples" id="layout-examples"></div>
+    <div class="stage-wrap wide">
+        <div class="toolbar">
+            <select id="place"></select>
+            <button data-view-mode="3d" data-t>3D view</button>
+            <button data-view-mode="front" id="drawing"></button>
+            <span class="gap"></span>
+            <button data-call="wires" id="wires" data-t>Wiring</button>
+            <button data-call="fit" data-t>Fit</button>
+            <button data-share="layout" data-t>Copy link</button>
+        </div>
+        <div class="stage tall" data-view="layout">
+            <canvas id="canvas-layout"></canvas>
+            <button class="veil"><span class="for-mouse" data-t>Click to explore the panel</span><span class="for-touch" data-t>Tap to explore the panel</span></button>
+        </div>
+        <p class="hint"><span class="for-mouse" data-t>Drag to turn, scroll to zoom.</span><span class="for-touch" data-t>Drag to turn, pinch with two fingers to zoom.</span></p>
+    </div>
+</section>
+
+<section id="reports" class="band">
+    <h2 data-t>Reports that write themselves</h2>
+    <p class="sub" data-t>Every table is generated from the project and stays current: change the schematic above and the lists below follow. Plugins add their own.</p>
+    <div class="reports">
+        <aside class="pane">
+            <input type="search" id="report-filter" data-t-placeholder="Search reports" />
+            <ul class="list" id="report-list"></ul>
+        </aside>
+        <div class="pane table-pane">
+            <h3><span id="report-title"></span> <button class="share" data-share="reports" data-t>Copy link</button></h3>
+            <div class="table-scroll"><table id="report-table"></table></div>
+            <p class="tip" id="report-more"></p>
+        </div>
+    </div>
+    <h3 class="sub-head" data-t>Export the project you just edited</h3>
+    <p class="sub" data-t>The exports run in your browser as well. Nothing is uploaded.</p>
+    <div class="export-groups" id="exports"></div>
+</section>
+
+<section id="automation" class="band">
+    <h2 data-t>Built for scripts and AI agents</h2>
+    <p class="sub" data-t>Every operation on a project is a command: on the command line, for AI agents through the MCP server, and for plugins. Try some on the project above.</p>
+    <div class="automation">
+        <div class="console">
+            <div class="console-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="console-title">openecraft-cli</span></div>
+            <div class="console-out" id="console-out"></div>
+            <form id="console-form"><span class="prompt">&gt;</span><input id="console-in" autocomplete="off" spellcheck="false" data-t-placeholder="Type a command, or help" /></form>
+        </div>
+        <aside class="pane">
+            <h3 data-t>Try these</h3>
+            <div class="chips column" id="suggestions">
+                <button data-line="list_pages">list_pages</button>
+                <button data-line="list_devices">list_devices</button>
+                <button data-line="rename_device --tag -K1 --new_tag -K9">rename_device --tag -K1 --new_tag -K9</button>
+                <button data-line="list_cross_references">list_cross_references</button>
+                <button data-line="help rename_device">help rename_device</button>
+                <button data-line="generate_meter_cabinet --wizard '{&quot;building&quot;: &quot;two_family&quot;, &quot;units&quot;: 2, &quot;general&quot;: true, &quot;operator&quot;: &quot;de-stromnetz-berlin&quot;, &quot;makers&quot;: {&quot;protection&quot;: &quot;Hager&quot;}}'">generate_meter_cabinet --wizard …</button>
+                <button data-line="grid_requirements">grid_requirements</button>
+                <button data-line="help">help</button>
+            </div>
+            <input type="search" id="command-filter" data-t-placeholder="Search commands" />
+            <ul class="list small" id="command-list"></ul>
+        </aside>
+    </div>
+</section>
+
+<section id="languages" class="band">
+    <h2 data-t>Speaks 20 languages</h2>
+    <p class="sub" data-t>Switch the language while you work: menus, generated reports and check messages follow at once. Try it, this page and the demos switch too.</p>
+    <div class="chips" id="language-chips"></div>
+</section>
+
+<section id="gallery" class="band">
+    <h2 data-t>A look inside</h2>
+    <div class="gallery">
+        <figure><img loading="lazy" src="images/schematic.webp" width="1080" height="608" alt="Screenshot of the schematic editor of OpenECraft" data-t-alt="Screenshot of the schematic editor of OpenECraft" /><figcaption data-t>The schematic editor with ribbon and page navigator</figcaption></figure>
+        <figure><img loading="lazy" src="images/panel-3d.webp" width="1080" height="608" alt="Screenshot of two bayed enclosures in the 3D panel layout" data-t-alt="Screenshot of two bayed enclosures in the 3D panel layout" /><figcaption data-t>Two bayed enclosures with rails, ducts and busbars</figcaption></figure>
+        <figure><img loading="lazy" src="images/heat-map.webp" width="1080" height="608" alt="Screenshot of the heat map of a mounting plate" data-t-alt="Screenshot of the heat map of a mounting plate" /><figcaption data-t>Enclosure climate with a heat map of the mounting plate</figcaption></figure>
+        <figure><img loading="lazy" src="images/wiring-assistant.webp" width="1080" height="608" alt="Screenshot of the wiring assistant in the 3D view" data-t-alt="Screenshot of the wiring assistant in the 3D view" /><figcaption data-t>The wiring assistant shows the next wire in 3D</figcaption></figure>
+        <figure><img loading="lazy" src="images/pneumatics.webp" width="1080" height="608" alt="Screenshot of a pneumatic circuit linked to the schematic" data-t-alt="Screenshot of a pneumatic circuit linked to the schematic" /><figcaption data-t>Fluid power linked to the electrical schematic</figcaption></figure>
+        <figure><img loading="lazy" src="images/terminal-diagram.webp" width="1080" height="608" alt="Screenshot of a graphical terminal diagram" data-t-alt="Screenshot of a graphical terminal diagram" /><figcaption data-t>Graphical terminal diagram</figcaption></figure>
+    </div>
+</section>
+
+<!-- The pages beside this one (src/pages.rs): for whom OpenECraft is made and how it
+     compares, plain pages search engines read whole. -->
+<section id="uses" class="band">
+    <h2 data-t>Made for your work</h2>
+    <p class="sub" data-t>Whether you build control cabinets, plan buildings or teach: see what OpenECraft does for you, and how it compares with the tools you know.</p>
+    <div class="cards">
+        <article class="card"><h3 data-t>Panel builders</h3><p data-t>From the schematic through the panel layout in 3D to the wiring in the workshop, with production data for the machines.</p><a class="button" data-page href="panel-builders/" data-t>OpenECraft for panel builders</a></article>
+        <article class="card"><h3 data-t>Electricians</h3><p data-t>Installation plans on the floor plan of the building, final circuits with cable lengths and voltage drop, the distribution board in 3D.</p><a class="button" data-page href="electricians/" data-t>OpenECraft for electricians</a></article>
+        <article class="card"><h3 data-t>Schools and training</h3><p data-t>Free for every student and in the browser, with a tutorial and example projects from the simplest circuit up.</p><a class="button" data-page href="education/" data-t>OpenECraft for schools</a></article>
+        <article class="card"><h3 data-t>Comparison</h3><p data-t>OpenECraft beside EPLAN Electric P8, AutoCAD Electrical and QElectroTech: what each is known for, and where OpenECraft is still young.</p><a class="button" data-page href="compare/" data-t>See the comparison</a></article>
+    </div>
+</section>
+
+<!-- The pages the build writes (crates/openecraft-site): the symbol library, the
+     examples, the tools, the guides, the documentation, the news and the answers. -->
+<section id="more" class="band">
+    <h2 data-t>More to explore</h2>
+    <p class="sub" data-t>The symbol library, the example projects, tools for your own files, guides, the documentation and the news.</p>
+    <div class="cards">
+        <article class="card"><h3 data-t>Symbols</h3><p data-t>Every symbol of the libraries with its drawing: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&amp;ID and installation plans.</p><a class="button" data-page href="symbols/" data-t>Browse the symbols</a></article>
+        <article class="card"><h3 data-t>Examples</h3><p data-t>The example projects with their sheets as pictures, their PDF and a link that opens them in the live demo.</p><a class="button" data-page href="examples/" data-t>See the examples</a></article>
+        <article class="card"><h3 data-t>Tools</h3><p data-t>Voltage drop calculator, DXF and DWG viewer, EDZ and parts file viewer: in your browser, nothing is uploaded.</p><a class="button" data-page href="tools/" data-t>Use the tools</a></article>
+        <article class="card"><h3 data-t>How-to</h3><p data-t>Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.</p><a class="button" data-page href="how-to/" data-t>Read the guides</a></article>
+        <article class="card"><h3 data-t>Reference</h3><p data-t>Tables to look up: the letter codes of IEC 81346-2, the wire colours of IEC 60204-1 and the IP ratings of IEC 60529.</p><a class="button" data-page href="reference/" data-t>Open the reference</a></article>
+        <article class="card"><h3 data-t>Videos</h3><p data-t>A tour of the editor and tutorials that draw the example projects step by step, on the YouTube channel of the project.</p><a class="button" data-page href="videos/" data-t>Watch the videos</a><a class="button ghost" data-link="videos" href="#" data-t>YouTube channel</a></article>
+        <article class="card"><h3 data-t>Community</h3><p data-t>Ask questions, show your projects and talk with other users and the developers on the Discord server of the project.</p><a class="button" data-link="community" href="#" data-t>Join the Discord server</a></article>
+        <article class="card"><h3 data-t>Documentation</h3><p data-t>The tutorial, the installation guide and every feature in detail.</p><a class="button" data-page data-langs="de fr es" href="docs/" data-t>Read the documentation</a><a class="button ghost" data-link="documentation" href="#" data-t>All documents in the repository</a></article>
+        <article class="card"><h3 data-t>News</h3><p data-t>What is new in every release, with a feed for your feed reader.</p><a class="button" href="news/" data-t>Read the news</a></article>
+        <article class="card"><h3 data-t>FAQ</h3><p data-t>Is it free? Does it read EPLAN data? Does it work offline? The answers.</p><a class="button" data-page href="faq/" data-t>Read the answers</a></article>
+    </div>
+</section>
+
+<section id="get" class="band">
+    <h2 data-t>Get OpenECraft</h2>
+    <p class="sub" data-t>Free to use, free to change. Pick what fits you.</p>
+    <div class="cards get">
+        <article class="card"><h3 data-t>In the browser</h3><p data-t>The full editor as a web application. Nothing to install, your projects stay on your computer.</p><a class="button primary" data-link="editor" href="#" data-t>Open the web editor</a></article>
+        <article class="card"><h3 data-t>On the desktop</h3><p data-t>Installers for Windows, Linux packages and a macOS disk image, with automatic updates.</p><a class="button" data-link="downloads" href="#" data-t>Download the latest release</a></article>
+        <article class="card"><h3 data-t>For your team</h3><p data-t>Parts server, project server and the web editor as Docker images for your own network.</p><pre><code>docker run -p 8080:8080 ghcr.io/nilres/openecraft-web</code></pre><a class="button ghost" data-page data-langs="de fr es" href="docs/installation/" data-t>Installation guide</a></article>
+        <article class="card"><h3 data-t>From source</h3><p data-t>Written in Rust. Clone the repository and run it.</p><pre><code>cargo run --release -p openecraft</code></pre><a class="button ghost" data-link="repository" href="#" data-t>Source code</a></article>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div><img src="icon.svg" alt="" width="22" height="22" /> <b>OpenECraft</b> · <span data-t>Open source under the MIT and Apache-2.0 licenses.</span></div>
+    <div class="links">
+        <a data-page data-langs="de fr es" href="docs/tutorial/" data-t>Tutorial</a>
+        <a data-page data-langs="de fr es" href="docs/plugins/" data-t>Plugins</a>
+        <a data-page data-langs="de fr es" href="docs/command-line/" data-t>Command line and MCP</a>
+        <a data-link="issues" href="#" data-t>Report a problem</a>
+        <a data-link="community" href="#" data-t>Chat on Discord</a>
+        <a id="licenses-open" href="#licenses" data-t>Licenses</a>
+        <a id="privacy-open" href="#privacy" data-t>Privacy</a>
+        <a id="legal-open" href="#legal" hidden data-t>Legal notice</a>
+    </div>
+    <div class="links">
+        <a data-page href="panel-builders/" data-t>Panel builders</a>
+        <a data-page href="electricians/" data-t>Electricians</a>
+        <a data-page href="education/" data-t>Schools</a>
+        <a data-page href="compare/" data-t>Comparison</a>
+    </div>
+    <div class="links">
+        <a data-page href="symbols/" data-t>Symbols</a>
+        <a data-page href="examples/" data-t>Examples</a>
+        <a data-page href="circuits/" data-t>Circuits</a>
+        <a data-page href="tools/" data-t>Tools</a>
+        <a data-page href="how-to/" data-t>How-to</a>
+        <a data-page href="reference/" data-t>Reference</a>
+        <a data-page href="videos/" data-t>Videos</a>
+        <a data-page data-langs="de fr es" href="docs/" data-t>Documentation</a>
+        <a href="news/" data-t>News</a>
+        <a data-page href="faq/" data-t>FAQ</a>
+    </div>
+    <!-- The page in every language (de.html, …; src/pages.rs). -->
+    <nav class="languages" aria-label="Language">
+        <a href="./" hreflang="en" lang="en">English</a>
+        <a href="de.html" hreflang="de" lang="de">Deutsch</a>
+        <a href="fr.html" hreflang="fr" lang="fr">Français</a>
+        <a href="es.html" hreflang="es" lang="es">Español</a>
+        <a href="pt.html" hreflang="pt" lang="pt">Português</a>
+        <a href="it.html" hreflang="it" lang="it">Italiano</a>
+        <a href="nl.html" hreflang="nl" lang="nl">Nederlands</a>
+        <a href="pl.html" hreflang="pl" lang="pl">Polski</a>
+        <a href="cs.html" hreflang="cs" lang="cs">Čeština</a>
+        <a href="ru.html" hreflang="ru" lang="ru">Русский</a>
+        <a href="uk.html" hreflang="uk" lang="uk">Українська</a>
+        <a href="tr.html" hreflang="tr" lang="tr">Türkçe</a>
+        <a href="sv.html" hreflang="sv" lang="sv">Svenska</a>
+        <a href="da.html" hreflang="da" lang="da">Dansk</a>
+        <a href="fi.html" hreflang="fi" lang="fi">Suomi</a>
+        <a href="hu.html" hreflang="hu" lang="hu">Magyar</a>
+        <a href="ro.html" hreflang="ro" lang="ro">Română</a>
+        <a href="zh.html" hreflang="zh" lang="zh">简体中文</a>
+        <a href="ja.html" hreflang="ja" lang="ja">日本語</a>
+        <a href="ko.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+    <p class="fine"><span data-t>EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.</span> <span data-t>It is not affiliated with, endorsed by or sponsored by the owners of these names.</span></p>
+    <p class="fine" data-t>OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.</p>
+</footer>
+
+<!-- The licenses of OpenECraft and of what it contains: the files the build puts beside
+     the page (installer/web/licenses.sh; the third-party licenses in release builds). -->
+<dialog id="licenses" class="legal" aria-labelledby="licenses-title">
+    <h2 id="licenses-title" data-t>Licenses</h2>
+    <p data-t>OpenECraft is open source under the MIT license or the Apache License 2.0, at your choice. It contains fonts and libraries of others under their own licenses.</p>
+    <ul>
+        <li><a href="LICENSE-MIT">MIT License</a></li>
+        <li><a href="LICENSE-APACHE">Apache License 2.0</a></li>
+        <li><a href="OFL-NotoSans.txt">SIL Open Font License 1.1 (Noto Sans)</a></li>
+        <li><a href="THIRD-PARTY-LICENSES.html" data-t>Third-party licenses</a></li>
+    </ul>
+    <form method="dialog"><button class="button" data-t>Close</button></form>
+</dialog>
+
+<!-- What the page does with the data of a visitor; the operator adds the hosting and
+     the server logs in config.js (legal.privacy). -->
+<dialog id="privacy" class="legal" aria-labelledby="privacy-title">
+    <h2 id="privacy-title" data-t>Privacy</h2>
+    <p data-t>This page sets no cookies, uses no tracking and loads nothing from other servers.</p>
+    <p data-t>The live demos, the console and the exports run in your browser. The project you edit here is not sent anywhere.</p>
+    <p data-t>To show an example faster the next time, your browser keeps the wiring it calculated for it in its cache. Nothing else is stored; clearing the site data of the browser removes it.</p>
+    <p data-t>As with every website, the server that delivers this page receives the IP address of your device in order to answer.</p>
+    <p data-t>The links to the source code, the downloads and the documentation lead to other sites, which have privacy notices of their own.</p>
+    <div class="legal-text" data-legal="privacy"></div>
+    <form method="dialog"><button class="button" data-t>Close</button></form>
+</dialog>
+
+<!-- The legal notice of the operator, from config.js (legal); without a name it is not shown. -->
+<dialog id="legal" class="legal" aria-labelledby="legal-title">
+    <h2 id="legal-title" data-t>Legal notice</h2>
+    <p class="legal-name" data-legal="name"></p>
+    <p data-legal="address"></p>
+    <dl>
+        <div><dt data-t>Represented by</dt><dd data-legal="representative"></dd></div>
+        <div><dt data-t>Email</dt><dd><a data-legal="email"></a></dd></div>
+        <div><dt data-t>Phone</dt><dd data-legal="phone"></dd></div>
+        <div><dt data-t>Register entry</dt><dd data-legal="register"></dd></div>
+        <div><dt data-t>VAT ID</dt><dd data-legal="vat"></dd></div>
+        <div><dt data-t>Responsible for the content</dt><dd data-legal="responsible"></dd></div>
+    </dl>
+    <div class="legal-text" data-legal="text"></div>
+    <form method="dialog"><button class="button" data-t>Close</button></form>
+</dialog>
+
+<noscript><p class="noscript">The live demos need JavaScript and WebAssembly.</p></noscript>
+</body>
+</html>

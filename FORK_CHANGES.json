@@ -125,6 +125,10 @@
       "sha256": "98f254ceadff91832c5da8de916373e73b12e1b7e5ea4f172f60bbae398af478",
       "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
     },
+    "website/src/seo/tests.rs": {
+      "sha256": "2bd4a6494440f50fd6ee5c7045ff4f8094d1e8840db58a98fd1a70c317e8e895",
+      "reason": "Retain the upstream sitemap workflow assertions against the byte-preserved archived workflow location"
+    },
     "crates/openecraft-i18n/src/catalog.rs": {
       "sha256": "0dd32b6740399f50f7bee59ed1529d8e19403ea5f67f6559923d1497d7bc149d",
       "reason": "Native embedded and lazy catalogue support for Yoruba/Pidgin"
@@ -172,6 +176,10 @@
     "installer/web/licenses.ps1": {
       "sha256": "e437b6528a10f11715d4882ce95ff05544721e616f6ab153a9b90dc9bc732a4a",
       "reason": "Ship the same additional font licence in Windows web builds"
+    },
+    "website/index.html": {
+      "sha256": "08447fcd2289e77c661d9d94e776a33eea079174e1478f50e086c19a07bcacd6",
+      "reason": "Retained website metadata lists all supported native languages, including Yoruba and Nigerian Pidgin"
     }
   }
 }
