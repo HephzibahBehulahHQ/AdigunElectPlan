@@ -50,7 +50,7 @@ replaced='function replaced(line, from, to,    out, at) {
 
 # The languages the page was built in beside English: de.html, fr.html, …
 langs=
-for file in "$page"/[a-z][a-z].html; do
+for file in "$page"/[a-z][a-z].html "$page"/[a-z][a-z][a-z].html; do
     if [ -f "$file" ]; then langs="$langs $(basename "$file" .html)"; fi
 done
 
@@ -151,7 +151,7 @@ done
 # The pages for an address that has none (crates/openecraft-site, missing): shown for
 # an address of any depth, so they name the folder their addresses start from, the
 # public address or, without one, the root of the host.
-for file in "$page"/404.html "$page"/404.[a-z][a-z].html; do
+for file in "$page"/404.html "$page"/404.[a-z][a-z].html "$page"/404.[a-z][a-z][a-z].html; do
     [ -f "$file" ] || continue
     name=$(basename "$file")
     SITE_URL=${esc:-/} awk '
