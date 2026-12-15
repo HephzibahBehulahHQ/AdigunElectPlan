@@ -73,3 +73,17 @@ No independent online parts/project server host is configured. Local built-ins, 
 4. Merge PR5, retarget PR6 to main and merge after its current checks; then retarget PR8 to main and merge after current checks. Preserve features/manifests in conflict resolution. If choosing a consolidated integration PR instead, retain all commits and green acceptance; do not discard stacked work.
 5. Verify actual Pages deployment, served release.json/source hashes and actual native workflows. Do not report the candidate live merely because a branch build or artifact exists.
 6. Update status documentation and report actual live commit plus any remaining hosting/account limits.
+
+## Latest owner-requested pause
+
+The owner briefly resumed the five-failure repair, then explicitly requested another push/handoff/stop before implementation edits were made. The implementation branch remains clean at 9133924d2e9ec9c0a96382f1076db9e980e88cb9, confirmed equal to origin/feat/native-floating-workspace. No new product change or deployment is claimed.
+
+Read-only investigation confirmed:
+
+- The symbol-page title builder in crates/openecraft-site/src/symbols.rs already distinguishes equal translated labels before shortening, but frame::title can erase that distinction. Preserve a stable def.key suffix inside the 70-character budget when the full title is shortened; keep the existing exhaustive uniqueness test.
+- The retained website footer comparison is exact. If changing the two static footer disclaimers to AdigunElectPlan, keep website/src/texts.rs and required translation catalogues consistent with the new English keys; preserve the old keys needed by native callers, copyright and original provenance. Do not mask the failure with normalization that allows mismatched footers.
+- The two routing assertions still expect old two-letter patterns; actual installer/docker/website.conf and website-site.sh support yo and pcm already. Assert the real two/three-letter patterns and both 404 globs.
+- The stale website/sheet.svg is 28 KB; its Company, Creator and Software text differs from current supplied-demo metadata. Verify against the real first_sheet exporter, preserving geometry and the original source copy. Do not substitute an illustration.
+- Root filesystem has only about 4 MB free. A proposed isolated temporary build directory under /tmp/codex-daemon-1000 was denied by filesystem permissions and was not created. Do not treat system daemon directories as available build space. No privileges were escalated and no user/sibling files were deleted. Native builds must use existing CI or another properly provisioned build area.
+
+All original implementation, branches and CI evidence remain preserved. No checks/releases were cancelled. Merge/deployment remain blocked by the five listed failing tests. Wait for the owner's next explicit resume instruction.
