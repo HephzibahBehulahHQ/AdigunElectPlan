@@ -181,6 +181,30 @@
       "sha256": "08447fcd2289e77c661d9d94e776a33eea079174e1478f50e086c19a07bcacd6",
       "reason": "Retained website metadata lists all supported native languages, including Yoruba and Nigerian Pidgin"
     },
+    "website/compare/index.html": {
+      "sha256": "c3ea50be91ba23b772320120b1f9ecdc037421dc81434e5c8d5e00d44452a1ba",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
+    "website/education/index.html": {
+      "sha256": "71e0d52158e37bfd8746aaa96f92e5e49bb3cd0a6f909951597fc579d7903554",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
+    "website/panel-builders/index.html": {
+      "sha256": "24ec81b8f8a70e1e5824a42ede55e5654e0a49712480b830a47cfab414a76052",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
+    "website/electricians/index.html": {
+      "sha256": "33132d58bfc0382459ac26d351e6cc8c31bb9c67bd91512b115be6a86bd583f5",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
+    "installer/docker/website.conf": {
+      "sha256": "f375ede117c037da8f9554ed087996818b06dfd62a5cfaea8bce50d0365d520e",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
+    "installer/docker/website-site.sh": {
+      "sha256": "995d0fad4e6e3ff6d457a907faa797f9e80c1a483609540f5b82bbc1d3cc0100",
+      "reason": "Carry supported Yoruba and three-letter Nigerian Pidgin locale through retained website language links, routing and metadata acceptance without removing original languages"
+    },
     "crates/openecraft-panes/src/app.rs": {
       "sha256": "2d0c2dfed7b19041be2f59f8067ec52497bdd8b50e9c46d1dc7da186ed5e78a3",
       "reason": "Track reversible native floating-layout adoption separately from original saved geometry"
