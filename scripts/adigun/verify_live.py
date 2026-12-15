@@ -19,4 +19,6 @@ def check(item):
  return path
 with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
  paths=list(pool.map(check,receipt['files'].items()))
+metadata=json.loads(fetch('.well-known/hb-product.json'))
+assert metadata['division']=='Elektroniker' and metadata['status']=='published' and metadata['url']==base
 print(json.dumps({'verified_url':base,'source_commit':expected,'verified_files':len(paths),'native_release':receipt['native_release']}))
