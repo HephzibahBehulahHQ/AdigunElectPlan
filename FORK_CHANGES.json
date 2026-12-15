@@ -124,6 +124,10 @@
     "crates/openecraft-i18n/src/catalog/cli/hu.tsv": {
       "sha256": "98f254ceadff91832c5da8de916373e73b12e1b7e5ea4f172f60bbae398af478",
       "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "website/src/seo/tests.rs": {
+      "sha256": "2bd4a6494440f50fd6ee5c7045ff4f8094d1e8840db58a98fd1a70c317e8e895",
+      "reason": "Retain the upstream sitemap workflow assertions against the byte-preserved archived workflow location"
     }
   }
 }

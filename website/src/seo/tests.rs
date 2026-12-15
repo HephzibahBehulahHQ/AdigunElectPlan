@@ -140,10 +140,10 @@ fn the_sitemap_names_the_days_the_pages_changed() {
     // CI fetches it in the job `web`, whose pages its image takes; the image rebuilt
     // alone hands it to both builds of the website.
     for (workflow, uses) in [("ci.yml", 1), ("docker-image.yml", 2)] {
-        let text = read(&format!("../.github/workflows/{workflow}"));
+        let text = read(&format!("../docs/upstream/workflows/{workflow}"));
         assert_eq!(text.matches(&format!("OPENECRAFT_PAGES_URL=${{{{ vars.OPENECRAFT_SITE_URL || 'https://openecraft.org/' }}}}{FILE}")).count(), uses, "{workflow}");
     }
-    let ci = read("../.github/workflows/ci.yml");
+    let ci = read("../docs/upstream/workflows/ci.yml");
     assert!(ci.find("installer/web/pages.sh").unwrap() < ci.find("working-directory: website").unwrap());
     assert!(read("../.gitignore").replace("\r\n", "\n").contains(&format!("\n/website/{FILE}\n")));
     assert!(read("../crates/openecraft-site/examples/site.rs").contains("website.join(changes::FILE)"));
