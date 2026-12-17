@@ -29,7 +29,7 @@ fn main() -> eframe::Result {
     let system_title_bar = std::env::args().any(|a| a == "--system-title-bar");
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("OpenECraft")
+            .with_title("AdigunElectPlan")
             .with_inner_size([1440.0, 900.0])
             .with_min_inner_size([800.0, 500.0])
             // The quick access row is the title bar (`app/window_frame_ui.rs`).
@@ -46,13 +46,13 @@ fn main() -> eframe::Result {
     // Kept absolute: the next start may run in another folder (Reopen last project).
     let file = argument.filter(|_| shared.is_none()).map(|f| std::path::absolute(&f).map_or(f, |p| p.display().to_string()));
     // A server project of a link (`#server=…&open=…`) is opened by the web editor only.
-    eframe::run_native("OpenECraft", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, None).start(wiring, system_title_bar, file).open_shared(&cc.egui_ctx, shared.as_deref()).open_workspace_of_command_line(&cc.egui_ctx)))))
+    eframe::run_native("AdigunElectPlan", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, None).start(wiring, system_title_bar, file).open_shared(&cc.egui_ctx, shared.as_deref()).open_workspace_of_command_line(&cc.egui_ctx)))))
 }
 
 /// Window and taskbar icon (`assets/icon.png`, generated with `installer/icon.py`).
 #[cfg(not(target_arch = "wasm32"))]
 fn icon() -> egui::IconData {
-    let img = image::load_from_memory(include_bytes!("../../assets/icon.png")).expect("bundled icon").into_rgba8();
+    let img = image::load_from_memory(include_bytes!("../../site/assets/hb.jpg")).expect("bundled icon").into_rgba8();
     egui::IconData { width: img.width(), height: img.height(), rgba: img.into_raw() }
 }
 
@@ -101,7 +101,7 @@ fn main() {
             match result {
                 Ok(()) => loading.remove(),
                 Err(e) => {
-                    loading.set_inner_html("<p>OpenECraft failed to start. See the browser console for details.</p>");
+                    loading.set_inner_html("<p>AdigunElectPlan failed to start. See the browser console for details.</p>");
                     panic!("Failed to start eframe: {e:?}");
                 }
             }

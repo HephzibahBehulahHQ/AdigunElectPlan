@@ -7,10 +7,57 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: electplan-${{ github.ref }}
+  group: electplan-${{ github.ref }}-${{ github.event.pull_request.head.sha || 'main' }}
   cancel-in-progress: false
 jobs:
+  native-tests:
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_PROFILE_TEST_DEBUG: 0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+          key: adigunelectplan-native
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
+      - run: cargo test --workspace --locked
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+  native-web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+          key: adigunelectplan-wasm
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.22.1,cargo-about@0.9.3
+      - run: cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --target wasm32-unknown-unknown --locked -- -D warnings
+      - run: trunk build --release
+        working-directory: openecraft
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adigunelectplan-native-web
+          path: openecraft/dist
+          include-hidden-files: true
   package:
+    needs: [native-tests, native-web]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -19,7 +66,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/adigun/audit_source.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: adigunelectplan-native-web
+          path: target/native-web
       - run: python scripts/adigun/build_site.py
+        env:
+          NATIVE_DIST: target/native-web
       - run: node --version
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium

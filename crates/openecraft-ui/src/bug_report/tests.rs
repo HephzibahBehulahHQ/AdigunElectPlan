@@ -40,7 +40,7 @@ fn the_link_carries_a_typical_report_whole_and_exactly() {
     let body = draft.issue_body();
     let (url, too_long) = issue_url(&draft.issue_title(), &body);
     assert!(!too_long);
-    assert!(url.starts_with("https://github.com/nilres/OpenECraft/issues/new?title="));
+    assert!(url.starts_with("https://github.com/HephzibahBehulahHQ/AdigunElectPlan/issues/new?title="));
     let q = query(&url);
     assert_eq!(q.len(), 2, "no other query parameters: {url}");
     assert_eq!(q[0], ("title".into(), "Wire tool: a 50 % wire & a \"quoted\" + plus #1 = ändern".into()));

@@ -260,7 +260,7 @@ fn table_of(file: &'static str) -> HashMap<&'static str, &'static str> {
 /// Translation of the English text `en` into the current language; unknown texts are
 /// returned unchanged.
 pub fn tr(en: &'static str) -> &'static str {
-    translate(en, lang())
+    crate::product::display(en, translate(en, lang()))
 }
 
 pub fn translate(en: &'static str, lang: Lang) -> &'static str {
@@ -315,7 +315,7 @@ pub fn decimal(value: f64, digits: usize) -> String {
 /// Like [`tr`] for texts with placeholders: `{}` is replaced by the arguments in order,
 /// `{0}`, `{1}`, … by the argument with that index (translations may reorder them).
 pub fn tr_args(en: &'static str, args: &[&dyn Display]) -> String {
-    fill(translate(en, lang()), args)
+    fill(tr(en), args)
 }
 
 /// `tr_fmt!("Saved {}", name)` – translated text with `{}` placeholders filled by the

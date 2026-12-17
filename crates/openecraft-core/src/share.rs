@@ -15,7 +15,7 @@ use openecraft_i18n::tr;
 use serde_json::Value;
 
 /// The web editor of the project, for a link made where the editor is not a web page.
-pub const PUBLIC_EDITOR: &str = "https://editor.openecraft.org/";
+pub const PUBLIC_EDITOR: &str = "https://adigunelectplan.hephzibahbehulah.com/studio/";
 
 /// The name of the project in the part of the address after `#`.
 pub const KEY: &str = "project";

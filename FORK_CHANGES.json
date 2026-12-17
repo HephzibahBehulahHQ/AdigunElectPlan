@@ -1,0 +1,133 @@
+{
+  "upstream_source": "10d038a154ef8fba2be48c95fdcb4b24cfd72364",
+  "changes": {
+    "openecraft/src/main.rs": {
+      "sha256": "13f17a6a009c318da32607f0ec2e5a430d00fc827cc815d76f740c1cdc5f02ee",
+      "reason": "Native product title, startup identity and official local icon; compatible canvas and binary names retained"
+    },
+    "openecraft/src/app.rs": {
+      "sha256": "dcca1be53807794083dbfd49a8e8348f1bbbba5576e233783075fb56797fa851",
+      "reason": "Native document title; project labels and formats unchanged"
+    },
+    "openecraft/src/app/pane_windows_ui.rs": {
+      "sha256": "70a127e00597fe0e2511142c0b338b39d108a33b279a398834f4acf6c1711725",
+      "reason": "Native detached window identity"
+    },
+    "openecraft/src/app/help_pane.rs": {
+      "sha256": "2a42b9ea9f116c4aeb61319080879c87aac97d36633db74bd6950a519dfe9950",
+      "reason": "Own product repository; upstream legal notices retained"
+    },
+    "crates/openecraft-ui/src/bug_report.rs": {
+      "sha256": "81a0f6e2ce6a9359772d1dd4d83dd5d85759d007b269f7f480ec29d6f3e63acc",
+      "reason": "Report issues to own product"
+    },
+    "crates/openecraft-client/src/update.rs": {
+      "sha256": "ed4a90f7ae12f5c0dc8b0e91b6ccf0d43900d9c92eeabb82af0f230906428ea5",
+      "reason": "Never offer upstream application releases as own product updates"
+    },
+    "crates/openecraft-core/src/share.rs": {
+      "sha256": "d2e48815d63fcc9984fc3cfe8094b253b9ffa28a7dceee0075f94360a6e769b8",
+      "reason": "Share links open own native editor; payload format unchanged"
+    },
+    "crates/openecraft-ui/src/logos.rs": {
+      "sha256": "4ca919a16e9a1a8de77eeee815f2d784a24974dc543e9113f62b1b7a672a21ef",
+      "reason": "Render locally approved official identity instead of upstream application icon; preserve upstream icon constant for source compatibility"
+    },
+    "crates/openecraft-i18n/src/lib.rs": {
+      "sha256": "bc72cafc6229dfc1ce0e401c56581566176e58291f5f1007a1f488f70cc0e35b",
+      "reason": "Product text rendering module; unchanged translation keys and catalogs"
+    },
+    "crates/openecraft-i18n/src/translate.rs": {
+      "sha256": "fe6824eaaecfcb48b17ff089844bb0d530eb7a9da9a3a70c3cc5c744836e9b37",
+      "reason": "Brand only explicitly listed native application identity labels, before interpolation; never rewrite user text, formats, attribution or service/provider names"
+    },
+    "crates/openecraft-ui/src/bug_report/tests.rs": {
+      "sha256": "59fc51c4bc296ef7634975c8650596a12de476ade1067c6c8500c100a2e6417c",
+      "reason": "Retain the native test with expected own product identity/issue destination"
+    },
+    "openecraft/src/app/pane_windows_ui/tests.rs": {
+      "sha256": "ce778003ce397eedc209e068d80bb091ea3d0205e072d65bf9a0f33571b3f241",
+      "reason": "Retain the native test with expected own product identity/issue destination"
+    },
+    "openecraft/src/app/project_windows_ui/tests.rs": {
+      "sha256": "8b218a48e1e03d640c42d87d54cb01d959aa5f7eaaa69e02d1c1d70e40c46674",
+      "reason": "Detached window tests assert own native product identity"
+    },
+    "openecraft/src/conventions/tests.rs": {
+      "sha256": "58b56d8c6f750847ced2f54ca424ea85818d694fea85926ddaac341ecb6aaf80",
+      "reason": "Retain original release invariant checks against archived upstream workflows and add mandatory gates for actual own publishing workflow"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/nl.tsv": {
+      "sha256": "ae5632390b6eca16878d9c9fd372f6c174ba8ae4355a65470033b6dc9ce63909",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/cs.tsv": {
+      "sha256": "0eb7df1a5a38de9259c1e2e1749ba6c0a888658a7a68272d3b075979704df62f",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/fi.tsv": {
+      "sha256": "e7e5e00f02ada44bbe5ec95a18a5a604e0c3c3c71b9966e89db81f7a76b9e204",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/zh.tsv": {
+      "sha256": "d65d2854475b10892a3424917f595b70f90b84236ed32574f796d68fc06b101e",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/ro.tsv": {
+      "sha256": "57ca9c2f661a9768d46d5527f22dc018c5f1927848f91bf2c2af6dea758a4efb",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/sv.tsv": {
+      "sha256": "b235565caf3efc0a9520ab85d2d1b343bd2fa2d745e627a6450e7d3ddcfdf6af",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/pt.tsv": {
+      "sha256": "5e9f5f2cf9b99475af335b271577d2de6cafe32c8f88dfa1132373db8f5cb94c",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/ru.tsv": {
+      "sha256": "02988bc96b4fc869d766b56220197f56dbb3c8ea073cf83afdf53e14e6385594",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/uk.tsv": {
+      "sha256": "b8f0bc46ea2e4238190b12fcf471ada649befc805abbba067e29f500fe1e103b",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/required.tsv": {
+      "sha256": "4d7b8df06e93def0d6fb1e01b1f1f3d089de53635ac72cea1a39a87e496fe9d8",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/tr.tsv": {
+      "sha256": "14a542535ab474bf26f1e7ce977816a60f6f6b5f41208858d350967bf6b64e70",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/ja.tsv": {
+      "sha256": "d48b9e851db71d12d73a241b93dfa0e62e744e49cb53537677145ce2ee2a2d90",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/da.tsv": {
+      "sha256": "ef24030bc21010f347dbaed122002873de4990aab246f5355bcdc1ac8c17206d",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/ko.tsv": {
+      "sha256": "dd01cdbbe1d32aefd9a9c19ac34d8e1a785c151a1623e01647fecd4295c4dbc0",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/it.tsv": {
+      "sha256": "ebf18d435111ec79d9a0e6a8bd3f430893c31e964cae44cbb8d7b55cb38c3bf4",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/pl.tsv": {
+      "sha256": "3ac477175612b446409bf391f75dca8557a7a1742b4a0c2d9f07c5a5abcf6da9",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "crates/openecraft-i18n/src/catalog/cli/hu.tsv": {
+      "sha256": "98f254ceadff91832c5da8de916373e73b12e1b7e5ea4f172f60bbae398af478",
+      "reason": "Sort imported translation rows by raw English key as required by the retained native catalogue acceptance; every translation and key preserved"
+    },
+    "website/src/seo/tests.rs": {
+      "sha256": "2bd4a6494440f50fd6ee5c7045ff4f8094d1e8840db58a98fd1a70c317e8e895",
+      "reason": "Retain the upstream sitemap workflow assertions against the byte-preserved archived workflow location"
+    }
+  }
+}
