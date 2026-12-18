@@ -27,6 +27,8 @@ jobs:
       - run: python -m http.server 8765 --bind 127.0.0.1 --directory dist > /tmp/electplan-site.log 2>&1 &
       - run: node tests/adigun/site.cjs
       - run: node tests/adigun/cinematic.cjs
+        env:
+          SITE_URL: http://127.0.0.1:8765/
       - uses: actions/upload-artifact@v4
         with:
           name: adigunelectplan-site
