@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "product": "AdigunElectPlan",
+  "instruction": "ElectPlan-specific canonical evidence; owner-private review is not service or full native acceptance. Pending gates intentionally remain pending.",
+  "gates": [
+    {
+      "id": "cinematic-clean",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Cinematic shell and actual pinned nativeWASM task evidence are recorded locally. Native source/binary pins differ, full branding/nativeYorubaPidgin and hosted services remain incomplete; no full acceptance/account/hardware certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "educational-product-truth",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Cinematic shell and actual pinned nativeWASM task evidence are recorded locally. Native source/binary pins differ, full branding/nativeYorubaPidgin and hosted services remain incomplete; no full acceptance/account/hardware certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "native-learning",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Cinematic shell and actual pinned nativeWASM task evidence are recorded locally. Native source/binary pins differ, full branding/nativeYorubaPidgin and hosted services remain incomplete; no full acceptance/account/hardware certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "functional-controls",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Cinematic shell and actual pinned nativeWASM task evidence are recorded locally. Native source/binary pins differ, full branding/nativeYorubaPidgin and hosted services remain incomplete; no full acceptance/account/hardware certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "native-studio-data",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Cinematic shell and actual pinned nativeWASM task evidence are recorded locally. Native source/binary pins differ, full branding/nativeYorubaPidgin and hosted services remain incomplete; no full acceptance/account/hardware certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "four-languages-themes",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Cinematic shell and actual pinned nativeWASM task evidence are recorded locally. Native source/binary pins differ, full branding/nativeYorubaPidgin and hosted services remain incomplete; no full acceptance/account/hardware certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "standalone-files-build",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Cinematic shell and actual pinned nativeWASM task evidence are recorded locally. Native source/binary pins differ, full branding/nativeYorubaPidgin and hosted services remain incomplete; no full acceptance/account/hardware certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "backend-ownership",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Cinematic shell and actual pinned nativeWASM task evidence are recorded locally. Native source/binary pins differ, full branding/nativeYorubaPidgin and hosted services remain incomplete; no full acceptance/account/hardware certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "privacy-auth",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Cinematic shell and actual pinned nativeWASM task evidence are recorded locally. Native source/binary pins differ, full branding/nativeYorubaPidgin and hosted services remain incomplete; no full acceptance/account/hardware certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "licensed-media",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Cinematic shell and actual pinned nativeWASM task evidence are recorded locally. Native source/binary pins differ, full branding/nativeYorubaPidgin and hosted services remain incomplete; no full acceptance/account/hardware certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "responsive-accessibility-motion",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Cinematic shell and actual pinned nativeWASM task evidence are recorded locally. Native source/binary pins differ, full branding/nativeYorubaPidgin and hosted services remain incomplete; no full acceptance/account/hardware certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "free-services",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Cinematic shell and actual pinned nativeWASM task evidence are recorded locally. Native source/binary pins differ, full branding/nativeYorubaPidgin and hosted services remain incomplete; no full acceptance/account/hardware certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "interactive-owner-review",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Cinematic shell and actual pinned nativeWASM task evidence are recorded locally. Native source/binary pins differ, full branding/nativeYorubaPidgin and hosted services remain incomplete; no full acceptance/account/hardware certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    }
+  ],
+  "postRelease": {
+    "status": "pending",
+    "requiredEvidence": "Exact deployed source revision, existing publisher result and actual public route/core behavior; record only after release."
+  }
+}

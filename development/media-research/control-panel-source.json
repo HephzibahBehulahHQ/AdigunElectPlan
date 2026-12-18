@@ -1,0 +1,331 @@
+{
+  "challenges_won": null,
+  "id": 16943469,
+  "slug": "a-close-up-of-a-control-panel-with-red-and-green-lights",
+  "description": "Close-up of an industrial control panel with colorful buttons and indicators.",
+  "width": 3840,
+  "height": 2160,
+  "status": "approved",
+  "created_at": "2023-05-23T12:58:35.000Z",
+  "updated_at": "2024-10-31T11:10:09.000Z",
+  "publish_at": "2023-05-24T14:00:33.943Z",
+  "feed_at": "2023-05-24T13:17:07.274Z",
+  "title": "A close up of a control panel with red and green lights",
+  "aspect_ratio": 1.7777777777777777,
+  "license": "Pexels",
+  "published": true,
+  "starred": true,
+  "pending": false,
+  "user": {
+    "id": 2693388,
+    "first_name": "Videas",
+    "last_name": "Cl",
+    "slug": "videas-cl-2693388",
+    "username": null,
+    "location": "El Alba 11 Osorno Chile",
+    "avatar": {
+      "small": "https://images.pexels.com/users/avatars/2693388/videas-cl-442.jpeg?auto=compress&fit=crop&h=60&w=60",
+      "medium": "https://images.pexels.com/users/avatars/2693388/videas-cl-442.jpeg?auto=compress&fit=crop&h=256&w=256"
+    },
+    "hero": true,
+    "superhero": false,
+    "active_hero": true,
+    "badges": [
+      {
+        "kind": "hero",
+        "year": 2026,
+        "active": true
+      }
+    ],
+    "following": false,
+    "donation_links": [
+      {
+        "provider": "pay_pal",
+        "link_value": "jbriones@videas.cl",
+        "link_type": "paypal_email",
+        "donation_url": "https://www.paypal.com/cgi-bin/webscr?business=jbriones%40videas.cl&cmd=_donations&currency_code=USD&item_name=Videas+Cl+-+Pexels&lc=US&return=return_to_url"
+      }
+    ],
+    "instagram": "",
+    "twitter": ""
+  },
+  "tags": [
+    {
+      "name": "Alert",
+      "search_term": "alert"
+    },
+    {
+      "name": "Button Panel",
+      "search_term": "button panel"
+    },
+    {
+      "name": "Buttons",
+      "search_term": "buttons"
+    },
+    {
+      "name": "Control",
+      "search_term": "control"
+    },
+    {
+      "name": "Control Panel",
+      "search_term": "control panel"
+    },
+    {
+      "name": "Control System",
+      "search_term": "control system"
+    },
+    {
+      "name": "Detenido",
+      "search_term": "detenido"
+    },
+    {
+      "name": "Electrical Panel",
+      "search_term": "electrical panel"
+    },
+    {
+      "name": "Electronics",
+      "search_term": "electronics"
+    },
+    {
+      "name": "Electronics Panel",
+      "search_term": "electronics panel"
+    },
+    {
+      "name": "Emergency",
+      "search_term": "emergency"
+    },
+    {
+      "name": "Equipment",
+      "search_term": "equipment"
+    },
+    {
+      "name": "Equipment Panel",
+      "search_term": "equipment panel"
+    },
+    {
+      "name": "Green Button",
+      "search_term": "green button"
+    },
+    {
+      "name": "Illuminated",
+      "search_term": "illuminated"
+    },
+    {
+      "name": "Industrial",
+      "search_term": "industrial"
+    },
+    {
+      "name": "Industry",
+      "search_term": "industry"
+    },
+    {
+      "name": "Interface",
+      "search_term": "interface"
+    },
+    {
+      "name": "Led Lights",
+      "search_term": "led lights"
+    },
+    {
+      "name": "Lighted Buttons",
+      "search_term": "lighted buttons"
+    },
+    {
+      "name": "Machine",
+      "search_term": "machine"
+    },
+    {
+      "name": "Machine Control",
+      "search_term": "machine control"
+    },
+    {
+      "name": "Machine Operation",
+      "search_term": "machine operation"
+    },
+    {
+      "name": "Machinery",
+      "search_term": "machinery"
+    },
+    {
+      "name": "Monitoring",
+      "search_term": "monitoring"
+    },
+    {
+      "name": "Navigation",
+      "search_term": "navigation"
+    },
+    {
+      "name": "Operation",
+      "search_term": "operation"
+    },
+    {
+      "name": "Panel",
+      "search_term": "panel"
+    },
+    {
+      "name": "Power",
+      "search_term": "power"
+    },
+    {
+      "name": "Push Button",
+      "search_term": "push button"
+    },
+    {
+      "name": "Red Button",
+      "search_term": "red button"
+    },
+    {
+      "name": "Retro Design",
+      "search_term": "retro design"
+    },
+    {
+      "name": "Round Button",
+      "search_term": "round button"
+    },
+    {
+      "name": "Safety",
+      "search_term": "safety"
+    },
+    {
+      "name": "Service Control",
+      "search_term": "service control"
+    },
+    {
+      "name": "Signal",
+      "search_term": "signal"
+    },
+    {
+      "name": "State Indicator",
+      "search_term": "state indicator"
+    },
+    {
+      "name": "Stop Button",
+      "search_term": "stop button"
+    },
+    {
+      "name": "Stop Signal",
+      "search_term": "stop signal"
+    },
+    {
+      "name": "Switch",
+      "search_term": "switch"
+    },
+    {
+      "name": "Switchboard",
+      "search_term": "switchboard"
+    },
+    {
+      "name": "Technology",
+      "search_term": "technology"
+    },
+    {
+      "name": "Technology Interface",
+      "search_term": "technology interface"
+    },
+    {
+      "name": "Warning Signal",
+      "search_term": "warning signal"
+    }
+  ],
+  "liked": false,
+  "collection_ids": [],
+  "donate_url": "https://www.paypal.com/cgi-bin/webscr?business=jbriones%40videas.cl&cmd=_donations&currency_code=USD&item_name=Videas+Cl+-+Pexels&lc=US&return=return_to_url",
+  "reactions": {
+    "emotional": {
+      "reacted": false,
+      "count": 0,
+      "highlighted_reactors": []
+    },
+    "technical": {
+      "reacted": false,
+      "count": 0,
+      "highlighted_reactors": []
+    },
+    "stylistic": {
+      "reacted": false,
+      "count": 0,
+      "highlighted_reactors": []
+    }
+  },
+  "vimeo_id": "829419859",
+  "duration": 11,
+  "fps": 23.98,
+  "processing": false,
+  "video": {
+    "src": "https://videos.pexels.com/video-files/16943469/16943469-uhd_2560_1440_24fps.mp4",
+    "preview_src": "https://videos.pexels.com/video-files/16943469/16943469-sd_640_360_24fps.mp4",
+    "thumbnail": {
+      "small": "https://images.pexels.com/videos/16943469/pexels-photo-16943469.jpeg?auto=compress&cs=tinysrgb&h=130",
+      "medium": "https://images.pexels.com/videos/16943469/pexels-photo-16943469.jpeg?auto=compress&cs=tinysrgb&w=750",
+      "large": "https://images.pexels.com/videos/16943469/pexels-photo-16943469.jpeg?auto=compress&cs=tinysrgb&w=1440"
+    },
+    "download": "https://www.pexels.com/video/16943469/download/",
+    "download_link": "https://www.pexels.com/download/video/16943469/",
+    "video_provider": "self_hosted",
+    "video_files": [
+      {
+        "file_type": "video/mp4",
+        "quality": "hd",
+        "width": 1920,
+        "height": 1080,
+        "fps": 23.98,
+        "link": "https://videos.pexels.com/video-files/16943469/16943469-hd_1920_1080_24fps.mp4",
+        "download_link": "https://www.pexels.com/download/video/16943469/?fps=23.98&h=1080&w=1920"
+      },
+      {
+        "file_type": "video/mp4",
+        "quality": "sd",
+        "width": 960,
+        "height": 540,
+        "fps": 23.98,
+        "link": "https://videos.pexels.com/video-files/16943469/16943469-sd_960_540_24fps.mp4",
+        "download_link": "https://www.pexels.com/download/video/16943469/?fps=23.98&h=540&w=960"
+      },
+      {
+        "file_type": "video/mp4",
+        "quality": "uhd",
+        "width": 3840,
+        "height": 2160,
+        "fps": 23.98,
+        "link": "https://videos.pexels.com/video-files/16943469/16943469-uhd_3840_2160_24fps.mp4",
+        "download_link": "https://www.pexels.com/download/video/16943469/?fps=23.98&h=2160&w=3840"
+      },
+      {
+        "file_type": "video/mp4",
+        "quality": "sd",
+        "width": 640,
+        "height": 360,
+        "fps": 23.98,
+        "link": "https://videos.pexels.com/video-files/16943469/16943469-sd_640_360_24fps.mp4",
+        "download_link": "https://www.pexels.com/download/video/16943469/?fps=23.98&h=360&w=640"
+      },
+      {
+        "file_type": "video/mp4",
+        "quality": "sd",
+        "width": 426,
+        "height": 240,
+        "fps": 23.98,
+        "link": "https://videos.pexels.com/video-files/16943469/16943469-sd_426_240_24fps.mp4",
+        "download_link": "https://www.pexels.com/download/video/16943469/?fps=23.98&h=240&w=426"
+      },
+      {
+        "file_type": "video/mp4",
+        "quality": "hd",
+        "width": 1280,
+        "height": 720,
+        "fps": 23.98,
+        "link": "https://videos.pexels.com/video-files/16943469/16943469-hd_1280_720_24fps.mp4",
+        "download_link": "https://www.pexels.com/download/video/16943469/?fps=23.98&h=720&w=1280"
+      },
+      {
+        "file_type": "video/mp4",
+        "quality": "uhd",
+        "width": 2560,
+        "height": 1440,
+        "fps": 23.98,
+        "link": "https://videos.pexels.com/video-files/16943469/16943469-uhd_2560_1440_24fps.mp4",
+        "download_link": "https://www.pexels.com/download/video/16943469/?fps=23.98&h=1440&w=2560"
+      }
+    ]
+  }
+}

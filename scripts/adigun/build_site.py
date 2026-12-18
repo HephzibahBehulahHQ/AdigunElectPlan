@@ -28,7 +28,7 @@ for p in (ROOT/'site').rglob('*'):
   target=out/p.relative_to(ROOT/'site');target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,target)
 # Fingerprint local executable assets so a progressive release cannot use stale JS/CSS.
 page=out/'index.html';markup=page.read_text()
-for name in ['app.js','style.css']:
+for name in ['app.js','style.css','cinematic.mjs','cinematic.css']:
  asset=out/name;stamp=hashlib.sha256(asset.read_bytes()).hexdigest()[:16]
  versioned=asset.with_name(asset.stem+'.'+stamp+asset.suffix)
  asset.rename(versioned);markup=markup.replace(name,versioned.name)
