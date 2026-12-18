@@ -1,7 +1,7 @@
 {
   "product": "AdigunElectPlan",
   "authorization": "root-owner-delegated-electplan-native-cabinet-cinema-20261218-v1",
-  "sourceSHA256": "41c732bc65004322c84d4a1c67c02a7ba3d2b9575a8648bf3de163ea089d4010",
+  "sourceSHA256": "2729f2b054726e0cb09c6787db38b90a873014adf224a7e639bc74715fc5eee8",
   "files": [
     ".claude/launch.json",
     ".config/nextest.toml",
