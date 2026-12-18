@@ -1,0 +1,9 @@
+{
+  "source_commit": "a97c420330e6b6e1d05f90e3f4234e0e44cb868c",
+  "allPublicManifestFilesMatchOwnedBuild": true,
+  "files": 87,
+  "nativeWasmSHA256": "0580fff4b225348b5972a88519f9d6cddebcf49abdba8a2f8aa4246cbd73db0a",
+  "nativeWasmBytes": 51047721,
+  "publicUsesOriginalRawNativeAsset": true,
+  "privateTransportInPublic": false
+}

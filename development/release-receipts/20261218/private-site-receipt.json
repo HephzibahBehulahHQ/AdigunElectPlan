@@ -1,0 +1,28 @@
+{
+  "site": "appgprj_6b2491c4ebe08191b088d9f329b5d2c3",
+  "url": "https://adigunelectplan-native-cinema-20261218.balancedgnat256.chatgpt.site/",
+  "version": "appgprj_6b2491c4ebe08191b088d9f329b5d2c3~appgver_95df1fd9755081918bb08cd1b497cd3e",
+  "deployment": "appgdep_6b24969643008191ab8930dba602ab75",
+  "source": "aec84a70c5ca777d3dc479654818f912b72a9132",
+  "audience": "custom owner-only,1 owner,0groups/external",
+  "nativeJS": "All original native JS bytes identical; additional private-only verified chunk transport/bootstrap",
+  "publicRawEngineUnchanged": true,
+  "rawPrivatePublicHTMLIdentityClaimed": false,
+  "remoteQA": {
+    "scope": "Real released0.1.6 native editor/3D and native.oec format; source/binary pins distinct, full feature/nativeYorubaPidgin/hosted-service acceptance remains incomplete.",
+    "checks": [
+      "Actual source-film WebM decode/play/pause, reduced motion, continued advancement after keyboard skip, clean4viewport frame/hit targets with5brands/9footerlinks",
+      "Four shell-language native-task guides, original persistent language/theme, actual manufacturer-catalogue search/WAGO dimensions, all3original capture tabs and native release/license limits preserved",
+      "GENUINEretained49MBWASMnativeeditor, built-inDemoConveyor power/control pages and actual3DPanelLayout; real nativeDepth250\u2192300mm edit; realCtrl+S.oec format8 export retains8pages/33parts/cabinet600\u00d7800\u00d7300; editedproject/nativeiframe surviveshome/Studio navigation. No nativeengine/source/format or configuredservices altered."
+    ],
+    "errors": [],
+    "privateTransport": {
+      "sha256": "0580fff4b225348b5972a88519f9d6cddebcf49abdba8a2f8aa4246cbd73db0a",
+      "bytes": 51047721,
+      "verified": true,
+      "transport": "same-origin chunk delivery"
+    },
+    "privateReloadChooserThenNativeFileReopened": true,
+    "passed": true
+  }
+}
