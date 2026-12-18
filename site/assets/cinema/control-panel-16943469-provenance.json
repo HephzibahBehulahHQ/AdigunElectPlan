@@ -1,0 +1,79 @@
+{
+  "title": "A close up of a control panel with red and green lights",
+  "creator": "Videas Cl",
+  "creatorPage": "https://www.pexels.com/@videas-cl-2693388/",
+  "sourcePage": "https://www.pexels.com/video/a-close-up-of-a-control-panel-with-red-and-green-lights-16943469/",
+  "sourceURL": "https://videos.pexels.com/video-files/16943469/16943469-hd_1920_1080_24fps.mp4",
+  "sourceSHA256": "76f0994ee85929c98281468407b752361fdcd2006b2c5ebff78d594b313d1802",
+  "license": "Pexels License (free stock footage, not Creative Commons)",
+  "licenseURL": "https://www.pexels.com/license/",
+  "adaptation": {
+    "startSeconds": 1,
+    "durationSeconds": 8,
+    "operations": "Silent full-frame1920x1080 H264/VP9 derivatives. Original native23.976fps; no crop, interpolation, generated content or audio rights assumed."
+  },
+  "scope": "Real industrial control-cabinet fascia/indicators for atmosphere only. Does not depict this software controlling physical hardware or certify a native model/manufacturer/service.",
+  "review": "Root approved actual source poster before conversion; composed movie/native website review pending.",
+  "files": [
+    {
+      "path": "control-panel-16943469.webm",
+      "bytes": 1673168,
+      "sha256": "44a75adea5505a2f0c931861afec7ca351626744ce3c0c1349de8b9bdc23028f",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "vp9",
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "24000/1001"
+          }
+        ],
+        "format": {
+          "duration": "8.008000"
+        }
+      }
+    },
+    {
+      "path": "control-panel-16943469.jpg",
+      "bytes": 166100,
+      "sha256": "9f099f2de89c9a8de386602c9bfc6311d055aceb9c6fa0cb10151042143dd8fe",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mjpeg",
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "25/1"
+          }
+        ],
+        "format": {
+          "duration": "0.040000"
+        }
+      }
+    },
+    {
+      "path": "control-panel-16943469.mp4",
+      "bytes": 2728098,
+      "sha256": "b7f22a25553f43f1cd90f480281b4eb701d3e014d9cb5b5b2cb24eaecdd701f8",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "24000/1001"
+          }
+        ],
+        "format": {
+          "duration": "8.008000"
+        }
+      }
+    }
+  ]
+}

@@ -19,12 +19,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/adigun/audit_source.py
+      - run: node scripts/adigun/product-release-gate.mjs --report
       - run: python scripts/adigun/build_site.py
       - run: node --version
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium
       - run: python -m http.server 8765 --bind 127.0.0.1 --directory dist > /tmp/electplan-site.log 2>&1 &
       - run: node tests/adigun/site.cjs
+      - run: node tests/adigun/cinematic.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: adigunelectplan-site
@@ -74,6 +76,9 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium
       - run: node tests/adigun/site.cjs
+        env:
+          SITE_URL: https://adigunelectplan.hephzibahbehulah.com/
+      - run: node tests/adigun/cinematic.cjs
         env:
           SITE_URL: https://adigunelectplan.hephzibahbehulah.com/
       - uses: actions/upload-artifact@v4
