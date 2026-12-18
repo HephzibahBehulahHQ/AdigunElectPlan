@@ -20,6 +20,8 @@ jobs:
           python-version: '3.12'
       - run: python scripts/adigun/audit_source.py
       - run: node scripts/adigun/product-release-gate.mjs --report
+      - run: node scripts/adigun/electplan-reviewed-release.mjs
+      - run: node --test scripts/adigun/electplan-reviewed-release.test.mjs
       - run: python scripts/adigun/build_site.py
       - run: node --version
       - run: npm install --no-save --no-package-lock playwright@1.58.2
