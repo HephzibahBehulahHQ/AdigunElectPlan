@@ -45,9 +45,10 @@ jobs:
           lines = pathlib.Path('../native-preview-build.log').read_text(errors='replace').splitlines()
           selected = []
           for i, line in enumerate(lines):
-              if re.search(r'error\[|error:|failed|Caused by', line, re.I):
+              if re.search(r'error\[|error:|wasm-validator error|Fatal:|failed|Caused by', line, re.I):
                   selected.extend(lines[max(0, i-1):i+12])
-          text = '\n'.join(selected or lines[-30:])[-14000:]
+                  if len(selected) > 85: break
+          text = '\n'.join((selected or lines[:70]) + lines[-15:])[:14000]
           text = re.sub(r'https?://[^\s]+', '[URL]', text)
           text = text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
           print('::error title=Native Studio build diagnostics::' + text)
