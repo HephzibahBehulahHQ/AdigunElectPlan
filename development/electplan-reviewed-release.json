@@ -1,7 +1,7 @@
 {
   "product": "AdigunElectPlan",
   "authorization": "owner-approved-electplan-native-studio-milestone-20261219-v1",
-  "sourceSHA256": "7dc3fb6dcde1927050a6c95736c8834d89223b4665a64ab12a93ba8d5a212318",
+  "sourceSHA256": "f366486cbecdbe0394327ce5be8da2cd127ded815a53d3b0261b0daa41f04c10",
   "files": [
     ".claude/launch.json",
     ".config/nextest.toml",

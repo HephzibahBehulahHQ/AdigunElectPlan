@@ -20,8 +20,8 @@
   "verification_scope": "Fresh local product browser checks of exact native artifact, not a hosted private-Site browser or account-service certification. The private transport reassembles exactly the compiled bytes and passes independent module/hash validation.",
   "native_gates": "All three mandatory native CI commands must succeed before the production publisher packages this candidate.",
   "unchanged_scope": "Product landing source and features, original project format/technical IDs, actual component library, existing sample authorship and native source licences.",
-  "maintenanceValidationSource": "9caf0038a4bb3c23eef0c548ded02595b06eae11",
-  "maintenanceScope": "Metadata and two inherited website fixtures align with the preserved archive paths and AdigunElectPlan Software label. Source timestamps are restored to real last-change commit times for Cargo caching; contents and test selection remain unchanged. Actual approved native layout/models remain unchanged.",
+  "maintenanceValidationSource": "af11a9a8f890c7772f042f55cca09647a56f8bb0",
+  "maintenanceScope": "Metadata and website fixtures align with the preserved archive paths and AdigunElectPlan Software label. History timing measurement now uses warmed paired median samples with the unchanged8x plus50ms bound; history implementation and all functional tests remain unchanged. Actual Studio layout/models remain as reviewed.",
   "nativeCabinetCheck": {
     "realDepthEditMillimetres": [
       250,
