@@ -19,5 +19,29 @@
   },
   "verification_scope": "Fresh local product browser checks of exact native artifact, not a hosted private-Site browser or account-service certification. The private transport reassembles exactly the compiled bytes and passes independent module/hash validation.",
   "native_gates": "All three mandatory native CI commands must succeed before the production publisher packages this candidate.",
-  "unchanged_scope": "Product landing source and features, original project format/technical IDs, actual component library, existing sample authorship and native source licences."
+  "unchanged_scope": "Product landing source and features, original project format/technical IDs, actual component library, existing sample authorship and native source licences.",
+  "maintenanceValidationSource": "8efea1278a954478d82153e7544ecea8f9b1c072",
+  "maintenanceScope": "Existing CLI translation rows sorted without changing their text; an automatic-dereference lint fixed in the display-brand cache without changing behavior. All mandatory native checks rerun. Layout, native display and generated Software label remain the owner-reviewed milestone.",
+  "nativeCabinetCheck": {
+    "realDepthEditMillimetres": [
+      250,
+      300
+    ],
+    "savedFormat": 8,
+    "pagesPreserved": 8,
+    "partsPreserved": 33,
+    "widthHeightPreservedMillimetres": [
+      600,
+      800
+    ],
+    "nativeFileReopened": true,
+    "javascriptErrors": []
+  },
+  "completeRawArtifactBrowserSuite": {
+    "source": "0a9ef7eb20f976ab61f338e528cdbe209800ba9c",
+    "siteChecksPassed": true,
+    "cinematicAndCabinetChecksPassed": true,
+    "javascriptErrors": [],
+    "transport": "Local original raw artifact, compiled WASM reassembled byte-identically and SHA256-checked from existing local preview chunks; no model mocks or injected styles."
+  }
 }

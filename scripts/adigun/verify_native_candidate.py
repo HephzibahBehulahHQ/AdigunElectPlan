@@ -34,11 +34,17 @@ def check_ci(record, wait=False):
     assert run['path'] == record['validationWorkflow'], 'Wrong native validation workflow'
     for _ in range(480 if wait else 1):
         jobs = api(f'repos/{repo}/actions/runs/{record["validationRun"]}/jobs')['jobs']
-        job, = [j for j in jobs if j['name'] == record['validationJob']]
-        if job['status'] == 'completed':
-            assert job['conclusion'] == 'success', 'Native validation failed: ' + str(job['conclusion'])
-            steps = {s['name']: s['conclusion'] for s in job['steps']}
-            assert all(steps.get(name) == 'success' for name in REQUIRED), 'A mandatory native check did not pass'
+        expected = {'native-checks': REQUIRED[:1], 'native-lints': REQUIRED[1:]}
+        assert record['validationJobs'] == list(expected), 'Unexpected native validation jobs'
+        selected = {name: [j for j in jobs if j['name'] == name] for name in expected}
+        assert all(len(group) == 1 for group in selected.values()), 'Missing or duplicate native validation job'
+        selected = {name: group[0] for name, group in selected.items()}
+        for name, job in selected.items():
+            if job['status'] == 'completed':
+                assert job['conclusion'] == 'success', 'Native validation failed: ' + name + ': ' + str(job['conclusion'])
+                steps = {step['name']: step['conclusion'] for step in job['steps']}
+                assert all(steps.get(command) == 'success' for command in expected[name]), 'A mandatory native check did not pass'
+        if all(job['status'] == 'completed' for job in selected.values()):
             return
         if not wait:
             raise RuntimeError('Native validation is still running')

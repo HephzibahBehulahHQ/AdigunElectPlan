@@ -21,6 +21,7 @@ jobs:
           python-version: '3.12'
       - run: python scripts/adigun/audit_source.py
       - run: python3 scripts/adigun/audit_source_test.py
+      - run: python3 scripts/adigun/verify_native_candidate_test.py
       - run: node scripts/adigun/product-release-gate.mjs --report
       - run: node scripts/adigun/electplan-reviewed-release.mjs
       - run: node --test scripts/adigun/electplan-reviewed-release.test.mjs
