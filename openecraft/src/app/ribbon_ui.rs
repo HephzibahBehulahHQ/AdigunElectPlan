@@ -636,3 +636,6 @@ fn menu_leave(ctx: &egui::Context, trigger: &egui::Response, panel: &egui::Respo
     }
     ctx.data_mut(|d| d.insert_temp(state_id, state));
 }
+
+#[cfg(test)]
+mod tests;

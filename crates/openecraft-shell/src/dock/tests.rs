@@ -620,3 +620,17 @@ fn the_tab_keys_switch_within_the_tab_group_of_the_pane() {
     assert_eq!(next_tab(&tree, Pane::Page, true), Some(Pane::Tool(ToolPane::Reports)));
     assert_eq!(next_tab(&tree, Pane::Tool(ToolPane::Reports), true), Some(Pane::Page));
 }
+
+#[test]
+fn changing_a_hidden_panel_edge_preserves_the_document_and_remaining_layout() {
+    let mut tree = default_tree();
+    let mut hidden = Hidden::default();
+    assert!(hidden.hide(&mut tree, Pane::Properties));
+    let drawing_layout = to_json(&tree);
+    hidden.set_edge(Pane::Properties, Edge::Right);
+    assert!(hidden.on(Edge::Right).contains(&Pane::Properties));
+    assert_eq!(to_json(&tree), drawing_layout);
+    assert!(find(&tree, Pane::Page).is_some());
+    assert!(hidden.restore(&mut tree, Pane::Properties));
+    assert_eq!(panes(&tree).iter().filter(|p| **p == Pane::Properties).count(), 1);
+}

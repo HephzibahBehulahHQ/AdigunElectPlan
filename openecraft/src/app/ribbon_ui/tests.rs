@@ -1,0 +1,29 @@
+use super::*;
+
+fn frame(app: &mut App, ctx: &egui::Context, size: egui::Vec2) -> egui::Rect {
+    let mut drawing = egui::Rect::NOTHING;
+    ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, size)), ..Default::default() }, |ui| {
+        drawing = egui::CentralPanel::default().show(ui, |_| {}).response.rect;
+        app.studio_hud(ctx);
+    });
+    drawing
+}
+
+#[test]
+fn native_menu_popups_and_hidden_chrome_do_not_resize_or_edit_the_drawing() {
+    for size in [egui::vec2(1440.0, 900.0), egui::vec2(1024.0, 768.0)] {
+        let ctx = egui::Context::default();
+        let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+        let project = app.session.prj.to_json();
+        let before = frame(&mut app, &ctx, size);
+        for tab in app.shown_tabs() {
+            egui::Popup::open_id(&ctx, egui::Id::unique(("adigun-native-menu", ribbon::tab(tab).key)));
+            assert_eq!(frame(&mut app, &ctx, size), before, "menu {:?} resized the drawing", tab);
+        }
+        app.ribbon.chrome = [false; 5];
+        assert_eq!(frame(&mut app, &ctx, size), before);
+        app.ribbon.chrome = [true; 5];
+        assert_eq!(frame(&mut app, &ctx, size), before);
+        assert_eq!(app.session.prj.to_json(), project, "UI visibility changed project data");
+    }
+}
