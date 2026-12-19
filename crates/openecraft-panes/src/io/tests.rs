@@ -64,7 +64,7 @@ fn the_web_page_names_itself_to_search_engines_and_link_previews() {
     let content = |tag: &str| html.split(tag).nth(1).and_then(|rest| rest.split('"').next()).unwrap_or_else(|| panic!("no {tag}")).to_string();
     // The editor is drawn on a canvas: the head is all a search engine reads of it.
     let title = html.split("<title>").nth(1).and_then(|rest| rest.split("</title>").next()).unwrap();
-    assert!(title.starts_with("OpenECraft ") && title.len() > 30 && title.len() <= 70, "{title}");
+    assert!(title.starts_with("AdigunElectPlan ") && title.len() > 30 && title.len() <= 70, "{title}");
     let description = content("<meta name=\"description\" content=\"");
     assert!(description.len() > 80 && description.len() < 180);
     assert_eq!(content("<meta property=\"og:title\" content=\""), title);
