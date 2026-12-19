@@ -1,6 +1,6 @@
 use openecraft_core::electrical::ConditionsExt;
 use openecraft_ui::icons::{self, Icon};
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::{product_tr as tr, product_tr_fmt as tr_fmt};
 use super::App;
 use super::typed_text::{parse_tags, typed_text};
 use openecraft_core::electrical::{Coordination, Earthing, Electrical, Insulation, Material, Transformer};

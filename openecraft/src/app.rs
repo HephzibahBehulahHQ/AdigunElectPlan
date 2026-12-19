@@ -1,5 +1,5 @@
 use openecraft_core::store::ProjectStore as _;
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::{product_tr as tr, product_tr_fmt as tr_fmt};
 use crate::commands::Cmd;
 use crate::editor::{symbol_icon, Editor, Tool};
 use crate::session::Session;

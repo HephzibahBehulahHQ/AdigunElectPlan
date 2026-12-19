@@ -11,3 +11,20 @@ pub fn display(text: &'static str) -> &'static str {
 
 #[cfg(test)]
 mod tests;
+
+/// Apply owned display branding only where this product explicitly requests it.
+pub fn tr(text: &'static str) -> &'static str {
+    display(crate::tr(text))
+}
+
+/// Brand the catalogue template before filling it; user argument text is preserved.
+pub fn tr_args(text: &'static str, args: &[&dyn std::fmt::Display]) -> String {
+    crate::fill(tr(text), args)
+}
+
+#[macro_export]
+macro_rules! product_tr_fmt {
+    ($text:literal $(, $arg:expr)* $(,)?) => {
+        $crate::product_tr_args($text, &[$(&$arg as &dyn ::std::fmt::Display),*])
+    };
+}

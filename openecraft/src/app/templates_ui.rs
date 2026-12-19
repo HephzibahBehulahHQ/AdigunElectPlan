@@ -1,7 +1,7 @@
 use super::{backstage::tile, App, Replace};
 use openecraft_core::model::Project;
 use openecraft_core::project_templates::{self as templates};
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::{product_tr as tr, product_tr_fmt as tr_fmt};
 use openecraft_ui::icons::Icon;
 pub(crate) use openecraft_panes::app::templates_ui::*;
 

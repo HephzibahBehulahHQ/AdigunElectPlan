@@ -1,5 +1,5 @@
 use openecraft_ui::icons::{self, Icon};
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::{product_tr as tr, product_tr_fmt as tr_fmt};
 use super::App;
 use openecraft_core::document;
 use openecraft_core::frame::{self, Labels, Paper};
