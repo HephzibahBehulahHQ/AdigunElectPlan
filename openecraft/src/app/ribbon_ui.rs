@@ -188,7 +188,13 @@ impl App {
                 if t.context {
                     text = text.color(ui.visuals().warn_fg_color).strong();
                 }
-                let r = ui.selectable_label(selected, text);
+                let compact = ui.ctx().content_rect().width() < 1100.0;
+                let r = if compact {
+                    let icon = t.groups.iter().find_map(|g| g.icon.or_else(|| g.items.first().map(|item| commands::def(item.cmd()).icon))).unwrap_or(Icon::Help);
+                    icons::toggle_button(ui, icon, tr(t.title), selected)
+                } else {
+                    ui.selectable_label(selected, text).on_hover_text(tr(t.title))
+                };
                 if tips_on_tabs {
                     key_tip(ui, r.rect.center_bottom(), egui::Align2::CENTER_TOP, t.key_tip);
                 }
@@ -624,7 +630,7 @@ fn menu_leave(ctx: &egui::Context, trigger: &egui::Response, panel: &egui::Respo
     let state_id = id.with("adigun-hover-close");
     let mut state = ctx.data(|d| d.get_temp::<(bool, Option<f64>)>(state_id)).unwrap_or((trigger.hovered() && !touch, None));
     if trigger.clicked() { state = (trigger.hovered() && !touch, None); }
-    let inside = ctx.pointer_hover_pos().is_some_and(|p| trigger.rect.union(panel.rect).expand(5.0).contains(p)
+    let inside = ctx.pointer_hover_pos().is_some_and(|p| trigger.rect.expand(5.0).contains(p) || panel.rect.expand(5.0).contains(p)
         || ctx.layer_id_at(p).is_some_and(|layer| layer.order == egui::Order::Foreground));
     if inside { state.1 = None; }
     else if state.0 {
