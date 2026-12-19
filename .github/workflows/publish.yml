@@ -25,10 +25,8 @@ jobs:
       - run: node scripts/adigun/product-release-gate.mjs --report
       - run: node scripts/adigun/electplan-reviewed-release.mjs
       - run: node --test scripts/adigun/electplan-reviewed-release.test.mjs
-      - name: Verify identical native source and all mandatory native gates
-        run: python3 scripts/adigun/verify_native_candidate.py --wait
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Verify identical native source before packaging
+        run: python3 scripts/adigun/verify_native_candidate.py --source-only
       - name: Resolve this product's approved native artifact
         id: candidate
         run: |
@@ -62,8 +60,6 @@ jobs:
             export ELECTPLAN_NATIVE_DIR="$GITHUB_WORKSPACE/target/approved-native-package/studio"
           fi
           python3 scripts/adigun/build_site.py
-        env:
-          ELECTPLAN_NATIVE_CI_VERIFIED: '1'
 
       - run: node --version
       - run: npm install --no-save --no-package-lock playwright@1.58.2
@@ -73,6 +69,20 @@ jobs:
       - run: node tests/adigun/cinematic.cjs
         env:
           SITE_URL: http://127.0.0.1:8765/
+      # Browser checks can run while the complete native suite is running.
+      # No distributable artifact is uploaded until all three native gates pass.
+      - name: Require all mandatory native gates before releasing the package
+        run: |
+          python3 scripts/adigun/verify_native_candidate.py --wait
+          python3 - <<'PYRECEIPT'
+          import json, pathlib
+          path = pathlib.Path('dist/release.json')
+          receipt = json.loads(path.read_text())
+          receipt['native_ci_verified'] = True
+          path.write_text(json.dumps(receipt, indent=2) + '\n')
+          PYRECEIPT
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v4
         with:
           name: adigunelectplan-site
