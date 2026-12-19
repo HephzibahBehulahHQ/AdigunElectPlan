@@ -1,0 +1,23 @@
+{
+  "product": "AdigunElectPlan",
+  "native_source": "0a9ef7eb20f976ab61f338e528cdbe209800ba9c",
+  "owner_approval": "Owner explicitly requested merge/deploy of the reviewed Studio milestone now, with Discord removal and language/theme/account header dropdowns in a separate PR.",
+  "date": "2026-12-19",
+  "private_review_url": "https://adigunelectplan-studio-review-dec19.balancedgnat256.chatgpt.site/#studio",
+  "browser_checks": {
+    "actual_native_startup": true,
+    "real_demo_pages": 8,
+    "real_demo_parts": 33,
+    "native_save_and_fresh_session_reopen": true,
+    "hide_restore_preserves_canvas_bounds": true,
+    "pages_parts_and_enclosure_preserved": true,
+    "new_project_company": "",
+    "new_project_creator": "",
+    "generated_software_label": "AdigunElectPlan",
+    "project_creation_and_actual_insert_centre": true,
+    "javascript_errors": []
+  },
+  "verification_scope": "Fresh local product browser checks of exact native artifact, not a hosted private-Site browser or account-service certification. The private transport reassembles exactly the compiled bytes and passes independent module/hash validation.",
+  "native_gates": "All three mandatory native CI commands must succeed before the production publisher packages this candidate.",
+  "unchanged_scope": "Product landing source and features, original project format/technical IDs, actual component library, existing sample authorship and native source licences."
+}
