@@ -634,7 +634,7 @@ fn text_files_have_no_byte_order_mark() {
 /// the release.
 #[test]
 fn the_release_workflow_collects_files_in_a_new_directory() {
-    let workflow = std::fs::read_to_string(root().join(".github/workflows/release.yml")).unwrap();
+    let workflow = std::fs::read_to_string(root().join("docs/upstream/workflows/release.yml")).unwrap();
     let dirs: Vec<&str> = workflow.lines().filter_map(|l| l.trim().strip_prefix("mkdir ")).collect();
     assert!(!dirs.is_empty(), "no mkdir found in the release workflow");
     for dir in dirs {
@@ -648,7 +648,8 @@ fn the_release_workflow_collects_files_in_a_new_directory() {
 #[test]
 fn ci_compiles_once_and_the_images_take_its_builds() {
     let read = |path: &str| std::fs::read_to_string(root().join(path)).unwrap_or_else(|e| panic!("{path}: {e}")).replace("\r\n", "\n");
-    let ci = read(".github/workflows/ci.yml");
+    // This independent fork archives upstream automation as non-executable provenance.
+    let ci = read("docs/upstream/workflows/ci.yml");
     let dockerfile = read("installer/docker/Dockerfile");
     assert!(!ci.contains("cargo build"), "ci.yml compiles through the build scripts");
     for (script, programs) in [

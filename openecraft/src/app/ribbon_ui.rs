@@ -631,7 +631,8 @@ fn menu_leave(ctx: &egui::Context, trigger: &egui::Response, panel: &egui::Respo
     let mut state = ctx.data(|d| d.get_temp::<(bool, Option<f64>)>(state_id)).unwrap_or((trigger.hovered() && !touch, None));
     if trigger.clicked() { state = (trigger.hovered() && !touch, None); }
     let inside = ctx.pointer_hover_pos().is_some_and(|p| trigger.rect.expand(5.0).contains(p) || panel.rect.expand(5.0).contains(p)
-        || ctx.layer_id_at(p).is_some_and(|layer| layer.order == egui::Order::Foreground));
+        || ctx.layer_id_at(p).is_some_and(|layer| layer.order == egui::Order::Foreground
+            && !["adigun-studio-bars", "adigun-studio-status", "adigun-canvas-panels"].iter().any(|name| layer.id == egui::Id::unique(name))));
     if inside { state.1 = None; }
     else if state.0 {
         let since = state.1.get_or_insert(now);

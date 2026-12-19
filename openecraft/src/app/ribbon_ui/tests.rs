@@ -37,3 +37,22 @@ fn native_menu_popups_and_hidden_chrome_do_not_resize_or_edit_the_drawing() {
         assert_eq!(app.session.prj.to_json(), project, "UI visibility changed project data");
     }
 }
+
+#[test]
+fn a_native_document_window_cannot_cover_the_floating_controls() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let size = egui::vec2(1440.0, 900.0);
+    for _ in 0..3 {
+        ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, size)), ..Default::default() }, |_| {
+            app.studio_hud(&ctx);
+            egui::Area::new(egui::Id::unique("native-document-window-layer-regression"))
+                .order(egui::Order::Middle).fixed_pos(egui::Pos2::ZERO).show(&ctx, |ui| {
+                    ui.set_min_size(size);
+                    ui.label("Native document window");
+                });
+        }).drop_without_applying_deltas();
+    }
+    let layer = ctx.layer_id_at(egui::pos2(30.0, 25.0)).expect("the File button is present");
+    assert_eq!(layer.id, egui::Id::unique("adigun-studio-bars"));
+}
