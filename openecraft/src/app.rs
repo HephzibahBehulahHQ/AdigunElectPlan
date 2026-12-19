@@ -1841,7 +1841,7 @@ impl eframe::App for App {
         self.layout_frame();
         // Show in panel layout and Show in 3D view in the ribbon follow the selection.
         self.page_pick();
-        self.drawing_window = Some(crate::pane_windows::MAIN_WINDOW);
+        self.drawing_window = None;
         if !self.ribbon.studio_ready {
             for pane in crate::dock::panes(&self.dock) {
                 if !pane.is_document() { self.shell.hidden.hide(&mut self.dock, pane); }
@@ -1864,7 +1864,9 @@ impl eframe::App for App {
                 if !open { self.backstage = None; }
             }
         }
+        self.drawing_window = Some(crate::pane_windows::MAIN_WINDOW);
         self.studio_hud(ui.ctx());
+        self.drawing_window = None;
         if !self.closed {
             self.pane_windows(&ctx, &idx);
         }
