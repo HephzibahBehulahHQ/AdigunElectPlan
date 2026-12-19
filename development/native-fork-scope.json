@@ -141,6 +141,91 @@
       "upstreamGitBlob": "30795c4226101982cffa633ec742877115ca64de",
       "productSHA256": "d63d207f9d59b3a22f401024a716ccc2f10c5458f6be328953023366cc316c0a",
       "scope": "Owner-approved native Studio UI, display branding or associated regression checks; original identifiers, licences and authored model data preserved."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/cs.tsv": {
+      "upstreamGitBlob": "5b0ee58e5a5b5c6805d87cf640a953028e6c8913",
+      "productSHA256": "0eb7df1a5a38de9259c1e2e1749ba6c0a888658a7a68272d3b075979704df62f",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/da.tsv": {
+      "upstreamGitBlob": "a231802e5ffb9e41cdffa0b63e65e57d37a78b74",
+      "productSHA256": "ef24030bc21010f347dbaed122002873de4990aab246f5355bcdc1ac8c17206d",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/fi.tsv": {
+      "upstreamGitBlob": "d2fb9e8a0e4022ca2e3df04d4fb921744a47759c",
+      "productSHA256": "e7e5e00f02ada44bbe5ec95a18a5a604e0c3c3c71b9966e89db81f7a76b9e204",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/hu.tsv": {
+      "upstreamGitBlob": "a140658cc53ccaf20f23482b321f79ccb12fa5d5",
+      "productSHA256": "98f254ceadff91832c5da8de916373e73b12e1b7e5ea4f172f60bbae398af478",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/it.tsv": {
+      "upstreamGitBlob": "387324c3926b888812046aab1583f13c81c6b987",
+      "productSHA256": "ebf18d435111ec79d9a0e6a8bd3f430893c31e964cae44cbb8d7b55cb38c3bf4",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/ja.tsv": {
+      "upstreamGitBlob": "7beb3a26db4b8e55f238a35e6bda40eb20ad1520",
+      "productSHA256": "d48b9e851db71d12d73a241b93dfa0e62e744e49cb53537677145ce2ee2a2d90",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/ko.tsv": {
+      "upstreamGitBlob": "f99fc56c71881360bde493d4bf0ef64737c1e9a6",
+      "productSHA256": "dd01cdbbe1d32aefd9a9c19ac34d8e1a785c151a1623e01647fecd4295c4dbc0",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/nl.tsv": {
+      "upstreamGitBlob": "ca606316f5cad1eb5f0b9fc95cd2183349db2df1",
+      "productSHA256": "ae5632390b6eca16878d9c9fd372f6c174ba8ae4355a65470033b6dc9ce63909",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/pl.tsv": {
+      "upstreamGitBlob": "b249bf93303594a22b3196512e8a2cc93ee5ce7a",
+      "productSHA256": "3ac477175612b446409bf391f75dca8557a7a1742b4a0c2d9f07c5a5abcf6da9",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/pt.tsv": {
+      "upstreamGitBlob": "8ba4780e28e54a934324264850edc5cbfcc5ead9",
+      "productSHA256": "5e9f5f2cf9b99475af335b271577d2de6cafe32c8f88dfa1132373db8f5cb94c",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/required.tsv": {
+      "upstreamGitBlob": "da1a8bdbc9eb3213600fbc43d320c47c84980405",
+      "productSHA256": "4d7b8df06e93def0d6fb1e01b1f1f3d089de53635ac72cea1a39a87e496fe9d8",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/ro.tsv": {
+      "upstreamGitBlob": "f413dc31ef8cbb6e1e341999c5ccbdbacd3c2fbe",
+      "productSHA256": "57ca9c2f661a9768d46d5527f22dc018c5f1927848f91bf2c2af6dea758a4efb",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/ru.tsv": {
+      "upstreamGitBlob": "660844d85befa67b483170eeac07792473bbf900",
+      "productSHA256": "02988bc96b4fc869d766b56220197f56dbb3c8ea073cf83afdf53e14e6385594",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/sv.tsv": {
+      "upstreamGitBlob": "35b4033bacee93214a4f5087875caf6ecb131441",
+      "productSHA256": "b235565caf3efc0a9520ab85d2d1b343bd2fa2d745e627a6450e7d3ddcfdf6af",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/tr.tsv": {
+      "upstreamGitBlob": "ac190829bb0f3ce026d72de151a14f2fdbd94c9c",
+      "productSHA256": "14a542535ab474bf26f1e7ce977816a60f6f6b5f41208858d350967bf6b64e70",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/uk.tsv": {
+      "upstreamGitBlob": "7128b844ed0427384fcb179668d07bc83d9dfe83",
+      "productSHA256": "b8f0bc46ea2e4238190b12fcf471ada649befc805abbba067e29f500fe1e103b",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
+    },
+    "crates/openecraft-i18n/src/catalog/cli/zh.tsv": {
+      "upstreamGitBlob": "6d446b9b08c7daf358808cab964e1d47788d65a5",
+      "productSHA256": "d65d2854475b10892a3424917f595b70f90b84236ed32574f796d68fc06b101e",
+      "scope": "Restore strict inherited CLI catalogue sorting; translation text and entries unchanged."
     }
   },
   "approval": "Owner approved shipping the reviewed Studio milestone on 2026-12-19. Header utilities remain separate."
