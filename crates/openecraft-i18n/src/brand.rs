@@ -9,8 +9,6 @@ pub fn display(text: &'static str) -> &'static str {
     *cache.entry(text).or_insert_with(|| Box::leak(text.replace("OpenECraft", "AdigunElectPlan").into_boxed_str()))
 }
 
-#[cfg(test)]
-mod tests;
 
 /// Apply owned display branding only where this product explicitly requests it.
 pub fn tr(text: &'static str) -> &'static str {
@@ -28,3 +26,6 @@ macro_rules! product_tr_fmt {
         $crate::product_tr_args($text, &[$(&$arg as &dyn ::std::fmt::Display),*])
     };
 }
+
+#[cfg(test)]
+mod tests;

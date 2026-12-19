@@ -36,10 +36,10 @@ impl App {
     pub(super) fn studio_hud(&mut self, ctx: &egui::Context) {
         let viewport = ctx.content_rect();
         if self.ribbon.chrome[0] || self.ribbon.chrome[1] {
-        egui::Area::new(egui::Id::unique("adigun-studio-bars")).fixed_pos(viewport.min + egui::vec2(8.0, 8.0)).show(ctx, |ui| {
-            ui.set_width((viewport.width() - 16.0).max(100.0));
-            egui::Frame::popup(ui.style()).show(ui, |ui| self.ribbon_bar(ui));
-        });
+            egui::Area::new(egui::Id::unique("adigun-studio-bars")).fixed_pos(viewport.min + egui::vec2(8.0, 8.0)).show(ctx, |ui| {
+                ui.set_width((viewport.width() - 16.0).max(100.0));
+                egui::Frame::popup(ui.style()).show(ui, |ui| self.ribbon_bar(ui));
+            });
         }
         if self.ribbon.chrome[4] {
             egui::Area::new(egui::Id::unique("adigun-studio-status")).anchor(egui::Align2::LEFT_BOTTOM, egui::vec2(8.0, -8.0)).show(ctx, |ui| {
