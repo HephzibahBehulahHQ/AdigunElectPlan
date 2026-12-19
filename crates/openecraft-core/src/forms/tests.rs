@@ -816,3 +816,11 @@ fn only_the_bill_of_materials_offers_part_data() {
     assert!(!offered.contains(&"part.identifier"), "shown already");
     assert!(offered_columns(ReportKind::DeviceList.into(), &t).is_empty());
 }
+
+#[test]
+fn software_identity_is_the_product_without_rewriting_project_authorship() {
+    let prj = crate::sample::demo_project();
+    let company = prj.info.company.clone();
+    assert_eq!(fill("{software}", &prj, 0), "AdigunElectPlan");
+    assert_eq!(fill("{company}", &prj, 0), company);
+}
