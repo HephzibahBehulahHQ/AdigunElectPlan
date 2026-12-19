@@ -1280,9 +1280,13 @@ impl App {
                 ui.label(format!("{ratio:.1} : 1"));
             }
             Cmd::Language => {
-                for l in openecraft_i18n::Lang::ALL {
+                use openecraft_i18n::Lang;
+                let primary = Lang::PRODUCT_PRIMARY;
+                for l in primary.into_iter().chain(Lang::ALL.into_iter().filter(|l| !primary.contains(l))) {
                     if ui.selectable_label(openecraft_i18n::lang() == l, l.native_name()).clicked() {
                         openecraft_i18n::set_lang(l);
+                        #[cfg(target_arch = "wasm32")]
+                        super::product_language::changed(l);
                         openecraft_ui::fonts::follow_language(&ctx);
                     }
                 }
