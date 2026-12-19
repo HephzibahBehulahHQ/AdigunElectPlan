@@ -1,21 +1,23 @@
 //! Synchronise the actual native language with this product's same-origin shell.
 use openecraft_i18n::Lang;
-use wasm_bindgen::{closure::Closure, JsCast, JsValue};
+use wasm_bindgen::{closure::Closure, JsCast};
 
 const KEY: &str = "AdigunElectPlan.language";
 
-fn selector() -> Option<web_sys::Element> {
-    web_sys::window()?.parent().ok().flatten()?.document()?.get_element_by_id("language")
+fn selector() -> Option<web_sys::HtmlSelectElement> {
+    web_sys::window()?.parent().ok().flatten()?.document()?.get_element_by_id("language")?.dyn_into().ok()
 }
 
-fn value(element: &web_sys::Element) -> Option<Lang> {
-    let code = js_sys::Reflect::get(element.as_ref(), &JsValue::from_str("value")).ok()?.as_string()?;
-    Lang::from_code(&code).filter(|lang| Lang::PRODUCT_PRIMARY.contains(lang))
+fn value(element: &web_sys::HtmlSelectElement) -> Option<Lang> {
+    Lang::from_code(&element.value()).filter(|lang| Lang::PRODUCT_PRIMARY.contains(lang))
 }
 
 pub(super) fn init(ctx: &egui::Context) {
-    if let Some(storage) = web_sys::window().and_then(|window| window.local_storage().ok().flatten())
-        && let Some(lang) = storage.get_item(KEY).ok().flatten().and_then(|code| Lang::from_code(&code)).filter(|lang| Lang::PRODUCT_PRIMARY.contains(lang)) {
+    let language = web_sys::window().and_then(|window| window.local_storage().ok().flatten())
+        .and_then(|storage| storage.get_item(KEY).ok().flatten())
+        .and_then(|code| Lang::from_code(&code))
+        .filter(|lang| Lang::PRODUCT_PRIMARY.contains(lang));
+    if let Some(lang) = language {
         openecraft_i18n::set_lang(lang);
     }
     let Some(element) = selector() else { return };
@@ -41,8 +43,8 @@ pub(super) fn changed(lang: Lang) {
         return;
     }
     let Some(element) = selector() else { return };
-    if js_sys::Reflect::set(element.as_ref(), &JsValue::from_str("value"), &JsValue::from_str(lang.code())).is_ok()
-        && let Ok(event) = web_sys::Event::new("change") {
+    element.set_value(lang.code());
+    if let Ok(event) = web_sys::Event::new("change") {
         let _ = element.dispatch_event(&event);
     }
 }
