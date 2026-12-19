@@ -6,7 +6,7 @@ pub fn display(text: &'static str) -> &'static str {
     if !text.contains("OpenECraft") { return text; }
     static TEXTS: OnceLock<Mutex<HashMap<&'static str, &'static str>>> = OnceLock::new();
     let mut cache = TEXTS.get_or_init(|| Mutex::new(HashMap::new())).lock().unwrap_or_else(|error| error.into_inner());
-    *cache.entry(text).or_insert_with(|| Box::leak(text.replace("OpenECraft", "AdigunElectPlan").into_boxed_str()))
+    cache.entry(text).or_insert_with(|| Box::leak(text.replace("OpenECraft", "AdigunElectPlan").into_boxed_str()))
 }
 
 
