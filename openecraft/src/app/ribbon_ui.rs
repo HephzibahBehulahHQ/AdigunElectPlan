@@ -131,33 +131,29 @@ impl App {
                 if r.on_hover_text(tr(report.tip)).clicked() {
                     self.run(&ui.ctx().clone(), Cmd::ReportBug);
                 }
-                if self.shell.discord_button {
-                    let (join, hide) = icons::discord_button(ui, tr("Join the Discord server"), tr("Hide the Discord button (shown again in Settings › Appearance)"));
-                    if join.clicked() {
-                        ui.ctx().open_url(egui::OpenUrl::new_tab(openecraft_ui::bug_report::DISCORD_URL));
-                    }
-                    if hide.clicked() {
-                        self.shell.discord_button = false;
-                    }
-                }
                 let room = ui.available_width();
                 if room > 420.0 && !self.closed {
                     let dirty = if self.session.dirty() { " *" } else { "" };
                     ui.add(egui::Label::new(RichText::new(format!("{}{}", self.session.prj.info.name, dirty)).weak()).truncate());
                     ui.separator();
                 }
-                let hint = tr_fmt!("Find a command ({})", self.editor.shortcuts.cmd_text(Cmd::CommandSearch));
-                let r = if room > 240.0 { icons::text_button(ui, Icon::Find, &hint) } else { icons::button(ui, Icon::Find, &hint) };
-                if r.clicked() {
-                    self.search.open();
-                }
             });
         });
+    }
+
+    fn header_signed_in(&self) -> bool {
+        self.remote.sign_in.signed_in || self.remote.cloudflare_signed_in()
     }
 
     fn tab_row(&mut self, ui: &mut egui::Ui) {
         let shown = self.shown_tabs();
         ui.horizontal(|ui| {
+            let height = ui.spacing().interact_size.y;
+            let utilities = 6.0 * (height + ui.spacing().item_spacing.x) + ui.spacing().item_spacing.x;
+            let menus = (ui.available_width() - utilities).max(40.0);
+            ui.allocate_ui_with_layout(egui::vec2(menus, height), egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                egui::ScrollArea::horizontal().id_salt("adigun-menu-strip").auto_shrink([false, true]).show(ui, |ui| {
+                    ui.horizontal(|ui| {
             let tips_on_tabs = self.ribbon.tips == Some(Tips::Tabs);
             let file = ui.add(egui::Button::new(RichText::new(tr("File")).strong().color(ui.visuals().selection.stroke.color)).selected(self.backstage.is_some()));
             if tips_on_tabs {
@@ -213,7 +209,31 @@ impl App {
                 });
                 if let Some(inner) = shown_menu { menu_leave(ui.ctx(), &r, &inner.response, popup_id); }
             }
+                    });
+                });
+            });
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let signed_in = self.header_signed_in();
+                let account = icons::button(ui, Icon::Account, tr("User"));
+                let color = if signed_in { egui::Color32::from_rgb(74, 222, 128) } else { ui.visuals().weak_text_color() };
+                ui.painter().circle_filled(account.rect.right_bottom() - egui::vec2(4.0, 4.0), 3.0, color);
+                let account_id = egui::Id::unique("adigun-account-menu");
+                let account_menu = egui::Popup::menu(&account).id(account_id).width((ui.ctx().content_rect().width() - 32.0).clamp(240.0, 420.0)).show(|ui| {
+                    egui::ScrollArea::both().max_height((ui.ctx().content_rect().height() - 90.0).max(80.0)).show(ui, |ui| self.remote_pane(ui));
+                });
+                if let Some(inner) = account_menu { menu_leave(ui.ctx(), &account, &inner.response, account_id); }
+                for cmd in [Cmd::Language, Cmd::Theme] {
+                    let d = commands::def(cmd);
+                    let response = icons::button(ui, d.icon, tr(d.title));
+                    let id = egui::Id::unique(("adigun-utility-menu", d.id));
+                    let popup = egui::Popup::menu(&response).id(id).show(|ui| {
+                        egui::ScrollArea::vertical().max_height((ui.ctx().content_rect().height() - 90.0).max(80.0)).show(ui, |ui| self.cmd_menu(ui, cmd));
+                    });
+                    if let Some(inner) = popup { menu_leave(ui.ctx(), &response, &inner.response, id); }
+                }
+                if icons::button(ui, Icon::Find, tr(commands::def(Cmd::CommandSearch).title)).clicked() {
+                    self.search.open();
+                }
                 let (icon, tip) = if self.shell.ribbon_minimized { (Icon::ChevronDown, tr("Show the ribbon")) } else { (Icon::ChevronUp, tr("Minimize the ribbon")) };
                 if icons::button(ui, icon, tip).clicked() {
                     egui::Popup::toggle_id(ui.ctx(), egui::Id::unique(("adigun-native-menu", ribbon::tab(self.ribbon.tab).key)));
