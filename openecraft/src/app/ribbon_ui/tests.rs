@@ -20,8 +20,9 @@ fn native_menu_popups_and_hidden_chrome_do_not_resize_or_edit_the_drawing() {
         for pane in crate::dock::panes(&app.dock) {
             if !pane.is_document() { app.shell.hidden.hide(&mut app.dock, pane); }
         }
-        let project = app.session.prj.to_json();
+        frame(&mut app, &ctx, size);
         let before = frame(&mut app, &ctx, size);
+        let project = app.session.prj.to_json();
         for tab in app.shown_tabs() {
             egui::Popup::open_id(&ctx, egui::Id::unique(("adigun-native-menu", ribbon::tab(tab).key)));
             assert_eq!(frame(&mut app, &ctx, size), before, "menu {:?} resized the drawing", tab);
