@@ -36,18 +36,18 @@ impl App {
     pub(super) fn studio_hud(&mut self, ctx: &egui::Context) {
         let viewport = ctx.content_rect();
         if self.ribbon.chrome[0] || self.ribbon.chrome[1] {
-            egui::Area::new(egui::Id::unique("adigun-studio-bars")).fixed_pos(viewport.min + egui::vec2(8.0, 8.0)).show(ctx, |ui| {
+            egui::Area::new(egui::Id::unique("adigun-studio-bars")).order(egui::Order::Foreground).fixed_pos(viewport.min + egui::vec2(8.0, 8.0)).show(ctx, |ui| {
                 ui.set_width((viewport.width() - 16.0).max(100.0));
                 egui::Frame::popup(ui.style()).show(ui, |ui| self.ribbon_bar(ui));
             });
         }
         if self.ribbon.chrome[4] {
-            egui::Area::new(egui::Id::unique("adigun-studio-status")).anchor(egui::Align2::LEFT_BOTTOM, egui::vec2(8.0, -8.0)).show(ctx, |ui| {
+            egui::Area::new(egui::Id::unique("adigun-studio-status")).order(egui::Order::Foreground).anchor(egui::Align2::LEFT_BOTTOM, egui::vec2(8.0, -8.0)).show(ctx, |ui| {
                 ui.set_width((viewport.width() - 205.0).max(80.0));
                 egui::Frame::popup(ui.style()).show(ui, |ui| self.status_bar(ui));
             });
         }
-        egui::Area::new(egui::Id::unique("adigun-canvas-panels")).anchor(egui::Align2::RIGHT_BOTTOM, egui::vec2(-8.0, -8.0)).show(ctx, |ui| {
+        egui::Area::new(egui::Id::unique("adigun-canvas-panels")).order(egui::Order::Foreground).anchor(egui::Align2::RIGHT_BOTTOM, egui::vec2(-8.0, -8.0)).show(ctx, |ui| {
             egui::Frame::popup(ui.style()).show(ui, |ui| {
                 ui.menu_button(tr("Canvas panels"), |ui| {
                     for (n, title) in [openecraft_i18n::tr_const!("Menus"), openecraft_i18n::tr_const!("Toolbar"), openecraft_i18n::tr_const!("Left panels"), openecraft_i18n::tr_const!("Right panels"), openecraft_i18n::tr_const!("Status bar")].iter().enumerate() {
