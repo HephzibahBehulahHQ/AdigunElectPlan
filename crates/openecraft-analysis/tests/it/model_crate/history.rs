@@ -334,25 +334,48 @@ fn behaves_like_the_snapshot_history_on_a_recorded_session() {
 #[test]
 fn a_commit_costs_about_a_clone_and_a_comparison() {
     use std::time::Instant;
-    let mut prj = openecraft_core::sample::bench_project(120, 1);
-    let mut h = History::new(&prj);
+    let base = openecraft_core::sample::bench_project(120, 1);
     let n = 30;
-    let t = Instant::now();
-    for i in 0..n {
-        prj.pages[i % 120].description = format!("edit {i}");
-        super::commit(&mut h, &prj);
-    }
-    let engine = t.elapsed();
-    let t = Instant::now();
-    let mut committed = prj.clone();
-    for i in 0..n {
-        prj.pages[i % 120].description = format!("again {i}");
-        if prj != committed {
-            committed = prj.clone();
+    let engine_sample = || {
+        let mut prj = base.clone();
+        let mut h = History::new(&prj);
+        let t = Instant::now();
+        for i in 0..n {
+            prj.pages[i % 120].description = format!("edit {i}");
+            super::commit(&mut h, &prj);
+        }
+        t.elapsed()
+    };
+    let snapshot_sample = || {
+        let mut prj = base.clone();
+        let mut committed = prj.clone();
+        let t = Instant::now();
+        for i in 0..n {
+            prj.pages[i % 120].description = format!("edit {i}");
+            if prj != committed {
+                committed = prj.clone();
+            }
+        }
+        t.elapsed()
+    };
+    // Do not compare a cold engine with an already warmed snapshot baseline.
+    let _ = engine_sample();
+    let _ = snapshot_sample();
+    let mut engines = [std::time::Duration::ZERO; 5];
+    let mut snapshots = [std::time::Duration::ZERO; 5];
+    for i in 0..5 {
+        if i % 2 == 0 {
+            engines[i] = engine_sample();
+            snapshots[i] = snapshot_sample();
+        } else {
+            snapshots[i] = snapshot_sample();
+            engines[i] = engine_sample();
         }
     }
-    let snapshot = t.elapsed();
-    assert!(engine < snapshot * 8 + std::time::Duration::from_millis(50), "engine {engine:?}, snapshot {snapshot:?}");
+    engines.sort();
+    snapshots.sort();
+    let (engine, snapshot) = (engines[2], snapshots[2]);
+    assert!(engine < snapshot * 8 + std::time::Duration::from_millis(50), "engine median {engine:?}, snapshot median {snapshot:?}; samples {engines:?}, {snapshots:?}");
 }
 
 #[test]
