@@ -56,3 +56,16 @@ fn a_native_document_window_cannot_cover_the_floating_controls() {
     let layer = ctx.layer_id_at(egui::pos2(30.0, 25.0)).expect("the File button is present");
     assert_eq!(layer.id, egui::Id::unique("adigun-studio-bars"));
 }
+
+#[test]
+fn header_account_indicator_requires_actual_authenticated_state() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx));
+    assert!(!app.header_signed_in());
+    app.remote.user = "not-an-authenticated-user".into();
+    assert!(!app.header_signed_in());
+    app.remote.sign_in.signed_in = true;
+    assert!(app.header_signed_in());
+    app.remote.sign_in.signed_in = false;
+    assert!(!app.header_signed_in());
+}

@@ -100,6 +100,7 @@ pub enum Icon {
     Theme,
     Scale,
     Language,
+    Account,
     Numbering,
     Terminal,
     Plug,
@@ -203,7 +204,7 @@ pub enum Icon {
 
 impl Icon {
     /// Every icon, for the tests.
-    pub const ALL: [Icon; 186] = [
+    pub const ALL: [Icon; 187] = [
         Icon::File, Icon::FileNew, Icon::SchematicPage, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
         Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::Copy, Icon::Paste,
         Icon::Delete, Icon::Rotate, Icon::Mirror, Icon::Align, Icon::Distribute, Icon::Move, Icon::MultiCopy, Icon::Find, Icon::Select,
@@ -212,7 +213,7 @@ impl Icon {
         Icon::Text, Icon::PathText, Icon::SpecialText, Icon::Line, Icon::Rect, Icon::Circle, Icon::Ellipse, Icon::Arc, Icon::Sector, Icon::Polyline,
         Icon::Polygon, Icon::Image, Icon::Dimension, Icon::Comment, Icon::Markup, Icon::AutoConnect, Icon::KeepConnections, Icon::Route, Icon::SnapEndpoint, Icon::SnapMidpoint, Icon::SnapIntersection, Icon::SnapPerpendicular, Icon::SnapTangent, Icon::SnapCentre, Icon::Join, Icon::Layer,
         Icon::Properties, Icon::Fit, Icon::Grid, Icon::Pins, Icon::RevisionMarks, Icon::MacroBoxes, Icon::WireColours, Icon::Panes,
-        Icon::Workspace, Icon::Theme, Icon::Scale, Icon::Language, Icon::Numbering, Icon::Terminal, Icon::Plug, Icon::Plc, Icon::Parts,
+        Icon::Workspace, Icon::Theme, Icon::Scale, Icon::Language, Icon::Account, Icon::Numbering, Icon::Terminal, Icon::Plug, Icon::Plc, Icon::Parts,
         Icon::Database, Icon::Server, Icon::Vault, Icon::Structure, Icon::Preplanning, Icon::SingleLine, Icon::Cable, Icon::Harness,
         Icon::Field, Icon::Marking, Icon::CrossRef, Icon::Check, Icon::Warning, Icon::Error, Icon::Clock, Icon::Compare,
         Icon::ChangeRequest, Icon::Languages, Icon::Configurator, Icon::Management, Icon::Calculator, Icon::Fluid, Icon::Integration,
@@ -352,6 +353,7 @@ impl Icon {
             Icon::Workspace => "R 1.5 2 6 5 ; R 9 2 5.5 5 ; R 1.5 9 6 5 ; R 9 9 5.5 5",
             Icon::Theme => "C 8 8 6 ; F 8 2 10.3 2.5 12.2 3.8 13.5 5.7 14 8 13.5 10.3 12.2 12.2 10.3 13.5 8 14",
             Icon::Scale => "M 2.5 13.5 13.5 2.5 ; M 8.5 2.5 13.5 2.5 13.5 7.5 ; M 2.5 8.5 2.5 13.5 7.5 13.5",
+            Icon::Account => "C 8 5 3 ; M 2 14 2 12 3 10 5 9 11 9 13 10 14 12 14 14",
             Icon::Language => "C 8 8 6.5 ; E 8 8 3 6.5 ; M 1.5 8 14.5 8",
             Icon::Numbering => "M 6 2 5 14 ; M 11 2 10 14 ; M 2.5 5.5 14 5.5 ; M 2 10.5 13.5 10.5",
             Icon::Terminal => "R 4 1.5 8 13 ; C 8 5 1.5 ; C 8 11 1.5 ; M 1 5 4 5 ; M 12 11 15 11",

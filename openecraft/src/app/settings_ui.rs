@@ -300,7 +300,6 @@ impl App {
             ui.label(tr("Title bar"));
             ui.vertical(|ui| {
                 ui.checkbox(&mut self.shell.frame_stats, tr("Show the frame time and the frames per second"));
-                ui.checkbox(&mut self.shell.discord_button, tr("Show the button of the Discord server"));
                 if self.title_bar_choice() && self.driver_frame {
                     ui.add_enabled(false, egui::Checkbox::new(&mut true, tr("Use the title bar of the system")))
                         .on_disabled_hover_text(tr("This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it"));
