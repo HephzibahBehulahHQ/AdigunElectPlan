@@ -8,7 +8,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 def native_input(path):
-    return bool(path) and not path.startswith(('development/', 'scripts/adigun/', 'tests/adigun/')) and path not in {'.github/workflows/publish.yml', 'PROJECT_STATUS.md'}
+    return bool(path) and (path == 'scripts/adigun/restore_source_times.py' or not path.startswith(('development/', 'scripts/adigun/', 'tests/adigun/'))) and path not in {'.github/workflows/publish.yml', 'PROJECT_STATUS.md'}
 
 
 REQUIRED = ['Run cargo test --workspace --locked', 'Run cargo clippy --workspace --all-targets --locked -- -D warnings', 'Run cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --target wasm32-unknown-unknown --locked -- -D warnings']
