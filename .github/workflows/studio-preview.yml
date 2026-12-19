@@ -29,6 +29,10 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.97.0
         with:
           targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: electplan-native-preview
+          cache-on-failure: true
       - uses: taiki-e/install-action@v2
         with:
           tool: trunk@0.22.1,cargo-about@0.9.3
@@ -78,6 +82,10 @@ jobs:
         with:
           components: clippy
           targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: electplan-native-checks
+          cache-on-failure: true
       - name: Native GUI dependencies
         run: |
           sudo apt-get update
