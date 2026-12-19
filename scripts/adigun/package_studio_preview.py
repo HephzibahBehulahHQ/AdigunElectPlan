@@ -13,7 +13,7 @@ assert list(native.glob('*.wasm')), 'Native source WebAssembly is missing'
 shutil.copytree(root / 'site', out, dirs_exist_ok=True)
 shutil.copytree(native, out / 'studio', dirs_exist_ok=True)
 config = {
-    'partsServer': '', 'projectServer': '',
+    'partsServer': '/parts', 'projectServer': '/projects',
     'legal': {
         'name': 'Hephzibah Behulah',
         'text': 'AdigunElectPlan native Studio review build. Original and third-party licences accompany this distribution.',

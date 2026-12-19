@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: electplan-studio-preview-${{ github.ref }}
+  group: electplan-studio-preview-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   preview:
@@ -34,7 +34,26 @@ jobs:
           tool: trunk@0.22.1,cargo-about@0.9.3
       - name: Build actual native editor from this source
         working-directory: openecraft
-        run: trunk build --release --config Trunk.preview.toml
+        run: |
+          set +e
+          trunk build --release --config Trunk.preview.toml > ../native-preview-build.log 2>&1
+          result=$?
+          tail -n 100 ../native-preview-build.log
+          if [ "$result" -ne 0 ]; then
+            python3 - <<'PYLOG'
+          import pathlib, re
+          lines = pathlib.Path('../native-preview-build.log').read_text(errors='replace').splitlines()
+          selected = []
+          for i, line in enumerate(lines):
+              if re.search(r'error\[|error:|failed|Caused by', line, re.I):
+                  selected.extend(lines[max(0, i-1):i+12])
+          text = '\n'.join(selected or lines[-30:])[-14000:]
+          text = re.sub(r'https?://[^\s]+', '[URL]', text)
+          text = text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print('::error title=Native Studio build diagnostics::' + text)
+          PYLOG
+          fi
+          exit "$result"
       - name: Package independent review website
         run: |
           python3 scripts/adigun/package_studio_preview.py
