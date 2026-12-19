@@ -419,6 +419,11 @@ fn insert_next_to(tree: &mut Tree<Pane>, anchor: TileId, new: TileId, dir: Linea
 }
 
 impl Hidden {
+    /// Choose the UI edge without modifying a project or a document view.
+    pub fn set_edge(&mut self, pane: Pane, edge: Edge) {
+        if let Some(item) = self.0.iter_mut().find(|item| item.pane == pane) { item.edge = edge; }
+    }
+
     /// Takes a pane out of the tree to the edge it sits at; `false` for a document, a
     /// pane not in the tree or one that cannot be closed.
     pub fn hide(&mut self, tree: &mut Tree<Pane>, pane: Pane) -> bool {

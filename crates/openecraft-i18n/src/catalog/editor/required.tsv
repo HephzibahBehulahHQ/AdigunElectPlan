@@ -496,6 +496,7 @@ Calculations	Berechnungen	Calculs	Cálculos
 Calling {}…	Ruft {} auf…	Appel de {}…	Llamando a {}…
 Cancel / select tool / clear selection	Abbrechen / Werkzeug wählen / Auswahl aufheben	Annuler / choisir l'outil / effacer la sélection	Cancelar / seleccionar herramienta / borrar selección
 Cancelling	Wird abgebrochen	Annulation en cours	Cancelando
+Canvas panels	Canvas-Bereiche	Panneaux du canevas	Paneles del lienzo
 Card	Karte	Carte	Tarjeta
 Cards without station: {}	Karten ohne Station: {}	Cartes sans station : {}	Tarjetas sin estación: {}
 Cavity plug	Blindstopfen	Bouchon d'alvéole	Tapón de cavidad
@@ -1520,6 +1521,7 @@ Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Beim Klicken, Ve
 Help	Hilfe	Aide	Ayuda
 Hide	Ausblenden	Masquer	Ocultar
 Hide PV modules	PV-Module ausblenden	Masquer les modules photovoltaïques	Ocultar los módulos fotovoltaicos
+Hide all	Alle ausblenden	Tout masquer	Ocultar todo
 Hide ceiling	Decke ausblenden	Masquer le plafond	Ocultar el techo
 Hide pane to edge	Fenster an den Rand ausblenden	Masquer le panneau sur le bord	Ocultar panel en el borde
 Hide the Discord button (shown again in Settings › Appearance)	Discord-Schaltfläche ausblenden (wieder einblenden unter Einstellungen › Erscheinungsbild)	Masquer le bouton Discord (réaffiché dans Paramètres › Apparence)	Ocultar el botón de Discord (se vuelve a mostrar en Ajustes › Apariencia)
@@ -1782,6 +1784,7 @@ Left and right	Links und rechts	À gauche et à droite	Izquierda y derecha
 Left button	Linke Taste	Bouton gauche	Botón izquierdo
 Left edges	Linke Kanten	Bords gauches	Bordes izquierdos
 Left leaf	Linker Flügel	Vantail gauche	Hoja izquierda
+Left panels	Linke Bereiche	Panneaux de gauche	Paneles izquierdos
 Legend	Legende	Légende	Leyenda
 Legend plates (door devices)	Bezeichnungsschilder (Türgeräte)	Plaques de repérage (appareils de porte)	Placas de leyenda (equipos de puerta)
 Length from the node to the device	Länge vom Knoten bis zum Gerät	Longueur du nœud à l'appareil	Longitud del nodo al aparato
@@ -1923,6 +1926,7 @@ Measures against common cause failure (at least 65 points)	Maßnahmen gegen Ausf
 Media	Multimedia	Multimédia	Multimedia
 Media field	Multimediafeld	Champ multimédia	Campo multimedia
 Median illuminance outside	Median der Beleuchtungsstärke im Freien	Médiane de l'éclairement extérieur	Mediana de la iluminancia exterior
+Menus	Menüs	Menus	Menús
 Merge a symbol library file	Eine Symbolbibliotheksdatei zusammenführen	Fusionner un fichier de bibliothèque de symboles	Combinar un archivo de biblioteca de símbolos
 Merged with the parts already known: {}	Mit bereits bekannten Artikeln zusammengeführt: {}	Fusionnés avec les articles déjà connus : {}	Combinados con los artículos ya conocidos: {}
 Message	Meldung	Message	Mensaje
@@ -2879,6 +2883,7 @@ Reset to level above	Auf die Ebene darüber zurücksetzen	Revenir au niveau sup�
 Reset to standard	Auf Standard zurücksetzen	Rétablir la valeur standard	Restablecer al estándar
 Restart and update	Neu starten und aktualisieren	Redémarrer et mettre à jour	Reiniciar y actualizar
 Restore	Wiederherstellen	Restaurer	Restaurar
+Restore all	Alle wiederherstellen	Tout restaurer	Restaurar todo
 Restore down	Verkleinern	Restaurer	Restaurar
 Resulting: {} · {} · {} · {} m	Ergebnis: {} · {} · {} · {} m	Résultat : {} · {} · {} · {} m	Resultado: {} · {} · {} · {} m
 Results of an earlier state: the project changed since it was last checked	Ergebnisse eines früheren Stands: Das Projekt wurde seit der letzten Prüfung geändert	Résultats d'un état antérieur : le projet a changé depuis la dernière vérification	Resultados de un estado anterior: el proyecto cambió desde la última comprobación
@@ -2907,6 +2912,7 @@ Right click a message in the Messages pane to change its level.	Rechtsklick auf 
 Right click for more	Rechtsklick für mehr	Clic droit pour plus	Clic derecho para más
 Right edges	Rechte Kanten	Bords droits	Bordes derechos
 Right neighbour	Rechter Nachbar	Voisine de droite	Vecino derecho
+Right panels	Rechte Bereiche	Panneaux de droite	Paneles derechos
 Right-click the route to add a control point, then drag it	Rechtsklick auf die Verlegung fügt einen Stützpunkt hinzu, dann ziehen	Clic droit sur le tracé pour ajouter un point de passage, puis faites-le glisser	Clic derecho en el recorrido para añadir un punto de paso y luego arrástrelo
 Rights	Rechte	Droits	Derechos
 Risers	Steigungen	Contremarches	Contrahuellas
@@ -3332,6 +3338,7 @@ Stations and racks	Stationen und Baugruppenträger	Stations et châssis	Estacion
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stationen für CPUs und Buskoppler, Bussysteme, Steckplätze, Anfangsadressen, Adressen der Punkte, IP-Adressen und eine Linientopologie	Stations pour CPU et coupleurs de bus, systèmes de bus, emplacements, adresses de début, adresses des points, adresses IP et une topologie en ligne	Estaciones para CPU y acopladores de bus, sistemas de bus, slots, direcciones iniciales, direcciones de los puntos, direcciones IP y una topología en línea
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Stationen, Baugruppen, Adressen, Subnetze und Variablenkommentare aus einem SPS-Werkzeug	Stations, modules, adresses, sous-réseaux et commentaires de variables depuis un outil automate	Estaciones, módulos, direcciones, subredes y comentarios de variables desde una herramienta PLC
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Stationen, Baugruppenträger, Baugruppen, Bussysteme, AutomationML-Austausch mit SPS-Werkzeugen	Stations, châssis, modules, systèmes de bus, échange AutomationML avec les outils automate	Estaciones, bastidores, módulos, sistemas de bus, intercambio AutomationML con herramientas PLC
+Status bar	Statusleiste	Barre d’état	Barra de estado
 Step	Schrittweite	Pas	Paso
 Step {} of {}: {}	Schritt {} von {}: {}	Étape {} sur {} : {}	Paso {} de {}: {}
 Steps separated by |: trim, upper, lower, prefix:text, suffix:text, strip:text, replace:old=new	Schritte, getrennt durch |: trim (Leerzeichen entfernen), upper (groß), lower (klein), prefix:Text (voranstellen), suffix:Text (anhängen), strip:Text (vorne entfernen), replace:alt=neu (ersetzen)	Étapes séparées par | : trim (espaces), upper (majuscules), lower (minuscules), prefix:texte (préfixe), suffix:texte (suffixe), strip:texte (retirer au début), replace:ancien=nouveau (remplacer)	Pasos separados por |: trim (espacios), upper (mayúsculas), lower (minúsculas), prefix:texto (prefijo), suffix:texto (sufijo), strip:texto (quitar al inicio), replace:viejo=nuevo (reemplazar)
@@ -3794,6 +3801,7 @@ Toggle corner direction while drawing wires	Eckrichtung beim Zeichnen von Leitun
 Toggle routing around symbols (wire tool)	Führung um Symbole ein / aus (Verbindungswerkzeug)	Activer / désactiver le contournement des symboles (outil fil)	Activar / desactivar el trazado alrededor de símbolos (herramienta de cable)
 Too bright	Zu hell	Trop clair	Demasiado claro
 Too dark	Zu dunkel	Trop sombre	Demasiado oscuro
+Toolbar	Werkzeugleiste	Barre d’outils	Barra de herramientas
 Top and bottom	Oben und unten	En haut et en bas	Arriba y abajo
 Top edges	Obere Kanten	Bords supérieurs	Bordes superiores
 Top left	Oben links	En haut à gauche	Arriba a la izquierda

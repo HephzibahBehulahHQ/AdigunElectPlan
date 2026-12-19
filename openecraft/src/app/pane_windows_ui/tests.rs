@@ -36,7 +36,7 @@ fn the_3d_view_opens_in_a_window_of_its_own() {
     frame(&mut app, &ctx);
     assert_eq!(app.shell.windows.find(Pane::LayoutView), Some(id), "drawn without losing its pane");
     assert!(app.window_placed.contains_key(&id));
-    assert!(app.pane_window_title(id).contains("OpenECraft"));
+    assert!(app.pane_window_title(id).contains("AdigunElectPlan"));
 
     // Showing it again brings its window to the front, nothing else.
     app.show_pane(Pane::LayoutView);

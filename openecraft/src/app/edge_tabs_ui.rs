@@ -38,6 +38,14 @@ impl App {
         }
     }
 
+    /// Reserve space inside overlays only; the native drawing rectangle is unchanged.
+    fn studio_top(&self, ctx: &egui::Context) -> f32 {
+        if !self.ribbon.chrome[0] && !self.ribbon.chrome[1] { return 8.0; }
+        ctx.memory(|m| m.area_rect(egui::Id::unique("adigun-studio-bars")))
+            .map(|r| r.bottom() - ctx.content_rect().top() + 8.0)
+            .unwrap_or(80.0)
+    }
+
     /// The strips of edge tabs around the dock; what the pointer does on them.
     pub(super) fn edge_tabs(&mut self, ui: &mut egui::Ui) -> PeekInput {
         let mut input = PeekInput::default();
@@ -56,8 +64,17 @@ impl App {
                 Edge::Right => egui::Panel::right("edge_tabs_right"),
                 Edge::Bottom => egui::Panel::bottom("edge_tabs_bottom"),
             };
-            let frame = egui::Frame::NONE.fill(ui.visuals().panel_fill).inner_margin(1);
+            let shown = match edge { Edge::Left => self.ribbon.chrome[2], Edge::Right => self.ribbon.chrome[3], Edge::Bottom => self.ribbon.chrome[4] };
+            let frame = egui::Frame::NONE.fill(if shown { ui.visuals().panel_fill } else { egui::Color32::TRANSPARENT }).inner_margin(1);
             panel.exact_size(STRIP).resizable(false).frame(frame).show(ui, |ui| {
+                if edge != Edge::Bottom && shown {
+                    ui.add_space(self.studio_top(ui.ctx()));
+                    if edge == Edge::Left {
+                        self.icon_cmd(ui, Cmd::NewProject);
+                        self.icon_cmd(ui, Cmd::InsertCenter);
+                        ui.separator();
+                    }
+                }
                 // Many or long tabs scroll along the strip (the wheel, without a bar).
                 let (scroll, layout) = match edge {
                     Edge::Bottom => (egui::ScrollArea::horizontal(), egui::Layout::left_to_right(egui::Align::Center)),
@@ -66,6 +83,7 @@ impl App {
                 let scroll = scroll.id_salt(("edge_tabs", edge)).auto_shrink(false).scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden);
                 scroll.show(ui, |ui| ui.with_layout(layout, |ui| {
                     for pane in panes {
+                        if !shown { continue; }
                         let r = self.edge_tab(ui, pane, edge);
                         if r.clicked() {
                             input.clicked = Some(pane);
@@ -94,10 +112,7 @@ impl App {
     /// and right edges.
     fn edge_tab(&self, ui: &mut egui::Ui, pane: Pane, edge: Edge) -> egui::Response {
         let title = self.pane_title(pane).text().to_string();
-        let font = egui::TextStyle::Button.resolve(ui.style());
-        let galley = ui.painter().layout_no_wrap(title, font, egui::Color32::PLACEHOLDER);
-        let long = galley.size().x + 30.0;
-        let size = if edge == Edge::Bottom { egui::vec2(long, STRIP - 2.0) } else { egui::vec2(STRIP - 2.0, long) };
+        let size = egui::Vec2::splat(STRIP - 2.0);
         let (rect, r) = ui.allocate_exact_size(size, egui::Sense::click());
         let open = self.peek.pane() == Some(pane);
         let visuals = ui.style().interact_selectable(&r, open);
@@ -107,15 +122,8 @@ impl App {
         let color = visuals.text_color();
         let icon_at = if edge == Edge::Bottom { egui::pos2(rect.left() + 11.0, rect.center().y) } else { egui::pos2(rect.center().x, rect.top() + 11.0) };
         icons::paint(ui.painter(), egui::Rect::from_center_size(icon_at, egui::Vec2::splat(13.0)), super::dock_ui::pane_icon(pane), color);
-        let h = galley.size().y;
-        let text = if edge == Edge::Bottom {
-            egui::epaint::TextShape::new(egui::pos2(rect.left() + 22.0, rect.center().y - h / 2.0), galley, color)
-        } else {
-            // Turned a quarter clockwise about its top left corner.
-            egui::epaint::TextShape::new(egui::pos2(rect.center().x + h / 2.0, rect.top() + 22.0), galley, color).with_angle(std::f32::consts::FRAC_PI_2)
-        };
-        ui.painter().add(text);
-        r
+        r.on_hover_text(title)
+
     }
 
     /// The hidden pane shown over the dock, anchored to its edge.
@@ -134,7 +142,10 @@ impl App {
         }
         let Some(pane) = self.peek.pane() else { return };
         let Some(edge) = self.shell.hidden.edge_of(pane) else { return };
-        let dock = self.dock_rect;
+        let mut dock = self.dock_rect;
+        dock.min.y = dock.min.y.max(ctx.content_rect().top() + self.studio_top(ctx));
+        dock.max.y = dock.max.y.min(ctx.content_rect().bottom() - 48.0);
+        if dock.height() < 60.0 { return; }
         let [w, h] = match pane {
             Pane::Tool(t) => t.window_size(),
             _ => [300.0, 240.0],

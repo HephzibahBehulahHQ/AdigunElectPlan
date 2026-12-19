@@ -19,17 +19,20 @@ pub struct RibbonUi {
     pub tips: Option<Tips>,
     pub alt_down: bool,
     pub alt_used: bool,
+    pub chrome: [bool; 5],
+    pub studio_ready: bool,
 }
 
 impl Default for RibbonUi {
     fn default() -> Self {
-        RibbonUi { tab: TabId::Home, custom: Default::default(), tips: None, alt_down: false, alt_used: false }
+        RibbonUi { tab: TabId::Home, custom: Default::default(), tips: None, alt_down: false, alt_used: false, chrome: [true; 5], studio_ready: false }
     }
 }
 
 impl RibbonUi {
     /// The context tab of a workspace comes to the front, a hidden one goes.
     pub fn follow_workspace(&mut self, w: Workspace) {
+        self.studio_ready = false;
         match w {
             Workspace::Panel => self.tab = TabId::LayoutSpace,
             Workspace::Wiring | Workspace::Mounting => self.tab = TabId::Wiring,

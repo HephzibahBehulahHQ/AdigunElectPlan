@@ -1,0 +1,14 @@
+[build]
+target = "index.html"
+dist = "../target/studio-preview"
+public_url = "./"
+
+[[hooks]]
+stage = "post_build"
+command = "bash"
+command_arguments = ["../installer/web/licenses.sh"]
+
+[[hooks]]
+stage = "post_build"
+command = "cargo"
+command_arguments = ["run", "--release", "-p", "openecraft-i18n", "--example", "catalogs"]

@@ -1,0 +1,58 @@
+use super::*;
+
+fn frame(app: &mut App, ctx: &egui::Context, size: egui::Vec2) -> egui::Rect {
+    let mut drawing = egui::Rect::NOTHING;
+    ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, size)), ..Default::default() }, |ui| {
+        let idx = std::mem::take(&mut app.session.index);
+        egui::CentralPanel::default().show(ui, |ui| app.docked(ui, &idx));
+        drawing = app.dock_rect;
+        app.session.index = idx;
+        app.studio_hud(ctx);
+    }).drop_without_applying_deltas();
+    drawing
+}
+
+#[test]
+fn native_menu_popups_and_hidden_chrome_do_not_resize_or_edit_the_drawing() {
+    for size in [egui::vec2(1440.0, 900.0), egui::vec2(1024.0, 768.0)] {
+        let ctx = egui::Context::default();
+        let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+        for pane in crate::dock::panes(&app.dock) {
+            if !pane.is_document() { app.shell.hidden.hide(&mut app.dock, pane); }
+        }
+        frame(&mut app, &ctx, size);
+        let before = frame(&mut app, &ctx, size);
+        let project = app.session.prj.to_json();
+        for tab in app.shown_tabs() {
+            egui::Popup::open_id(&ctx, egui::Id::unique(("adigun-native-menu", ribbon::tab(tab).key)));
+            assert_eq!(frame(&mut app, &ctx, size), before, "menu {:?} resized the drawing", tab);
+        }
+        app.show_pane(Pane::Properties);
+        assert_eq!(frame(&mut app, &ctx, size), before, "properties overlay resized the drawing");
+        app.peek.close();
+        app.ribbon.chrome = [false; 5];
+        assert_eq!(frame(&mut app, &ctx, size), before);
+        app.ribbon.chrome = [true; 5];
+        assert_eq!(frame(&mut app, &ctx, size), before);
+        assert_eq!(app.session.prj.to_json(), project, "UI visibility changed project data");
+    }
+}
+
+#[test]
+fn a_native_document_window_cannot_cover_the_floating_controls() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let size = egui::vec2(1440.0, 900.0);
+    for _ in 0..3 {
+        ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, size)), ..Default::default() }, |_| {
+            app.studio_hud(&ctx);
+            egui::Area::new(egui::Id::unique("native-document-window-layer-regression"))
+                .order(egui::Order::Middle).fixed_pos(egui::Pos2::ZERO).show(&ctx, |ui| {
+                    ui.set_min_size(size);
+                    ui.label("Native document window");
+                });
+        }).drop_without_applying_deltas();
+    }
+    let layer = ctx.layer_id_at(egui::pos2(30.0, 25.0)).expect("the File button is present");
+    assert_eq!(layer.id, egui::Id::unique("adigun-studio-bars"));
+}

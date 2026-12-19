@@ -62,7 +62,7 @@ impl App {
         let Some(w) = self.shell.windows.get(id) else { return String::new() };
         let shown = dock::visible(&w.tree);
         let names: Vec<String> = shown.iter().map(|p| self.pane_title(*p).text().to_string()).collect();
-        format!("{} – OpenECraft", names.join(" + "))
+        format!("{} – AdigunElectPlan", names.join(" + "))
     }
 
     /// Draws the tree of a window. Only the tree is out of `windows` meanwhile: the

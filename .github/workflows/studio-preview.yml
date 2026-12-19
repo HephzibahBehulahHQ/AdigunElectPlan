@@ -1,0 +1,119 @@
+name: Native Studio review preview
+on:
+  push:
+    branches: [fix/native-studio-layout-and-branding]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: electplan-studio-preview-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_BUILD_JOBS: '4'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_WEB_OPT_LEVEL: '1'
+      CARGO_PROFILE_WEB_DEBUG: '0'
+      CARGO_PROFILE_WEB_LTO: 'false'
+      CARGO_PROFILE_WEB_CODEGEN_UNITS: '16'
+      CARGO_PROFILE_WEB_STRIP: symbols
+      CARGO_PROFILE_RELEASE_OPT_LEVEL: '0'
+      CARGO_PROFILE_RELEASE_DEBUG: '0'
+      CARGO_PROFILE_RELEASE_LTO: 'false'
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: electplan-native-preview
+          cache-on-failure: true
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.22.1,cargo-about@0.9.3
+      - name: Build actual native editor from this source
+        working-directory: openecraft
+        run: |
+          set +e
+          trunk build --release --config Trunk.preview.toml > ../native-preview-build.log 2>&1
+          result=$?
+          tail -n 100 ../native-preview-build.log
+          if [ "$result" -ne 0 ]; then
+            python3 - <<'PYLOG'
+          import pathlib, re
+          lines = pathlib.Path('../native-preview-build.log').read_text(errors='replace').splitlines()
+          selected = []
+          for i, line in enumerate(lines):
+              if re.search(r'error\[|error:|wasm-validator error|Fatal:|failed|Caused by', line, re.I):
+                  selected.extend(lines[max(0, i-1):i+12])
+                  if len(selected) > 85: break
+          text = '\n'.join((selected or lines[:70]) + lines[-15:])[:14000]
+          text = re.sub(r'https?://[^\s]+', '[URL]', text)
+          text = text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print('::error title=Native Studio build diagnostics::' + text)
+          PYLOG
+          fi
+          exit "$result"
+      - name: Package independent review website
+        run: |
+          python3 scripts/adigun/package_studio_preview.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: electplan-working-studio-preview-${{ github.sha }}
+          path: target/review-website
+          include-hidden-files: true
+          retention-days: 1
+  native-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_PROFILE_TEST_OPT_LEVEL: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          components: clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: electplan-native-checks
+          cache-on-failure: true
+      - name: Native GUI dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
+      - run: cargo test --workspace --locked
+  native-lints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          components: clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: electplan-native-checks
+          cache-on-failure: true
+      - name: Native GUI dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - if: ${{ !cancelled() }}
+        run: cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --target wasm32-unknown-unknown --locked -- -D warnings

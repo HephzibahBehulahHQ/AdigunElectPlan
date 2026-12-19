@@ -86,7 +86,7 @@ impl App {
                             ui.label(tr_fmt!("Build {}", build));
                         }
                         ui.label(tr("An open electrical CAE editor in the spirit of EPLAN Electric P8."));
-                        ui.hyperlink("https://github.com/nilres/OpenECraft");
+                        ui.hyperlink("https://github.com/HephzibahBehulahHQ/AdigunElectPlan");
                     }
                     Section::Legal => {
                         let notice = self.help.legal.get_or_insert_with(openecraft_ui::io::site_legal);

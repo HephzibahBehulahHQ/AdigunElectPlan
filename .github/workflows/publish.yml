@@ -6,23 +6,61 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: electplan-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   package:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python scripts/adigun/audit_source.py
+      - run: python3 scripts/adigun/audit_source_test.py
+      - run: python3 scripts/adigun/verify_native_candidate_test.py
       - run: node scripts/adigun/product-release-gate.mjs --report
       - run: node scripts/adigun/electplan-reviewed-release.mjs
       - run: node --test scripts/adigun/electplan-reviewed-release.test.mjs
-      - run: python scripts/adigun/build_site.py
+      - name: Verify identical native source before packaging
+        run: python3 scripts/adigun/verify_native_candidate.py --source-only
+      - name: Resolve this product's approved native artifact
+        id: candidate
+        run: |
+          python3 - <<'PYMETA'
+          import json, os
+          r = json.load(open('development/native-studio-candidate.json'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('name=' + r['artifactName'] + '\n')
+              f.write('run=' + str(r['validationRun']) + '\n')
+          PYMETA
+      - uses: actions/download-artifact@v4
+        id: native_candidate
+        continue-on-error: true
+        with:
+          name: ${{ steps.candidate.outputs.name }}
+          run-id: ${{ steps.candidate.outputs.run }}
+          github-token: ${{ github.token }}
+          path: target/approved-native-package
+      # An expired CI cache never makes the independent source checkout unbuildable.
+      - uses: dtolnay/rust-toolchain@1.97.0
+        if: steps.native_candidate.outcome != 'success'
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: taiki-e/install-action@v2
+        if: steps.native_candidate.outcome != 'success'
+        with:
+          tool: trunk@0.22.1,cargo-about@0.9.3
+      - name: Package actual product-native Studio
+        run: |
+          if [ "${{ steps.native_candidate.outcome }}" = success ]; then
+            export ELECTPLAN_NATIVE_DIR="$GITHUB_WORKSPACE/target/approved-native-package/studio"
+          fi
+          python3 scripts/adigun/build_site.py
+
       - run: node --version
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium
@@ -31,6 +69,20 @@ jobs:
       - run: node tests/adigun/cinematic.cjs
         env:
           SITE_URL: http://127.0.0.1:8765/
+      # Browser checks can run while the complete native suite is running.
+      # No distributable artifact is uploaded until all three native gates pass.
+      - name: Require all mandatory native gates before releasing the package
+        run: |
+          python3 scripts/adigun/verify_native_candidate.py --wait
+          python3 - <<'PYRECEIPT'
+          import json, pathlib
+          path = pathlib.Path('dist/release.json')
+          receipt = json.loads(path.read_text())
+          receipt['native_ci_verified'] = True
+          path.write_text(json.dumps(receipt, indent=2) + '\n')
+          PYRECEIPT
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v4
         with:
           name: adigunelectplan-site

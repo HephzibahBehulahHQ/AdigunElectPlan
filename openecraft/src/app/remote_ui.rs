@@ -4,7 +4,7 @@ use crate::server_save::{Facts, State};
 use crate::remote::{Blocked, Link, NameError, Remote, Reply, Sent};
 use egui::{Color32, RichText};
 use openecraft_core::collab::{restore, valid_name, Failure, Grant, KeptReason, Opened, ProjectRight, Right, Shared, Snapshot, Subject, Target};
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::{product_tr as tr, product_tr_fmt as tr_fmt};
 use crate::startup::ReconnectState;
 pub(crate) use openecraft_panes::app::remote_ui::*;
 

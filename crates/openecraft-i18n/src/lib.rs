@@ -8,11 +8,13 @@
 //! moves every text to the file of its area.
 
 mod catalog;
+mod brand;
 pub mod hyphen;
 pub mod page;
 pub mod scan;
 mod translate;
 
 pub use catalog::AREAS;
+pub use brand::{tr as product_tr, tr_args as product_tr_args};
 
 pub use translate::*;
