@@ -26,6 +26,8 @@ jobs:
       OPENECRAFT_BUILD_ID: ${{ github.sha }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: dtolnay/rust-toolchain@1.97.0
         with:
           targets: wasm32-unknown-unknown
@@ -34,6 +36,8 @@ jobs:
           shared-key: electplan-native-preview
           cache-on-failure: true
           cache-workspace-crates: true
+      - name: Restore source change times for correct Cargo cache reuse
+        run: python3 scripts/adigun/restore_source_times.py
       - uses: taiki-e/install-action@v2
         with:
           tool: trunk@0.22.1,cargo-about@0.9.3
@@ -80,6 +84,8 @@ jobs:
       CARGO_PROFILE_TEST_OPT_LEVEL: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: dtolnay/rust-toolchain@1.97.0
         with:
           components: clippy
@@ -89,6 +95,8 @@ jobs:
           shared-key: electplan-native-checks
           cache-on-failure: true
           cache-workspace-crates: true
+      - name: Restore source change times for correct Cargo cache reuse
+        run: python3 scripts/adigun/restore_source_times.py
       - name: Native GUI dependencies
         run: |
           sudo apt-get update
@@ -107,6 +115,8 @@ jobs:
       CARGO_PROFILE_TEST_DEBUG: '0'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: dtolnay/rust-toolchain@1.97.0
         with:
           components: clippy
@@ -116,6 +126,8 @@ jobs:
           shared-key: electplan-native-checks
           cache-on-failure: true
           cache-workspace-crates: true
+      - name: Restore source change times for correct Cargo cache reuse
+        run: python3 scripts/adigun/restore_source_times.py
       - name: Native GUI dependencies
         run: |
           sudo apt-get update
