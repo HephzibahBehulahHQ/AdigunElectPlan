@@ -20,8 +20,8 @@
   "verification_scope": "Fresh local product browser checks of exact native artifact, not a hosted private-Site browser or account-service certification. The private transport reassembles exactly the compiled bytes and passes independent module/hash validation.",
   "native_gates": "All three mandatory native CI commands must succeed before the production publisher packages this candidate.",
   "unchanged_scope": "Product landing source and features, original project format/technical IDs, actual component library, existing sample authorship and native source licences.",
-  "maintenanceValidationSource": "9d6aa348b78c6fcb152d8753bde08f8481d33db5",
-  "maintenanceScope": "Metadata regression now expects AdigunElectPlan; native description is144 characters within unchanged bounds. Native Studio layout and models remain identical to the approved milestone. Complete native suite and both Clippy checks are required for publication.",
+  "maintenanceValidationSource": "9caf0038a4bb3c23eef0c548ded02595b06eae11",
+  "maintenanceScope": "Metadata and two inherited website fixtures align with the preserved archive paths and AdigunElectPlan Software label. Source timestamps are restored to real last-change commit times for Cargo caching; contents and test selection remain unchanged. Actual approved native layout/models remain unchanged.",
   "nativeCabinetCheck": {
     "realDepthEditMillimetres": [
       250,
