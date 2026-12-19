@@ -29,20 +29,41 @@ impl App {
         if !self.shown_tabs().contains(&self.ribbon.tab) {
             self.ribbon.tab = TabId::Home;
         }
-        self.quick_access(ui);
-        self.tab_row(ui);
-        let peek = matches!(self.ribbon.tips, Some(Tips::Commands(_)));
-        if (!self.shell.ribbon_minimized || peek) && self.backstage.is_none() {
-            ui.add_space(2.0);
-            // Every tab is as high as three small buttons and the group titles; groups
-            // that do not fit collapse into one button each (no scroll bar).
-            let height = ROW * 3.0 + 14.0 + ui.spacing().item_spacing.y;
-            let (rect, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), height), egui::Sense::hover());
-            let mut groups = ui.new_child(egui::UiBuilder::new().max_rect(rect).layout(egui::Layout::left_to_right(egui::Align::Min)));
-            groups.set_clip_rect(rect.intersect(ui.clip_rect()));
-            self.ribbon_groups(&mut groups, rect.width());
+        if self.ribbon.chrome[0] { self.tab_row(ui); }
+        if self.ribbon.chrome[1] { self.quick_access(ui); }
+    }
+
+    pub(super) fn studio_hud(&mut self, ctx: &egui::Context) {
+        let viewport = ctx.content_rect();
+        egui::Area::new(egui::Id::unique("adigun-studio-bars")).fixed_pos(viewport.min + egui::vec2(8.0, 8.0)).show(ctx, |ui| {
+            ui.set_width((viewport.width() - 16.0).max(100.0));
+            egui::Frame::popup(ui.style()).show(ui, |ui| self.ribbon_bar(ui));
+        });
+        if self.ribbon.chrome[4] {
+            egui::Area::new(egui::Id::unique("adigun-studio-status")).anchor(egui::Align2::LEFT_BOTTOM, egui::vec2(8.0, -8.0)).show(ctx, |ui| {
+                ui.set_width((viewport.width() - 205.0).max(80.0));
+                egui::Frame::popup(ui.style()).show(ui, |ui| self.status_bar(ui));
+            });
         }
-        ui.add_space(2.0);
+        egui::Area::new(egui::Id::unique("adigun-canvas-panels")).anchor(egui::Align2::RIGHT_BOTTOM, egui::vec2(-8.0, -8.0)).show(ctx, |ui| {
+            egui::Frame::popup(ui.style()).show(ui, |ui| {
+                ui.menu_button(tr("Canvas panels"), |ui| {
+                    for (n, title) in [openecraft_i18n::tr_const!("Menus"), openecraft_i18n::tr_const!("Toolbar"), openecraft_i18n::tr_const!("Left panels"), openecraft_i18n::tr_const!("Right panels"), openecraft_i18n::tr_const!("Status bar")].iter().enumerate() {
+                        ui.checkbox(&mut self.ribbon.chrome[n], tr(title));
+                    }
+                    if ui.button(tr("Hide all")).clicked() { self.ribbon.chrome = [false; 5]; self.peek.close(); ui.close(); }
+                    if ui.button(tr("Restore all")).clicked() { self.ribbon.chrome = [true; 5]; ui.close(); }
+                    ui.separator();
+                    self.cmd_button(ui, Cmd::NewProject);
+                    self.cmd_button(ui, Cmd::InsertCenter);
+                });
+            });
+        });
+        egui::Area::new(egui::Id::unique("adigun-create-components")).anchor(egui::Align2::LEFT_CENTER, egui::vec2(8.0, 0.0)).show(ctx, |ui| {
+            egui::Frame::popup(ui.style()).show(ui, |ui| {
+                ui.vertical(|ui| { self.icon_cmd(ui, Cmd::NewProject); self.icon_cmd(ui, Cmd::InsertCenter); });
+            });
+        });
     }
 
     fn quick_access(&mut self, ui: &mut egui::Ui) {
@@ -87,6 +108,8 @@ impl App {
                     });
                 }
             }
+            ui.separator();
+            for cmd in [Cmd::ZoomOut, Cmd::ZoomIn, Cmd::FitPage, Cmd::Grid, Cmd::TextTool] { self.icon_cmd(ui, cmd); }
             ui.separator();
             let current = self.workspace;
             ui.add_enabled_ui(!self.closed, |ui| egui::ComboBox::from_id_salt("workspace").selected_text(tr(current.title())).width(130.0).show_ui(ui, |ui| {
@@ -142,9 +165,25 @@ impl App {
             if tips_on_tabs {
                 key_tip(ui, file.rect.center_bottom(), egui::Align2::CENTER_TOP, 'F');
             }
-            if file.on_hover_text(tr(commands::def(Cmd::Backstage).tip)).clicked() {
-                self.run(&ui.ctx().clone(), Cmd::Backstage);
-            }
+            let file = file.on_hover_text(tr(commands::def(Cmd::Backstage).tip));
+            let file_id = egui::Id::unique("adigun-file-menu");
+            let shown_file = egui::Popup::menu(&file).id(file_id).show(|ui| {
+                egui::ScrollArea::vertical().max_height((ui.ctx().content_rect().height() - 70.0).max(80.0)).show(ui, |ui| {
+                    for entry in ribbon::BACKSTAGE {
+                        match *entry {
+                            ribbon::Entry::Separator => { ui.separator(); }
+                            ribbon::Entry::Command(c) => self.cmd_button(ui, c),
+                            ribbon::Entry::Page(p) => {
+                                if ui.add_enabled(self.backstage_enabled(*entry), egui::Button::new(tr(p.title()))).clicked() {
+                                    self.open_backstage_entry(&ui.ctx().clone(), *entry);
+                                    ui.close();
+                                }
+                            }
+                        }
+                    }
+                });
+            });
+            if let Some(inner) = shown_file { menu_leave(ui.ctx(), &file, &inner.response, file_id); }
             for t in shown.iter().map(|id| ribbon::tab(*id)) {
                 let selected = self.ribbon.tab == t.id && self.backstage.is_none();
                 let mut text = RichText::new(tr(t.title));
@@ -155,21 +194,25 @@ impl App {
                 if tips_on_tabs {
                     key_tip(ui, r.rect.center_bottom(), egui::Align2::CENTER_TOP, t.key_tip);
                 }
-                if r.clicked() {
+                let popup_id = egui::Id::unique(("adigun-native-menu", t.key));
+                if r.clicked() { self.ribbon.tab = t.id; self.backstage = None; }
+                if self.ribbon.tips == Some(Tips::Commands(t.id)) && !egui::Popup::is_any_open(ui.ctx()) {
+                    egui::Popup::open_id(ui.ctx(), popup_id);
+                }
+                let width = (ui.ctx().content_rect().width() - 32.0).clamp(240.0, 1150.0);
+                let shown_menu = egui::Popup::menu(&r).id(popup_id).width(width).show(|ui| {
                     self.ribbon.tab = t.id;
-                    self.backstage = None;
-                    if self.shell.ribbon_minimized {
-                        self.ribbon.tips = Some(Tips::Commands(t.id));
-                    }
-                }
-                if r.double_clicked() {
-                    self.shell.ribbon_minimized = !self.shell.ribbon_minimized;
-                }
+                    let height = (ui.ctx().content_rect().height() - 120.0).clamp(100.0, 420.0);
+                    egui::ScrollArea::both().max_height(height).show(ui, |ui| {
+                        ui.horizontal_top(|ui| self.ribbon_groups(ui, width));
+                    });
+                });
+                if let Some(inner) = shown_menu { menu_leave(ui.ctx(), &r, &inner.response, popup_id); }
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 let (icon, tip) = if self.shell.ribbon_minimized { (Icon::ChevronDown, tr("Show the ribbon")) } else { (Icon::ChevronUp, tr("Minimize the ribbon")) };
                 if icons::button(ui, icon, tip).clicked() {
-                    self.shell.ribbon_minimized = !self.shell.ribbon_minimized;
+                    egui::Popup::toggle_id(ui.ctx(), egui::Id::unique(("adigun-native-menu", ribbon::tab(self.ribbon.tab).key)));
                 }
                 if icons::button(ui, Icon::Help, tr("Help")).clicked() {
                     self.run(&ui.ctx().clone(), Cmd::Help);
@@ -552,7 +595,7 @@ impl App {
         match tips {
             Tips::Tabs => {
                 if letter == 'F' {
-                    self.backstage = Some(crate::ribbon::Page::Start);
+                    egui::Popup::open_id(ctx, egui::Id::unique("adigun-file-menu"));
                     self.ribbon.tips = None;
                 } else if let Some(t) = TABS.iter().find(|t| t.key_tip == letter && shown.contains(&t.id)) {
                     self.ribbon.tab = t.id;
@@ -575,4 +618,21 @@ impl App {
             }
         }
     }
+}
+
+/// Mouse-only dismissal: native popups retain their own touch/outside/Escape handling.
+fn menu_leave(ctx: &egui::Context, trigger: &egui::Response, panel: &egui::Response, id: egui::Id) {
+    let (now, touch) = ctx.input(|i| (i.time, i.events.iter().any(|e| matches!(e, egui::Event::Touch { .. }))));
+    let state_id = id.with("adigun-hover-close");
+    let mut state = ctx.data(|d| d.get_temp::<(bool, Option<f64>)>(state_id)).unwrap_or((trigger.hovered() && !touch, None));
+    if trigger.clicked() { state = (trigger.hovered() && !touch, None); }
+    let inside = ctx.pointer_hover_pos().is_some_and(|p| trigger.rect.union(panel.rect).expand(5.0).contains(p)
+        || ctx.layer_id_at(p).is_some_and(|layer| layer.order == egui::Order::Foreground));
+    if inside { state.1 = None; }
+    else if state.0 {
+        let since = state.1.get_or_insert(now);
+        if now - *since >= 0.18 { egui::Popup::close_id(ctx, id); state.1 = None; }
+        else { ctx.request_repaint_after(std::time::Duration::from_millis(180)); }
+    }
+    ctx.data_mut(|d| d.insert_temp(state_id, state));
 }

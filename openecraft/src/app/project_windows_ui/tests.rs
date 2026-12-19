@@ -38,7 +38,7 @@ fn two_projects_open_side_by_side_and_each_window_names_its_project() {
     let n = app.projects.ids()[1];
     let window = app.shell.windows.of_project(n).expect("a window of its own");
     assert!(app.pane_window_title(window).contains(&app.project_label(n)));
-    assert!(app.pane_window_title(window).ends_with("OpenECraft"));
+    assert!(app.pane_window_title(window).ends_with("AdigunElectPlan"));
     // The main window keeps the first project.
     assert_eq!(app.project_label(MAIN), "First");
     assert_eq!(app.session.prj.info.name, "First");

@@ -65,7 +65,7 @@ impl App {
 
     /// An entry of the backstage can be chosen: a page that shows the project not while
     /// none is open, a command while it is enabled.
-    fn backstage_enabled(&self, e: Entry) -> bool {
+    pub(super) fn backstage_enabled(&self, e: Entry) -> bool {
         match e {
             Entry::Page(p) => !(self.closed && p.needs_project()),
             Entry::Command(c) => self.cmd_enabled(c),
@@ -74,7 +74,7 @@ impl App {
     }
 
     /// Opens the page of an entry of the backstage or runs its command.
-    fn open_backstage_entry(&mut self, ctx: &egui::Context, e: Entry) {
+    pub(super) fn open_backstage_entry(&mut self, ctx: &egui::Context, e: Entry) {
         match e {
             Entry::Page(p) => {
                 self.backstage = Some(p);

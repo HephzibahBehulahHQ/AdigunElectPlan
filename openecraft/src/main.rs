@@ -29,7 +29,7 @@ fn main() -> eframe::Result {
     let system_title_bar = std::env::args().any(|a| a == "--system-title-bar");
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("OpenECraft")
+            .with_title("AdigunElectPlan")
             .with_inner_size([1440.0, 900.0])
             .with_min_inner_size([800.0, 500.0])
             // The quick access row is the title bar (`app/window_frame_ui.rs`).
@@ -101,7 +101,7 @@ fn main() {
             match result {
                 Ok(()) => loading.remove(),
                 Err(e) => {
-                    loading.set_inner_html("<p>OpenECraft failed to start. See the browser console for details.</p>");
+                    loading.set_inner_html("<p>AdigunElectPlan failed to start. See the browser console for details.</p>");
                     panic!("Failed to start eframe: {e:?}");
                 }
             }

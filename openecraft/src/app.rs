@@ -1842,18 +1842,29 @@ impl eframe::App for App {
         // Show in panel layout and Show in 3D view in the ribbon follow the selection.
         self.page_pick();
         self.drawing_window = Some(crate::pane_windows::MAIN_WINDOW);
-        egui::Panel::top("ribbon").show(ui, |ui| self.ribbon_bar(ui));
-        self.drawing_window = None;
-        egui::Panel::bottom("status").show(ui, |ui| self.status_bar(ui));
-        match self.backstage_page() {
-            Some(page) => {
-                egui::CentralPanel::default().show(ui, |ui| self.backstage_ui(ui, page));
+        if !self.ribbon.studio_ready {
+            for pane in crate::dock::panes(&self.dock) {
+                if !pane.is_document() { self.shell.hidden.hide(&mut self.dock, pane); }
             }
-            None => {
-                let fill = ui.visuals().panel_fill;
-                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.docked(ui, &idx));
+            self.shell.hidden.set_edge(Pane::Library, crate::dock::Edge::Left);
+            self.shell.hidden.set_edge(Pane::Properties, crate::dock::Edge::Right);
+            self.ribbon.studio_ready = true;
+        }
+        if self.closed {
+            egui::CentralPanel::default().show(ui, |ui| {
+                ui.add_space(76.0);
+                self.backstage_ui(ui, self.backstage_page().unwrap_or(crate::ribbon::Page::Start));
+            });
+        } else {
+            let fill = ui.visuals().panel_fill;
+            egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.docked(ui, &idx));
+            if let Some(page) = self.backstage {
+                let mut open = true;
+                egui::Window::new(tr(page.title())).id(egui::Id::unique("adigun-file-workflow")).open(&mut open).default_size(egui::vec2(800.0, 550.0)).show(ui.ctx(), |ui| self.backstage_ui(ui, page));
+                if !open { self.backstage = None; }
             }
         }
+        self.studio_hud(ui.ctx());
         if !self.closed {
             self.pane_windows(&ctx, &idx);
         }
@@ -1894,9 +1905,9 @@ impl eframe::App for App {
         });
 
         let mut title = if self.closed {
-            "OpenECraft".to_string()
+            "AdigunElectPlan".to_string()
         } else {
-            format!("OpenECraft – {}", self.project_label(crate::projects::MAIN))
+            format!("AdigunElectPlan – {}", self.project_label(crate::projects::MAIN))
         };
         if let Some(stats) = self.frame_stats.text().filter(|_| self.shell.frame_stats) {
             title = format!("{title}   ({stats})");

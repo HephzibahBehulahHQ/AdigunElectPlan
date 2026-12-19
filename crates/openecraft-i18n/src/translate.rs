@@ -264,11 +264,12 @@ pub fn tr(en: &'static str) -> &'static str {
 }
 
 pub fn translate(en: &'static str, lang: Lang) -> &'static str {
-    match lang {
+    let translated = match lang {
         Lang::En => en,
         Lang::De | Lang::Fr | Lang::Es => table().get(en).map(|t| t[lang.index() as usize - 1]).unwrap_or(en),
         _ => further_table(lang).and_then(|t| t.get(en).copied()).unwrap_or(en),
-    }
+    };
+    crate::brand::display(translated)
 }
 
 /// The English text of the catalog that is `en`, as the program has it: a text that came

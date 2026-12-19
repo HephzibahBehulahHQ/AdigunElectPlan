@@ -153,7 +153,7 @@ pub fn show_openecraft(ui: &mut egui::Ui, size: f32) -> egui::Response {
     let pixels = (size * ui.ctx().pixels_per_point()).round().max(1.0) as u32;
     let id = egui::Id::unique(("openecraft-logo", pixels));
     let texture = ui.ctx().data(|d| d.get_temp::<Option<egui::TextureHandle>>(id)).unwrap_or_else(|| {
-        let texture = render_svg(OPENECRAFT, pixels).map(|image| ui.ctx().load_texture("openecraft-logo", image, egui::TextureOptions::LINEAR));
+        let texture = decode("hb.jpg", include_bytes!("../../../site/assets/hb.jpg")).map(|image| ui.ctx().load_texture("openecraft-logo", image, egui::TextureOptions::LINEAR));
         ui.ctx().data_mut(|d| d.insert_temp(id, texture.clone()));
         texture
     });
