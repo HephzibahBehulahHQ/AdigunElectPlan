@@ -1,0 +1,26 @@
+project_id = "epmailpit"
+[api]
+port = 54321
+[db]
+port = 54322
+major_version = 17
+[db.seed]
+enabled = false
+[inbucket]
+enabled = true
+port = 54324
+[auth]
+site_url = "http://127.0.0.1:54321"
+[auth.rate_limit]
+email_sent = 100
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+max_frequency = "1s"
+otp_length = 6
+[auth.email.template.confirmation]
+subject = "Registration"
+content_path = "./supabase/code.html"
+[auth.email.template.magic_link]
+subject = "Verify"
+content_path = "./supabase/code.html"

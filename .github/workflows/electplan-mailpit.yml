@@ -1,0 +1,37 @@
+name: ElectPlan isolated Supabase and Mailpit
+on:
+  push:
+    branches: [tests/electplan-mailpit-isolation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.95.3
+      - name: Start disposable local database, Auth and Mailpit
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/ep/supabase"
+          cp -r supabase/migrations "$RUNNER_TEMP/ep/supabase/"
+          cp tests/adigun/mailpit.toml "$RUNNER_TEMP/ep/supabase/config.toml"
+          cd "$RUNNER_TEMP/ep"
+          echo '<p>ElectPlan test code {{ .Token }}</p>' >supabase/code.html
+          supabase start -x studio,storage-api,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta > /dev/null
+          curl -fsS http://127.0.0.1:54324/api/v1/messages -o /dev/null
+      - name: Verify native account protocol with real local email delivery
+        working-directory: ${{ runner.temp }}/ep
+        run: node "$GITHUB_WORKSPACE/tests/adigun/mailpit.mjs"
+      - name: Remove disposable test stack
+        if: always()
+        run: cd "$RUNNER_TEMP/ep" && supabase stop --no-backup
