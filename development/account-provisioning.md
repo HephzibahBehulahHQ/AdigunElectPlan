@@ -13,17 +13,11 @@ Root centrally applied these exact files on 20 December 2026:
 
 All product tables have RLS; anonymous/member roles have no direct table privileges. The product ticket-owner lookup is present. SQL bytes retain their original historical draft comments for hash integrity. Never rerun them as setup.
 
-## Root-managed external provisioning still needed
+## Installed worker
 
-Use the existing owner-selected fqcb Supabase project and only the independent `adigunelectplan` namespace/function. Do not copy another product's secret, ticket, provider session or runtime configuration.
+The product-specific Edge function uses the four migrations above and one internal Vault binding. The worker starts with a fixed server-side query. It does not expose a configuration RPC. The production endpoint responded to the preflight and guest status checks, and rejected an unsigned private project list. See the [operator notes](../services/account-api/operations/README.md). Never repeat first installation or rotate keys during a release.
 
-The Edge function entry is `supabase/functions/adigunelectplan-accounts/index.ts`. Its server environment requires the platform-provided `SUPABASE_URL` and `SUPABASE_ANON_KEY`, plus newly generated independent 72-hex-character secrets named `ADIGUNELECTPLAN_ACCOUNT_SECRET` and `ADIGUNELECTPLAN_ACCOUNT_RPC_PROOF`.
-
-Keep raw secrets only in the managed secret environment. The private singleton worker-key table must receive only the SHA256 hash of the RPC proof. Do not embed the raw proof in migration history, source, logs, chat or a browser bundle. Inspect an existing singleton before provisioning; do not overwrite or rotate a configured account service without reviewing session/ticket revocation.
-
-Deploy the product-specific function with the existing reviewed `verify_jwt=false` function setting; its own protocol validates origin, opaque tickets and worker-authorized product RPCs. Missing configuration must remain an explicit unavailable service. No publisher currently provisions this function or its secrets, and this note does not authorise an uncontrolled provider mutation.
-
-Follow the [operator setup](../services/account-api/operations/README.md) once. Set `ADIGUNELECTPLAN_PRIVATE_WORKSPACE_ENABLED=true` through the managed deployment environment for the private service. Check the function on the approved origin. A local preview with intercepted provider calls cannot verify delivery.
+The owner authorized publishing the optional account entry ahead of the live inbox checks below. Keep the existing browser-only Studio available at `/#studio`. Use `/?account#studio` for account testing. The sign-in flow does not adopt files from the browser-only editor. Explicitly save a local file and open it in the account editor to move work.
 
 ## Acceptance checklist
 
@@ -36,4 +30,4 @@ Use only test data. Record the source commit, browser, language and pass or fail
 5. Open two tabs. Sign out and confirm both tabs hide the editor and clear the account UI. Refresh, then sign in as the second test user. Check the canvas, recent items, recovery, both project lists, display name and picture. Save a different drawing with the same name. Return as the first user and check the original work.
 6. Repeat the account controls in English, German, Yorùbá and Pidgin with both themes. Verify the canvas, menu positions and return to the product page.
 
-Run the account API and operator tests, full native workspace tests, desktop and WebAssembly Clippy, and the isolated Studio preview on the reviewed source. Record actual hosted results before enabling production. Retain the release checks and create fresh review receipts for the tested source. The previous Studio approval covers only that older version.
+Run the account API and operator tests, full native workspace tests, desktop and WebAssembly Clippy, and the isolated Studio preview on the reviewed source. Record actual hosted results before marking account acceptance complete. Retain the release checks and create fresh review receipts for the tested source. The previous Studio approval covers only that older version.

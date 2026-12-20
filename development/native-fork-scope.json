@@ -114,7 +114,7 @@
     },
     "openecraft/src/app/ribbon_ui.rs": {
       "upstreamGitBlob": "3d250fabfc984bcd1690399c0d510705b02b4d08",
-      "productSHA256": "a2fd58d8be0e3e80d39f8cdc47d22e08dccb90588e9f65f56cd3c83d94795fed",
+      "productSHA256": "3e401ffb376e32c6ff912e667ce54b786057d0d288e1b6c5078dd8f573a84651",
       "scope": "Synchronize toolbar visibility across the chevron, menu and Canvas panels controls. Keep the parent ribbon open while using nested commands, collapsed groups and external plugin groups. Bound quick tools and status information to separately scrollable regions when their floating bars are narrow. Use the existing ribbon account icon in managed builds."
     },
     "openecraft/src/app/structure_ui.rs": {

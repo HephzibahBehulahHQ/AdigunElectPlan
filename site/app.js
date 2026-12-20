@@ -32,8 +32,10 @@ const guestLabels = {
   pcm: ['Una dey share browser?', 'Anybody wey use dis browser profile fit open work wey dey here. If na temporary work, download am before you close.', 'Start temporary work', 'Continue work for browser', 'Temporary · Save file before you close']
 };
 const workspaceKey = 'AdigunElectPlan.browserWorkspace';
+const accountWorkspace = location.search === '?account';
 let temporary = false;
 async function chooseWorkspace() {
+  if (accountWorkspace) { launch(); return; }
   let existing = true;
   try {
     existing = [workspaceKey, 'file_name', 'project_packed', 'project'].some(key => localStorage.getItem(key) !== null);
@@ -95,7 +97,7 @@ function launch() {
           setStatus('ready');
           if (temporary) {
             statusLabel.textContent = guestLabels[language][4];
-          } else {
+          } else if (!accountWorkspace) {
             try { localStorage.setItem(workspaceKey, '1'); } catch {}
           }
           return;
@@ -105,7 +107,7 @@ function launch() {
     } catch { failed(); }
   }, 250);
   frame.hidden = false;
-  frame.src = temporary ? 'studio/#temporary' : 'studio/';
+  frame.src = accountWorkspace ? 'studio/?account' : temporary ? 'studio/#temporary' : 'studio/';
 }
 retry.addEventListener('click', launch);
 function prepareOffline() {

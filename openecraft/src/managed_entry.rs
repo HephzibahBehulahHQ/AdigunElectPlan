@@ -43,10 +43,20 @@ fn generation(_: bool) -> Option<u64> { Some(0) }
 use eframe::Storage;
 use openecraft_remote::{managed_account::{panel::AccountPanel, ManagedAccount}, startup::ServerProject, stored::with_verified_workspace};
 
-/// Kept off in the public build until the independent provider, native lifecycle
-/// and two-owner acceptance are complete. No query parameter enables this path.
+/// Select the account workspace once at startup. The existing browser-only
+/// editor stays available offline, including for previously saved drawings.
 pub fn enabled() -> bool {
-    option_env!("ADIGUNELECTPLAN_MANAGED_STUDIO") == Some("enabled")
+    if option_env!("ADIGUNELECTPLAN_MANAGED_STUDIO") != Some("enabled") { return false; }
+    #[cfg(target_arch="wasm32")]
+    {
+        thread_local! {
+            static PRIVATE: bool = web_sys::window()
+                .and_then(|w| w.location().search().ok()).as_deref() == Some("?account");
+        }
+        PRIVATE.with(|active| *active)
+    }
+    #[cfg(not(target_arch="wasm32"))]
+    true
 }
 
 #[cfg(target_arch = "wasm32")]

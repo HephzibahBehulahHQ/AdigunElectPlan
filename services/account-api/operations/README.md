@@ -1,6 +1,10 @@
-# ElectPlan operator setup
+# AdigunElectPlan provisioning
 
-Use this only for the first installation in the existing project `fqcbfnktdvqojyezxeis`. The four migrations listed in [the account notes](../../../development/account-provisioning.md) must already be installed. Do not replay them.
+The hosted worker uses product-specific keys generated inside Supabase Vault by `initialize-vault.sql`. This was a **one-time** setup on the existing product schema. Do not replay it. The database holds only the proof digest in the private worker table. The Edge worker uses the platform database connection for one fixed read of this product binding at startup. The client never connects to Vault. See [acceptance](../../../development/account-provisioning.md).
+
+## Historical CLI setup for environment-bound deployments
+
+Do not use the CLI setup alongside the installed Vault deployment. The following notes apply only to the older environment-bound entry point.
 
 Use a trusted Linux or WSL machine with Python 3.10 or later and the official Supabase CLI supporting [remote database queries](https://supabase.com/docs/reference/cli/supabase-db-query), [secret inventory](https://supabase.com/docs/reference/cli/supabase-secrets-list) and [secret files](https://supabase.com/docs/reference/cli/supabase-secrets-set). Authenticate locally with `supabase login`. Do not send login material to a collaborator.
 

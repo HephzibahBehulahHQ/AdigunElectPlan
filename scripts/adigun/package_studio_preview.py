@@ -18,13 +18,10 @@ config = {
     'legal': {
         'name': 'Hephzibah Behulah',
         'text': 'AdigunElectPlan native Studio review build. Original and third-party licences accompany this distribution.',
-        'privacy': 'Isolated review build. No hosted account, parts or collaboration service is configured. Use sample projects only.'
+        'privacy': 'Use test drawings. Account mode uses ElectPlan private storage. Local mode uses this browser.'
     }
 }
 (out / 'studio/config.js').write_text('window.OPENECRAFT_SITE=' + json.dumps(config) + ';\n')
-if os.environ.get('ADIGUNELECTPLAN_MANAGED_STUDIO') == 'enabled':
-    app = out / 'app.js'
-    app.write_text(app.read_text().replace('    chooseWorkspace();', '    launch();'))
 add_worker(out)
 files = {p.relative_to(out).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
          for p in sorted(out.rglob('*')) if p.is_file()}

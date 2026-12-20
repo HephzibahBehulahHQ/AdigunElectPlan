@@ -4,9 +4,9 @@ This product-owned API implements registration plus email OTP, separate password
 
 ## Review build
 
-The private review build mounts the account dialog in the existing editor. The public build remains unchanged. The review flow includes a separate registration confirmation and password sign-in code, a four-minute guest editor, display name and thumbnail, and named native projects. Browser copies are scoped to a verified owner. Device files are portable. Private cloud operations require the hosted worker.
+The private review build mounts the account dialog in the existing editor. Open the private workspace through the Studio account icon or /?account#studio. The review flow includes a separate registration confirmation and password sign-in code, a four-minute guest editor, display name and thumbnail, and named native projects. Browser copies are scoped to a verified owner. Device files are portable. Private cloud operations require the hosted worker.
 
-See [workspace operations](WORKSPACE.md) and [provisioning and acceptance](../../development/account-provisioning.md). The four SQL migrations are installed. Worker provisioning, hosted email and two-account verification remain release prerequisites. Keep all service credentials in the managed environment.
+See [workspace operations](WORKSPACE.md) and [provisioning and acceptance](../../development/account-provisioning.md). The four SQL migrations are installed. The worker is deployed. Hosted email and two-account verification are pending. Keep all service credentials in the managed environment.
 
 Missing bindings return account-unavailable. There is intentionally no automatic production publisher or guessed limiter ID. Activate the product-specific `/functions/v1/adigunelectplan-accounts` endpoint only after native isolation and backend prerequisites are reviewed. Browser responses carry sealed product tickets and verified stable identity, never raw provider access or refresh tokens. Session revocation and the immutable four-minute guest lease use this product's namespaced database RPCs; the server rate limiter does not trust a caller-supplied IP. Keep upstream /api/v1 project-server compatibility separate; do not silently forward project or part writes to upstream services.
 

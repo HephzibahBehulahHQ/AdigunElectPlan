@@ -1,6 +1,6 @@
 # ElectPlan private workspace candidate
 
-The managed Edge service keeps the workspace route disabled unless the product deployment sets `ADIGUNELECTPLAN_PRIVATE_WORKSPACE_ENABLED=true`. No client parameter enables it. The original account endpoint retains its small request limit. No deployment, native cloud controls or real two-account acceptance is implied by these tests.
+The managed Edge entry enables workspace operations using the product-specific Vault configuration. No client parameter enables it. The original account endpoint retains its small request limit. No deployment, native cloud controls or real two-account acceptance is implied by these tests.
 
 The separate `/workspace` endpoint accepts a POST with an operation and one opaque product session ticket. Every call uses the product’s existing server rate limiter. The worker opens the ticket on the server and calls a single product RPC with its own proof. The RPC derives the member from the active ticket and provider session, rechecks ownership after locking that account, and rejects anonymous provider users. It returns the same missing-project result for a different owner and for an unknown project. No direct table grants are required.
 
