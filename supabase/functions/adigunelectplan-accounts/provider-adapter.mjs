@@ -1,7 +1,7 @@
 // Server-only adapter; no credential is returned in a browser response.
 const PROVIDER = 'https://fqcbfnktdvqojyezxeis.supabase.co';
-const ALLOWED = new Set(['adigunelectplan_guest_trial_status','adigunelectplan_account_rate_limit','adigunelectplan_account_ticket','adigunelectplan_account_ticket_owner']);
-export function productServerEnvironment({providerURL, publicKey, accountSecret, workerProof, fetcher=fetch}) {
+const ALLOWED = new Set(['adigunelectplan_guest_trial_status','adigunelectplan_account_rate_limit','adigunelectplan_account_ticket','adigunelectplan_account_ticket_owner','adigunelectplan_workspace']);
+export function productServerEnvironment({providerURL, publicKey, accountSecret, workerProof, privateWorkspaceEnabled=false, fetcher=fetch}) {
   if (providerURL !== PROVIDER || typeof publicKey !== 'string' || !publicKey ||
     !/^[a-f0-9]{72}$/.test(accountSecret || '') || !/^[a-f0-9]{72}$/.test(workerProof || ''))
     throw Error('PRODUCT_ACCOUNT_SERVER_CONFIGURATION_REQUIRED');
@@ -15,6 +15,8 @@ export function productServerEnvironment({providerURL, publicKey, accountSecret,
     return response.json();
   }
   return {SUPABASE_URL:PROVIDER,SUPABASE_PUBLISHABLE_KEY:publicKey,ACCOUNT_SECRET:accountSecret,ACCOUNT_RPC_PROOF:workerProof,
+    PRIVATE_WORKSPACE_ENABLED:privateWorkspaceEnabled===true,
+    workspace:(id,data)=>rpc('adigunelectplan_workspace',{ticket_id:id,request_data:data}),
     ACCOUNT_LIMITER:{async limit({key}){return {success:(await rpc('adigunelectplan_account_rate_limit',{bucket_name:key}))===true};}},
     GUEST_TRIALS:{read:key=>rpc('adigunelectplan_guest_trial_status',{installation_key:key,allow_start:false}),
       claim:key=>rpc('adigunelectplan_guest_trial_status',{installation_key:key,allow_start:true})},

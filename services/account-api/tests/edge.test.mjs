@@ -243,3 +243,40 @@ test('browser surfaces only server-bounded 429 delays', async()=>{
       e=>e.message==='wait-and-retry' && e.retryAfterSeconds===expected);
   }
 });
+
+test('workspace endpoint uses only current product tickets and preserves normal account limits',async()=>{
+  const f=fixture();
+  const post=async(body)=>f.handler(new Request(endpoint+'/workspace',{method:'POST',
+    headers:{Origin:PRODUCT_ORIGIN,'Content-Type':'application/json'},body:JSON.stringify(body)}));
+  const operation={action:'list'};
+  assert.equal((await post({operation})).status,503);
+  f.env.PRIVATE_WORKSPACE_ENABLED=true;
+  let calls=0;
+  f.env.workspace=async(id,request)=>{
+    calls++;
+    assert.deepEqual(request,operation);
+    return await f.env.PRODUCT_SESSIONS.active(id)?{projects:[]}:{error:'sign-in-required'};
+  };
+  assert.equal((await post({operation})).status,401);
+  assert.equal((await f.post({step:'workspace'})).response.status,400);
+  assert.equal((await f.post({step:'begin',email:'a'.repeat(17000)})).response.status,400);
+  assert.equal((await post({operation:{action:'create',packed:'a'.repeat(2200000)}})).status,400);
+  const stub=mock.method(globalThis,'fetch',async url=>url.pathname==='/auth/v1/verify'
+    ?Response.json({access_token:'fixture',refresh_token:'fixture',expires_in:3600,
+      user:{id:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',email:'synthetic@example.test',email_confirmed_at:'2026-01-01'}})
+    :Response.json(url.pathname.startsWith('/rest/')?true:{}));
+  try {
+    const first=await f.post({step:'begin',mode:'sign-in',email:'synthetic@example.test',password:'Synthetic fixture pass'});
+    const result=await f.post({step:'verify',code:'123456',tickets:first.data.ticketUpdates});
+    const tickets={session:result.data.ticketUpdates.session};
+    assert.equal((await post({operation:{...operation,owner:'b'},tickets})).status,400);
+    assert.equal(calls,0);
+    f.env.ACCOUNT_LIMITER.limit=async({key})=>({success:key==='ip:edge-global'});
+    const response=await post({operation,tickets});
+    assert.equal(response.status,200);
+    assert.deepEqual(await response.json(),{step:'workspace',result:{projects:[]},ticketUpdates:{}});
+    assert.equal((await f.post({step:'sign-out',tickets})).response.status,200);
+    assert.equal((await post({operation,tickets})).status,401);
+    assert.equal(calls,2);
+  } finally {stub.mock.restore();}
+});

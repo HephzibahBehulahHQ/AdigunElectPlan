@@ -20,3 +20,13 @@ test('throttle never interprets non-boolean output as success; provider errors c
  const env=productServerEnvironment(configured({fetcher:async()=>Response.json('true')}));assert.deepEqual(await env.ACCOUNT_LIMITER.limit({key:'guest:edge-global'}),{success:false});
  const down=productServerEnvironment(configured({fetcher:async()=>Response.json({error:'private-provider-detail'},{status:403})}));await assert.rejects(down.GUEST_TRIALS.claim('c'.repeat(64)),/PRODUCT_ACCOUNT_PROVIDER_UNAVAILABLE/);
 });
+
+test('private workspace adapter defaults off and binds the exact product RPC',async()=>{
+ const env=productServerEnvironment(configured({fetcher:async(url,init)=>{
+   assert.equal(url,base+'/rest/v1/rpc/adigunelectplan_workspace');
+   assert.deepEqual(JSON.parse(init.body),{ticket_id:'ticket',worker_proof:proof,request_data:{action:'list'}});
+   return Response.json({projects:[]});
+ }}));
+ assert.equal(env.PRIVATE_WORKSPACE_ENABLED,false);
+ assert.deepEqual(await env.workspace('ticket',{action:'list'}),{projects:[]});
+});
