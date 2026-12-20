@@ -20,3 +20,5 @@ h1{white-space:pre-line}
 @media(max-height:600px) and (max-width:680px){.landing-grid{grid-template-rows:minmax(0,1fr)}h1{font-size:30px}.product-preview{grid-template-rows:24px minmax(0,1fr) auto}.capture-stage{aspect-ratio:1.8}.product-preview figcaption{min-height:30px}}
 @media(max-width:680px){.capture-stage{aspect-ratio:auto;height:100%}.capture-stage img{object-fit:contain}.product-preview{height:100%}}
 @media(max-width:340px){.preferences>.primary{font-size:0;min-width:34px;padding:6px}.preferences>.primary::after{content:'↗';font-size:17px}}
+/* Native Studio owns these controls on its menu row; keep the selectors mounted for preference synchronisation. */
+.in-studio header .preferences{display:none}
