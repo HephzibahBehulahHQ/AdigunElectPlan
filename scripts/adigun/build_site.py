@@ -44,7 +44,12 @@ for legal in native.glob('*LICENSES.html'):
     text = legal.read_text().replace('href="http://github.com/', 'href="https://github.com/')
     legal.write_text(text.replace('<body>', '<body><!--email_off-->').replace('</body>', '<!--/email_off--></body>'))
 config = {'partsServer': '/parts', 'projectServer': '/projects', 'legal': {'name': 'Hephzibah Behulah', 'text': 'AdigunElectPlan independently builds this native Studio. Original and third-party licences accompany the distribution.', 'privacy': 'Project files stay in browser storage or local downloads unless you explicitly configure this product’s independent services. This static Studio release does not provide a hosted account service.'}}
-(native / 'config.js').write_text('window.OPENECRAFT_SITE=' + json.dumps(config) + ';\n')
+# Old desktop shortcuts can point directly at the editor directory. Unqualified
+# launches must go through the same recovery choice as a new installation.
+# Keep native wiring, share-link and server-project deep links intact.
+(native / 'config.js').write_text(
+    "if (window === window.top && !location.hash) location.replace('../#studio');\n"
+    'window.OPENECRAFT_SITE=' + json.dumps(config) + ';\n')
 for path in (ROOT / 'site').rglob('*'):
     if path.is_file():
         target = out / path.relative_to(ROOT / 'site')

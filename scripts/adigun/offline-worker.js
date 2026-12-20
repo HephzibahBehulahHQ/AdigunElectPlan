@@ -34,12 +34,15 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || request.headers.has('authorization') || request.headers.has('range')) return;
-  const path = urls.get(request.url);
+  const resource = new URL(request.url);
+  resource.hash = "";
+  const path = urls.get(resource.href);
   if (!path) return;
   event.respondWith((async () => {
     // Always check for a current release online. Immutable hashed modules can be large.
     const cache = await caches.open(cacheName);
     const cached = await cache.match(new URL(path, root));
+    if (cached && !navigator.onLine) return cached;
     if (cached && /-[0-9a-f]{16}(_bg)?\.(wasm|js)$/.test(path)) return cached;
     try {
       const fresh = await fetch(request);
