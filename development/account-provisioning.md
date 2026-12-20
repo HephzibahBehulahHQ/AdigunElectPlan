@@ -34,3 +34,9 @@ Retain the complete native document model, file formats, explicit computer-file 
 Seventeen Edge/provider/client/isolated PostgreSQL tests pass. The original unchanged-native baseline passed full workspace tests and both Clippy invocations. New native source requires its own exact-head focused transport/client tests, full workspace tests, native and WASM Clippy, real native account/save/reopen journeys and managed-provider acceptance. Fixtures do not certify real email delivery or two-account privacy.
 
 Do not change release guards to accommodate this candidate. Imported source changes require explicit reviewed provenance entries; the actual native artifact must be built and verified from frozen source through the existing review workflow. Exact native/source receipts and canonical account/privacy gates remain separate facts. The old native Studio milestone approval must not be presented as approving account activation.
+
+## Integrated native account source
+
+The account branch now includes the published Studio through dfc1c0ac. Its temporary workspace still suppresses disk recovery. The native account panel uses the product Rust client and the active editor locale. The separate project server does not establish a managed identity. Registration and reset lead back to sign-in. Credentials and codes are cleared on submission or close and are not serialized. A pending challenge is currently in memory only.
+
+The panel is compiled and tested separately from the original application host. Keep managed startup off until the product-specific Edge configuration, owner storage, transitions, pending challenge restoration and live checks are in place. The existing pre-account recovery selector is not a privacy boundary for signed-in accounts.

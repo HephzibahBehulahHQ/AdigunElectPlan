@@ -45,7 +45,7 @@ jobs:
       - name: Check product-owned native account transport and protocol
         run: |
           cargo test -p openecraft-ui --locked io::managed_account::tests
-          cargo test -p openecraft-remote --locked managed_account::tests
+          cargo test -p openecraft-remote --locked managed_account::
       - name: Check native metadata branding before the full suite
         run: cargo test -p openecraft-panes --locked io::tests::the_web_page_names_itself_to_search_engines_and_link_previews
       - name: Check native language fonts and catalogue grouping before the full suite

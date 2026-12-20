@@ -2,6 +2,8 @@
 //! Tickets remain opaque and in memory. This client never adopts or restores a CAD
 //! document: App must enforce verified-owner namespaces before mounting its UI.
 
+pub mod panel;
+
 use openecraft_ui::io::managed_account::{self as transport, Reply};
 use serde_json::{json, Value};
 use std::sync::{Arc, Mutex};
