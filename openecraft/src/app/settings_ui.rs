@@ -295,7 +295,10 @@ impl App {
             }
             ui.end_row();
             ui.label(tr("Ribbon"));
-            ui.checkbox(&mut self.shell.ribbon_minimized, tr("Minimize the ribbon"));
+            let mut minimized = !self.toolbar_visible();
+            if ui.checkbox(&mut minimized, tr("Minimize the ribbon")).changed() {
+                self.set_toolbar_visible(!minimized);
+            }
             ui.end_row();
             ui.label(tr("Title bar"));
             ui.vertical(|ui| {

@@ -258,7 +258,15 @@ impl App {
                         if let Some(number) = number {
                             let number = number.to_string();
                             let tip = path.iter().copied().chain([number.as_str()]).collect::<Vec<_>>().join(" › ");
-                            ui.label(RichText::new(number.as_str()).small().weak()).on_hover_text(tip);
+                            // Deeply nested groups leave little room in a floating pane.
+                            // Keep the drag label usable and retain the complete path on hover.
+                            let font = egui::TextStyle::Small.resolve(ui.style());
+                            let width = ui.painter().layout_no_wrap(number.clone(), font, ui.visuals().weak_text_color()).size().x;
+                            if ui.available_width() >= width + ui.spacing().item_spacing.x + 88.0 {
+                                ui.label(RichText::new(number.as_str()).small().weak()).on_hover_text(&tip);
+                            } else {
+                                full.push_str(&format!("\n{tip}"));
+                            }
                         }
                         let lbl = ui
                             .with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
