@@ -5,7 +5,8 @@
 use openecraft_ui::io::managed_account::{self as transport, Reply};
 use serde_json::{json, Value};
 use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
+use std::time::Duration;
+use web_time::Instant;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode { Register, SignIn, ResetPassword }
