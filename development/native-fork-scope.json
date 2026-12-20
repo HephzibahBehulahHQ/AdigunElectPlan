@@ -114,8 +114,8 @@
     },
     "openecraft/src/app/ribbon_ui.rs": {
       "upstreamGitBlob": "3d250fabfc984bcd1690399c0d510705b02b4d08",
-      "productSHA256": "0d2102adfed2925448a6a19df35ac49dda8422ad4eb3140fefa13d2b3a7a1bbb",
-      "scope": "Synchronize toolbar visibility across the chevron, menu and Canvas panels controls."
+      "productSHA256": "08c569bf534d2001fe15d05a5a7f2f2761df4b2247bc72b0c9616c7d7f7ae868",
+      "scope": "Synchronize toolbar visibility across the chevron, menu and Canvas panels controls. Keep the parent ribbon open while using nested commands, collapsed groups and external plugin groups."
     },
     "openecraft/src/app/structure_ui.rs": {
       "upstreamGitBlob": "8b0da5eb61d35e8f8c34290f1e0be27450d42673",
