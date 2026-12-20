@@ -35,6 +35,8 @@ windows-sys = { version = "0.61", features = ["Wdk_System_SystemServices", "Win3
 # Settings stored before version 0.1.3 (`io::stored`); the version eframe has.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 ron = "0.12"
+# Same locked HTTP/TLS stack already used by ehttp; this account client denies redirects.
+ureq = "=3.4.2"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = "0.2"
@@ -46,4 +48,5 @@ web-sys = { version = "0.3", features = [
     "IdbRequest", "IdbTransaction", "IdbTransactionMode", "IdbVersionChangeEvent", "Navigator",
     "MessageEvent", "Response", "Worker", "WorkerOptions", "WorkerType", "HtmlElement", "HtmlInputElement",
     "FileList", "File", "Node", "Storage",
+    "Request", "RequestInit", "RequestMode", "RequestCredentials", "RequestRedirect", "Headers", "AbortController", "AbortSignal",
 ] }

@@ -1,6 +1,8 @@
 //! Platform specific file handling: native file dialogs on desktop, file picker and
 //! downloads in the browser. Generic over the application's kinds of files.
 
+pub mod managed_account;
+
 use std::sync::{Arc, Mutex};
 
 /// Runs work off the desktop UI thread, including on single-core machines.
