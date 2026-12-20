@@ -9,11 +9,11 @@ fn page(title: &str, main: &str, script: &str) -> String {
 #[test]
 fn the_pages_of_the_sitemap_are_those_of_a_language_with_a_place_for_the_address() {
     let html = page("Contacts", "<h1>Contacts</h1>", "a.js");
-    for file in ["index.html", "de.html", "compare/index.html", "symbols/contacts/ko.html"] {
+    for file in ["index.html", "de.html", "compare/index.html", "symbols/contacts/ko.html", "yo.html", "pcm.html", "tools/pcm.html"] {
         assert!(is_page(file, &html), "{file}");
     }
     // Not the page for a missing address, a file three folders deep or one of another kind.
-    for file in ["404.html", "404.de.html", "a/b/c/index.html", "site.js", "news/feed.xml", "THIRD-PARTY-LICENSES.html"] {
+    for file in ["404.html", "404.de.html", "a/b/c/index.html", "site.js", "news/feed.xml", "THIRD-PARTY-LICENSES.html", "zz.html", "unknown.html"] {
         assert!(!is_page(file, &html), "{file}");
     }
     assert!(!is_page("editor/index.html", "<html><head></head></html>"));

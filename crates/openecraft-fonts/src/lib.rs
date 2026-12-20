@@ -21,3 +21,12 @@ pub const CJK: [Bundled; 3] = [
     Bundled { lang: "ja", name: "Noto Sans JP", data: include_bytes!("../fonts/NotoSansJP-Subset.ttf") },
     Bundled { lang: "ko", name: "Noto Sans KR", data: include_bytes!("../fonts/NotoSansKR-Subset.ttf") },
 ];
+
+/// Latin and combining-mark fallback for Yoruba interface and project text.
+/// Modified DejaVu Sans, with its copyright and permission notice in fonts/.
+pub const YORUBA: Bundled = Bundled {
+    lang: "yo", name: "Adigun Yoruba Sans", data: include_bytes!("../fonts/AdigunYorubaSans.ttf"),
+};
+
+/// All bundled fallbacks, preserving the existing CJK font-slot order.
+pub const BUNDLED: [&Bundled; 4] = [&CJK[0], &CJK[1], &CJK[2], &YORUBA];

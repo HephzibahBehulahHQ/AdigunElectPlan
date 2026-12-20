@@ -1,0 +1,1 @@
+Move native account, language, theme and search controls into the menu row; remove the Discord toolbar promotion. Add Yorùbá and Naija Pidgin navigation translations and synchronise the four primary product language preferences without changing project data or canvas geometry.

@@ -58,6 +58,8 @@ mod maintenance_ui;
 mod numbering_ui;
 mod properties_panel;
 mod ribbon_ui;
+#[cfg(target_arch = "wasm32")]
+mod product_language;
 mod settings_ui;
 mod start_page;
 mod status_bar;
@@ -547,6 +549,8 @@ impl App {
         shell.migrate_update_check();
         shell.migrate_startup();
         openecraft_i18n::init(language.as_deref());
+        #[cfg(target_arch = "wasm32")]
+        product_language::init(&cc.egui_ctx);
         openecraft_ui::fonts::follow_language(&cc.egui_ctx);
         let parts_db = parts_db.unwrap_or_default();
         let mut autosave = crate::autosave::Autosave::start(stored::app_store(), &cc.egui_ctx, &parts_db);
