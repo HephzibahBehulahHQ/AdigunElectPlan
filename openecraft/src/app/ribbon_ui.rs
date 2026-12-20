@@ -40,7 +40,16 @@ impl App {
             self.ribbon.tab = TabId::Home;
         }
         if self.ribbon.chrome[0] { self.tab_row(ui); }
-        if self.toolbar_visible() { self.quick_access(ui); }
+        if self.toolbar_visible() {
+            if ui.available_width() < 740.0 {
+                egui::ScrollArea::horizontal().id_salt("adigun-quick-strip").auto_shrink([false, true]).show(ui, |ui| {
+                    ui.set_width(740.0);
+                    self.quick_access(ui);
+                });
+            } else {
+                self.quick_access(ui);
+            }
+        }
     }
 
     pub(super) fn studio_hud(&mut self, ctx: &egui::Context) {
@@ -54,7 +63,16 @@ impl App {
         if self.ribbon.chrome[4] {
             egui::Area::new(egui::Id::unique("adigun-studio-status")).order(egui::Order::Foreground).anchor(egui::Align2::LEFT_BOTTOM, egui::vec2(8.0, -8.0)).show(ctx, |ui| {
                 ui.set_width((viewport.width() - 205.0).max(80.0));
-                egui::Frame::popup(ui.style()).show(ui, |ui| self.status_bar(ui));
+                egui::Frame::popup(ui.style()).show(ui, |ui| {
+                    if ui.available_width() < 680.0 {
+                        egui::ScrollArea::horizontal().id_salt("adigun-status-strip").auto_shrink([false, true]).show(ui, |ui| {
+                            ui.set_width(680.0);
+                            self.status_bar(ui);
+                        });
+                    } else {
+                        self.status_bar(ui);
+                    }
+                });
             });
         }
         egui::Area::new(egui::Id::unique("adigun-canvas-panels")).order(egui::Order::Foreground).anchor(egui::Align2::RIGHT_BOTTOM, egui::vec2(-8.0, -8.0)).show(ctx, |ui| {

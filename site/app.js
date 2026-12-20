@@ -5,9 +5,84 @@ Object.assign(copy["de"],{"workspace": "SCHALTPLÄNE / SCHALTSCHRANKPLANUNG", "e
 Object.assign(copy["yo"],{"workspace": "ÀWÒRÁN INÁ / ÈTÒ PÁNẸ́Ẹ̀LÌ", "eyebrow": "IṢẸ́ KAN. GBOGBO ÌSOPỌ̀.", "headline": "Láti àwòrán iná\nsí pánẹ́ẹ̀lì.", "intro": "Ya àwòrán iná. Gbé àwọn ohun èlò sí ipò. Ṣàyẹ̀wò ètò náà ní 3D.", "catalogue": "Ṣàyẹ̀wò àwọn ẹ̀yà ↗", "outputs": "Àwòrán àti àkójọ ẹ̀yà", "capture": "ÀWÒRÁN OLÙṢÀTÚNṢE", "wiring": "Ìsopọ̀ okùn", "thermal": "Ìwòran ooru", "captureNote": "Àwòrán olùṣàtúnṣe gidi. Ṣí Studio láti ṣàtúnṣe.", "included": "ÀWỌN ÀKÓJỌ TÓ WÀ", "catalogueAll": "Wo gbogbo rẹ̀ ↗", "catalogueTitle": "Àkójọ àwọn ẹ̀yà", "catalogueNote": "Àlàyé olùpèsè tó wà nínú: ìwọ̀n, iye iná àti nọ́ńbà ẹ̀yà. Ṣàyẹ̀wò àlàyé olùpèsè tuntun kí o tó ṣe é.", "toggleTheme": "Yí ìmọ́lẹ̀ / dúdú padà", "local": "Bẹ̀rẹ̀ iṣẹ́ tuntun tàbí yan àpẹẹrẹ. Fi iṣẹ́ rẹ pamọ́ sí ẹ̀rọ rẹ."});
 Object.assign(copy["pcm"],{"workspace": "CIRCUIT DRAWINGS / PANEL DESIGN", "eyebrow": "ONE PROJECT. EVERY CONNECTION.", "headline": "From circuit\nto cabinet.", "intro": "Draw di circuit. Place di hardware. Check your design for 3D.", "catalogue": "Check di parts ↗", "outputs": "Drawings & parts list", "capture": "REAL EDITOR CAPTURE", "wiring": "Wiring", "thermal": "Heat view", "captureNote": "Na real editor capture. Open Studio to edit am.", "included": "CATALOGUES WEY DEY INSIDE", "catalogueAll": "See all ↗", "catalogueTitle": "Di component catalogue", "catalogueNote": "Manufacturer data wey dey inside: sizes, electrical ratings and part numbers. Check current manufacturer data before you build am.", "toggleTheme": "Change light / dark", "local": "Start fresh or choose example wey dey inside. Save di project for your device."});
 let language='en',theme='dark',mounted=false;try{language=localStorage.getItem('AdigunElectPlan.language')||'en';theme=localStorage.getItem('AdigunElectPlan.theme')||'dark'}catch{}if(!copy[language])language='en';if(!['dark','light'].includes(theme))theme='dark';
-function render(){document.documentElement.lang=language;document.documentElement.dataset.theme=theme;document.getElementById('language').value=language;for(const e of document.querySelectorAll('[data-copy]'))e.textContent=copy[language][e.dataset.copy];}
+function render(){retry.textContent=retryLabels[language];document.documentElement.lang=language;document.documentElement.dataset.theme=theme;document.getElementById('language').value=language;for(const e of document.querySelectorAll('[data-copy]'))e.textContent=copy[language][e.dataset.copy];}
 document.getElementById('language').addEventListener('change',e=>{language=e.target.value;try{localStorage.setItem('AdigunElectPlan.language',language)}catch{}render()});document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem('AdigunElectPlan.theme',theme)}catch{}render()});
-function route(){const studio=location.hash==='#studio';document.body.classList.toggle('in-studio',studio);document.getElementById('landing').hidden=studio;document.getElementById('workspace').hidden=!studio;if(studio&&!mounted){mounted=true;const frame=document.getElementById('editor');frame.src='studio/';frame.hidden=false;frame.addEventListener('load',()=>{document.getElementById('startup').hidden=true;const timer=setInterval(()=>{try{const doc=frame.contentDocument,canvas=doc?.querySelector('canvas');if(canvas&&canvas.width>0&&!doc.querySelector('#loading')){clearInterval(timer);document.getElementById('status').textContent=copy[language].ready}}catch{clearInterval(timer)}},100)})}}window.addEventListener('hashchange',route);
+// Some Chrome shortcuts launch the bare origin instead of the manifest URL.
+if (!location.hash && matchMedia('(display-mode: standalone)').matches) {
+  history.replaceState(null, '', '#studio');
+}
+const startup = document.getElementById('startup');
+const statusLabel = document.getElementById('status');
+const frame = document.getElementById('editor');
+const retry = document.createElement('button');
+const retryLabels = {
+  en: 'Studio unavailable. Retry loading',
+  de: 'Studio nicht verfügbar. Erneut laden',
+  yo: 'Studio kò sí. Gbìyànjú lẹ́ẹ̀kan sí i',
+  pcm: 'Studio no load. Try again'
+};
+function setStatus(key) {
+  statusLabel.dataset.copy = key;
+  statusLabel.textContent = copy[language][key];
+}
+function launch() {
+  startup.removeAttribute('data-copy');
+  setStatus('loading');
+  startup.hidden = false;
+  startup.textContent = copy[language].loading;
+  const started = Date.now();
+  function failed() {
+    clearInterval(timer);
+    retry.textContent = retryLabels[language];
+    startup.replaceChildren(retry);
+    startup.hidden = false;
+    frame.hidden = true;
+    frame.removeAttribute('src');
+    statusLabel.textContent = '';
+  }
+  const timer = setInterval(() => {
+    try {
+      const doc = frame.contentDocument;
+      if (doc?.URL !== 'about:blank' && doc?.readyState === 'complete') {
+        const canvas = doc.querySelector('#openecraft_canvas');
+        if (!canvas || (doc.querySelector('#loading') && !doc.querySelector('#loading-track'))) {
+          failed();
+          return;
+        }
+        startup.hidden = true;
+        if (canvas.width && !doc.querySelector('#loading')) {
+          clearInterval(timer);
+          setStatus('ready');
+          return;
+        }
+      }
+      if (!doc || Date.now() - started > 180000) failed();
+    } catch { failed(); }
+  }, 250);
+  frame.hidden = false;
+  frame.src = 'studio/';
+}
+retry.addEventListener('click', launch);
+function prepareOffline() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./studio-worker.js').catch(() => {
+      console.warn('ElectPlan offline setup unavailable');
+    });
+  }
+}
+function route() {
+  const studio = location.hash === '#studio';
+  document.body.classList.toggle('in-studio', studio);
+  document.getElementById('landing').hidden = studio;
+  document.getElementById('workspace').hidden = !studio;
+  if (studio && !mounted) {
+    mounted = true;
+    launch();
+    prepareOffline();
+  }
+}
+window.addEventListener('appinstalled', prepareOffline);
+window.addEventListener('hashchange', route);
 fetch('assets/navigation.json').then(r=>{if(!r.ok)throw Error('Navigation unavailable');return r.json()}).then(n=>{for(const b of n.brands){const a=document.createElement('a');a.href=b.url;a.title=b.name;a.setAttribute('aria-label',b.name);const icon=document.createElement('span');icon.textContent=b.icon;const name=document.createElement('span');name.className='brand-name';name.textContent=' '+b.name;a.append(icon,name);document.getElementById('brands').append(a)}for(const b of n.footer){const a=document.createElement('a');a.href=b.url;a.textContent=b.name;document.getElementById('footer-links').append(a)}}).catch(e=>console.error(e));document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.getElementById('contacts');if(menu.open){menu.open=false;menu.querySelector('summary').focus()}}});render();route();
 
 // Floating preference shells: hover on a mouse, click on touch, keyboard-native details.
