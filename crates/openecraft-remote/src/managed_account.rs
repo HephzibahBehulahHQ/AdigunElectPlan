@@ -1,0 +1,173 @@
+//! ElectPlan's managed account protocol, separate from optional self-hosted `/api/v1`.
+//! Tickets remain opaque and in memory. This client never adopts or restores a CAD
+//! document: App must enforce verified-owner namespaces before mounting its UI.
+
+use openecraft_ui::io::managed_account::{self as transport, Reply};
+use serde_json::{json, Value};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Mode { Register, SignIn, ResetPassword }
+impl Mode {
+    fn name(self) -> &'static str { match self { Self::Register => "register", Self::SignIn => "sign-in", Self::ResetPassword => "reset-password" } }
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum State { #[default] SignedOut, Working, Verify(Mode), Registered, PasswordReset, SignedIn, Guest, Error }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Provenance { ExplicitSignIn, Revalidated }
+
+struct Identity { user: String, deadline: Instant, provenance: Provenance }
+#[derive(Clone, Copy)]
+enum Action { Begin(Mode), Verify(Mode), Status, Trial, SignOut }
+struct Answer { operation: u64, action: Action, started: Instant, result: Result<Reply, transport::Error> }
+
+#[derive(Default)]
+pub struct ManagedAccount {
+    state: State,
+    identity: Option<Identity>,
+    session: Option<String>,
+    challenge: Option<String>,
+    trial: Option<String>,
+    guest_deadline: Option<Instant>,
+    operation: u64,
+    owner_epoch: u64,
+    pending: bool,
+    error: Option<String>,
+    answers: Arc<Mutex<Vec<Answer>>>,
+}
+
+fn uuid(value: &str) -> bool {
+    value.len() == 36 && value.bytes().enumerate().all(|(i,b)| if [8,13,18,23].contains(&i) { b == b'-' } else { b.is_ascii_hexdigit() })
+}
+fn sealed(value: &str) -> bool {
+    let Some((nonce, body)) = value.split_once('.') else { return false; };
+    nonce.len() == 24 && (34..=2048).contains(&body.len()) && body.len() % 2 == 0
+        && nonce.bytes().chain(body.bytes()).all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+}
+fn error_code(value: Option<&Value>) -> String {
+    value.and_then(Value::as_str).filter(|s| !s.is_empty() && s.len() <= 60 && s.bytes().all(|b| b.is_ascii_lowercase() || b == b'-'))
+        .unwrap_or("account-unavailable").into()
+}
+
+impl ManagedAccount {
+    pub fn state(&self) -> State { self.state }
+    pub fn error(&self) -> Option<&str> { self.error.as_deref() }
+    pub fn busy(&self) -> bool { self.pending }
+    pub fn owner_epoch(&self) -> u64 { self.owner_epoch }
+    pub fn owner(&self) -> Option<&str> {
+        self.identity.as_ref().filter(|i| self.state == State::SignedIn && i.deadline > Instant::now()).map(|i| i.user.as_str())
+    }
+    pub fn provenance(&self) -> Option<Provenance> { self.owner().and_then(|_| self.identity.as_ref().map(|i| i.provenance)) }
+    pub fn owner_store_key(&self) -> Option<String> { self.owner().map(|id| format!("adigunelectplan.owner.{id}")) }
+    pub fn guest_remaining(&self) -> Duration { if self.state != State::Guest { return Duration::ZERO; } self.guest_deadline.and_then(|d| d.checked_duration_since(Instant::now())).unwrap_or_default() }
+
+    /// Invalidate immediately on logout, cross-window identity changes or untrusted
+    /// page restore. Replies from all prior operations are ignored, including A→B→A.
+    pub fn invalidate(&mut self) {
+        self.operation = self.operation.checked_add(1).expect("account operation exhausted");
+        self.owner_epoch = self.owner_epoch.checked_add(1).expect("account owner epoch exhausted");
+        self.identity = None; self.challenge = None; self.session = None; self.guest_deadline = None; self.pending = false;
+        self.state = State::SignedOut; self.error = None;
+    }
+    fn launch(&mut self, ctx: &egui::Context, action: Action, body: Value) -> Result<(), &'static str> {
+        if self.pending { return Err("account-busy"); }
+        self.operation = self.operation.checked_add(1).ok_or("account-unavailable")?;
+        let operation = self.operation; let started = Instant::now();
+        self.pending = true; self.state = State::Working; self.error = None;
+        let answers = self.answers.clone(); let ctx = ctx.clone();
+        transport::send(body, move |result| { if let Ok(mut answers) = answers.lock() { answers.push(Answer { operation, action, started, result }); } ctx.request_repaint(); });
+        Ok(())
+    }
+    pub fn begin(&mut self, ctx: &egui::Context, mode: Mode, email: &str, password: &str) -> Result<(), &'static str> {
+        if self.owner().is_some() { return Err("sign-out-first"); }
+        if self.pending { return Err("account-busy"); }
+        let email = email.trim().to_lowercase();
+        if !email.contains('@') || email.len() > 254 || !(12..=256).contains(&password.chars().count()) { return Err("invalid-request"); }
+        self.invalidate();
+        self.launch(ctx, Action::Begin(mode), json!({"step":"begin","mode":mode.name(),"email":email,"password":password,"tickets":{}}))
+    }
+    pub fn verify(&mut self, ctx: &egui::Context, code: &str) -> Result<(), &'static str> {
+        let State::Verify(mode) = self.state else { return Err("verification-required"); };
+        if !(6..=10).contains(&code.len()) || !code.bytes().all(|b| b.is_ascii_digit()) { return Err("invalid-request"); }
+        let challenge = self.challenge.as_ref().ok_or("verification-required")?;
+        self.launch(ctx, Action::Verify(mode), json!({"step":"verify","code":code,"tickets":{"challenge":challenge}}))
+    }
+    pub fn revalidate(&mut self, ctx: &egui::Context) -> Result<(), &'static str> {
+        if self.pending { return Err("account-busy"); }
+        let mut tickets = serde_json::Map::new();
+        if let Some(session) = &self.session { tickets.insert("session".into(), json!(session)); }
+        if let Some(trial) = &self.trial { tickets.insert("trial".into(), json!(trial)); }
+        self.launch(ctx, Action::Status, json!({"step":"guest","allowStart":false,"tickets":tickets}))
+    }
+    /// A trial starts only at the explicit native Studio-entry action.
+    pub fn start_trial(&mut self, ctx: &egui::Context, installation_id: &str) -> Result<(), &'static str> {
+        if !uuid(installation_id) { return Err("invalid-request"); }
+        let mut tickets = serde_json::Map::new();
+        if let Some(session) = &self.session { tickets.insert("session".into(), json!(session)); }
+        if let Some(trial) = &self.trial { tickets.insert("trial".into(), json!(trial)); }
+        self.launch(ctx, Action::Trial, json!({"step":"guest","allowStart":true,"installationId":installation_id,"tickets":tickets}))
+    }
+    pub fn sign_out(&mut self, ctx: &egui::Context) -> Result<(), &'static str> {
+        let session = self.session.take(); self.invalidate();
+        self.launch(ctx, Action::SignOut, json!({"step":"sign-out","tickets":session.map(|s| json!({"session":s})).unwrap_or_else(|| json!({}))}))
+    }
+    pub fn poll(&mut self) {
+        let answers = self.answers.lock().map(|mut q| std::mem::take(&mut *q)).unwrap_or_default();
+        for answer in answers { self.accept(answer); }
+        if self.state == State::SignedIn && self.owner().is_none() { self.invalidate(); }
+    }
+    fn fail(&mut self, error: String, action: Action) {
+        self.pending = false; self.identity = None; self.error = Some(error);
+        self.state = match action { Action::Verify(mode) if self.challenge.is_some() => State::Verify(mode), _ => State::Error };
+    }
+    fn accept(&mut self, answer: Answer) {
+        if !self.pending || answer.operation != self.operation { return; }
+        let response = match answer.result { Ok(reply) => reply, Err(_) => { self.fail("account-unavailable".into(), answer.action); return; } };
+        if response.status != 200 { self.fail(error_code(response.body.get("error")), answer.action); return; }
+        if self.apply(answer.action, &response.body, answer.started.elapsed()).is_err() { self.fail("account-unavailable".into(), answer.action); return; }
+        self.pending = false; self.error = None;
+    }
+    fn apply(&mut self, action: Action, body: &Value, elapsed: Duration) -> Result<(), ()> {
+        let step = body.get("step").and_then(Value::as_str).ok_or(())?;
+        let updates = body.get("ticketUpdates").and_then(Value::as_object).ok_or(())?;
+        for (kind, value) in updates {
+            if !matches!(kind.as_str(), "challenge" | "session" | "trial") || (!value.is_null() && !value.as_str().is_some_and(sealed)) { return Err(()); }
+        }
+        let update = |kind: &str| updates.get(kind).and_then(Value::as_str).map(str::to_owned);
+        match (action, step) {
+            (Action::Begin(mode), "verify") => { self.challenge = Some(update("challenge").ok_or(())?); self.state = State::Verify(mode); }
+            (Action::Verify(Mode::Register), "registered") => { if updates.get("challenge") != Some(&Value::Null) || update("session").is_some() { return Err(()); } self.challenge = None; self.state = State::Registered; }
+            (Action::Verify(Mode::ResetPassword), "password-reset") => { if updates.get("challenge") != Some(&Value::Null) { return Err(()); } self.challenge = None; self.session = None; self.state = State::PasswordReset; }
+            (Action::SignOut, "signed-out") => { if updates.get("session") != Some(&Value::Null) { return Err(()); } self.session = None; self.state = State::SignedOut; }
+            (Action::Verify(Mode::SignIn) | Action::Status | Action::Trial, "signed-in") => {
+                let user = body.get("userId").and_then(Value::as_str).filter(|s| uuid(s)).ok_or(())?.to_lowercase();
+                if body.get("privateIdentityReady") != Some(&Value::Bool(true)) { return Err(()); }
+                let now = body.get("serverNow").and_then(Value::as_u64).ok_or(())?;
+                let expiry = body.get("expiresAt").and_then(Value::as_u64).ok_or(())?;
+                let remaining = body.get("remainingMs").and_then(Value::as_u64).ok_or(())?;
+                if remaining == 0 || remaining > 28_800_000 || expiry.checked_sub(now).ok_or(())? < remaining { return Err(()); }
+                let duration = Duration::from_millis(remaining).checked_sub(elapsed).filter(|d| !d.is_zero()).ok_or(())?;
+                let explicit = matches!(action, Action::Verify(Mode::SignIn));
+                if explicit && (updates.get("challenge") != Some(&Value::Null) || update("session").is_none()) { return Err(()); }
+                if !explicit && self.identity.as_ref().is_some_and(|i| i.user != user) { return Err(()); }
+                let session = update("session").or_else(|| self.session.clone()).ok_or(())?;
+                self.identity = Some(Identity { user, deadline: Instant::now() + duration, provenance: if explicit { Provenance::ExplicitSignIn } else { Provenance::Revalidated } });
+                self.session = Some(session); self.challenge = None; self.state = State::SignedIn;
+            }
+            (Action::Status | Action::Trial, "guest") => {
+                let remaining = body.get("remainingMs").and_then(Value::as_u64).ok_or(())?;
+                if remaining > 240_000 { return Err(()); }
+                self.identity = None; self.session = None;
+                self.guest_deadline = Duration::from_millis(remaining).checked_sub(elapsed).map(|d| Instant::now() + d);
+                if let Some(trial) = update("trial") { self.trial = Some(trial); }
+                self.state = State::Guest;
+            }
+            _ => return Err(()),
+        }
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests;
