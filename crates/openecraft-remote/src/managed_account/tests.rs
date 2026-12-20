@@ -69,3 +69,18 @@ fn invalidation_cannot_restore_an_old_member_and_revocation_failure_stays_truthf
     client.apply(Action::SignOut, &json!({"step":"signed-out","ticketUpdates":{"session":null}}), Duration::ZERO).unwrap();
     assert!(!client.revocation_pending()); assert!(client.owner().is_none());
 }
+
+#[test]
+fn remembered_ticket_is_revalidated_without_mail_trial_start_or_guest_claim() {
+    let mut client = ManagedAccount::default();
+    client.apply(Action::Verify(Mode::SignIn), &member(A), Duration::ZERO).unwrap();
+    let old_epoch = client.owner_epoch();
+    let request = client.prepare_restore(&ticket()).unwrap();
+    assert_eq!(request["step"], "guest"); assert_eq!(request["allowStart"], false);
+    assert!(request.get("email").is_none()); assert!(request.get("password").is_none());
+    assert!(client.owner().is_none()); assert!(client.ticket_for_remembering().is_none());
+    assert!(client.owner_epoch() > old_epoch);
+    client.apply(Action::Status, &member(B), Duration::ZERO).unwrap();
+    assert_eq!(client.owner(), Some(B)); assert_eq!(client.provenance(), Some(Provenance::Revalidated));
+    assert!(client.prepare_restore("typed-user-name").is_err());
+}

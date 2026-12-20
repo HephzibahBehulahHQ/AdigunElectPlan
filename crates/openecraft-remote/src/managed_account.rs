@@ -97,6 +97,24 @@ impl ManagedAccount {
         let challenge = self.challenge.as_ref().ok_or("verification-required")?;
         self.launch(ctx, Action::Verify(mode), json!({"step":"verify","code":code,"tickets":{"challenge":challenge}}))
     }
+    /// Only an opaque product ticket may be remembered, using the platform's
+    /// credential store (or the browser tab's session storage). Never persist a
+    /// password, email code, guessed user ID or native document here.
+    pub fn ticket_for_remembering(&self) -> Option<&str> { self.owner().and_then(|_| self.session.as_deref()) }
+    fn prepare_restore(&mut self, ticket: &str) -> Result<Value, &'static str> {
+        if !sealed(ticket) { return Err("invalid-session-ticket"); }
+        if self.revoking.is_some() { return Err("sign-out-pending"); }
+        self.invalidate(); self.session = Some(ticket.into());
+        Ok(json!({"step":"guest","allowStart":false,"tickets":{"session":ticket}}))
+    }
+    /// A remembered ticket is not a trusted identity. The old owner is hidden
+    /// immediately and only the server response may establish its current owner.
+    /// Restoring never sends mail or starts a new guest lease.
+    pub fn restore(&mut self, ctx: &egui::Context, ticket: &str) -> Result<(), &'static str> {
+        if self.pending { return Err("account-busy"); }
+        let body = self.prepare_restore(ticket)?;
+        self.launch(ctx, Action::Status, body)
+    }
     pub fn revalidate(&mut self, ctx: &egui::Context) -> Result<(), &'static str> {
         if self.pending { return Err("account-busy"); }
         let mut tickets = serde_json::Map::new();
