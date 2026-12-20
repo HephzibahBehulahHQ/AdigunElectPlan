@@ -1,6 +1,7 @@
 """Package the real rebuilt native editor for owner review, never production release."""
 from pathlib import Path
 import hashlib
+from offline import add_worker
 import json
 import os
 import shutil
@@ -21,6 +22,7 @@ config = {
     }
 }
 (out / 'studio/config.js').write_text('window.OPENECRAFT_SITE=' + json.dumps(config) + ';\n')
+add_worker(out)
 files = {p.relative_to(out).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
          for p in sorted(out.rglob('*')) if p.is_file()}
 receipt = {

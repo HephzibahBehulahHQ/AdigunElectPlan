@@ -20,8 +20,10 @@ const fs = require('node:fs');
       const download = await file;
       assert(download.suggestedFilename().endsWith('.oec'));
       const data = JSON.parse(fs.readFileSync(await download.path()));
-      // Browser downloads start before the native save dialog yields input.
-      await p.waitForTimeout(1800);
+      // Native downloads can start a frame before the save state changes.
+      await p.waitForFunction(()=>!document.querySelector('#editor').contentDocument.title.endsWith(' *'));
+      await p.mouse.move(840,570);
+      await p.screenshot();
       return data;
     };
     await p.goto(process.argv[2] + '#studio',{waitUntil:'domcontentloaded'});
@@ -71,6 +73,9 @@ const fs = require('node:fs');
     await click(942,179);
     await click(915,561);
     await click(1005,660);
+    // Do not cancel a pending WebGL preview. The editor marks the document
+    // dirty only after it has committed the second corner to the history.
+    await p.waitForFunction(()=>document.querySelector('#editor').contentDocument.title.endsWith(' *'));
     await p.keyboard.press('Escape');
     const drawn = await save();
     const page = drawn.pages[1];
@@ -82,6 +87,8 @@ const fs = require('node:fs');
     assert.deepEqual(page.wires,moved.pages[1].wires);
     assert.deepEqual(await c.boundingBox(),bounds);
     await p.reload();
+    await p.locator('#resume-workspace').click();
+    await p.locator('#status[data-copy=ready]').waitFor({state:'attached',timeout:120000});
     await ready();
     await c.evaluate((target,raw)=>{
       const transfer = new DataTransfer();

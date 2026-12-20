@@ -44,6 +44,8 @@ module.exports = async function nativeHeaderChecks(page, report) {
   assert.deepEqual(await save(),original,'language controls modified project data');
   // Preference survives a genuine module reload, including the three-letter code.
   await page.reload();
+    await page.locator('#resume-workspace').click();
+    await page.locator('#status[data-copy=ready]').waitFor({state:'attached',timeout:120000});
   await frame.locator('#loading').waitFor({state:'detached',timeout:120000});
   assert.equal(await page.locator('#language').inputValue(),'pcm');
   assert.equal(await page.evaluate(()=>localStorage.getItem('AdigunElectPlan.language')),'pcm');

@@ -80,6 +80,8 @@ module.exports = async function nativeStudioChecks(page, report) {
   assert.equal(await page.locator('#editor').getAttribute('src'),prior);
   assert.equal((await save()).project.layout.enclosures[0].depth,300);
   await page.reload();
+    await page.locator('#resume-workspace').click();
+    await page.locator('#status[data-copy=ready]').waitFor({state:'attached',timeout:120000});
   await frame.locator('#loading').waitFor({state:'detached',timeout:120000});
   await canvas.waitFor();
   await canvas.evaluate((target,raw)=>{
