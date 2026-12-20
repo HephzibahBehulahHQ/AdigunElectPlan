@@ -336,7 +336,7 @@ impl App {
                 None => title.to_string(),
             };
             let r = self.large_widget(ui, icon, title, active.is_some(), true, true).on_hover_text(tip);
-            egui::Popup::menu(&r).show(|ui| {
+            egui::containers::menu::SubMenu::new().show(ui, &r, |ui| {
                 for item in items {
                     let c = item.cmd();
                     let def = commands::def(c);
@@ -473,9 +473,11 @@ impl App {
         });
         if def.kind == Kind::Menu {
             if self.cmd_enabled(cmd) {
-                let popup = egui::Popup::menu(&resp);
-                let popup = if commands::stays_open(cmd) { popup.close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside) } else { popup };
-                popup.show(|ui| self.cmd_menu(ui, cmd));
+                // These buttons already belong to a floating menu. A second root
+                // popup would replace its parent and disappear on the next frame.
+                let popup = egui::containers::menu::SubMenu::new();
+                let popup = if commands::stays_open(cmd) { popup.config(egui::containers::menu::MenuConfig::new().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)) } else { popup };
+                popup.show(ui, &resp, |ui| self.cmd_menu(ui, cmd));
             }
         } else if resp.clicked() {
             let ctx = ui.ctx().clone();
@@ -561,7 +563,7 @@ impl App {
                             r.on_hover_text(tr("Open or create a project first"));
                             continue;
                         }
-                        egui::Popup::menu(&r).show(|ui| {
+                        egui::containers::menu::SubMenu::new().show(ui, &r, |ui| {
                             for c in cmds {
                                 let r = ui.add_enabled_ui(self.plugin_command_enabled(c), |ui| icons::text_button(ui, Icon::Plugin, &humanize(&c.name))).inner;
                                 if r.on_hover_text(text(&c.help)).on_disabled_hover_text(tr("Open or create a project first")).clicked() {
