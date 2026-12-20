@@ -1,0 +1,35 @@
+name: Validate product account API
+on:
+  pull_request:
+    paths:
+      - services/account-api/**
+      - supabase/**
+      - .github/workflows/account-api.yml
+  push:
+    branches: [main]
+    paths:
+      - services/account-api/**
+      - supabase/**
+      - .github/workflows/account-api.yml
+permissions:
+  contents: read
+concurrency:
+  group: electplan-account-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  account:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: services/account-api/package-lock.json
+      - run: npm ci --prefix services/account-api --ignore-scripts --no-audit --no-fund
+      - run: node --check supabase/functions/adigunelectplan-accounts/account-core.mjs
+      - run: node --check supabase/functions/adigunelectplan-accounts/provider-adapter.mjs
+      - run: node --check supabase/functions/adigunelectplan-accounts/edge-transport.mjs
+      - run: node --check supabase/client/electplan-account.mjs
+      - run: npm test --prefix services/account-api

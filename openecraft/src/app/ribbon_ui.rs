@@ -248,7 +248,7 @@ impl App {
                 });
             });
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let signed_in = self.header_signed_in();
+                let signed_in = if crate::managed_entry::enabled() { !crate::managed_entry::guest_active(ui.ctx()) } else { self.header_signed_in() };
                 let color = if signed_in { egui::Color32::from_rgb(74, 222, 128) } else { ui.visuals().weak_text_color() };
                 let account = ui.scope(|ui| {
                     let visuals = ui.visuals_mut();
@@ -258,11 +258,29 @@ impl App {
                     icons::button(ui, Icon::Account, tr("User"))
                 }).inner;
                 ui.painter().circle_filled(account.rect.right_bottom() - egui::vec2(4.0, 4.0), 3.0, color);
-                let account_id = egui::Id::unique("adigun-account-menu");
-                let account_menu = egui::Popup::menu(&account).id(account_id).width((ui.ctx().content_rect().width() - 32.0).clamp(240.0, 420.0)).show(|ui| {
-                    egui::ScrollArea::both().max_height((ui.ctx().content_rect().height() - 90.0).max(80.0)).show(ui, |ui| self.remote_pane(ui));
-                });
-                if let Some(inner) = account_menu { menu_leave(ui.ctx(), &account, &inner.response, account_id); }
+                if crate::managed_entry::enabled() {
+                    if account.clicked() { crate::managed_entry::request_panel(ui.ctx(), false); }
+                } else {
+                    let account_id = egui::Id::unique("adigun-account-menu");
+                    let account_menu = egui::Popup::menu(&account).id(account_id).width((ui.ctx().content_rect().width() - 32.0).clamp(240.0, 420.0)).show(|ui| {
+                        #[cfg(target_arch="wasm32")]
+                        if option_env!("ADIGUNELECTPLAN_MANAGED_STUDIO") == Some("enabled") {
+                            let label = match openecraft_i18n::lang().code() {
+                                "de" => "AdigunElectPlan-Konto öffnen ↗",
+                                "yo" => "Ṣí àkọọ́lẹ̀ AdigunElectPlan ↗",
+                                "pcm" => "Open my AdigunElectPlan account ↗",
+                                _ => "Open AdigunElectPlan account ↗",
+                            };
+                            if ui.button(label).clicked() {
+                                ui.ctx().open_url(egui::OpenUrl::new_tab("/?account#studio"));
+                                ui.close();
+                            }
+                            ui.separator();
+                        }
+                        egui::ScrollArea::both().max_height((ui.ctx().content_rect().height() - 138.0).max(80.0)).show(ui, |ui| self.remote_pane(ui));
+                    });
+                    if let Some(inner) = account_menu { menu_leave(ui.ctx(), &account, &inner.response, account_id); }
+                }
                 for cmd in [Cmd::Language, Cmd::Theme] {
                     let d = commands::def(cmd);
                     let response = icons::button(ui, d.icon, tr(d.title));

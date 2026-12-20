@@ -4140,6 +4140,7 @@ dependencies = [
  "openecraft-ui",
  "serde",
  "serde_json",
+ "web-time",
 ]
 
 [[package]]
@@ -4232,6 +4233,7 @@ dependencies = [
  "ron",
  "serde",
  "serde_json",
+ "ureq",
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",

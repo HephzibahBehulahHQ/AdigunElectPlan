@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
+      ADIGUNELECTPLAN_MANAGED_STUDIO: ${{ github.ref == 'refs/heads/accounts/electplan-integrated' && 'enabled' || 'disabled' }}
+      ADIGUNELECTPLAN_PRIVATE_UI: ${{ github.ref == 'refs/heads/accounts/electplan-integrated' && 'enabled' || 'disabled' }}
       CARGO_BUILD_JOBS: '4'
       CARGO_INCREMENTAL: '0'
       CARGO_PROFILE_WEB_OPT_LEVEL: '1'

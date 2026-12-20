@@ -18,7 +18,7 @@ config = {
     'legal': {
         'name': 'Hephzibah Behulah',
         'text': 'AdigunElectPlan native Studio review build. Original and third-party licences accompany this distribution.',
-        'privacy': 'Isolated review build. No hosted account, parts or collaboration service is configured. Use sample projects only.'
+        'privacy': 'Use test drawings. Account mode uses ElectPlan private storage. Local mode uses this browser.'
     }
 }
 (out / 'studio/config.js').write_text('window.OPENECRAFT_SITE=' + json.dumps(config) + ';\n')
@@ -31,7 +31,7 @@ receipt = {
     'scope': 'Unapproved native Studio preview; landing source files preserved. Not a production release.',
     'profile': 'web with low-optimisation review overrides; not a production performance certificate',
     'precomputed_example_routing': 'Preview omits the optional routing cache; native routing remains available.',
-    'accounts': 'Not configured in isolated preview; no real user data imported.', 'files': files
+    'accounts': 'Managed review build. Provider acceptance pending.' if os.environ.get('ADIGUNELECTPLAN_MANAGED_STUDIO')=='enabled' else 'Not configured in isolated preview; no real user data imported.', 'files': files
 }
 (out / 'release.json').write_text(json.dumps(receipt, indent=2) + '\n')
 print(json.dumps({'source': receipt['source_commit'], 'files': len(files), 'preview_only': True}))

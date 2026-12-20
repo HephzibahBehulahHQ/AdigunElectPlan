@@ -54,8 +54,8 @@
     },
     "openecraft/src/app.rs": {
       "upstreamGitBlob": "df4bc166fa0f62a91caa332234c04b9cec1c155c",
-      "productSHA256": "86f38f21916954050bbda3cc5281cde19cfa605103b662a58c8321b235c3e902",
-      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved. Skip eframe application recovery and persistence in a temporary browser workspace while preserving file downloads."
+      "productSHA256": "cb810bd72b4d2f0a097745e2618fb8ceac3175de1f1938d1b2de9469160f03fc",
+      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved. Skip eframe application recovery and persistence in a temporary browser workspace while preserving file downloads. Allow owner-qualified storage and delayed editor initialization with the existing context. No project format or model changes. Account source review only. Native account copies use the existing archive, file export and replace pathways."
     },
     "openecraft/src/app/backstage.rs": {
       "upstreamGitBlob": "f684160973c146cba434f5ecb4e876ddf9492375",
@@ -114,8 +114,8 @@
     },
     "openecraft/src/app/ribbon_ui.rs": {
       "upstreamGitBlob": "3d250fabfc984bcd1690399c0d510705b02b4d08",
-      "productSHA256": "9546b94e7d27bfa8322ebdbf122580bc5d24d60732b82b2ed073f107e3c105cf",
-      "scope": "Synchronize toolbar visibility across the chevron, menu and Canvas panels controls. Keep the parent ribbon open while using nested commands, collapsed groups and external plugin groups. Bound quick tools and status information to separately scrollable regions when their floating bars are narrow."
+      "productSHA256": "3e401ffb376e32c6ff912e667ce54b786057d0d288e1b6c5078dd8f573a84651",
+      "scope": "Synchronize toolbar visibility across the chevron, menu and Canvas panels controls. Keep the parent ribbon open while using nested commands, collapsed groups and external plugin groups. Bound quick tools and status information to separately scrollable regions when their floating bars are narrow. Use the existing ribbon account icon in managed builds."
     },
     "openecraft/src/app/structure_ui.rs": {
       "upstreamGitBlob": "8b0da5eb61d35e8f8c34290f1e0be27450d42673",
@@ -139,8 +139,8 @@
     },
     "openecraft/src/main.rs": {
       "upstreamGitBlob": "30795c4226101982cffa633ec742877115ca64de",
-      "productSHA256": "d63d207f9d59b3a22f401024a716ccc2f10c5458f6be328953023366cc316c0a",
-      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved."
+      "productSHA256": "9a3cfef97e84dfd6b4b329eed1c2a88a7fabf6dee36dddb45d3dfc4d2a33519d",
+      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved. Compile-time managed entry for web and desktop. Existing launch parameters, native editor and unmanaged startup preserved. Account source review only."
     },
     "crates/openecraft-i18n/src/catalog/cli/cs.tsv": {
       "upstreamGitBlob": "5b0ee58e5a5b5c6805d87cf640a953028e6c8913",
@@ -294,8 +294,8 @@
     },
     "openecraft/Cargo.toml": {
       "upstreamGitBlob": "a8d7a473d0be51e26ed06d0ff8d58c5022be55f5",
-      "productSHA256": "7ff11e831577f1eb154a879d0431f7c1157b87c0c1e24040bdef24e91b9c379f",
-      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+      "productSHA256": "49219007c499ec583a16b41a7637410f5442147c78f97bd257b74d6cf31b2b7a",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services. Browser Crypto API for independent guest trial IDs."
     },
     "openecraft/src/app/commands_ui.rs": {
       "upstreamGitBlob": "7744995d39aa0944870d6326e43f8028c35197a1",
@@ -559,9 +559,60 @@
     },
     "crates/openecraft-ui/src/io.rs": {
       "upstreamGitBlob": "64f330f1582a85b13f77537b4594b9ee7a824c34",
-      "productSHA256": "f7c57a7d9b3ac605c8ba9e480f7731f2a89f1636ff0abbd96a3cb4b55013b59e",
-      "scope": "Pin temporary mode to the current web document and skip IndexedDB store reads and writes in that mode only."
+      "productSHA256": "add2a097ab99491e37e97d95229b492563aedf5953c36f5d3425d4c3f32f3dd7",
+      "scope": "Pin temporary mode to the current web document and skip IndexedDB store reads and writes in that mode only. Also export the managed account module. No startup or activation change."
+    },
+    "Cargo.lock": {
+      "upstreamGitBlob": "00e9ccd27c99d647093c6704b741f57f93f808b6",
+      "productSHA256": "ba2317a992f50c95bb12184d27f6ad0cf13bf25cc5a0fa2d8cbd941e3a412fc7",
+      "scope": "Declare direct references to already-locked ureq3.4.2 and web-time1.1.0; no provider credentials or source replacement. Root source-reviewed under the account rollout only; no owner preview, release or account activation approval."
+    },
+    "crates/openecraft-remote/Cargo.toml": {
+      "upstreamGitBlob": "5a8480c46fe71e1f77503f3d13762c394617ae70",
+      "productSHA256": "3a567d9a5696220f8966bb4330ce4910101a0959609230308db551afbf04fbc6",
+      "scope": "Declare existing locked monotonic browser-capable clock for native managed-account deadlines. Root source-reviewed under the account rollout only; no owner preview, release or account activation approval."
+    },
+    "crates/openecraft-remote/src/lib.rs": {
+      "upstreamGitBlob": "2884f05dec351223ca60ba24ad2727d5a683e28f",
+      "productSHA256": "82a42a25f664386972428ddaa384be3b64064985d7c4c2b0b595256a512850fa",
+      "scope": "Expose separate managed account protocol module without changing optional self-hosted project-server protocol. Root source-reviewed under the account rollout only; no owner preview, release or account activation approval."
+    },
+    "crates/openecraft-ui/Cargo.toml": {
+      "upstreamGitBlob": "bf9fc4bbf182e2fe54eaf89736ca38fc4f439f8e",
+      "productSHA256": "50f983f22b78478b295e3259a48b8a4898f4e293a5d8bdd9c2e2fc516c4d0edf",
+      "scope": "Declare existing locked HTTP stack for desktop redirect-denying account IO and browser Fetch/Abort features. Root source-reviewed under the account rollout only; no owner preview, release or account activation approval."
+    },
+    "crates/openecraft-remote/src/stored.rs": {
+      "upstreamGitBlob": "e695ceeaa6db09b51692b32c035852b269446c5b",
+      "productSHA256": "b860b716e3a747271dc063115bcbe6a55b5ef2512fb8784163dcfcffaaa5ce00",
+      "scope": "Scope the original native recovery store by verified product owner during managed editor calls. Restore the previous binding when a call ends. Account source review only. Scope verified accounts and individual guest Studio stores separately."
+    },
+    "openecraft/src/app/files.rs": {
+      "upstreamGitBlob": "31e3402fa6e9d39fd259823400c32ee2534a5d89",
+      "productSHA256": "e2e468f508242ceb0923bb5fbbae35c579339cb7eeb7eeb1eb2f9e3cc96f11fd",
+      "scope": "Route interactive saves to the managed destination dialog only in private builds."
     }
   },
-  "approval": "Owner approved shipping the reviewed Studio milestone on 2026-12-19. Header utilities remain separate."
+  "approval": "Owner approved shipping the reviewed Studio milestone on 2026-12-19. Header utilities remain separate.",
+  "accountRolloutSourceReview": {
+    "reviewedBy": "/root",
+    "reviewedSourceCommit": "11580d0bc79388988a4ee6f865ff4a46c1794813",
+    "authority": "Root explicitly reviewed all five imported changes and independently matched SHA256 and upstream blobs in the current account rollout.",
+    "scope": "Locked ureq/web-time dependencies, browser request features and exporting managed account modules only. Existing historical milestone fields remain unchanged. No owner preview, release or account activation approval.",
+    "files": [
+      "Cargo.lock",
+      "crates/openecraft-remote/Cargo.toml",
+      "crates/openecraft-remote/src/lib.rs",
+      "crates/openecraft-ui/Cargo.toml",
+      "crates/openecraft-ui/src/io.rs"
+    ],
+    "integratedBase": "dfc1c0acd69cd8507b35ae0223ac682e06420a80",
+    "integratedIoSHA256": "add2a097ab99491e37e97d95229b492563aedf5953c36f5d3425d4c3f32f3dd7",
+    "integrationReview": "The combined io.rs differs from the published main revision only by the managed_account module export. Temporary storage behavior preserved. Source review only.",
+    "managedEntryChanges": [
+      "openecraft/src/main.rs",
+      "openecraft/src/app.rs",
+      "crates/openecraft-remote/src/stored.rs"
+    ]
+  }
 }
