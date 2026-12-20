@@ -483,7 +483,8 @@ impl App {
         let mut tracked = None;
         let mut foreign_copy = false;
         let mut refused = None;
-        if let Some(storage) = cc.storage {
+        let local_storage = cc.storage.filter(|_| !openecraft_ui::io::temporary_workspace());
+        if let Some(storage) = local_storage {
             stored = storage.get_string("file_name").is_some();
             language = stored::get(storage, openecraft_ui::language::STORAGE_KEY);
             // Packed; stores written before have the plain project.
@@ -606,7 +607,7 @@ impl App {
             cross: cross_select_ui::CrossState::default(),
             window_placed: HashMap::new(),
             monitor_setups: Default::default(),
-            main_window: pane_windows_ui::MainWindow::new(cc.storage),
+            main_window: pane_windows_ui::MainWindow::new(local_storage),
             own_windows: false,
             decorated: !openecraft_ui::io::OWN_TITLE_BAR,
             graphics: None,
@@ -1932,6 +1933,9 @@ impl eframe::App for App {
     }
 
     fn save(&mut self, storage: &mut dyn eframe::Storage) {
+        if openecraft_ui::io::temporary_workspace() {
+            return;
+        }
         // The project of the main window is the one that is kept for the next start.
         self.activate(crate::projects::MAIN);
         self.main_window.keep(storage);

@@ -5,6 +5,7 @@ build the complete included Rust source instead; no other product repo is needed
 """
 from pathlib import Path
 import hashlib
+from offline import add_worker
 import json
 import os
 import shutil
@@ -61,6 +62,7 @@ page.write_text(markup)
 shutil.copy2(ROOT / 'CNAME', out / 'CNAME')
 (out / '.nojekyll').write_text('')
 revision = os.environ.get('GITHUB_SHA') or subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+add_worker(out)
 receipt = {'product': 'AdigunElectPlan', 'source_commit': revision, 'native_release': 'AdigunElectPlan-native-studio-20261219', 'native_source_commit': candidate['sourceCommit'], 'native_build_mode': build_mode, 'native_engine_modified': True, 'native_source_inputs_sha256': hashlib.sha256(json.dumps(candidate['nativeInputs'], sort_keys=True).encode()).hexdigest(), 'native_validation_run': candidate['validationRun'], 'native_ci_verified': os.environ.get('ELECTPLAN_NATIVE_CI_VERIFIED') == '1', 'scope': 'Owner-approved native Studio layout and display-branding milestone. Original technical identifiers, project formats and sample authorship preserved. Native Yoruba/Pidgin and hosted account/parts/project services remain incomplete; header utilities follow in a separate PR.', 'files': {p.relative_to(out).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.rglob('*')) if p.is_file()}}
 receipt['edge_files'] = {p.relative_to(out).as_posix(): hashlib.sha256(p.read_bytes().replace(b'<!--email_off-->', b'').replace(b'<!--/email_off-->', b'')).hexdigest() for p in native.glob('*LICENSES.html')}
 (out / 'release.json').write_text(json.dumps(receipt, indent=2) + '\n')

@@ -22,3 +22,10 @@ h1{white-space:pre-line}
 @media(max-width:340px){.preferences>.primary{font-size:0;min-width:34px;padding:6px}.preferences>.primary::after{content:'↗';font-size:17px}}
 /* Native Studio owns these controls on its menu row; keep the selectors mounted for preference synchronisation. */
 .in-studio header .preferences{display:none}
+
+#workspace-choice{width:min(420px,94vw);padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);max-height:100%;overflow:auto}
+#workspace-choice h2{margin:0;font-size:1.15rem}
+#workspace-choice p{line-height:1.5}
+#workspace-choice button,#startup>button{padding:10px 12px;margin:4px 0;cursor:pointer}
+#workspace-choice button{display:block;width:100%}
+#temporary-workspace{background:#45dcf2;color:#04152a}

@@ -25,6 +25,46 @@ function setStatus(key) {
   statusLabel.dataset.copy = key;
   statusLabel.textContent = copy[language][key];
 }
+const guestLabels = {
+  en: ['Shared browser?', 'Anyone using this browser profile can reopen its local work. For a temporary session, download your project before closing.', 'Start temporary session', 'Resume browser workspace', 'Temporary · Save a file before closing'],
+  de: ['Gemeinsamer Browser?', 'Jeder in diesem Browserprofil kann lokale Projekte öffnen. Speichern Sie temporäre Arbeiten vor dem Schließen als Datei.', 'Temporär starten', 'Lokale Arbeit fortsetzen', 'Temporär · Vor dem Schließen speichern'],
+  yo: ['Ẹ ń lo ẹ̀rọ pọ̀?', 'Ẹnikẹ́ni tó ń lo prófáìlì yìí lè ṣí iṣẹ́ tó wà níbí. Fún iṣẹ́ ìgbà díẹ̀, gba fáìlì rẹ sílẹ̀ kí o tó pa á.', 'Bẹ̀rẹ̀ iṣẹ́ ìgbà díẹ̀', 'Tẹ̀ síwájú pẹ̀lú iṣẹ́ àtijọ́', 'Ìgbà díẹ̀ · Fi fáìlì pamọ́ kí o tó pa á'],
+  pcm: ['Una dey share browser?', 'Anybody wey use dis browser profile fit open work wey dey here. If na temporary work, download am before you close.', 'Start temporary work', 'Continue work for browser', 'Temporary · Save file before you close']
+};
+const workspaceKey = 'AdigunElectPlan.browserWorkspace';
+let temporary = false;
+async function chooseWorkspace() {
+  let existing = true;
+  try {
+    existing = [workspaceKey, 'file_name', 'project_packed', 'project'].some(key => localStorage.getItem(key) !== null);
+    if (!existing && typeof indexedDB.databases === 'function') {
+      existing = (await indexedDB.databases()).some(db => db.name === 'OpenECraft-store');
+    }
+  } catch { existing = true; }
+  if (!existing) { launch(); return; }
+  const box = document.createElement('section');
+  box.id = 'workspace-choice';
+  const [title, note, fresh, resume] = guestLabels[language];
+  for (const [tag, text] of [['h2', title], ['p', note]]) {
+    const child = document.createElement(tag);
+    child.textContent = text;
+    box.append(child);
+  }
+  for (const [mode, label] of [['temporary', fresh], ['resume', resume]]) {
+    const button = document.createElement('button');
+    button.id = mode + '-workspace';
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      temporary = mode === 'temporary';
+      launch();
+    });
+    box.append(button);
+  }
+  startup.removeAttribute('data-copy');
+  statusLabel.textContent = '';
+  startup.replaceChildren(box);
+  box.querySelector('button').focus();
+}
 function launch() {
   startup.removeAttribute('data-copy');
   setStatus('loading');
@@ -53,6 +93,11 @@ function launch() {
         if (canvas.width && !doc.querySelector('#loading')) {
           clearInterval(timer);
           setStatus('ready');
+          if (temporary) {
+            statusLabel.textContent = guestLabels[language][4];
+          } else {
+            try { localStorage.setItem(workspaceKey, '1'); } catch {}
+          }
           return;
         }
       }
@@ -60,7 +105,7 @@ function launch() {
     } catch { failed(); }
   }, 250);
   frame.hidden = false;
-  frame.src = 'studio/';
+  frame.src = temporary ? 'studio/#temporary' : 'studio/';
 }
 retry.addEventListener('click', launch);
 function prepareOffline() {
@@ -77,7 +122,7 @@ function route() {
   document.getElementById('workspace').hidden = !studio;
   if (studio && !mounted) {
     mounted = true;
-    launch();
+    chooseWorkspace();
     prepareOffline();
   }
 }

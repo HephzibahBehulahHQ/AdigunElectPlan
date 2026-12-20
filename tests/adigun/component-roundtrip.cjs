@@ -82,6 +82,8 @@ const fs = require('node:fs');
     assert.deepEqual(page.wires,moved.pages[1].wires);
     assert.deepEqual(await c.boundingBox(),bounds);
     await p.reload();
+    await p.locator('#resume-workspace').click();
+    await p.locator('#status[data-copy=ready]').waitFor({state:'attached',timeout:120000});
     await ready();
     await c.evaluate((target,raw)=>{
       const transfer = new DataTransfer();
