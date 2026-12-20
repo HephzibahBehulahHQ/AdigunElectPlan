@@ -64,8 +64,8 @@
     },
     "openecraft/src/app/edge_tabs_ui.rs": {
       "upstreamGitBlob": "8456570c3a7d6f9bde2b9f61bb2a7d78e9a999b9",
-      "productSHA256": "1410e25b78a6f3a94aa226ccadabcc1fbd2f076a2e8d52f494499b1642c92afe",
-      "scope": "Measure remaining drawing space after the edge strips, remove duplicate Insert center and pin overlays outside the document tree. Respect toolbar visibility."
+      "productSHA256": "e77f11e22fec0ed0820edffd82b7747a7c2c28a65a67585e52c1ad8ba7c6450a",
+      "scope": "Measure remaining drawing space after the edge strips, remove duplicate Insert center and pin overlays outside the document tree. Respect toolbar visibility and fixed strip sizing when hiding controls."
     },
     "openecraft/src/app/electrical_ui.rs": {
       "upstreamGitBlob": "abfb251d58409221316ffd32cdb13b4ac412b96b",

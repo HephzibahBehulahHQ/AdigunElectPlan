@@ -91,7 +91,17 @@ const {chromium} = require('playwright');
       await p.keyboard.press('Escape',{delay:80});
       await p.waitForTimeout(650);
       assert.equal((await capture('escape')).title,before.title);
-      console.log('PASS',width,'all ten panels, toggle, pin, unpin, switch, close, Escape, fixed drawing');
+      await click(width-65,bounds.height-25);
+      await click(width-116,bounds.height-135);
+      const hidden = await capture('hidden');
+      assert.equal(hidden.drawing,before.drawing,'Hide all shifted the drawing');
+      assert(hidden.iconInk.every(n=>n===0),'Hide all left an icon visible');
+      await click(width-65,bounds.height-25);
+      await click(width-116,bounds.height-110);
+      const restored = await capture('restored');
+      assert.equal(restored.drawing,before.drawing,'Restore all shifted the drawing');
+      assert.deepEqual(restored.iconInk,before.iconInk);
+      console.log('PASS',width,'all ten panels, toggle, pin, unpin, switch, close, Escape, Hide all and Restore all, fixed drawing');
     }
     const last = await c.boundingBox();
     await p.mouse.click(last.x+10,last.y+194);
