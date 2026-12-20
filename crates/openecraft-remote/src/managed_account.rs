@@ -3,6 +3,7 @@
 //! document: App must enforce verified-owner namespaces before mounting its UI.
 
 pub mod panel;
+pub mod workspace;
 
 use openecraft_ui::io::managed_account::{self as transport, Reply};
 use serde_json::{json, Value};

@@ -29,3 +29,18 @@ fn native_account_agent_denies_redirects() {
     assert_eq!(config.max_redirects(), 0);
     assert!(config.max_redirects_will_error());
 }
+
+#[test]
+fn explicit_workspace_requests_have_a_separate_pinned_destination_and_budget() {
+    assert_eq!(Route::Workspace.endpoint(), format!("{ENDPOINT}/workspace"));
+    let create = json!({"action":"create","name":"Panel","packed":"x".repeat(LIMIT)});
+    assert!(workspace_bytes("opaque",&create).is_ok());
+    assert!(request_bytes(&create).is_err());
+    for operation in [json!({"action":"list","owner":"b"}),json!({"action":"delete","id":"p"}),
+        json!({"action":"save","id":"p","revision":1,"packed":"x".repeat(Route::Workspace.limit())}),
+        json!({"action":"open","id":"p","endpoint":"other"})] {
+        assert_eq!(workspace_bytes("opaque",&operation),Err(Error::InvalidRequest));
+    }
+    assert!(parse_reply(Route::Workspace,404,br#"{"error":"not-found"}"#).is_ok());
+    assert!(reply(404,br#"{"error":"not-found"}"#).is_err());
+}

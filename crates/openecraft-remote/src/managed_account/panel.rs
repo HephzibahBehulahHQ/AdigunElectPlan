@@ -1,6 +1,7 @@
 //! Native ElectPlan account controls. The optional project server keeps its own protocol.
 //! No fields in this form are serialized or used to select an owner's storage.
 use super::{ManagedAccount, Mode, State};
+mod profile;
 use egui::{Key, TextEdit, Ui};
 
 type Text = [&'static str; 4];
@@ -38,6 +39,7 @@ fn message(error: &str) -> Text {
 /// while the managed client retains its outstanding encrypted challenge in memory.
 #[derive(Default)]
 pub struct AccountPanel {
+    profile: profile::Profile,
     mode: Option<Mode>,
     email: String,
     password: String,
@@ -112,9 +114,20 @@ impl AccountPanel {
             return;
         }
         if client.revocation_pending() || client.owner().is_some() {
-            self.close();
-            if client.revocation_pending() { ui.label(UNCONFIRMED[lang]); }
-            if ui.button(EXIT[lang]).clicked() { self.error = client.sign_out(ui.ctx()).err().map(message); }
+            if client.revocation_pending() {
+                self.close();
+                ui.label(UNCONFIRMED[lang]);
+            } else if option_env!("ADIGUNELECTPLAN_PRIVATE_UI") == Some("enabled") {
+                self.profile.show(ui, client, lang);
+                if client.owner().is_none() {
+                    self.close();
+                    return;
+                }
+            }
+            if ui.button(EXIT[lang]).clicked() {
+                self.close();
+                self.error = client.sign_out(ui.ctx()).err().map(message);
+            }
             return;
         }
         if matches!(client.state(), State::Registered | State::PasswordReset) {
