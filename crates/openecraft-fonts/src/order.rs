@@ -1,6 +1,6 @@
 //! The order in which the fonts after the default ones are tried.
 
-use crate::{Bundled, CJK};
+use crate::{Bundled, CJK, YORUBA};
 
 /// A font after the default ones.
 #[derive(Debug, PartialEq)]
@@ -14,8 +14,9 @@ pub enum Fallback<T> {
 /// Japanese share characters drawn differently); then the `system` fonts, complete
 /// enough for project texts; then the other bundled fonts.
 pub fn fallback_order<T>(lang: &str, system: impl IntoIterator<Item = T>) -> Vec<Fallback<T>> {
-    let own = CJK.iter().filter(|f| f.lang == lang).map(Fallback::Bundled);
-    let others = CJK.iter().filter(|f| f.lang != lang).map(Fallback::Bundled);
+    let fonts = || CJK.iter().chain(std::iter::once(&YORUBA));
+    let own = fonts().filter(|f| f.lang == lang).map(Fallback::Bundled);
+    let others = fonts().filter(|f| f.lang != lang).map(Fallback::Bundled);
     own.chain(system.into_iter().map(Fallback::System)).chain(others).collect()
 }
 

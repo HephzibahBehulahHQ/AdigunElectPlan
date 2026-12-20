@@ -103,6 +103,10 @@ jobs:
           sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
       - name: Check native metadata branding before the full suite
         run: cargo test -p openecraft-panes --locked io::tests::the_web_page_names_itself_to_search_engines_and_link_previews
+      - name: Check native language fonts and catalogue grouping before the full suite
+        run: |
+          cargo test -p openecraft --bin openecraft --locked glyphs::tests::translations_only_use_characters_of_the_bundled_fonts
+          cargo test -p openecraft-i18n --locked translate::tests::texts_are_in_the_file_of_their_area
       - name: Run cargo test --workspace --locked
         run: cargo test --workspace --locked --no-fail-fast
   native-lints:

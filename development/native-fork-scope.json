@@ -336,6 +336,206 @@
       "upstreamGitBlob": "426c39db670fcde752b7dc4fdbccb5cbb2ba2ea9",
       "productSHA256": "dcd00bac43d0c945fe32bdf7146c6653b3a7490c2462a4e14ae4b5142ebc2cf1",
       "scope": "Preserve generated native language navigation for Yoruba and three-letter Pidgin alongside all original languages."
+    },
+    "crates/openecraft-fonts/src/lib.rs": {
+      "upstreamGitBlob": "2140869a0f8d5cff9db66dfa973507d31ac67d07",
+      "productSHA256": "f3b52bcb1f4bf9859db80b77669498d42c8f9a9bc571587335c84cb07f6b199b",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-fonts/src/order.rs": {
+      "upstreamGitBlob": "c579620364bf3f34965cc64047d0a5ff63e6a39b",
+      "productSHA256": "79b89b9236f6900ed00bf3f6fd03ee9304a758f85570976f256b88bcc2b29121",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-fonts/src/order/tests.rs": {
+      "upstreamGitBlob": "b11d538ad8eed2aec17000005fa9aa9c3a0b3543",
+      "productSHA256": "f5af193fa57b20438bcf9d51adf938f59b74ae307184f7ad8f923773a41bb34c",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/cs.tsv": {
+      "upstreamGitBlob": "b53976e8fff92c9f7a138d073732add085b8c1f2",
+      "productSHA256": "2782861eaa970109b40fb7513a0d96a12c6694d340e96f1fda7cf485e15c0cf1",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/da.tsv": {
+      "upstreamGitBlob": "8e81c8822186e711c2351fd6e699da9c77b923f2",
+      "productSHA256": "c4fe763aeee00258e015e24867cfb0def595c6acc2d286e51930434f9944ee0d",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/fi.tsv": {
+      "upstreamGitBlob": "812e7bfaf8dd08a8a0b96623a242bc0421879215",
+      "productSHA256": "9338af1b740fe3203bea07c0683f8236f6ae6341e3318c0d40631d7accec6e95",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/hu.tsv": {
+      "upstreamGitBlob": "1da67bc15569214f7791e8ab88360e5379f7bf8c",
+      "productSHA256": "8f17d42bd5b7266f4930a217ae7fdad0b3b625f2b7f15f8b252e7fb78c915f38",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/it.tsv": {
+      "upstreamGitBlob": "fbaf51ba6511fec0004f31d5aae5d9324f6c6474",
+      "productSHA256": "c5c227b578a32fde2c282f897dbb8638a7c0d9cde98f4543824aefe8a6fc6565",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/ja.tsv": {
+      "upstreamGitBlob": "db6aaba6d764398f42fe2c33fd46f205be4b0cb4",
+      "productSHA256": "fcf3932ea18d516c3e162b113bcfb4f0681ad9eccc78dab1fe343126c8e80b4f",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/ko.tsv": {
+      "upstreamGitBlob": "c4052472568792dca045864c9770dbe87384e045",
+      "productSHA256": "c73ba176db28530752641f4ea47f50b4e4e8e579c1098dab1c6cd92cf73a1c37",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/nl.tsv": {
+      "upstreamGitBlob": "615549e6b05ddb5e5588ffa55812c9af7822601b",
+      "productSHA256": "fb995f9e1ea413490082ab0690427b4dd114661e712fbba532e87c1767c23c94",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/pl.tsv": {
+      "upstreamGitBlob": "5aee276c6d65ec4612f061476c7f89e592772c28",
+      "productSHA256": "b96b400c250234fcae4950565ab1ddd3bbfdb3dc9d44ff5de37269dadff3d1da",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/pt.tsv": {
+      "upstreamGitBlob": "940e802e8ab0c264ad46c74d83a635a8b69b38e7",
+      "productSHA256": "b2994a6d0b60ad599c97f00ede16c53f8ae2f93421a896a2d792a6aa869e37df",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/required.tsv": {
+      "upstreamGitBlob": "241024b4827317fcf1b02a409e9410b2cb401535",
+      "productSHA256": "9bd023b089ce1eda396e8b421c884d427168bd6e4b22c2e7343066a06c333f9a",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/ro.tsv": {
+      "upstreamGitBlob": "4fd7fb80ff68dee382a23d625e2883f141a1a7d6",
+      "productSHA256": "da8600e0f868adae0ff77859c46e085ef9fec58e1d8d8905d856a526496f11c6",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/ru.tsv": {
+      "upstreamGitBlob": "e67c256c48c145ccb72fbece2298de0cec7a865c",
+      "productSHA256": "000e3eb3318aafc1340e745199ce66c3166ca9d6e0a667ef3e8d6838c69969bb",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/sv.tsv": {
+      "upstreamGitBlob": "61ca0ed10f4fb2981568372d9a4213908381d9f7",
+      "productSHA256": "69d67d7255100ab6484ddecf5c3313c6cf01815c96fe1b51da2334fd73382de5",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/tr.tsv": {
+      "upstreamGitBlob": "653557a19fa69e6f4e8ff1e6ec9d8450343416d4",
+      "productSHA256": "183fed2717d102c5d302a10119672a61bf2a614f507129c53e2e5694859fd4f0",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/uk.tsv": {
+      "upstreamGitBlob": "29fb9947efc3992b635b1de9be91a51ad189a92a",
+      "productSHA256": "6bda38f18d3ec1c4b0f158710cc057a081cf4e5ba768448c371634b41ca01cb8",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/common/zh.tsv": {
+      "upstreamGitBlob": "4f97f01173a276249d1730c80723ad69ecb65a9d",
+      "productSHA256": "c132e3082f09c2616e0a98805a35b8d08b65e756183353309dc817e00b376e2b",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/cs.tsv": {
+      "upstreamGitBlob": "47cae507d84cd549bcb1f69b11022f11f44040ff",
+      "productSHA256": "98db42d7b08da073410062d0d2ceae4c48b7c18a2c7cb3961754fff847f32930",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/da.tsv": {
+      "upstreamGitBlob": "d2d54085b74c8277238aaa50ad0c0d8acd33ad0f",
+      "productSHA256": "2817b92972b9ebcac92130089bc3ab8a07a14cf32ef89e342ae0f02fdffc2ed1",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/fi.tsv": {
+      "upstreamGitBlob": "164c0377d5b6c65d6667e292c30575dc856e64f0",
+      "productSHA256": "9bba1bef4e82add6cb4b3e3bd8683a63aded62657667cafc7642d014e1d11dd6",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/hu.tsv": {
+      "upstreamGitBlob": "e3b3eed486fc10a463f72e31915a59faef4b242d",
+      "productSHA256": "136db8474c563cdd034bb8c1d5155c59cfc86b30c51c033fa98f23dd05ee71c2",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/it.tsv": {
+      "upstreamGitBlob": "cfc19e0d54175b32093eabce897f5a4f09de78f1",
+      "productSHA256": "f111d6ccbcb0fa380a1d6864cec8f01f25065cca385f00b2a49db1dd78e95c7b",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/ja.tsv": {
+      "upstreamGitBlob": "3d80d94f1a34e5cd7a587a7e55186d67b3a92e2b",
+      "productSHA256": "b149ca44449af7c200696478dca8f01f7acfcead8b17dc229da582221a5af104",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/ko.tsv": {
+      "upstreamGitBlob": "821fb024d4d52c12c7ebb1ac1a22c11b7685f9af",
+      "productSHA256": "cadbcb940bfd2ac6019ea481d62e8dbbf84dd3a755b3210f07ba8fd0c98d30f4",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/nl.tsv": {
+      "upstreamGitBlob": "017879c2869b1b926261746e3540c704a435cc18",
+      "productSHA256": "8df5f9a672c6de799a5f76b390f19436e56c540eba182dc1fc3520099dcbff34",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/pl.tsv": {
+      "upstreamGitBlob": "ca2b6408367d03fc3d35eefa4df3375bcfe68c1a",
+      "productSHA256": "bb97e4ec72898ede3a1b2ee88f44524060170ddeb6afa7d9e7e513ac96ff1a0c",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/pt.tsv": {
+      "upstreamGitBlob": "64dd251cb16b5dba4167307913ea1fa11ca12263",
+      "productSHA256": "5c6b83eabe3bf525f97864e436bf1517a2c55c9956628ee6a429456c4bedb9c2",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/required.tsv": {
+      "upstreamGitBlob": "219f041c0b96b338f68ff6ed2c912a3c3d663b28",
+      "productSHA256": "3cce5dcc28245bf363023998973670e8cc52ed47d092c2cbddcbed5389ec0e51",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/ro.tsv": {
+      "upstreamGitBlob": "af96c2b7856cfd0a6289b096dffecb539bfb93c5",
+      "productSHA256": "fd3aabe3ea903aeacdc404a4f8c2d2ab365934379eba27243c1c83753a613832",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/ru.tsv": {
+      "upstreamGitBlob": "d8dd6a5ee6f6647592b2fe1f7424924d5e4951d1",
+      "productSHA256": "e00394944877dcce2edb4ac853cc8f4215adc4f93bf2bdcdce9dc1aae3958471",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/sv.tsv": {
+      "upstreamGitBlob": "623d9f9d1068edda1f3dd9b8bf1b98da0887f161",
+      "productSHA256": "ad639e39cea2d28d1ec4bd3b296e93e62e5599c078d46d224c2884d804e28028",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/tr.tsv": {
+      "upstreamGitBlob": "8954492ac9d68b93eed6b4b1f92df419d159f53d",
+      "productSHA256": "9b809b89419d887cb3cba2f13930e2964cc8cc7f64b18a9dc7490f621eea812c",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/uk.tsv": {
+      "upstreamGitBlob": "6bbedd6399afebf2b5aa6b19bca536588a7765a5",
+      "productSHA256": "833b77f2593e07ac1408968236153480767257d5783b6520924e8303194f6155",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-i18n/src/catalog/website/zh.tsv": {
+      "upstreamGitBlob": "263e4d2586a97e6696d2330cb4e146e4f11206da",
+      "productSHA256": "ddbd5d59602d47073715826107ea724623e786d49d33f97f4a142e5f2d786b54",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "installer/about.hbs": {
+      "upstreamGitBlob": "a80b945ee659c1de316235e219e17ec8a036e540",
+      "productSHA256": "bc27308030ae160e6ed715ee268092723e22f9af77f955df4217bb3100b46714",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "installer/web/licenses.ps1": {
+      "upstreamGitBlob": "a8409744994e78e2c9d2f899c1df181ba2938604",
+      "productSHA256": "1806eb23b6615c5ec28897226ef51483c51502f68765aff81ef927cba009d0f6",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "installer/web/licenses.sh": {
+      "upstreamGitBlob": "1876fece19376e05a01b39b8965c0f5e2374544d",
+      "productSHA256": "e2db19b718acad417db5353406ac5ba9f38a56a8fafc8c02aab129f225d994c0",
+      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
     }
   },
   "approval": "Owner approved shipping the reviewed Studio milestone on 2026-12-19. Header utilities remain separate."
