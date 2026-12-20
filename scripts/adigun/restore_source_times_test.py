@@ -24,10 +24,24 @@ class SourceTimesTest(unittest.TestCase):
             (root / 'changed.rs').write_text('new real content')
             env.update(GIT_AUTHOR_DATE='1700000060 +0000', GIT_COMMITTER_DATE='1700000060 +0000')
             subprocess.run(['git', 'commit', '-qam', 'Change'], cwd=root, env=env, check=True)
-            before = {name: (root / name).read_bytes() for name in ['unchanged.rs', 'changed.rs']}
+            # A feature authored before the cached main build is integrated later.
+            subprocess.run(['git', 'checkout', '-qb', 'feature'], cwd=root, check=True)
+            (root / 'merged.rs').write_text('real feature')
+            env.update(GIT_AUTHOR_DATE='1700000070 +0000', GIT_COMMITTER_DATE='1700000070 +0000')
+            subprocess.run(['git', 'add', '.'], cwd=root, check=True)
+            subprocess.run(['git', 'commit', '-qm', 'Feature'], cwd=root, env=env, check=True)
+            subprocess.run(['git', 'checkout', '-q', '-'], cwd=root, check=True)
+            (root / 'main.rs').write_text('cached main')
+            env.update(GIT_AUTHOR_DATE='1700000080 +0000', GIT_COMMITTER_DATE='1700000080 +0000')
+            subprocess.run(['git', 'add', '.'], cwd=root, check=True)
+            subprocess.run(['git', 'commit', '-qm', 'Main'], cwd=root, env=env, check=True)
+            env.update(GIT_AUTHOR_DATE='1700000090 +0000', GIT_COMMITTER_DATE='1700000090 +0000')
+            subprocess.run(['git', 'merge', '--no-ff', '-qm', 'Integrate', 'feature'], cwd=root, env=env, check=True)
+            before = {name: (root / name).read_bytes() for name in ['unchanged.rs', 'changed.rs', 'merged.rs']}
             subprocess.run(['python3', str(scripts / 'restore_source_times.py')], cwd=root, check=True, stdout=subprocess.PIPE)
             self.assertEqual(int((root / 'unchanged.rs').stat().st_mtime), 1700000000)
             self.assertEqual(int((root / 'changed.rs').stat().st_mtime), 1700000060)
+            self.assertEqual(int((root / 'merged.rs').stat().st_mtime), 1700000090)
             self.assertEqual(before, {name: (root / name).read_bytes() for name in before})
 
 
