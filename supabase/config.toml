@@ -1,0 +1,2 @@
+[functions.adigunelectplan-accounts]
+verify_jwt = false
