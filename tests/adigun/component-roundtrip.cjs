@@ -19,7 +19,10 @@ const fs = require('node:fs');
       await c.press('Control+s',{delay:120});
       const download = await file;
       assert(download.suggestedFilename().endsWith('.oec'));
-      return JSON.parse(fs.readFileSync(await download.path()));
+      const data = JSON.parse(fs.readFileSync(await download.path()));
+      // Browser downloads start before the native save dialog yields input.
+      await p.waitForTimeout(1800);
+      return data;
     };
     await p.goto(process.argv[2] + '#studio',{waitUntil:'domcontentloaded'});
     await ready();
@@ -61,19 +64,36 @@ const fs = require('node:fs');
     assert.notDeepEqual(after.pos,before.pos);
     assert.deepEqual({...after,pos:before.pos},before);
     assert.equal(after.id,before.id);
+    // A second root popup used to close Insert before Graphics could
+    // receive the Rectangle action. Verify a real, saved drawing instead.
+    await click(128,126);
+    await click(872,160);
+    await click(942,179);
+    await click(915,561);
+    await click(1005,660);
+    await p.keyboard.press('Escape');
+    const drawn = await save();
+    const page = drawn.pages[1];
+    assert.equal(page.shapes.length,(moved.pages[1].shapes?.length ?? 0)+1);
+    const rect = page.shapes.at(-1);
+    assert.equal(rect.kind,'Rect');
+    assert.notDeepEqual(rect.a,rect.b);
+    assert.deepEqual(page.symbols,moved.pages[1].symbols);
+    assert.deepEqual(page.wires,moved.pages[1].wires);
+    assert.deepEqual(await c.boundingBox(),bounds);
     await p.reload();
     await ready();
     await c.evaluate((target,raw)=>{
       const transfer = new DataTransfer();
       transfer.items.add(new File([raw],'Demo conveyor.oec',{type:'application/octet-stream'}));
       for(const type of ['dragenter','dragover','drop']) target.dispatchEvent(new DragEvent(type,{bubbles:true,cancelable:true,dataTransfer:transfer}));
-    },JSON.stringify(moved));
+    },JSON.stringify(drawn));
     await p.waitForFunction(()=>document.querySelector('#editor').contentDocument.title.includes('Demo conveyor'));
     await click(700,751);
     const reopened = await save();
-    assert.deepEqual(reopened.pages,moved.pages);
+    assert.deepEqual(reopened.pages,drawn.pages);
     assert.deepEqual(reopened.parts,moved.parts);
     assert.deepEqual(errors,[]);
-    console.log('PASS motor insertion, drag and fresh .oec reopen');
+    console.log('PASS motor insertion, drag, Insert → Graphics → Rectangle and fresh .oec reopen');
   } finally { await b.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});
