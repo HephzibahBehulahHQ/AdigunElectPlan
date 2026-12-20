@@ -219,3 +219,18 @@ fn a_text_that_came_as_data_is_found_in_the_catalog() {
     assert_eq!(catalog_key("Not a text of the catalog {}"), None);
     assert_eq!(fill("Gone {} from {}", &[&"-K1", &2]), "Gone -K1 from 2");
 }
+
+#[test]
+fn product_languages_translate_real_native_navigation_and_preserve_arguments() {
+    assert_eq!(Lang::PRODUCT_PRIMARY.map(Lang::code), ["en", "de", "yo", "pcm"]);
+    for (code, lang) in [("yo", Lang::Yo), ("pcm", Lang::Pcm)] {
+        assert_eq!(Lang::from_code(code), Some(lang));
+        assert!(!lang.decimal_comma());
+        for key in ["File", "Save", "Help", "New project", "Language", "Theme", "User", "Properties"] {
+            assert_ne!(translate(key, lang), key, "missing common interface translation: {code}: {key}");
+        }
+        assert!(catalog_file(lang).contains("Canvas panels\t"));
+        let text = with_lang(lang, || tr_args("Find a command ({})", &[&"USER_PROJECT_NAME"]));
+        assert!(text.contains("USER_PROJECT_NAME"));
+    }
+}
