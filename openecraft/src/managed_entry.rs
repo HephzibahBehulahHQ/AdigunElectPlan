@@ -1,6 +1,34 @@
 //! Account-first application host. Never construct the native editor against the
 //! unqualified recovery store while checking a managed identity.
+mod files;
 use crate::app::App;
+
+pub(crate) fn private_enabled() -> bool {
+    enabled() && option_env!("ADIGUNELECTPLAN_PRIVATE_UI") == Some("enabled")
+}
+
+fn request_id() -> egui::Id { egui::Id::unique("electplan-managed-panel") }
+
+pub(crate) fn request_panel(ctx: &egui::Context, projects: bool) {
+    ctx.data_mut(|data|data.insert_temp(request_id(),projects));
+    ctx.request_repaint();
+}
+
+// Only an invalidation counter crosses tabs. A login never grants access to a peer.
+#[cfg(target_arch="wasm32")]
+fn generation(advance: bool) -> Option<u64> {
+    let store = web_sys::window()?.local_storage().ok()??;
+    let key = "adigunelectplan.workspace.generation";
+    let current = store.get_item(key).ok()?.unwrap_or_else(||"0".into()).parse::<u64>().ok()?;
+    if !advance { return Some(current); }
+    let next = current.checked_add(1)?;
+    store.set_item(key,&next.to_string()).ok()?;
+    Some(next)
+}
+
+#[cfg(not(target_arch="wasm32"))]
+fn generation(_: bool) -> Option<u64> { Some(0) }
+
 use eframe::Storage;
 use openecraft_remote::{managed_account::{panel::AccountPanel, ManagedAccount}, startup::ServerProject, stored::with_verified_workspace};
 
@@ -90,6 +118,9 @@ pub struct Entry {
     panel: AccountPanel,
     editors: Workspaces<Box<App>>,
     account_open: bool,
+    files: files::Files,
+    projects: bool,
+    generation: Option<u64>,
     visible_owner: Option<String>,
 }
 
@@ -101,6 +132,9 @@ impl Entry {
             panel: AccountPanel::default(),
             editors: Workspaces::new(),
             account_open: false,
+            files: files::Files::default(),
+            projects: false,
+            generation: generation(false),
             visible_owner: None,
         }
     }
@@ -152,7 +186,20 @@ impl eframe::App for Entry {
     }
 
     fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+        let current = generation(false);
+        if current != self.generation {
+            self.account.invalidate();
+            self.editors = Workspaces::new();
+            self.panel.close();
+            self.files = files::Files::default();
+            self.generation = current;
+            conceal(ctx);
+        }
         self.account.poll();
+        if self.account.owner().is_some() && self.visible_owner.is_none() {
+            self.generation = generation(true);
+            if self.generation.is_none() { self.account.invalidate(); }
+        }
         #[cfg(target_arch = "wasm32")]
         self.sync_code();
         let owner = self.account.owner_store_key();
@@ -160,6 +207,7 @@ impl eframe::App for Entry {
             if self.visible_owner.is_some() { conceal(ctx); }
             self.account_open = false;
             self.panel.close();
+            self.files = files::Files::default();
             if owner.is_some() { self.mount(ctx, frame); }
             self.visible_owner = owner;
         }
@@ -168,45 +216,66 @@ impl eframe::App for Entry {
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let lang = match openecraft_i18n::lang().code() { "de" => 1, "yo" => 2, "pcm" => 3, _ => 0 };
-        let label = ["Account","Konto","Àkọọ́lẹ̀","Account"][lang];
         let active = self.account.owner_store_key();
         let authenticated = active.is_some();
         if authenticated {
-            ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
-            egui::Panel::top("electplan-managed-account").show(ui, |ui| {
-                ui.horizontal(|ui| {
-                    ui.strong("AdigunElectPlan");
-                    if ui.button(label).clicked() {
-                        self.account_open = !self.account_open;
-                        if self.account_open {
-                            if let Some(base) = frame.storage_mut() { self.save(base); }
+            ui.ctx().request_repaint_after(std::time::Duration::from_millis(300));
+            if let Some(projects) = ui.ctx().data_mut(|d| d.remove_temp::<bool>(request_id())) {
+                self.projects = projects;
+                self.account_open = true;
+            }
+            if !self.account_open {
+                self.access(|app| app.ui(ui, frame));
+                return;
+            }
+        }
+        let ctx = ui.ctx().clone();
+        let size = ctx.content_rect().size();
+        egui::Modal::new(egui::Id::unique("electplan-account-dialog")).show(&ctx, |ui| {
+            ui.set_width((size.x - 56.0).clamp(180.0, 392.0));
+            ui.spacing_mut().item_spacing.y = 9.0;
+            ui.spacing_mut().interact_size.y = 34.0;
+            let title = ["AdigunElectPlan account","AdigunElectPlan-Konto","Àkọọ́lẹ̀ AdigunElectPlan","AdigunElectPlan account"][lang];
+            ui.heading(title);
+            if authenticated && private_enabled() {
+                ui.horizontal_wrapped(|ui| {
+                    ui.selectable_value(&mut self.projects,false,["Profile","Profil","Àkọsílẹ̀ mi","Profile"][lang]);
+                    ui.selectable_value(&mut self.projects,true,["My projects","Meine Projekte","Àwọn iṣẹ́ mi","My projects"][lang]);
+                });
+            }
+            egui::ScrollArea::vertical().max_height((size.y - 190.0).max(100.0)).show(ui, |ui| {
+                if self.projects && authenticated && private_enabled() {
+                    if let Some(app) = active.as_ref().and_then(|owner|self.editors.current(owner)) {
+                        if self.files.show(ui, app, &mut self.account, lang) {
+                            self.account_open = false;
+                            self.files = files::Files::default();
                         }
                     }
-                });
-            });
-        }
-        if !authenticated || self.account_open {
-            egui::ScrollArea::vertical().show(ui, |ui| {
-                ui.set_max_width(360.0);
-                ui.heading(label);
-                if authenticated {
-                    ui.label(["Save changes to a file before signing out.", "Änderungen vor dem Abmelden in einer Datei speichern.", "Fi iṣẹ́ pamọ́ sínú fáìlì kí o tó jáde.", "Save your work for file before you sign out."][lang]);
+                } else {
+                    self.panel.show(ui, &mut self.account);
                 }
-                self.panel.show(ui, &mut self.account);
-                #[cfg(target_arch = "wasm32")]
-                self.sync_code();
             });
-            if authenticated && self.account.owner().is_none() {
+            if authenticated && ui.button(["Close","Schließen","Tì","Close"][lang]).clicked() {
                 self.account_open = false;
-                if self.account.revocation_pending() {
-                    if let Some(owner) = active { self.editors.forget(&owner); }
-                }
-                self.visible_owner = None;
-                conceal(ui.ctx());
+                self.panel.close();
+                self.files = files::Files::default();
             }
-            return;
+            #[cfg(target_arch = "wasm32")]
+            if !authenticated && ui.button(["Back to product page","Zur Produktseite","Padà sí ojú ọja","Back to product page"][lang]).clicked() {
+                if let Some(window) = web_sys::window() { let _ = window.location().set_hash(""); }
+            }
+        });
+        #[cfg(target_arch = "wasm32")]
+        self.sync_code();
+        if authenticated && self.account.owner().is_none() {
+            self.generation = generation(true);
+            self.account_open = false;
+            self.panel.close();
+            self.files = files::Files::default();
+            if let Some(owner) = active { self.editors.forget(&owner); }
+            self.visible_owner = None;
+            conceal(ui.ctx());
         }
-        self.access(|app| app.ui(ui, frame));
     }
 
     fn save(&mut self, storage: &mut dyn Storage) {

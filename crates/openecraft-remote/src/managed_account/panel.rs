@@ -93,11 +93,19 @@ impl AccountPanel {
         if std::mem::take(&mut self.focus) { response.request_focus(); }
         let action = if verifying { ["Verify code", "Code bestätigen", "Jẹ́rìí kóòdù", "Confirm code"] } else { mode_label(mode) };
         let ready = client.retry_seconds().is_none();
-        if ui.add_enabled(ready, egui::Button::new(action[lang])).clicked()
+        let primary = egui::RichText::new(action[lang]).strong().color(egui::Color32::from_rgb(25, 21, 5));
+        if ui.add_enabled(ready, egui::Button::new(primary).fill(egui::Color32::from_rgb(218, 179, 60))).clicked()
             || (ready && response.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter))) {
             self.submit(ui.ctx(), client);
         }
-        if !client.busy() && (ui.button(BACK[lang]).clicked() || ui.input(|i| i.key_pressed(Key::Escape))) {
+        if mode == Mode::SignIn && !verifying {
+            ui.horizontal_wrapped(|ui| {
+                if ui.button(CREATE[lang]).clicked() { self.choose(Mode::Register); }
+                if ui.button(["Forgot password?", "Passwort vergessen?", "Ṣé o gbàgbé ọ̀rọ̀ aṣínà?", "Forget password?"][lang]).clicked() {
+                    self.choose(Mode::ResetPassword);
+                }
+            });
+        } else if !client.busy() && (ui.button(BACK[lang]).clicked() || ui.input(|i| i.key_pressed(Key::Escape))) {
             client.invalidate();
             self.close();
         }
@@ -148,14 +156,16 @@ impl AccountPanel {
             ui.label(text[lang]);
         }
         if let State::Verify(mode) = client.state() { self.mode = Some(mode); }
-        if let Some(mode) = self.mode {
-            ui.heading(mode_label(mode)[lang]);
-            self.fields(ui, client, lang);
+        let mode = *self.mode.get_or_insert(Mode::SignIn);
+        if mode == Mode::SignIn && !matches!(client.state(), State::Verify(_)) {
+            ui.label(["Use your AdigunElectPlan password and an email code to sign in.",
+                "Mit AdigunElectPlan-Passwort und E-Mail-Code anmelden.",
+                "Lo ọ̀rọ̀ aṣínà AdigunElectPlan àti kóòdù ímeèlì láti wọlé.",
+                "Use your AdigunElectPlan password and email code to sign in."][lang]);
         } else {
-            for mode in [Mode::SignIn, Mode::Register, Mode::ResetPassword] {
-                if ui.button(mode_label(mode)[lang]).clicked() { self.choose(mode); }
-            }
+            ui.strong(mode_label(mode)[lang]);
         }
+        self.fields(ui, client, lang);
     }
 }
 

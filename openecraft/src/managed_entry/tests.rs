@@ -57,3 +57,22 @@ fn suspended_draft_survives_another_owners_visit_and_explicit_logout() {
     editors.mount("a".into(), String::new);
     assert!(editors.current("a").unwrap().is_empty());
 }
+
+#[test]
+fn browser_save_open_rename_and_stale_edit() {
+    use serde_json::json;
+    use files::operate;
+    let mut rows = vec![];
+    let packed = openecraft_core::archive::pack(&openecraft_core::model::Project::default());
+    let saved = operate(&mut rows,"create",&json!({"name":"A","packed":packed})).unwrap();
+    let mut rename = saved.clone();
+    rename["name"] = json!("B");
+    operate(&mut rows,"rename",&rename).unwrap();
+    assert!(operate(&mut rows,"save",&saved).is_err());
+    let restored = operate(&mut rows,"open",&saved).unwrap();
+    assert_eq!(restored["name"],"B");
+    let actual = restored["packed"].as_str().unwrap();
+    assert_eq!(actual,packed);
+    assert!(openecraft_core::archive::unpack(actual).is_ok());
+    assert!(operate(&mut vec![],"open",&saved).is_err());
+}

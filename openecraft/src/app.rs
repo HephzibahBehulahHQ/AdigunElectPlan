@@ -2085,3 +2085,20 @@ fn ordered_page_tabs(prj: &Project, opened: &[u64]) -> Vec<u64> {
 mod test_steps;
 #[cfg(test)]
 mod tests;
+
+impl App {
+    pub(crate) fn account_pack(&self) -> String {
+        openecraft_core::archive::pack(&self.session.prj)
+    }
+
+    pub(crate) fn account_open(&mut self, packed: &str) -> Result<(), String> {
+        let project = openecraft_core::archive::unpack(packed)?;
+        self.opened = None;
+        self.replace_project(project, None);
+        Ok(())
+    }
+
+    pub(crate) fn account_export(&self, name: &str) -> Result<Option<String>, String> {
+        self.io.save_as(&format!("{name}.oec"), ("AdigunElectPlan", "oec"), &self.session.prj.to_json())
+    }
+}
