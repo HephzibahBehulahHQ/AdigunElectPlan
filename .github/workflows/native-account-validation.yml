@@ -1,0 +1,84 @@
+name: Validate native account integration
+on:
+  pull_request:
+    paths:
+      - 'crates/**'
+      - 'openecraft/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/workflows/native-account-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: electplan-native-account-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: '4'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_PROFILE_TEST_OPT_LEVEL: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          components: clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: electplan-native-checks
+          cache-on-failure: true
+          cache-workspace-crates: true
+      - name: Restore source change times for correct Cargo cache reuse
+        run: python3 scripts/adigun/restore_source_times.py
+      - name: Native GUI dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
+      - name: Check native metadata branding before the full suite
+        run: cargo test -p openecraft-panes --locked io::tests::the_web_page_names_itself_to_search_engines_and_link_previews
+      - name: Check native language fonts and catalogue grouping before the full suite
+        run: |
+          cargo test -p openecraft --bin openecraft --locked glyphs::tests::translations_only_use_characters_of_the_bundled_fonts
+          cargo test -p openecraft-i18n --locked translate::tests::texts_are_in_the_file_of_their_area
+          cargo test -p openecraft-ui --locked fonts::tests::bundled_and_system_fonts_follow_the_default_fonts
+          cargo test -p openecraft-pdf --locked yoruba_text_keeps_its_font_and_unicode_mapping
+      - name: Run cargo test --workspace --locked
+        run: cargo test --workspace --locked --no-fail-fast
+  native-lints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: '4'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          components: clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: electplan-native-checks
+          cache-on-failure: true
+          cache-workspace-crates: true
+      - name: Restore source change times for correct Cargo cache reuse
+        run: python3 scripts/adigun/restore_source_times.py
+      - name: Native GUI dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - if: ${{ !cancelled() }}
+        run: cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --target wasm32-unknown-unknown --locked -- -D warnings
