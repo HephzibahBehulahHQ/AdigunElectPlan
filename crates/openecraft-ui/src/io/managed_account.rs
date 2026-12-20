@@ -49,15 +49,20 @@ pub fn send(body: Value, done: impl FnOnce(Result<Reply, Error>) + Send + 'stati
 }
 
 #[cfg(not(target_arch = "wasm32"))]
+fn native_config() -> ureq::config::Config {
+    ureq::Agent::config_builder()
+        .max_redirects(0).max_redirects_will_error(true)
+        .http_status_as_error(false)
+        .timeout_global(Some(std::time::Duration::from_secs(15)))
+        .build()
+}
+
+#[cfg(not(target_arch = "wasm32"))]
 fn send_bytes(bytes: Vec<u8>, done: impl FnOnce(Result<Reply, Error>) + Send + 'static) {
     std::thread::spawn(move || {
         use std::io::Read;
         let result = (|| {
-            let agent: ureq::Agent = ureq::Agent::config_builder()
-                .max_redirects(0).max_redirects_will_error(true)
-                .http_status_as_error(false)
-                .timeout_global(Some(std::time::Duration::from_secs(15)))
-                .build().into();
+            let agent: ureq::Agent = native_config().into();
             let mut response = agent.post(ENDPOINT).header("Origin", ORIGIN)
                 .header("Content-Type", "application/json")
                 .send(bytes.as_slice()).map_err(|_| Error::Unavailable)?;

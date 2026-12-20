@@ -25,7 +25,7 @@ fn replies_keep_errors_distinct_and_never_adopt_provider_credentials() {
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn native_account_agent_denies_redirects() {
-    let config = ureq::Agent::config_builder().max_redirects(0).max_redirects_will_error(true).build();
+    let config = native_config();
     assert_eq!(config.max_redirects(), 0);
     assert!(config.max_redirects_will_error());
 }
