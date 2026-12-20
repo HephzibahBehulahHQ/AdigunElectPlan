@@ -29,11 +29,20 @@ const fs = require('node:fs');
     const original = await save();
     const bounds = await c.boundingBox();
     assert.equal(original.info.name,'Demo conveyor');
-    const click = async (x,y) => {await p.mouse.click(x,y); await p.waitForTimeout(850)};
+    const click = async (x,y) => {
+      // Let the native overlay process the pointer before the press.
+      await p.mouse.move(x,y);
+      await p.waitForTimeout(320);
+      await p.mouse.click(x,y,{delay:160});
+      // Read back the WebGL canvas so software rendering has completed
+      // before the next native command reaches the input queue.
+      await p.waitForTimeout(900);
+      await p.screenshot({path:`evidence/component-${x}-${y}.png`});
+    };
     await click(125,126);
     await click(142,159);
 
-    await click(121,514);
+    await click(182,514); // Readable Motor 3-phase drag label
     await click(914,564);
     await p.keyboard.press('Escape');
     const inserted = await save();
