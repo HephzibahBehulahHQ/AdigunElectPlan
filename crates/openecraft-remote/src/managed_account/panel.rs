@@ -94,21 +94,21 @@ impl AccountPanel {
         let action = if verifying { ["Verify code", "Code bestätigen", "Jẹ́rìí kóòdù", "Confirm code"] } else { mode_label(mode) };
         let ready = client.retry_seconds().is_none();
         let primary = egui::RichText::new(action[lang]).strong().color(egui::Color32::from_rgb(25, 21, 5));
+        ui.horizontal_wrapped(|ui| {
         if ui.add_enabled(ready, egui::Button::new(primary).fill(egui::Color32::from_rgb(218, 179, 60))).clicked()
             || (ready && response.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter))) {
             self.submit(ui.ctx(), client);
         }
         if mode == Mode::SignIn && !verifying {
-            ui.horizontal_wrapped(|ui| {
                 if ui.button(CREATE[lang]).clicked() { self.choose(Mode::Register); }
                 if ui.button(["Forgot password?", "Passwort vergessen?", "Ṣé o gbàgbé ọ̀rọ̀ aṣínà?", "Forget password?"][lang]).clicked() {
                     self.choose(Mode::ResetPassword);
                 }
-            });
         } else if !client.busy() && (ui.button(BACK[lang]).clicked() || ui.input(|i| i.key_pressed(Key::Escape))) {
             client.invalidate();
             self.close();
         }
+        });
     }
 
     /// The host must also poll while the view is closed, retire private editor

@@ -9,12 +9,21 @@ thread_local! {
 /// editor retain that exact location even when an asynchronous operation finishes.
 pub fn with_verified_workspace<T>(client: &crate::managed_account::ManagedAccount, run: impl FnOnce() -> T) -> Option<T> {
     let owner = client.owner_store_key()?;
+    Some(scoped(owner,run))
+}
+
+/// A guest never reuses a signed-in workspace or the legacy global store.
+pub fn with_guest_workspace<T>(lease: &str, run: impl FnOnce() -> T) -> T {
+    scoped(format!("adigunelectplan.guest.{lease}"),run)
+}
+
+fn scoped<T>(owner:String,run:impl FnOnce()->T)->T {
     struct Restore(Option<String>);
     impl Drop for Restore {
         fn drop(&mut self) { WORKSPACE.with(|slot| { slot.replace(self.0.take()); }); }
     }
     let _restore = Restore(WORKSPACE.with(|slot| slot.replace(Some(owner))));
-    Some(run())
+    run()
 }
 
 /// The app's store: the autosaved project, chats, sign-ins and kept changes. The tests

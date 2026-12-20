@@ -138,7 +138,7 @@ impl Files {
             let mut op = json!({"id":item["id"],"revision":item["revision"]});
             let mut action = "";
             ui.horizontal_wrapped(|ui| {
-                if ui.button(OPEN[lang]).clicked() { action="open"; }
+                if ui.button(OPEN[lang]).clicked() { action="open";op=json!({"id":item["id"]}); }
                 if ui.add_enabled(valid(&name),egui::Button::new(RENAME[lang])).clicked() { action="rename";op["name"]=json!(name); }
                 if ui.button(["Overwrite","Überschreiben","Kọ sí orí","Overwrite"][lang]).clicked() {
                     action="save";op["packed"]=json!(app.account_pack());

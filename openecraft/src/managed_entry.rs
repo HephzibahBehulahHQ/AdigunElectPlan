@@ -1,6 +1,12 @@
 //! Account-first application host. Never construct the native editor against the
 //! unqualified recovery store while checking a managed identity.
 mod files;
+mod guest;
+use guest::Guest;
+pub(crate) fn guest_active(ctx:&egui::Context)->bool {
+    ctx.data(|d| d.get_temp::<bool>(egui::Id::unique("electplan-trial")).unwrap_or_default())
+}
+
 use crate::app::App;
 
 pub(crate) fn private_enabled() -> bool {
@@ -119,6 +125,7 @@ pub struct Entry {
     editors: Workspaces<Box<App>>,
     account_open: bool,
     files: files::Files,
+    guest: Guest,
     projects: bool,
     generation: Option<u64>,
     visible_owner: Option<String>,
@@ -133,6 +140,7 @@ impl Entry {
             editors: Workspaces::new(),
             account_open: false,
             files: files::Files::default(),
+            guest: Guest::default(),
             projects: false,
             generation: generation(false),
             visible_owner: None,
@@ -190,6 +198,7 @@ impl eframe::App for Entry {
         if current != self.generation {
             self.account.invalidate();
             self.editors = Workspaces::new();
+            self.guest = Guest::default();
             self.panel.close();
             self.files = files::Files::default();
             self.generation = current;
@@ -197,6 +206,8 @@ impl eframe::App for Entry {
         }
         self.account.poll();
         if self.account.owner().is_some() && self.visible_owner.is_none() {
+            self.guest = Guest::default();
+            conceal(ctx);
             self.generation = generation(true);
             if self.generation.is_none() { self.account.invalidate(); }
         }
@@ -211,6 +222,9 @@ impl eframe::App for Entry {
             if owner.is_some() { self.mount(ctx, frame); }
             self.visible_owner = owner;
         }
+        let trial = self.guest.update(ctx, &self.account);
+        ctx.data_mut(|d|d.insert_temp(egui::Id::unique("electplan-trial"),trial));
+        if trial { self.guest.run(|app|app.logic(ctx,frame)); }
         self.access(|app| app.logic(ctx, frame));
     }
 
@@ -218,25 +232,37 @@ impl eframe::App for Entry {
         let lang = match openecraft_i18n::lang().code() { "de" => 1, "yo" => 2, "pcm" => 3, _ => 0 };
         let active = self.account.owner_store_key();
         let authenticated = active.is_some();
-        if authenticated {
+        let trial = guest_active(ui.ctx());
+        if authenticated || trial {
             ui.ctx().request_repaint_after(std::time::Duration::from_millis(300));
             if let Some(projects) = ui.ctx().data_mut(|d| d.remove_temp::<bool>(request_id())) {
-                self.projects = projects;
+                self.projects = projects && authenticated;
                 self.account_open = true;
             }
-            if !self.account_open {
-                self.access(|app| app.ui(ui, frame));
-                return;
-            }
+            if trial { self.guest.run(|app|app.ui(ui,frame)); }
+            else if !self.account_open { self.access(|app|app.ui(ui,frame)); }
+            if !self.account_open { return; }
         }
         let ctx = ui.ctx().clone();
         let size = ctx.content_rect().size();
-        egui::Modal::new(egui::Id::unique("electplan-account-dialog")).show(&ctx, |ui| {
+        let dark = ctx.global_style().visuals.dark_mode;
+        let mut card = egui::Frame::popup(&ctx.global_style()).inner_margin(23).corner_radius(12);
+        if dark {
+            card = card.fill(egui::Color32::from_rgb(11,18,32))
+                .stroke(egui::Stroke::new(1.0,egui::Color32::from_rgb(55,99,125)));
+        }
+        egui::Modal::new(egui::Id::unique("electplan-account-dialog")).frame(card)
+            .backdrop_color(egui::Color32::from_rgba_unmultiplied(3,14,24,219)).show(&ctx, |ui| {
             ui.set_width((size.x - 56.0).clamp(180.0, 392.0));
             ui.spacing_mut().item_spacing.y = 9.0;
             ui.spacing_mut().interact_size.y = 34.0;
             let title = ["AdigunElectPlan account","AdigunElectPlan-Konto","Àkọọ́lẹ̀ AdigunElectPlan","AdigunElectPlan account"][lang];
-            ui.heading(title);
+            ui.heading(egui::RichText::new(title).size(24.0).strong());
+            ui.spacing_mut().button_padding = egui::vec2(10.0,8.0);
+            if dark {
+                ui.visuals_mut().extreme_bg_color=egui::Color32::from_rgb(23,36,55);
+                ui.visuals_mut().widgets.inactive.bg_fill=egui::Color32::from_rgb(20,33,48);
+            }
             if authenticated && private_enabled() {
                 ui.horizontal_wrapped(|ui| {
                     ui.selectable_value(&mut self.projects,false,["Profile","Profil","Àkọsílẹ̀ mi","Profile"][lang]);
@@ -255,7 +281,9 @@ impl eframe::App for Entry {
                     self.panel.show(ui, &mut self.account);
                 }
             });
-            if authenticated && ui.button(["Close","Schließen","Tì","Close"][lang]).clicked() {
+            if !authenticated && self.guest.controls(ui,&mut self.account,lang) { self.account_open=false; }
+            ui.horizontal_wrapped(|ui| {
+            if (authenticated || trial) && ui.button(["Close","Schließen","Tì","Close"][lang]).clicked() {
                 self.account_open = false;
                 self.panel.close();
                 self.files = files::Files::default();
@@ -264,6 +292,7 @@ impl eframe::App for Entry {
             if !authenticated && ui.button(["Back to product page","Zur Produktseite","Padà sí ojú ọja","Back to product page"][lang]).clicked() {
                 if let Some(window) = web_sys::window() { let _ = window.location().set_hash(""); }
             }
+            });
         });
         #[cfg(target_arch = "wasm32")]
         self.sync_code();

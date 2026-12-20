@@ -248,7 +248,7 @@ impl App {
                 });
             });
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let signed_in = crate::managed_entry::enabled() || self.header_signed_in();
+                let signed_in = if crate::managed_entry::enabled() { !crate::managed_entry::guest_active(ui.ctx()) } else { self.header_signed_in() };
                 let color = if signed_in { egui::Color32::from_rgb(74, 222, 128) } else { ui.visuals().weak_text_color() };
                 let account = ui.scope(|ui| {
                     let visuals = ui.visuals_mut();
