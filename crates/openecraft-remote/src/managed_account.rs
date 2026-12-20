@@ -39,6 +39,7 @@ pub struct ManagedAccount {
     owner_epoch: u64,
     pending: bool,
     error: Option<String>,
+    retry_at: Option<Instant>,
     answers: Arc<Mutex<Vec<Answer>>>,
 }
 
@@ -89,6 +90,10 @@ impl ManagedAccount {
 
     pub fn state(&self) -> State { self.state }
     pub fn error(&self) -> Option<&str> { self.error.as_deref() }
+    pub fn retry_seconds(&self) -> Option<u64> {
+        let left = self.retry_at?.checked_duration_since(Instant::now())?;
+        (!left.is_zero()).then(|| left.as_secs() + u64::from(left.subsec_nanos() > 0))
+    }
     pub fn busy(&self) -> bool { self.pending }
     pub fn revocation_pending(&self) -> bool { self.revoking.is_some() }
     pub fn owner_epoch(&self) -> u64 { self.owner_epoch }
@@ -105,13 +110,13 @@ impl ManagedAccount {
         self.operation = self.operation.checked_add(1).expect("account operation exhausted");
         self.owner_epoch = self.owner_epoch.checked_add(1).expect("account owner epoch exhausted");
         self.identity = None; self.challenge = None; self.session = None; self.guest_deadline = None; self.pending = false;
-        self.state = State::SignedOut; self.error = None;
+        self.state = State::SignedOut; self.error = None; self.retry_at = None;
     }
     fn launch(&mut self, ctx: &egui::Context, action: Action, body: Value) -> Result<(), &'static str> {
         if self.pending { return Err("account-busy"); }
         self.operation = self.operation.checked_add(1).ok_or("account-unavailable")?;
         let operation = self.operation; let started = Instant::now();
-        self.pending = true; self.state = State::Working; self.error = None;
+        self.pending = true; self.state = State::Working; self.error = None; self.retry_at = None;
         let answers = self.answers.clone(); let ctx = ctx.clone();
         transport::send(body, move |result| { if let Ok(mut answers) = answers.lock() { answers.push(Answer { operation, action, started, result }); } ctx.request_repaint(); });
         Ok(())
@@ -182,7 +187,20 @@ impl ManagedAccount {
     fn accept(&mut self, answer: Answer) {
         if !self.pending || answer.operation != self.operation { return; }
         let response = match answer.result { Ok(reply) => reply, Err(_) => { self.fail("account-unavailable".into(), answer.action); return; } };
-        if response.status != 200 { self.fail(error_code(response.body.get("error")), answer.action); return; }
+        if response.status != 200 {
+            let code = error_code(response.body.get("error"));
+            if response.status == 429 && code == "wait-and-retry" {
+                self.retry_at = response.body.get("retryAfterSeconds")
+                    .and_then(Value::as_u64)
+                    .filter(|seconds| (1..=86400).contains(seconds))
+                    .and_then(|seconds| Instant::now().checked_add(Duration::from_secs(seconds)));
+            }
+            if response.body.pointer("/ticketUpdates/challenge") == Some(&Value::Null) {
+                self.challenge = None;
+            }
+            self.fail(code, answer.action);
+            return;
+        }
         if self.apply(answer.action, &response.body, answer.started.elapsed()).is_err() { self.fail("account-unavailable".into(), answer.action); return; }
         self.pending = false; self.error = None;
     }

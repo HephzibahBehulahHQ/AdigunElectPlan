@@ -43,7 +43,12 @@ export function createElectPlanAccount({fetcher = fetch, storage} = {}) {
       if (!response.ok) {
         const code = typeof result?.error === 'string' && /^[a-z-]{1,60}$/.test(result.error)
           ? result.error : 'account-unavailable';
-        throw new Error(code);
+        const error = new Error(code);
+        if (response.status === 429 && code === 'wait-and-retry' &&
+            Number.isInteger(result.retryAfterSeconds) && result.retryAfterSeconds > 0 && result.retryAfterSeconds <= 86400)
+          error.retryAfterSeconds = result.retryAfterSeconds;
+        if (result?.ticketUpdates?.challenge === null) challenge = null;
+        throw error;
       }
       if (!expected.includes(result?.step)) throw new Error('account-unavailable');
       const updates = result.ticketUpdates ?? {};

@@ -165,3 +165,30 @@ fn tampered_or_expired_records_and_active_session_replacement_are_rejected() {
     assert!(!client.resume_code(&format!("{now}:sign-in:{seal}")));
     assert_eq!(client.owner(), Some(A));
 }
+
+#[test]
+fn only_bounded_server_delays_pause_verification_and_cleared_codes_do_not_resume() {
+    for delay in [json!(31),json!(0),json!(86401),json!(-1),json!("60"),Value::Null] {
+        let mut client = ManagedAccount::default();
+        client.apply(Action::Begin(Mode::SignIn), &json!({"step":"verify","ticketUpdates":{"challenge":ticket()}}), Duration::ZERO).unwrap();
+        client.pending = true;
+        client.accept(Answer {
+            operation:client.operation, action:Action::Verify(Mode::SignIn), started:Instant::now(),
+            result:Ok(Reply {status:429,body:json!({"error":"wait-and-retry","retryAfterSeconds":delay})}),
+        });
+        assert_eq!(client.retry_seconds().is_some(),delay==json!(31));
+        assert!(client.pending_code().is_some());
+        assert!(client.owner().is_none());
+        client.invalidate();
+        assert_eq!(client.retry_seconds(),None);
+    }
+    let mut client = ManagedAccount::default();
+    client.apply(Action::Begin(Mode::Register), &json!({"step":"verify","ticketUpdates":{"challenge":ticket()}}), Duration::ZERO).unwrap();
+    client.pending = true;
+    client.accept(Answer {
+        operation:client.operation, action:Action::Verify(Mode::Register), started:Instant::now(),
+        result:Ok(Reply {status:409,body:json!({"error":"product-account-not-authorized","ticketUpdates":{"challenge":null}})}),
+    });
+    assert!(client.pending_code().is_none());
+    assert_eq!(client.state(),State::Error);
+}

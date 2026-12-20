@@ -157,7 +157,7 @@ async function begin(body, env, origin) {
     email,
     create_user: mode === "register",
   });
-  if (sent.status === 429) return reply(429, { error: "wait-and-retry" });
+  if (sent.status === 429) return rateLimited(sent);
   if (!sent.ok) {
     const detail = await sent.json().catch(() => null);
     const code = detail?.error_code ?? detail?.code;
@@ -194,12 +194,13 @@ async function verify(body, request, env, origin) {
     return reply(400, { error: "email-code-request-required" });
   if (typeof body.code !== "string" || !/^\d{6,10}$/.test(body.code))
     return reply(400, { error: "invalid-email-code" });
+  const requestedAt = Date.now();
   const checked = await provider(env, "/auth/v1/verify", {
     email: challenge.email,
     token: body.code,
     type: "email",
   });
-  if (checked.status === 429) return reply(429, { error: "wait-and-retry" });
+  if (checked.status === 429) return rateLimited(checked);
   if (checked.status >= 500)
     return reply(503, { error: "account-unavailable" });
   if (!checked.ok)
@@ -218,6 +219,20 @@ async function verify(body, request, env, origin) {
 
   const registration = challenge.mode === "register";
   const recovery = challenge.mode === "reset-password";
+  // GoTrue can supply either an absolute expiry or a lifetime in seconds.
+  // Never start the relative timer after waiting for the provider or the RPC.
+  const deadlines = [requestedAt + sessionAge * 1000];
+  if (!registration && !recovery) {
+    for (const [seconds, base] of [[session.expires_at, 0], [session.expires_in, requestedAt]]) {
+      if (seconds === undefined) continue;
+      const deadline = base + seconds * 1000;
+      if (!Number.isSafeInteger(seconds) || seconds <= 0 || !Number.isSafeInteger(deadline))
+        return reply(503, { error: "account-unavailable" }, cookie("", 0));
+      deadlines.push(deadline);
+    }
+    if (deadlines.length === 1 || Math.min(...deadlines) <= Date.now())
+      return reply(503, { error: "account-unavailable" }, cookie("", 0));
+  }
   const operation = registration
     ? "adigunelectplan_activate_product_account"
     : recovery
@@ -242,15 +257,31 @@ async function verify(body, request, env, origin) {
   if (recovery) return reply(200, { step: "password-reset" }, cleared);
   if (registration) return reply(200,{step:"registered"},cleared);
   const serverNow = Date.now();
-  const expiresAt = serverNow + sessionAge * 1000;
+  const expiresAt = Math.min(...deadlines);
+  const remainingMs = expiresAt - serverNow;
+  if (remainingMs < 1000) return reply(503, { error: "account-unavailable" }, cleared);
   const id = crypto.randomUUID();
   if (await env.PRODUCT_SESSIONS.issue(id, expiresAt, session.access_token) !== true)
     return reply(503, { error: "account-unavailable" });
   const sessionValue = await seal(env, {kind: "session", id, expiresAt,userId:session.user.id.toLowerCase()});
-  return reply(200, {step: "signed-in", expiresAt, serverNow, remainingMs: sessionAge * 1000,privateIdentityReady:true,userId:session.user.id.toLowerCase()}, [
+  return reply(200, {step: "signed-in", expiresAt, serverNow, remainingMs,privateIdentityReady:true,userId:session.user.id.toLowerCase()}, [
     cleared,
-    cookie(sessionValue, sessionAge, sessionCookieName),
+    cookie(sessionValue, Math.floor(remainingMs / 1000), sessionCookieName),
   ]);
+}
+
+function rateLimited(response) {
+  const hint = response.headers.get("retry-after")?.trim() ?? "";
+  let seconds;
+  if (/^[0-9]{1,5}$/.test(hint)) seconds = Number(hint);
+  else if (/^[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT$/.test(hint)) {
+    const time = Date.parse(hint);
+    if (Number.isFinite(time) && new Date(time).toUTCString() === hint)
+      seconds = Math.ceil((time - Date.now()) / 1000);
+  }
+  const payload = {error: "wait-and-retry"};
+  if (seconds > 0 && seconds <= 86400) payload.retryAfterSeconds = seconds;
+  return reply(429, payload);
 }
 
 function provider(env, path, data, token, schema) {

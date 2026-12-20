@@ -61,7 +61,7 @@ test('sign-out revokes the verified product session, rejects replay and preserve
   const stub=mock.method(globalThis,'fetch',async(url,init)=>{
     const payload=JSON.parse(init.body);
     if(url.pathname==='/auth/v1/otp'){sends++;return Response.json({});}
-    if(url.pathname==='/auth/v1/verify')return Response.json({access_token:'synthetic-provider-access',refresh_token:'synthetic-refresh',user:{id:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',email:'synthetic@example.test',email_confirmed_at:'2026-01-01'}});
+    if(url.pathname==='/auth/v1/verify')return Response.json({access_token:'synthetic-provider-access',expires_in:3600,refresh_token:'synthetic-refresh',user:{id:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',email:'synthetic@example.test',email_confirmed_at:'2026-01-01'}});
     assert.equal(url.hostname,'fqcbfnktdvqojyezxeis.supabase.co');assert.ok(url.pathname.startsWith('/rest/v1/rpc/adigunelectplan_'));assert.equal(payload.worker_proof,'test-only-proof');checks++;return Response.json(true);
   });
   try{
@@ -158,7 +158,7 @@ test('lookalike media types and unknown ticket fields are rejected, and browser 
 test('registration confirms creation without signing in; legacy tickets resolve only an active verified owner',async()=>{
  const f=fixture(),A='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',ticket='22222222-2222-4222-8222-222222222222';let issued=0;
  f.env.PRODUCT_SESSIONS.issue=async()=>{issued++;return true};
- const stub=mock.method(globalThis,'fetch',async(url)=>url.pathname==='/auth/v1/verify'?Response.json({access_token:'synthetic-provider-access',refresh_token:'synthetic-refresh',user:{id:A,email:'synthetic@example.test',email_confirmed_at:'2026-01-01'}}):Response.json(url.pathname.startsWith('/rest/')?true:{}));
+ const stub=mock.method(globalThis,'fetch',async(url)=>url.pathname==='/auth/v1/verify'?Response.json({access_token:'synthetic-provider-access',expires_in:3600,refresh_token:'synthetic-refresh',user:{id:A,email:'synthetic@example.test',email_confirmed_at:'2026-01-01'}}):Response.json(url.pathname.startsWith('/rest/')?true:{}));
  try{
   const begun=await f.post({step:'begin',mode:'register',email:'synthetic@example.test',password:'Only synthetic product password'}),created=await f.post({step:'verify',code:'123456',tickets:{challenge:begun.data.ticketUpdates.challenge}});assert.equal(created.data.step,'registered');assert.equal(created.data.ticketUpdates.session,undefined);assert.equal(issued,0);
   const e=new TextEncoder(),raw=await crypto.subtle.digest('SHA-256',e.encode('adigunelectplan:challenge:'+f.env.ACCOUNT_SECRET)),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),sealed=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,e.encode(JSON.stringify({kind:'session',id:ticket,expiresAt:Date.now()+60000}))),hex=b=>Buffer.from(b).toString('hex'),legacy=hex(iv)+'.'+hex(sealed);
@@ -183,4 +183,63 @@ test('client preserves only validated verified identity on restore and trial, an
   assert.deepEqual(await client.begin('register','synthetic@example.test','synthetic-password'),{step:'verify'});
   result={step:'registered',ticketUpdates:{challenge:null}};
   assert.deepEqual(await client.verify('123456'),{step:'registered'});
+});
+
+test('sign-in binds the issued ticket and response to the earliest provider deadline',async()=>{
+  const f=fixture(), issued=[];
+  const now=Math.floor(Date.now()/1000);
+  let expiry;
+  f.env.PRODUCT_SESSIONS.issue=async(_,deadline)=>{issued.push(deadline);return true;};
+  const stub=mock.method(globalThis,'fetch',async url=>url.pathname==='/auth/v1/verify'
+    ?Response.json({...expiry,access_token:'fixture',refresh_token:'fixture',
+      user:{id:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',email:'synthetic@example.test',email_confirmed_at:'2026-01-01'}})
+    :Response.json(url.pathname.startsWith('/rest/')?true:{}));
+  try {
+    for (expiry of [{},{expires_at:now-5},{expires_in:0},{expires_in:'90'},{expires_in:3600,expires_at:now+120},{expires_in:60}]) {
+      const first=await f.post({step:'begin',mode:'sign-in',email:'synthetic@example.test',password:'Synthetic fixture pass'});
+      const {response,data}=await f.post({step:'verify',code:'123456',tickets:first.data.ticketUpdates});
+      if (expiry.expires_at===now+120 || expiry.expires_in===60) {
+        assert.equal(response.status,200);
+        assert.equal(data.expiresAt,issued.at(-1));
+        assert.equal(data.remainingMs,data.expiresAt-data.serverNow);
+        if (expiry.expires_at) assert.equal(data.expiresAt,(now+120)*1000);
+        else assert.ok(data.remainingMs>0 && data.remainingMs<=60000);
+      } else {
+        assert.equal(response.status,503);
+        assert.equal(data.ticketUpdates.session,undefined);
+        assert.equal(data.ticketUpdates.challenge,null);
+      }
+    }
+    assert.equal(issued.length,2);
+  } finally {stub.mock.restore();}
+});
+
+test('OTP send and verification retain bounded provider delays and never guess a wait',async()=>{
+  const f=fixture();
+  const begin={step:'begin',mode:'register',email:'synthetic@example.test',password:'Synthetic fixture pass'};
+  let hint;
+  const stub=mock.method(globalThis,'fetch',async()=>hint===undefined?Response.json({}):
+    Response.json({message:'private detail'},{status:429,headers:{'retry-after':hint}}));
+  try {
+    const challenge=(await f.post(begin)).data.ticketUpdates;
+    for (const body of [begin,{step:'verify',code:'123456',tickets:challenge}]) {
+      for (hint of ['31','-5','0','90000','unknown','1.5',new Date(Date.now()+61000).toUTCString()]) {
+        const {response,data}=await f.post(body);
+        assert.equal(response.status,429);
+        assert.equal(data.error,'wait-and-retry');
+        assert.ok(!JSON.stringify(data).includes('private detail'));
+        if (hint==='31') assert.equal(data.retryAfterSeconds,31);
+        else if (hint.endsWith('GMT')) assert.ok(data.retryAfterSeconds>0 && data.retryAfterSeconds<=61);
+        else assert.equal(data.retryAfterSeconds,undefined);
+      }
+    }
+  } finally {stub.mock.restore();}
+});
+
+test('browser surfaces only server-bounded 429 delays', async()=>{
+  for (const [status,seconds,expected] of [[429,25,25],[429,'25',undefined],[429,90000,undefined],[503,15,undefined]]) {
+    const client=createElectPlanAccount({fetcher:async()=>Response.json({error:'wait-and-retry',retryAfterSeconds:seconds},{status})});
+    await assert.rejects(client.begin('register','synthetic@example.test','Synthetic fixture pass'),
+      e=>e.message==='wait-and-retry' && e.retryAfterSeconds===expected);
+  }
 });

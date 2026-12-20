@@ -90,7 +90,9 @@ impl AccountPanel {
         };
         if std::mem::take(&mut self.focus) { response.request_focus(); }
         let action = if verifying { ["Verify code", "Code bestätigen", "Jẹ́rìí kóòdù", "Confirm code"] } else { mode_label(mode) };
-        if ui.button(action[lang]).clicked() || (response.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter))) {
+        let ready = client.retry_seconds().is_none();
+        if ui.add_enabled(ready, egui::Button::new(action[lang])).clicked()
+            || (ready && response.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter))) {
             self.submit(ui.ctx(), client);
         }
         if !client.busy() && (ui.button(BACK[lang]).clicked() || ui.input(|i| i.key_pressed(Key::Escape))) {
@@ -125,7 +127,13 @@ impl AccountPanel {
             }
             return;
         }
-        if let Some(text) = self.error.or_else(|| client.error().map(message)) { ui.label(text[lang]); }
+        if let Some(seconds) = client.retry_seconds() {
+            let wait = ["Try again in", "Erneut versuchen in", "Gbìyànjú lẹ́ẹ̀kan sí i ní", "Try again in"][lang];
+            ui.label(format!("{wait} {seconds} s"));
+            ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
+        } else if let Some(text) = self.error.or_else(|| client.error().map(message)) {
+            ui.label(text[lang]);
+        }
         if let State::Verify(mode) = client.state() { self.mode = Some(mode); }
         if let Some(mode) = self.mode {
             ui.heading(mode_label(mode)[lang]);

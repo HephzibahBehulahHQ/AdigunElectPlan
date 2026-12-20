@@ -20,10 +20,9 @@ fn tab() -> Option<web_sys::Storage> {
 
 fn initial_account() -> ManagedAccount {
     #[cfg(target_arch = "wasm32")]
-    if let Some(store) = tab()
-        && let Ok(Some(record)) = store.get_item(PENDING)
-    {
+    if let Some(store) = tab() {
         let mut account = ManagedAccount::default();
+        let Ok(Some(record)) = store.get_item(PENDING) else { return account };
         if account.resume_code(&record) { return account; }
         let _ = store.remove_item(PENDING);
     }
