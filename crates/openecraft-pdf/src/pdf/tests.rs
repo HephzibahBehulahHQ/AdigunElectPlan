@@ -680,3 +680,17 @@ fn free_drawings_are_pages_with_their_size_and_bookmark() {
     let none = drawings("Lighting", &[]);
     assert!(none.contains("/Type /Pages /Kids [] /Count 0") && none.contains("/Type /Outlines /Count 0"));
 }
+
+#[test]
+fn yoruba_text_keeps_its_font_and_unicode_mapping() {
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    prj.pages[1].texts.push(openecraft_core::model::TextItem {
+        id, pos: openecraft_core::geom::p(50.0, 50.0), text: "Ẹ̀rọ Ṣíṣẹ́ Ọkọ̀".into(), size: 3.0, ..Default::default()
+    });
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let pdf = openecraft_i18n::with_lang(openecraft_i18n::Lang::Yo, || document_with(&prj, &an));
+    assert!(pdf.contains("OECCJK+AdigunYorubaSans"), "real Yoruba font embedded");
+    assert!(pdf.contains("/F10 "), "existing CJK slots retained and Yoruba slot used");
+    assert!(pdf.contains("/ToUnicode"), "export retains Unicode text mapping");
+}

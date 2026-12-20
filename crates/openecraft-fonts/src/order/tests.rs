@@ -1,4 +1,5 @@
 use super::*;
+use crate::{CJK, YORUBA};
 
 fn names(order: &[Fallback<&'static str>]) -> Vec<&'static str> {
     order

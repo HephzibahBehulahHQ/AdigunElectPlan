@@ -339,18 +339,18 @@
     },
     "crates/openecraft-fonts/src/lib.rs": {
       "upstreamGitBlob": "2140869a0f8d5cff9db66dfa973507d31ac67d07",
-      "productSHA256": "f3b52bcb1f4bf9859db80b77669498d42c8f9a9bc571587335c84cb07f6b199b",
-      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+      "productSHA256": "a478dd4a3228e8f9f85c1c47cf9f037322fe06c3c54e2de92364876fab78209d",
+      "scope": "Provide genuine bundled Yoruba glyph coverage in native UI and PDF exports while preserving default/system/CJK ordering and font slots; assert actual embedding and Unicode mapping."
     },
     "crates/openecraft-fonts/src/order.rs": {
       "upstreamGitBlob": "c579620364bf3f34965cc64047d0a5ff63e6a39b",
-      "productSHA256": "79b89b9236f6900ed00bf3f6fd03ee9304a758f85570976f256b88bcc2b29121",
-      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+      "productSHA256": "1b111b37593a618994bfab4d3d60e0bd4abbc405ac1c001071408c7d517932aa",
+      "scope": "Provide genuine bundled Yoruba glyph coverage in native UI and PDF exports while preserving default/system/CJK ordering and font slots; assert actual embedding and Unicode mapping."
     },
     "crates/openecraft-fonts/src/order/tests.rs": {
       "upstreamGitBlob": "b11d538ad8eed2aec17000005fa9aa9c3a0b3543",
-      "productSHA256": "f5af193fa57b20438bcf9d51adf938f59b74ae307184f7ad8f923773a41bb34c",
-      "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+      "productSHA256": "4479e345f8a6f9c45d1112f002c2459bce636a0bfa9980ba1590092798607ba2",
+      "scope": "Provide genuine bundled Yoruba glyph coverage in native UI and PDF exports while preserving default/system/CJK ordering and font slots; assert actual embedding and Unicode mapping."
     },
     "crates/openecraft-i18n/src/catalog/common/cs.tsv": {
       "upstreamGitBlob": "b53976e8fff92c9f7a138d073732add085b8c1f2",
@@ -536,6 +536,21 @@
       "upstreamGitBlob": "1876fece19376e05a01b39b8965c0f5e2374544d",
       "productSHA256": "e2db19b718acad417db5353406ac5ba9f38a56a8fafc8c02aab129f225d994c0",
       "scope": "Native four-language font glyph coverage and preserved notices; catalogue-area alignment after removing native Discord promotion. No translation text or native/model test is removed."
+    },
+    "crates/openecraft-ui/src/fonts/tests.rs": {
+      "upstreamGitBlob": "668b4bf60211fe859d0c51a73a2e2db53f019afa",
+      "productSHA256": "6917e34f51d58080b0e2a794eb0835a0e921e36caa590c0180d69af76c6ee15b",
+      "scope": "Provide genuine bundled Yoruba glyph coverage in native UI and PDF exports while preserving default/system/CJK ordering and font slots; assert actual embedding and Unicode mapping."
+    },
+    "crates/openecraft-pdf/src/pdf.rs": {
+      "upstreamGitBlob": "b6f560b3a5e212717b068778a6b799c6cf22439b",
+      "productSHA256": "311dbdf24a752dfc35672eec2269cbdb25ec374422a8e0c43d687156f3418999",
+      "scope": "Provide genuine bundled Yoruba glyph coverage in native UI and PDF exports while preserving default/system/CJK ordering and font slots; assert actual embedding and Unicode mapping."
+    },
+    "crates/openecraft-pdf/src/pdf/tests.rs": {
+      "upstreamGitBlob": "383c02852fddc3f043a307c82da802813f5ec6f2",
+      "productSHA256": "55dcd852d3bd75720c37d7f8d70029bfca90b26908e77551766b3e602cdc2f42",
+      "scope": "Provide genuine bundled Yoruba glyph coverage in native UI and PDF exports while preserving default/system/CJK ordering and font slots; assert actual embedding and Unicode mapping."
     }
   },
   "approval": "Owner approved shipping the reviewed Studio milestone on 2026-12-19. Header utilities remain separate."

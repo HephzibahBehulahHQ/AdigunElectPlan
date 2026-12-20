@@ -27,3 +27,6 @@ pub const CJK: [Bundled; 3] = [
 pub const YORUBA: Bundled = Bundled {
     lang: "yo", name: "Adigun Yoruba Sans", data: include_bytes!("../fonts/AdigunYorubaSans.ttf"),
 };
+
+/// All bundled fallbacks, preserving the existing CJK font-slot order.
+pub const BUNDLED: [&Bundled; 4] = [&CJK[0], &CJK[1], &CJK[2], &YORUBA];

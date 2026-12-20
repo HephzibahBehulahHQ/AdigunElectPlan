@@ -107,6 +107,8 @@ jobs:
         run: |
           cargo test -p openecraft --bin openecraft --locked glyphs::tests::translations_only_use_characters_of_the_bundled_fonts
           cargo test -p openecraft-i18n --locked translate::tests::texts_are_in_the_file_of_their_area
+          cargo test -p openecraft-ui --locked fonts::tests::bundled_and_system_fonts_follow_the_default_fonts
+          cargo test -p openecraft-pdf --locked yoruba_text_keeps_its_font_and_unicode_mapping
       - name: Run cargo test --workspace --locked
         run: cargo test --workspace --locked --no-fail-fast
   native-lints:

@@ -20,8 +20,10 @@ fn bundled_and_system_fonts_follow_the_default_fonts() {
     let defs = definitions(Lang::Ja, &system);
     let family = &defs.families[&FontFamily::Proportional];
     let default = FontDefinitions::default().families[&FontFamily::Proportional].len();
-    assert_eq!(&family[default..], ["bundled:Noto Sans JP", "system:sys.ttf", "bundled:Noto Sans SC", "bundled:Noto Sans KR"]);
+    assert_eq!(&family[default..], ["bundled:Noto Sans JP", "system:sys.ttf", "bundled:Noto Sans SC", "bundled:Noto Sans KR", "bundled:Adigun Yoruba Sans"]);
     assert!(defs.families[&FontFamily::Monospace].contains(&"bundled:Noto Sans KR".to_string()));
+    assert!(defs.families[&FontFamily::Monospace].contains(&"bundled:Adigun Yoruba Sans".to_string()));
+    assert_eq!(definitions(Lang::Yo, &system).families[&FontFamily::Proportional][default], "bundled:Adigun Yoruba Sans");
     assert_eq!(definitions(Lang::De, &system).families[&FontFamily::Proportional][default], "system:sys.ttf");
 }
 
