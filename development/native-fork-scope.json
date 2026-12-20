@@ -34,8 +34,8 @@
     },
     "crates/openecraft-shell/src/dock.rs": {
       "upstreamGitBlob": "4b089a81106e1fa7f488d923dba44ac3880c7f94",
-      "productSHA256": "0b5f236acfbe0b75c5c26720283ab8c4e437d644781c1e232400182df37895b1",
-      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved."
+      "productSHA256": "dbd35d19d147887033a1189ca21e6e090b443e7bc643d32174f4d1c1d876877d",
+      "scope": "Track an explicit keep-open request without changing dock membership or project data."
     },
     "crates/openecraft-shell/src/dock/tests.rs": {
       "upstreamGitBlob": "5b956619181f7a9f6859d22123b2d2d8d07aa57b",
@@ -54,8 +54,8 @@
     },
     "openecraft/src/app.rs": {
       "upstreamGitBlob": "df4bc166fa0f62a91caa332234c04b9cec1c155c",
-      "productSHA256": "18450178d68f9044433b2c9f9dc7668b44348ce9bbfdef4947e051d75bee4b44",
-      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved."
+      "productSHA256": "86f38f21916954050bbda3cc5281cde19cfa605103b662a58c8321b235c3e902",
+      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved. Skip eframe application recovery and persistence in a temporary browser workspace while preserving file downloads."
     },
     "openecraft/src/app/backstage.rs": {
       "upstreamGitBlob": "f684160973c146cba434f5ecb4e876ddf9492375",
@@ -64,8 +64,8 @@
     },
     "openecraft/src/app/edge_tabs_ui.rs": {
       "upstreamGitBlob": "8456570c3a7d6f9bde2b9f61bb2a7d78e9a999b9",
-      "productSHA256": "58e73a738a7f7758cbc6150ee1bb7ec06b29daf1bfbe6fbcaf39a66d761cb122",
-      "scope": "Respect hidden toolbar when positioning floating side panels."
+      "productSHA256": "e77f11e22fec0ed0820edffd82b7747a7c2c28a65a67585e52c1ad8ba7c6450a",
+      "scope": "Measure remaining drawing space after the edge strips, remove duplicate Insert center and pin overlays outside the document tree. Respect toolbar visibility and fixed strip sizing when hiding controls."
     },
     "openecraft/src/app/electrical_ui.rs": {
       "upstreamGitBlob": "abfb251d58409221316ffd32cdb13b4ac412b96b",
@@ -114,8 +114,8 @@
     },
     "openecraft/src/app/ribbon_ui.rs": {
       "upstreamGitBlob": "3d250fabfc984bcd1690399c0d510705b02b4d08",
-      "productSHA256": "08c569bf534d2001fe15d05a5a7f2f2761df4b2247bc72b0c9616c7d7f7ae868",
-      "scope": "Synchronize toolbar visibility across the chevron, menu and Canvas panels controls. Keep the parent ribbon open while using nested commands, collapsed groups and external plugin groups."
+      "productSHA256": "9546b94e7d27bfa8322ebdbf122580bc5d24d60732b82b2ed073f107e3c105cf",
+      "scope": "Synchronize toolbar visibility across the chevron, menu and Canvas panels controls. Keep the parent ribbon open while using nested commands, collapsed groups and external plugin groups. Bound quick tools and status information to separately scrollable regions when their floating bars are narrow."
     },
     "openecraft/src/app/structure_ui.rs": {
       "upstreamGitBlob": "8b0da5eb61d35e8f8c34290f1e0be27450d42673",
@@ -557,6 +557,11 @@
       "productSHA256": "bb86e30329b0880ac93a120d621133a41533ed756d3a8d573c45411ab56aeba5",
       "scope": "Keep item names readable in narrow panes by moving long part numbers to the hover path."
     },
+    "crates/openecraft-ui/src/io.rs": {
+      "upstreamGitBlob": "64f330f1582a85b13f77537b4594b9ee7a824c34",
+      "productSHA256": "add2a097ab99491e37e97d95229b492563aedf5953c36f5d3425d4c3f32f3dd7",
+      "scope": "Pin temporary mode to the current web document and skip IndexedDB store reads and writes in that mode only. Also export the managed account module. No startup or activation change."
+    },
     "Cargo.lock": {
       "upstreamGitBlob": "00e9ccd27c99d647093c6704b741f57f93f808b6",
       "productSHA256": "ba2317a992f50c95bb12184d27f6ad0cf13bf25cc5a0fa2d8cbd941e3a412fc7",
@@ -576,17 +581,12 @@
       "upstreamGitBlob": "bf9fc4bbf182e2fe54eaf89736ca38fc4f439f8e",
       "productSHA256": "50f983f22b78478b295e3259a48b8a4898f4e293a5d8bdd9c2e2fc516c4d0edf",
       "scope": "Declare existing locked HTTP stack for desktop redirect-denying account IO and browser Fetch/Abort features. Root source-reviewed under the account rollout only; no owner preview, release or account activation approval."
-    },
-    "crates/openecraft-ui/src/io.rs": {
-      "upstreamGitBlob": "64f330f1582a85b13f77537b4594b9ee7a824c34",
-      "productSHA256": "a20a3b0ee7c3b54dad4b5e0d8ecebdec6476668e72dcbbf9625238b211a7e8d2",
-      "scope": "Expose product-owned bounded account transport at the approved platform IO boundary; existing generic transport unchanged. Root source-reviewed under the account rollout only; no owner preview, release or account activation approval."
     }
   },
   "approval": "Owner approved shipping the reviewed Studio milestone on 2026-12-19. Header utilities remain separate.",
   "accountRolloutSourceReview": {
     "reviewedBy": "/root",
-    "reviewedSourceCommit": "baad74f053e67fb84615683bd94c511d9e0433bf",
+    "reviewedSourceCommit": "11580d0bc79388988a4ee6f865ff4a46c1794813",
     "authority": "Root explicitly reviewed all five imported changes and independently matched SHA256 and upstream blobs in the current account rollout.",
     "scope": "Locked ureq/web-time dependencies, browser request features and exporting managed account modules only. Existing historical milestone fields remain unchanged. No owner preview, release or account activation approval.",
     "files": [
@@ -595,6 +595,9 @@
       "crates/openecraft-remote/src/lib.rs",
       "crates/openecraft-ui/Cargo.toml",
       "crates/openecraft-ui/src/io.rs"
-    ]
+    ],
+    "integratedBase": "dfc1c0acd69cd8507b35ae0223ac682e06420a80",
+    "integratedIoSHA256": "add2a097ab99491e37e97d95229b492563aedf5953c36f5d3425d4c3f32f3dd7",
+    "integrationReview": "The combined io.rs differs from the published main revision only by the managed_account module export. Temporary storage behavior preserved. Source review only."
   }
 }

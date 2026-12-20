@@ -986,6 +986,23 @@ struct StoreQueue {
     stored: Vec<String>,
 }
 
+/// Fix the document mode once so editing a URL fragment cannot switch the
+/// backing store of an already running session.
+#[cfg(target_arch = "wasm32")]
+pub fn temporary_workspace() -> bool {
+    thread_local! {
+        static TEMPORARY: bool = web_sys::window()
+            .and_then(|window| window.location().hash().ok())
+            .is_some_and(|hash| hash == "#temporary");
+    }
+    TEMPORARY.with(|temporary| *temporary)
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+pub const fn temporary_workspace() -> bool {
+    false
+}
+
 impl Store {
     /// The store of the app `app` (e.g. "OpenECraft").
     pub fn new(app: &str) -> Store {
@@ -1004,6 +1021,13 @@ impl Store {
     /// Starts reading `key`; the value (`None` if there is none) arrives through
     /// [`Store::poll`].
     pub fn load(&self, ctx: &egui::Context, key: &str) {
+        if temporary_workspace() {
+            if let Ok(mut inbox) = self.inbox.lock() {
+                inbox.push((key.to_string(), None));
+            }
+            ctx.request_repaint();
+            return;
+        }
         #[cfg(not(target_arch = "wasm32"))]
         {
             let _ = ctx;
@@ -1039,6 +1063,9 @@ impl Store {
 
     /// Writes `value` under `key` (in the background in the browser).
     pub fn store(&self, key: &str, value: Vec<u8>) {
+        if temporary_workspace() {
+            return;
+        }
         let Ok(mut q) = self.queue.lock() else { return };
         q.pending.retain(|(k, _)| k != key);
         q.pending.push((key.to_string(), value));
