@@ -73,7 +73,8 @@ pub fn send(body: Value, done: impl FnOnce(Result<Reply, Error>) + Send + 'stati
 fn workspace_bytes(session: &str, operation: &Value) -> Result<Vec<u8>, Error> {
     let Some(action) = operation.get("action").and_then(Value::as_str) else { return Err(Error::InvalidRequest) };
     let allowed: &[&str] = match action {
-        "list" | "profile" => &[],
+        "list" | "profile" | "picture" | "remove-picture" => &[],
+        "set-picture" => &["pixels"],
         "open" => &["id"],
         "set-profile" => &["name","revision"],
         "create" => &["name","packed"],

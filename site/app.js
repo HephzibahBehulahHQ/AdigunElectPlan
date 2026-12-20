@@ -128,6 +128,10 @@ function route() {
 }
 window.addEventListener('appinstalled', prepareOffline);
 window.addEventListener('hashchange', route);
+window.addEventListener('message', event => {
+  if (event.origin === location.origin && event.source === frame.contentWindow &&
+      event.data === 'electplan-product-home') location.hash = '';
+});
 fetch('assets/navigation.json').then(r=>{if(!r.ok)throw Error('Navigation unavailable');return r.json()}).then(n=>{for(const b of n.brands){const a=document.createElement('a');a.href=b.url;a.title=b.name;a.setAttribute('aria-label',b.name);const icon=document.createElement('span');icon.textContent=b.icon;const name=document.createElement('span');name.className='brand-name';name.textContent=' '+b.name;a.append(icon,name);document.getElementById('brands').append(a)}for(const b of n.footer){const a=document.createElement('a');a.href=b.url;a.textContent=b.name;document.getElementById('footer-links').append(a)}}).catch(e=>console.error(e));document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.getElementById('contacts');if(menu.open){menu.open=false;menu.querySelector('summary').focus()}}});render();route();
 
 // Floating preference shells: hover on a mouse, click on touch, keyboard-native details.

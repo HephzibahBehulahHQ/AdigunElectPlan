@@ -57,6 +57,7 @@ async function handleRequest(request, env, origin) {
 }
 
 const workspaceFields = new Map([
+  ['picture',[]], ['set-picture',['pixels']], ['remove-picture',[]],
   ['list',[]], ['profile',[]], ['open',['id']], ['set-profile',['name','revision']],
   ['create',['name','packed']], ['save',['id','revision','packed']],
   ['delete',['id','revision']], ['rename',['id','revision','name']],

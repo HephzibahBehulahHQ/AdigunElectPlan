@@ -31,6 +31,17 @@ test('isolated PostgreSQL preserves product membership, fresh OTP sessions and o
    try{return (await query('select public.adigunelectplan_workspace($1,$2,$3) as result',[key,id,payload]))[0].result;}
    finally{await db.exec('reset role;set role authenticated');}
  };
+ await db.exec('reset role');
+ await db.exec(readFileSync(new URL('../../../supabase/migrations/20261220220000_electplan_profile_picture.sql',import.meta.url),'utf8'));
+ await db.exec('set role authenticated');
+ const picture=async(id,payload)=>{
+   await db.exec('reset role;set role anon');
+   try{return (await query('select public.adigunelectplan_picture($1,$2,$3) as result',[proof,id,payload]))[0].result;}
+   finally{await db.exec('reset role;set role authenticated');}
+ };
+ const pixels='092c44'.repeat(4096);
+ assert.equal((await picture(ticket,{action:'set-picture',pixels:'invalid'})).error,'invalid-request');
+ assert.deepEqual(await picture(ticket,{action:'set-picture',pixels}),{pixels});
  const original=readFileSync(new URL('../../../crates/openecraft-core/src/archive/fixtures/format7.oec',import.meta.url));
  const pack=bytes=>'oec-deflate-base64:'+deflateRawSync(bytes).toString('base64');
  const packed=pack(original);
@@ -68,6 +79,9 @@ test('isolated PostgreSQL preserves product membership, fresh OTP sessions and o
  const ticketB='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
  assert.equal((await query("select public.adigunelectplan_account_ticket($1,'issue',$2,$3) as ok",[proof,ticketB,Date.now()+60000]))[0].ok,true);
  assert.deepEqual(await workspace(ticketB,{action:'list'}),{projects:[]});
+ assert.deepEqual(await picture(ticketB,{action:'picture'}),{pixels:null});
+ assert.deepEqual(await picture(ticket,{action:'picture'}),{pixels});
+ assert.deepEqual(await picture(ticket,{action:'remove-picture'}),{pixels:null});
  assert.deepEqual(await workspace(ticketB,{action:'profile'}),{name:'',revision:0});
  for(const action of ['open','save','rename','delete']){
    assert.equal((await workspace(ticketB,{action,id,revision:3,name:'B',packed})).error,'not-found');
@@ -80,7 +94,7 @@ test('isolated PostgreSQL preserves product membership, fresh OTP sessions and o
  assert.deepEqual(await workspace(ticketB,{action:'list'}),{projects:[]});
  for(const role of ['anon','authenticated']){
    await db.exec('reset role;set role '+role);
-   for(const table of ['display_profiles','project_files'])await assert.rejects(query('select * from adigunelectplan_private.'+table),{code:'42501'});
+   for(const table of ['display_profiles','project_files','profile_pictures'])await assert.rejects(query('select * from adigunelectplan_private.'+table),{code:'42501'});
  }
  await assert.rejects(query('select public.adigunelectplan_workspace($1,$2,$3)',[proof,ticket,{action:'list'}]),{code:'42501'});
 

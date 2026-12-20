@@ -1,7 +1,10 @@
 //! Account-first application host. Never construct the native editor against the
 //! unqualified recovery store while checking a managed identity.
 mod files;
+mod picture;
 mod guest;
+#[cfg(target_arch="wasm32")]
+mod browser;
 use guest::Guest;
 pub(crate) fn guest_active(ctx:&egui::Context)->bool {
     ctx.data(|d| d.get_temp::<bool>(egui::Id::unique("electplan-trial")).unwrap_or_default())
@@ -126,8 +129,11 @@ pub struct Entry {
     account_open: bool,
     files: files::Files,
     guest: Guest,
+    picture: picture::Picture,
     projects: bool,
     generation: Option<u64>,
+    #[cfg(target_arch="wasm32")]
+    first_frame: bool,
     visible_owner: Option<String>,
 }
 
@@ -141,8 +147,11 @@ impl Entry {
             account_open: false,
             files: files::Files::default(),
             guest: Guest::default(),
+            picture: picture::Picture::default(),
             projects: false,
             generation: generation(false),
+            #[cfg(target_arch="wasm32")]
+            first_frame:true,
             visible_owner: None,
         }
     }
@@ -151,6 +160,7 @@ impl Entry {
     fn sync_code(&self) {
         if self.account.busy() { return; }
         let Some(store) = tab() else { return };
+        browser::remember(&store,&self.account,self.generation);
         let next = self.account.pending_code();
         if store.get_item(PENDING).ok().flatten() == next { return; }
         if let Some(record) = next {
@@ -200,15 +210,20 @@ impl eframe::App for Entry {
             self.editors = Workspaces::new();
             self.guest = Guest::default();
             self.panel.close();
+            self.picture = picture::Picture::default();
             self.files = files::Files::default();
             self.generation = current;
             conceal(ctx);
         }
+        #[cfg(target_arch="wasm32")]
+        if std::mem::take(&mut self.first_frame) {browser::resume(ctx,&mut self.account,self.generation);}
         self.account.poll();
         if self.account.owner().is_some() && self.visible_owner.is_none() {
             self.guest = Guest::default();
             conceal(ctx);
-            self.generation = generation(true);
+            if self.account.provenance()==Some(openecraft_remote::managed_account::Provenance::ExplicitSignIn) {
+                self.generation = generation(true);
+            }
             if self.generation.is_none() { self.account.invalidate(); }
         }
         #[cfg(target_arch = "wasm32")]
@@ -218,6 +233,7 @@ impl eframe::App for Entry {
             if self.visible_owner.is_some() { conceal(ctx); }
             self.account_open = false;
             self.panel.close();
+            self.picture = picture::Picture::default();
             self.files = files::Files::default();
             if owner.is_some() { self.mount(ctx, frame); }
             self.visible_owner = owner;
@@ -278,7 +294,10 @@ impl eframe::App for Entry {
                         }
                     }
                 } else {
-                    self.panel.show(ui, &mut self.account);
+                    if authenticated && private_enabled() {self.picture.show(ui,&mut self.account,lang);}
+                    if !authenticated || self.account.owner().is_some() {
+                        self.panel.show(ui, &mut self.account);
+                    }
                 }
             });
             if !authenticated && self.guest.controls(ui,&mut self.account,lang) { self.account_open=false; }
@@ -286,11 +305,12 @@ impl eframe::App for Entry {
             if (authenticated || trial) && ui.button(["Close","Schließen","Tì","Close"][lang]).clicked() {
                 self.account_open = false;
                 self.panel.close();
+                self.picture = picture::Picture::default();
                 self.files = files::Files::default();
             }
             #[cfg(target_arch = "wasm32")]
             if !authenticated && ui.button(["Back to product page","Zur Produktseite","Padà sí ojú ọja","Back to product page"][lang]).clicked() {
-                if let Some(window) = web_sys::window() { let _ = window.location().set_hash(""); }
+                browser::home();
             }
             });
         });
@@ -298,8 +318,11 @@ impl eframe::App for Entry {
         self.sync_code();
         if authenticated && self.account.owner().is_none() {
             self.generation = generation(true);
+            #[cfg(target_arch="wasm32")]
+            browser::forget();
             self.account_open = false;
             self.panel.close();
+            self.picture = picture::Picture::default();
             self.files = files::Files::default();
             if let Some(owner) = active { self.editors.forget(&owner); }
             self.visible_owner = None;
