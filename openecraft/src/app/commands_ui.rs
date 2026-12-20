@@ -775,7 +775,7 @@ impl App {
             Cmd::SecondPageInWindow => self.second_page_command(crate::page_views::Place::Window),
             Cmd::GatherWindows => self.gather_windows(ctx),
             Cmd::FullScreen => self.toggle_full_screen(ctx),
-            Cmd::MinimizeRibbon => self.shell.ribbon_minimized = !self.shell.ribbon_minimized,
+            Cmd::MinimizeRibbon => self.set_toolbar_visible(!self.toolbar_visible()),
             // ------------------------------------------------------------ engineering
             Cmd::DeviceNumbering => {
                 // The run starts from the format new devices get their tags by.

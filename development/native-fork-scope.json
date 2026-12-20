@@ -64,8 +64,8 @@
     },
     "openecraft/src/app/edge_tabs_ui.rs": {
       "upstreamGitBlob": "8456570c3a7d6f9bde2b9f61bb2a7d78e9a999b9",
-      "productSHA256": "0746ef341d306b345d41eb250322652722adc8014d09288cd34dbf8cdbe2ec89",
-      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved."
+      "productSHA256": "58e73a738a7f7758cbc6150ee1bb7ec06b29daf1bfbe6fbcaf39a66d761cb122",
+      "scope": "Respect hidden toolbar when positioning floating side panels."
     },
     "openecraft/src/app/electrical_ui.rs": {
       "upstreamGitBlob": "abfb251d58409221316ffd32cdb13b4ac412b96b",
@@ -114,8 +114,8 @@
     },
     "openecraft/src/app/ribbon_ui.rs": {
       "upstreamGitBlob": "3d250fabfc984bcd1690399c0d510705b02b4d08",
-      "productSHA256": "06d10090eeb74dc583468becb8a74cca9895e9842836ecba36bbb0886463886d",
-      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved."
+      "productSHA256": "0d2102adfed2925448a6a19df35ac49dda8422ad4eb3140fefa13d2b3a7a1bbb",
+      "scope": "Synchronize toolbar visibility across the chevron, menu and Canvas panels controls."
     },
     "openecraft/src/app/structure_ui.rs": {
       "upstreamGitBlob": "8b0da5eb61d35e8f8c34290f1e0be27450d42673",
@@ -299,13 +299,13 @@
     },
     "openecraft/src/app/commands_ui.rs": {
       "upstreamGitBlob": "7744995d39aa0944870d6326e43f8028c35197a1",
-      "productSHA256": "49cff3d83e3bacf7cc9b273c8a416a40ec2bdc5a6d73a15827a2610da2bbe4b1",
-      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+      "productSHA256": "3d50f0ad104ad3af102bbb1c306ee6c88ee5252e579bde37aa4bcf90802557df",
+      "scope": "Route MinimizeRibbon to the common toolbar setting."
     },
     "openecraft/src/app/settings_ui.rs": {
       "upstreamGitBlob": "bb7b2de25498a0931e92683ce7bdbdf769c41148",
-      "productSHA256": "88f40137b03cb0f23f6611aad0de7955b907fb8fbc3e8142a3b7c33bd6b0f312",
-      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+      "productSHA256": "25f16f6f568d7cd78b2cb6e73b5440715d92ef9e81f6496f859d2ea79c66ff9e",
+      "scope": "Use the common toolbar setting in the ribbon preferences."
     },
     "website/index.html": {
       "upstreamGitBlob": "81924cbb155fc2cb34753bf4ac5d6acddeee710f",
@@ -551,6 +551,11 @@
       "upstreamGitBlob": "383c02852fddc3f043a307c82da802813f5ec6f2",
       "productSHA256": "55dcd852d3bd75720c37d7f8d70029bfca90b26908e77551766b3e602cdc2f42",
       "scope": "Provide genuine bundled Yoruba glyph coverage in native UI and PDF exports while preserving default/system/CJK ordering and font slots; assert actual embedding and Unicode mapping."
+    },
+    "openecraft/src/app/insert_center_ui.rs": {
+      "upstreamGitBlob": "5abc8f36b47d324be8ae2869e16ecff8309616c4",
+      "productSHA256": "bb86e30329b0880ac93a120d621133a41533ed756d3a8d573c45411ab56aeba5",
+      "scope": "Keep item names readable in narrow panes by moving long part numbers to the hover path."
     }
   },
   "approval": "Owner approved shipping the reviewed Studio milestone on 2026-12-19. Header utilities remain separate."

@@ -40,7 +40,7 @@ impl App {
 
     /// Reserve space inside overlays only; the native drawing rectangle is unchanged.
     fn studio_top(&self, ctx: &egui::Context) -> f32 {
-        if !self.ribbon.chrome[0] && !self.ribbon.chrome[1] { return 8.0; }
+        if !self.ribbon.chrome[0] && !self.toolbar_visible() { return 8.0; }
         ctx.memory(|m| m.area_rect(egui::Id::unique("adigun-studio-bars")))
             .map(|r| r.bottom() - ctx.content_rect().top() + 8.0)
             .unwrap_or(80.0)

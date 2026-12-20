@@ -23,6 +23,16 @@ impl App {
         }
     }
 
+    // Hide all temporarily masks the saved toolbar preference.
+    pub(super) fn toolbar_visible(&self) -> bool {
+        self.ribbon.chrome[1] && !self.shell.ribbon_minimized
+    }
+
+    pub(super) fn set_toolbar_visible(&mut self, visible: bool) {
+        self.ribbon.chrome[1] = true;
+        self.shell.ribbon_minimized = !visible;
+    }
+
     /// The quick access row, the tabs and the groups of the active tab.
     pub(super) fn ribbon_bar(&mut self, ui: &mut egui::Ui) {
         // A Plugins tab without plugin groups is not drawn either.
@@ -30,12 +40,12 @@ impl App {
             self.ribbon.tab = TabId::Home;
         }
         if self.ribbon.chrome[0] { self.tab_row(ui); }
-        if self.ribbon.chrome[1] { self.quick_access(ui); }
+        if self.toolbar_visible() { self.quick_access(ui); }
     }
 
     pub(super) fn studio_hud(&mut self, ctx: &egui::Context) {
         let viewport = ctx.content_rect();
-        if self.ribbon.chrome[0] || self.ribbon.chrome[1] {
+        if self.ribbon.chrome[0] || self.toolbar_visible() {
             egui::Area::new(egui::Id::unique("adigun-studio-bars")).order(egui::Order::Foreground).fixed_pos(viewport.min + egui::vec2(8.0, 8.0)).show(ctx, |ui| {
                 ui.set_width((viewport.width() - 16.0).max(100.0));
                 egui::Frame::popup(ui.style()).show(ui, |ui| self.ribbon_bar(ui));
@@ -51,10 +61,17 @@ impl App {
             egui::Frame::popup(ui.style()).show(ui, |ui| {
                 ui.menu_button(tr("Canvas panels"), |ui| {
                     for (n, title) in [openecraft_i18n::tr_const!("Menus"), openecraft_i18n::tr_const!("Toolbar"), openecraft_i18n::tr_const!("Left panels"), openecraft_i18n::tr_const!("Right panels"), openecraft_i18n::tr_const!("Status bar")].iter().enumerate() {
-                        ui.checkbox(&mut self.ribbon.chrome[n], tr(title));
+                        if n == 1 {
+                            let mut visible = self.toolbar_visible();
+                            if ui.checkbox(&mut visible, tr(title)).changed() {
+                                self.set_toolbar_visible(visible);
+                            }
+                        } else {
+                            ui.checkbox(&mut self.ribbon.chrome[n], tr(title));
+                        }
                     }
                     if ui.button(tr("Hide all")).clicked() { self.ribbon.chrome = [false; 5]; self.peek.close(); ui.close(); }
-                    if ui.button(tr("Restore all")).clicked() { self.ribbon.chrome = [true; 5]; ui.close(); }
+                    if ui.button(tr("Restore all")).clicked() { self.ribbon.chrome = [true; 5]; self.set_toolbar_visible(true); ui.close(); }
                     ui.separator();
                     self.cmd_button(ui, Cmd::NewProject);
                     self.cmd_button(ui, Cmd::InsertCenter);
@@ -240,9 +257,9 @@ impl App {
                 if icons::button(ui, Icon::Find, tr(commands::def(Cmd::CommandSearch).title)).clicked() {
                     self.search.open();
                 }
-                let (icon, tip) = if self.shell.ribbon_minimized { (Icon::ChevronDown, tr("Show the ribbon")) } else { (Icon::ChevronUp, tr("Minimize the ribbon")) };
+                let (icon, tip) = if !self.toolbar_visible() { (Icon::ChevronDown, tr("Show the ribbon")) } else { (Icon::ChevronUp, tr("Minimize the ribbon")) };
                 if icons::button(ui, icon, tip).clicked() {
-                    egui::Popup::toggle_id(ui.ctx(), egui::Id::unique(("adigun-native-menu", ribbon::tab(self.ribbon.tab).key)));
+                    self.run(&ui.ctx().clone(), Cmd::MinimizeRibbon);
                 }
                 if icons::button(ui, Icon::Help, tr("Help")).clicked() {
                     self.run(&ui.ctx().clone(), Cmd::Help);

@@ -69,3 +69,24 @@ fn header_account_indicator_requires_actual_authenticated_state() {
     app.remote.sign_in.signed_in = false;
     assert!(!app.header_signed_in());
 }
+
+#[test]
+fn minimizing_the_toolbar_keeps_the_native_drawing_and_menu_row() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let size = egui::vec2(1440.0, 900.0);
+    frame(&mut app, &ctx, size);
+    let drawing = frame(&mut app, &ctx, size);
+    let project = app.session.prj.to_json();
+    let height = || ctx.memory(|m| m.area_rect(egui::Id::unique("adigun-studio-bars"))).unwrap().height();
+    let expanded = height();
+    app.run(&ctx, Cmd::MinimizeRibbon);
+    assert!(!app.toolbar_visible());
+    assert!(app.ribbon.chrome[0]);
+    assert_eq!(frame(&mut app, &ctx, size), drawing);
+    assert!(height() > 0.0 && height() < expanded);
+    app.run(&ctx, Cmd::MinimizeRibbon);
+    assert_eq!(frame(&mut app, &ctx, size), drawing);
+    assert_eq!(height(), expanded);
+    assert_eq!(app.session.prj.to_json(), project);
+}
