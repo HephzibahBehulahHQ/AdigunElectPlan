@@ -5,7 +5,9 @@ use wasm_bindgen::{closure::Closure, JsCast};
 const KEY: &str = "AdigunElectPlan.language";
 
 fn selector() -> Option<web_sys::HtmlSelectElement> {
-    web_sys::window()?.parent().ok().flatten()?.document()?.get_element_by_id("language")?.dyn_into().ok()
+    let element = web_sys::window()?.parent().ok().flatten()?.document()?.get_element_by_id("language")?;
+    // Parent elements belong to another JS realm: instanceof-based casts fail.
+    (element.tag_name() == "SELECT").then(|| element.unchecked_into())
 }
 
 fn value(element: &web_sys::HtmlSelectElement) -> Option<Lang> {

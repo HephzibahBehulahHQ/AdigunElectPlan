@@ -23,6 +23,9 @@ module.exports = async function nativeHeaderChecks(page, report) {
   const original = await save();
   for (const [index,code] of ['en','de','yo','pcm'].entries()) {
     await canvas.click({position:{x:1390,y:26}});
+    await page.waitForTimeout(150);
+    await page.screenshot({path:`evidence/native-language-${code}-menu.png`});
+    console.log('Selecting native language',code);
     await canvas.click({position:{x:1360,y:54+index*24}});
     await page.waitForFunction(code => localStorage.getItem('AdigunElectPlan.language') === code,code);
     assert.equal(await page.locator('#language').inputValue(),code);

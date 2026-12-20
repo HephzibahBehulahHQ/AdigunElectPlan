@@ -1,7 +1,7 @@
 name: Native Studio review preview
 on:
   push:
-    branches: [fix/native-studio-layout-and-branding]
+    branches: [fix/native-studio-layout-and-branding, fix/native-metadata-acceptance]
   workflow_dispatch:
 permissions:
   contents: read
