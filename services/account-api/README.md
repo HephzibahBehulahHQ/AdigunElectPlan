@@ -17,3 +17,7 @@ Missing bindings return account-unavailable. There is intentionally no automatic
 ## Validation
 
 Run `npm ci --prefix services/account-api --ignore-scripts --no-audit --no-fund` then `npm test --prefix services/account-api`. Edge transport and provider-adapter tests intercept provider calls; they send no email. The SQL test executes the complete draft in isolated PostgreSQL/PGlite with the real pgcrypto extension and controlled auth-claim fixtures, covering membership, OTP gates, session issuance, password recovery and raw-table denial. These are not hosted two-account certification. SQL/provider and native integration remain separately gated. The new validation workflow never publishes or applies SQL and leaves all native checks intact. No payment, new managed project or runtime dependency on EplanAI, hallo or the corporate website is required.
+
+## Source provenance
+
+The Edge transport, provider adapter, account core, browser client and baseline validation were copied locally from the organisation-owned AdigunDrawSheet account implementation at commit `3fd4b388e4548784bdcd09db1bf07bb80c22e06c`, then adapted to the independent `adigunelectplan` namespace, origin, function, credentials and RPC names. The SQL predicates were additionally strengthened and tested here for confirmed provider users, matching provider session ownership and expiry. This is a source reference only: ElectPlan does not load modules, accounts, credentials or runtime assets from DrawSheet, hallo or Global.
