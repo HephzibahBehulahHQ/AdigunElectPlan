@@ -54,8 +54,8 @@
     },
     "openecraft/src/app.rs": {
       "upstreamGitBlob": "df4bc166fa0f62a91caa332234c04b9cec1c155c",
-      "productSHA256": "18450178d68f9044433b2c9f9dc7668b44348ce9bbfdef4947e051d75bee4b44",
-      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved."
+      "productSHA256": "86f38f21916954050bbda3cc5281cde19cfa605103b662a58c8321b235c3e902",
+      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved. Skip eframe application recovery and persistence in a temporary browser workspace while preserving file downloads."
     },
     "openecraft/src/app/backstage.rs": {
       "upstreamGitBlob": "f684160973c146cba434f5ecb4e876ddf9492375",
@@ -114,8 +114,8 @@
     },
     "openecraft/src/app/ribbon_ui.rs": {
       "upstreamGitBlob": "3d250fabfc984bcd1690399c0d510705b02b4d08",
-      "productSHA256": "08c569bf534d2001fe15d05a5a7f2f2761df4b2247bc72b0c9616c7d7f7ae868",
-      "scope": "Synchronize toolbar visibility across the chevron, menu and Canvas panels controls. Keep the parent ribbon open while using nested commands, collapsed groups and external plugin groups."
+      "productSHA256": "9546b94e7d27bfa8322ebdbf122580bc5d24d60732b82b2ed073f107e3c105cf",
+      "scope": "Synchronize toolbar visibility across the chevron, menu and Canvas panels controls. Keep the parent ribbon open while using nested commands, collapsed groups and external plugin groups. Bound quick tools and status information to separately scrollable regions when their floating bars are narrow."
     },
     "openecraft/src/app/structure_ui.rs": {
       "upstreamGitBlob": "8b0da5eb61d35e8f8c34290f1e0be27450d42673",
@@ -556,6 +556,11 @@
       "upstreamGitBlob": "5abc8f36b47d324be8ae2869e16ecff8309616c4",
       "productSHA256": "bb86e30329b0880ac93a120d621133a41533ed756d3a8d573c45411ab56aeba5",
       "scope": "Keep item names readable in narrow panes by moving long part numbers to the hover path."
+    },
+    "crates/openecraft-ui/src/io.rs": {
+      "upstreamGitBlob": "64f330f1582a85b13f77537b4594b9ee7a824c34",
+      "productSHA256": "f7c57a7d9b3ac605c8ba9e480f7731f2a89f1636ff0abbd96a3cb4b55013b59e",
+      "scope": "Pin temporary mode to the current web document and skip IndexedDB store reads and writes in that mode only."
     }
   },
   "approval": "Owner approved shipping the reviewed Studio milestone on 2026-12-19. Header utilities remain separate."
