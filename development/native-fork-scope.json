@@ -54,7 +54,7 @@
     },
     "openecraft/src/app.rs": {
       "upstreamGitBlob": "df4bc166fa0f62a91caa332234c04b9cec1c155c",
-      "productSHA256": "93c99dee6f605d214df34b4414eeab33d5395a1431bc1611326a1cd2006b5421",
+      "productSHA256": "18450178d68f9044433b2c9f9dc7668b44348ce9bbfdef4947e051d75bee4b44",
       "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved."
     },
     "openecraft/src/app/backstage.rs": {
@@ -114,7 +114,7 @@
     },
     "openecraft/src/app/ribbon_ui.rs": {
       "upstreamGitBlob": "3d250fabfc984bcd1690399c0d510705b02b4d08",
-      "productSHA256": "90d61ad822aec729c06f69964a4436c190cd30cfc23b80e66c854b98c4460ad3",
+      "productSHA256": "06d10090eeb74dc583468becb8a74cca9895e9842836ecba36bbb0886463886d",
       "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved."
     },
     "openecraft/src/app/structure_ui.rs": {
@@ -239,13 +239,78 @@
     },
     "website/src/seo/tests.rs": {
       "upstreamGitBlob": "8c41ac709e1f88c212193901b0ede5e97477e425",
-      "productSHA256": "2bd4a6494440f50fd6ee5c7045ff4f8094d1e8840db58a98fd1a70c317e8e895",
+      "productSHA256": "96d67e9e982b6e627ea0428cb43251724ad0b84c24d7d28510839ebc245bb748",
       "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved."
     },
     "crates/openecraft-analysis/tests/it/model_crate/history.rs": {
       "upstreamGitBlob": "1bc9e9a2e14c677b8c504eefe40960ccc695e97e",
       "productSHA256": "0cca48532926f4a4770730e5690a3ca995a8b604eb60432dd154f575c793e1c4",
       "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved."
+    },
+    "crates/openecraft-i18n/src/catalog.rs": {
+      "upstreamGitBlob": "a96e6120817f1c2b65951fe3a44426a8697843d9",
+      "productSHA256": "0dd32b6740399f50f7bee59ed1529d8e19403ea5f67f6559923d1497d7bc149d",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+    },
+    "crates/openecraft-i18n/src/hyphen.rs": {
+      "upstreamGitBlob": "fc3a3e9bb2fe717a79551ebbd5703632e22c5ef8",
+      "productSHA256": "9de6385f049d3c66371639f3ff0b646ce98a8cb8fd0bf032ff878ceee6f66c30",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+    },
+    "crates/openecraft-i18n/src/translate.rs": {
+      "upstreamGitBlob": "bcde547b8ef90ffb0b962698fcba9ad3e830d169",
+      "productSHA256": "39b4cc4df930fd282a81cd64bd7a71c870f8b9dce76a911971b297509e989479",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+    },
+    "crates/openecraft-i18n/src/translate/tests.rs": {
+      "upstreamGitBlob": "09855f5d5fe64a6ac993f75e569d84113cf5621a",
+      "productSHA256": "cf44854013d06131c56ef7a4d729c2ba8817e62fbe2406542e98140710bd7097",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+    },
+    "crates/openecraft-site/src/changes.rs": {
+      "upstreamGitBlob": "5fb328c95b6cf883dc917a041fb49cba4d40f970",
+      "productSHA256": "3d4336bc3689f3155c45c511f678fee362c1e79faa3fc7cb8b2511ecccbaf9ee",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+    },
+    "crates/openecraft-site/src/changes/tests.rs": {
+      "upstreamGitBlob": "f52b0ef09c6b1d3cc1bd1d07291a9c31c3d26ca0",
+      "productSHA256": "f68188f6887a0688fabb4492c51e90a9065d8c89133ab05cfe156f28a4ae2ede",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+    },
+    "crates/openecraft-ui/src/icons.rs": {
+      "upstreamGitBlob": "1e574fd3e17b8acc547fbcc605b2b60dd92b7e61",
+      "productSHA256": "8261b60aa70a32192b7b627a2060216c3a828b241000f1bc56aba67188d1deb6",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+    },
+    "installer/docker/website-site.sh": {
+      "upstreamGitBlob": "1643d5ab2fe5fb98d5e843301ddadd08702a4179",
+      "productSHA256": "995d0fad4e6e3ff6d457a907faa797f9e80c1a483609540f5b82bbc1d3cc0100",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+    },
+    "installer/docker/website.conf": {
+      "upstreamGitBlob": "2aaf84fc8d6e934336ad1374827af37cc5f448d9",
+      "productSHA256": "f375ede117c037da8f9554ed087996818b06dfd62a5cfaea8bce50d0365d520e",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+    },
+    "openecraft/Cargo.toml": {
+      "upstreamGitBlob": "a8d7a473d0be51e26ed06d0ff8d58c5022be55f5",
+      "productSHA256": "7ff11e831577f1eb154a879d0431f7c1157b87c0c1e24040bdef24e91b9c379f",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+    },
+    "openecraft/src/app/commands_ui.rs": {
+      "upstreamGitBlob": "7744995d39aa0944870d6326e43f8028c35197a1",
+      "productSHA256": "49cff3d83e3bacf7cc9b273c8a416a40ec2bdc5a6d73a15827a2610da2bbe4b1",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+    },
+    "openecraft/src/app/settings_ui.rs": {
+      "upstreamGitBlob": "bb7b2de25498a0931e92683ce7bdbdf769c41148",
+      "productSHA256": "88f40137b03cb0f23f6611aad0de7955b907fb8fbc3e8142a3b7c33bd6b0f312",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
+    },
+    "website/index.html": {
+      "upstreamGitBlob": "81924cbb155fc2cb34753bf4ac5d6acddeee710f",
+      "productSHA256": "52e43ead79d4f0b49bb8a3f5aa016d02b9d6c4b155ececa3d880df99f8276029",
+      "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
     }
   },
   "approval": "Owner approved shipping the reviewed Studio milestone on 2026-12-19. Header utilities remain separate."

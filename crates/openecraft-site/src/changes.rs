@@ -22,7 +22,7 @@ const PAGE: &str = "<!-- site address ";
 pub fn is_page(file: &str, html: &str) -> bool {
     let mut parts: Vec<&str> = file.split('/').collect();
     let name = parts.pop().unwrap_or_default();
-    let language = name.strip_suffix(".html").is_some_and(|code| code == "index" || (code.len() == 2 && code.bytes().all(|b| b.is_ascii_lowercase())));
+    let language = name.strip_suffix(".html").is_some_and(|code| code == "index" || openecraft_i18n::Lang::from_code(code).is_some());
     language && parts.len() <= 2 && html.contains(PAGE)
 }
 

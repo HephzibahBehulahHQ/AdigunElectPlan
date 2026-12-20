@@ -179,11 +179,12 @@ fn an_address_without_a_page_gets_one_in_the_language_of_the_browser() {
     let codes: Vec<&str> = Lang::ALL.into_iter().filter(|lang| *lang != Lang::En).map(Lang::code).collect();
     assert!(nginx.contains(&format!("map $http_accept_language $missing {{\n    default {};\n    \"~*^(?<code>{})\\b\" 404.$code.html;\n}}", file_name(Lang::En), codes.join("|"))), "website.conf: the languages");
     assert_eq!(file_name(Lang::De), "404.de.html");
+    assert_eq!(file_name(Lang::Pcm), "404.pcm.html");
     assert!(nginx.contains("\n    error_page 404 /$missing;\n"));
-    assert!(nginx.contains("location ~ ^/(404(\\.[a-z][a-z])?\\.html)$ {\n        internal;\n        alias /tmp/openecraft/$1;"));
+    assert!(nginx.contains("location ~ ^/(404(\\.[a-z]{2,3})?\\.html)$ {\n        internal;\n        alias /tmp/openecraft/$1;"));
     // The page is asked for at any depth: the script names the folder of the site.
     let script = read("../installer/docker/website-site.sh");
-    assert!(script.contains("for file in \"$page\"/404.html \"$page\"/404.[a-z][a-z].html; do") && script.contains("SITE_URL=${esc:-/} awk"));
+    assert!(script.contains("for file in \"$page\"/404.html \"$page\"/404.[a-z][a-z].html \"$page\"/404.[a-z][a-z][a-z].html; do") && script.contains("SITE_URL=${esc:-/} awk"));
     assert!(script.contains("\"<base href=\\\"\" ENVIRON[\"SITE_URL\"] \"\\\" />\""));
     // A <base> of the site itself is allowed by the policy of the pages.
     let page = String::from_utf8(openecraft_site::missing::site().remove(0).bytes).unwrap();
@@ -309,13 +310,13 @@ fn every_language_has_a_page_search_engines_can_read() {
     }
     // The build writes them, the script of the address and nginx know them.
     let names: Vec<String> = Lang::ALL.into_iter().map(file_name).collect();
-    assert!(names.iter().skip(1).all(|n| n.len() == 7 && n.ends_with(".html")), "two letters: {names:?}");
+    assert!(names.iter().skip(1).all(|n| Lang::from_code(n.trim_end_matches(".html")).is_some() && n.ends_with(".html")), "supported language codes: {names:?}");
     assert!(read("Trunk.toml").contains("\"openecraft-i18n\", \"--example\", \"pages\""));
     let script = read("../installer/docker/website-site.sh");
-    assert!(script.contains("\"$page\"/[a-z][a-z].html") && script.contains("hreflang=\\\"x-default\\\""));
+    assert!(script.contains("\"$page\"/[a-z][a-z].html \"$page\"/[a-z][a-z][a-z].html") && script.contains("hreflang=\\\"x-default\\\""));
     assert!(script.contains("tags index.html \"\"") && script.contains("printf '%s.html\\t%s.html\\n' \"$lang\" \"$lang\""));
     let nginx = read("../installer/docker/website.conf").replace("\r\n", "\n");
-    assert!(nginx.contains("location ~ ^/([a-z][a-z]\\.html)$ {\n        alias /tmp/openecraft/$1;"), "website.conf: the pages of the languages");
+    assert!(nginx.contains("location ~ ^/([a-z]{2,3}\\.html)$ {\n        alias /tmp/openecraft/$1;"), "website.conf: the pages of the languages");
     assert!(read("site.js").contains("document.documentElement.lang"), "the page of a language shows it");
 }
 
