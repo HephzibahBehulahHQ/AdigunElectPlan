@@ -14,7 +14,10 @@ The separate `/workspace` endpoint accepts a POST with an operation and one opaq
 | delete | id, revision | Deleted id |
 | profile | None | Display name and revision, initially empty and zero |
 | set-profile | name, revision | Saved display name and revision |
+| picture | None | Own 64 × 64 RGB thumbnail or null |
+| set-picture | pixels | Stored RGB bytes as hex |
+| remove-picture | None | Null pixels |
 
 A revision conflict must keep the current local editor unchanged. Use create for an intentional separate copy. Downloads and imports remain independent. Project content uses the editor’s existing `oec-deflate-base64:` packed project format. The database checks the envelope, never inflates private data and returns the original string. Native code must use the existing bounded archive reader and validate the resulting project before replacing any work. The proposed initial limits are 2 MiB of packed text per project, 100 projects and 20 MiB per owner. The database records no provider token or portable file path in separate metadata.
 
-The isolated test uses the repository’s real format-7 fixture and two simulated provider identities. It checks revision handling, role grants, separate lists, same-name copies, owner-only profile reads, project round-trip, recovery and logout. It does not prove browser rendering, live provider behavior or durable off-device recovery. The private schema migration requires independent review before installation. Keep activation off until native and real-account checks pass.
+The isolated test uses the repository’s real format-7 fixture and two simulated provider identities. It checks revision handling, role grants, separate lists, same-name copies, owner-only profile reads, project round-trip, recovery and logout. It does not prove browser rendering, live provider behavior or durable off-device recovery. The installed schema is separate from activating the worker. Keep activation off until native and real-account checks pass.

@@ -1,6 +1,6 @@
 # ElectPlan operator setup
 
-Use this only for the first installation in the existing project `fqcbfnktdvqojyezxeis`. The two migrations listed in [the account notes](../../../development/account-provisioning.md) must already be installed. Do not replay them.
+Use this only for the first installation in the existing project `fqcbfnktdvqojyezxeis`. The four migrations listed in [the account notes](../../../development/account-provisioning.md) must already be installed. Do not replay them.
 
 Use a trusted Linux or WSL machine with Python 3.10 or later and the official Supabase CLI supporting [remote database queries](https://supabase.com/docs/reference/cli/supabase-db-query), [secret inventory](https://supabase.com/docs/reference/cli/supabase-secrets-list) and [secret files](https://supabase.com/docs/reference/cli/supabase-secrets-set). Authenticate locally with `supabase login`. Do not send login material to a collaborator.
 
