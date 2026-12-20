@@ -8,6 +8,12 @@ This source is not routed or deployed, and the native Studio does not call it ye
 
 The native integration must add the product registration/code/sign-in/profile flow and stable owner scoping, cancel stale work, preserve explicit guest continuity and native save formats, then pass the complete native workspace and both Clippy targets plus real browser roundtrips. The API foundation alone is not a completed account rollout.
 
+## Native integration checkpoint
+
+Product-owned Rust transport and managed-account protocol modules are prepared in `openecraft-ui::io::managed_account` and `openecraft-remote::managed_account`. They use a fixed product endpoint, explicit redirect-denying transports, opaque tickets, a browser-capable monotonic clock, verified-owner and stale-operation fences, separate registration/sign-in, explicit-login provenance and truthful pending revocation. Remembered tickets require server revalidation without sending mail or starting another trial.
+
+These modules are not mounted into App's account UI or its native autosave/recovery storage yet. The native account work must finish those ownership boundaries before activation. Native tests and both Clippy invocations run in a separate read-only workflow; earlier unchanged-native baseline success does not certify later source changes. The current native managed-account candidate requires its own exact-head hosted checks and real provider/native account acceptance.
+
 ## Root-controlled deployment prerequisites
 
 Root centrally applied the exact reviewed SQL as `20261220124156_adigunelectplan_product_accounts` and `20261220124210_adigunelectplan_ticket_identity` on20December2026. All six product tables retain RLS and no direct anonymous/member table privileges; the owner lookup RPC is present. The versioned migration files preserve the exact applied bytes; do not replay them. Their historical draft headers remain unchanged for hash integrity. Root must still provision a new independent proof hash in the private worker-key table and configure the product-owned Supabase Edge function. Required server bindings are SUPABASE_URL, SUPABASE_ANON_KEY, ADIGUNELECTPLAN_ACCOUNT_SECRET and ADIGUNELECTPLAN_ACCOUNT_RPC_PROOF. The independent account secret and RPC proof must be provisioned through the managed deployment environment; do not copy another product's secret or check in example credentials.
