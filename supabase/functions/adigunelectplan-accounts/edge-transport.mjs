@@ -7,19 +7,22 @@ const TICKETS = Object.freeze({challenge:'account', trial:'trial', session:'sess
 const FIELDS = new Set(['step','mode','email','password','code','allowStart','installationId','tickets']);
 const SEALED = /^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,1024}$/;
 const MAX = 16384;
-async function readJSON(request) {
+const WORKSPACE_FIELDS = new Set(['operation','tickets']);
+async function readJSON(request,workspace) {
+  const maxBytes = workspace ? 2097152 + MAX : MAX;
+  const allowed = workspace ? WORKSPACE_FIELDS : FIELDS;
   const reader = request.body?.getReader(); if (!reader) throw Error('body');
   const chunks = []; let length = 0;
   try {
     for (;;) {
       const {done,value} = await reader.read(); if (done) break;
-      length += value.byteLength; if (length > MAX) throw Error('body'); chunks.push(value);
+      length += value.byteLength; if (length > maxBytes) throw Error('body'); chunks.push(value);
     }
   } finally { await reader.cancel().catch(() => {}); }
   const bytes = new Uint8Array(length); let offset = 0;
   for (const chunk of chunks) { bytes.set(chunk,offset); offset += chunk.byteLength; }
   const value = JSON.parse(new TextDecoder().decode(bytes));
-  if (!value || Array.isArray(value) || typeof value !== 'object' || Object.keys(value).some(k => !FIELDS.has(k))) throw Error('body');
+  if (!value || Array.isArray(value) || typeof value !== 'object' || Object.keys(value).some(k => !allowed.has(k))) throw Error('body');
   return value;
 }
 function reply(status, payload, cors = false) {
@@ -36,7 +39,9 @@ export function createEdgeAccountHandler({core, env}) {
   return async request => {
     if (request.headers.get('Origin') !== PRODUCT_ORIGIN) return reply(403,{error:'origin-required'});
     const url = new URL(request.url);
-    if (url.origin !== PROVIDER_ORIGIN || ![('/'+SLUG),('/functions/v1/'+SLUG)].includes(url.pathname.replace(/\/$/,'')) || url.search)
+    const path = url.pathname.replace(/\/$/,'');
+    const workspace = ['/'+SLUG+'/workspace','/functions/v1/'+SLUG+'/workspace'].includes(path);
+    if (url.origin !== PROVIDER_ORIGIN || (!workspace && !['/'+SLUG,'/functions/v1/'+SLUG].includes(path)) || url.search)
       return reply(404,{error:'not-found'},true);
     if (request.method === 'OPTIONS') {
       if (request.headers.get('Access-Control-Request-Method') !== 'POST') return reply(405,{error:'method-not-allowed'},true);
@@ -46,8 +51,9 @@ export function createEdgeAccountHandler({core, env}) {
     }
     if (request.method !== 'POST') return reply(405,{error:'method-not-allowed'},true);
     if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') return reply(415,{error:'json-required'},true);
+    if (workspace && env.PRIVATE_WORKSPACE_ENABLED !== true) return reply(503,{error:'workspace-unavailable'},true);
     let body;
-    try { body = await readJSON(request); } catch { return reply(400,{error:'invalid-request'},true); }
+    try { body = await readJSON(request,workspace); } catch { return reply(400,{error:'invalid-request'},true); }
     const tickets = body.tickets ?? {};
     if (!tickets || Array.isArray(tickets) || typeof tickets !== 'object' || Object.keys(tickets).some(k => !Object.hasOwn(TICKETS,k)))
       return reply(400,{error:'invalid-ticket-envelope'},true);
@@ -57,6 +63,10 @@ export function createEdgeAccountHandler({core, env}) {
       cookieParts.push(COOKIE_PREFIX + TICKETS[kind] + '=' + value);
     }
     delete body.tickets;
+    if (workspace) {
+      if (Object.keys(tickets).some(k=>k!=='session')) return reply(400,{error:'invalid-ticket-envelope'},true);
+      body.step='workspace';
+    } else if (body.step==='workspace') return reply(400,{error:'invalid-request'},true);
     try {
       // Explicit bearer tickets are converted only inside this server process.
       // No cross-site cookies, corporate account proxy or caller-selected provider.
@@ -65,7 +75,7 @@ export function createEdgeAccountHandler({core, env}) {
           // Conservative global product throttle; never trust a caller-provided IP.
           'CF-Connecting-IP':'edge-global'}, body:JSON.stringify(body)});
       const result = await core.fetch(internal,env);
-      if (![200,400,401,403,409,415,429,503].includes(result.status)) throw Error('response');
+      if (![200,400,401,403,404,409,413,415,429,503].includes(result.status)) throw Error('response');
       const payload = await result.json(); const updates = {};
       if (typeof result.headers.getSetCookie !== 'function') throw Error('response');
       for (const cookie of result.headers.getSetCookie()) {

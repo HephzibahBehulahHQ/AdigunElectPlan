@@ -39,6 +39,7 @@ async function handleRequest(request, env, origin) {
     if (request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json")
       return reply(415, { error: "json-required" });
     const body = await request.json().catch(() => null);
+    if (body?.step === "workspace") return await workspace(body.operation, request, env);
     const bucket = body?.step === "guest" ? "guest:" : "ip:";
     if (!(await env.ACCOUNT_LIMITER.limit({ key: bucket + ip })).success)
       return reply(429, { error: "wait-and-retry" });
@@ -53,6 +54,34 @@ async function handleRequest(request, env, origin) {
   } catch {
     return reply(503, { error: "account-unavailable" });
   }
+}
+
+const workspaceFields = new Map([
+  ['list',[]], ['profile',[]], ['open',['id']], ['set-profile',['name','revision']],
+  ['create',['name','packed']], ['save',['id','revision','packed']],
+  ['delete',['id','revision']], ['rename',['id','revision','name']],
+]);
+
+async function workspace(operation, request, env) {
+  if (env.PRIVATE_WORKSPACE_ENABLED !== true || typeof env.workspace !== 'function')
+    return reply(503,{error:'workspace-unavailable'});
+  const session = await readProductSession(request,env);
+  if (!session || !uuid.test(session.userId ?? '')) return reply(401,{error:'sign-in-required'});
+  const fields = workspaceFields.get(operation?.action);
+  if (!fields || Object.keys(operation).length !== fields.length+1 ||
+      fields.some(key=>!Object.hasOwn(operation,key))) return reply(400,{error:'invalid-request'});
+  if (!(await env.ACCOUNT_LIMITER.limit({key:'ip:edge-global'})).success)
+    return reply(429,{error:'wait-and-retry'});
+  // SQL rechecks the current ticket, provider and product membership at execution.
+  // Never accept a client-selected workspace owner or use an application-wide session.
+  const result = await env.workspace(session.id, operation);
+  if (!result || typeof result!=='object' || Array.isArray(result)) return reply(503,{error:'workspace-unavailable'});
+  if (Object.hasOwn(result,'error')) {
+    const status = new Map([['sign-in-required',401],['not-found',404],['revision-conflict',409],
+      ['storage-limit',413],['invalid-request',400]]).get(result.error);
+    return status ? reply(status,{error:result.error}) : reply(503,{error:'workspace-unavailable'});
+  }
+  return reply(200,{step:'workspace',result});
 }
 
 function readCookie(request, name) {
