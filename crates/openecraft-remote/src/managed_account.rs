@@ -100,7 +100,7 @@ impl ManagedAccount {
     /// Only an opaque product ticket may be remembered, using the platform's
     /// credential store (or the browser tab's session storage). Never persist a
     /// password, email code, guessed user ID or native document here.
-    pub fn ticket_for_remembering(&self) -> Option<&str> { self.owner().and_then(|_| self.session.as_deref()) }
+    pub fn ticket_for_remembering(&self) -> Option<&str> { self.owner().and(self.session.as_deref()) }
     fn prepare_restore(&mut self, ticket: &str) -> Result<Value, &'static str> {
         if !sealed(ticket) { return Err("invalid-session-ticket"); }
         if self.revoking.is_some() { return Err("sign-out-pending"); }
