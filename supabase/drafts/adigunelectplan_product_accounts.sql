@@ -35,9 +35,16 @@ as $$
     and exists (
       select 1
       from adigunelectplan_private.verified_sessions as verified
+      join auth.sessions provider on provider.id=verified.session_id and provider.user_id=verified.user_id
+      join auth.users account_user on account_user.id=verified.user_id
       where verified.user_id = (select auth.uid())
         and verified.session_id::text = (select auth.jwt()->>'session_id')
         and verified.expires_at > statement_timestamp()
+        and (provider.not_after is null or provider.not_after>statement_timestamp())
+        and account_user.email_confirmed_at is not null
+        and case when auth.jwt()->>'exp' ~ '^[0-9]{1,12}$'
+          then (auth.jwt()->>'exp')::bigint > extract(epoch from statement_timestamp())
+          else false end
     );
 $$;
 
@@ -329,6 +336,7 @@ begin
     return false;
   end if;
   if operation = 'issue' then
+    if adigunelectplan_private.has_verified_session() is not true then return false; end if;
     if deadline_ms is null or deadline_ms <= now_ms or deadline_ms > now_ms + 28830000 then return false; end if;
     delete from adigunelectplan_private.account_tickets where id in (
       select expired.id from adigunelectplan_private.account_tickets expired

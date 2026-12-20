@@ -16,6 +16,7 @@ begin
  select verified.user_id into subject
  from adigunelectplan_private.account_tickets ticket
  join adigunelectplan_private.verified_sessions verified on verified.session_id=ticket.verified_session_id
+ join auth.users account_user on account_user.id=verified.user_id and account_user.email_confirmed_at is not null
  join auth.sessions provider on provider.id=verified.session_id and provider.user_id=verified.user_id
  join adigunelectplan_private.product_accounts account on account.user_id=verified.user_id
  where ticket.id=ticket_id and verified.expires_at>pg_catalog.statement_timestamp()
