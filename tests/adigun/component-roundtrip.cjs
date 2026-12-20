@@ -1,0 +1,70 @@
+// Run with node tests/adigun/component-roundtrip.cjs http://127.0.0.1:4573/
+// The positions below target the English 1440 × 1000 Demo conveyor fixture.
+const assert = require('node:assert/strict');
+const {chromium} = require('playwright');
+const fs = require('node:fs');
+(async () => {
+  const b = await chromium.launch({executablePath:process.env.CHROMIUM_PATH, args:['--enable-unsafe-swiftshader']});
+  try {
+    const p = await b.newPage({viewport:{width:1440,height:1000}});
+    const errors = [];
+    p.on('pageerror', e => errors.push(e.message));
+    const f = p.frameLocator('#editor'), c = f.locator('canvas');
+    const ready = async () => {
+      await c.waitFor({timeout:90000});
+      await f.locator('#loading').waitFor({state:'detached', timeout:120000});
+    };
+    const save = async () => {
+      const file = p.waitForEvent('download',{timeout:50000});
+      await c.press('Control+s',{delay:120});
+      const download = await file;
+      assert(download.suggestedFilename().endsWith('.oec'));
+      return JSON.parse(fs.readFileSync(await download.path()));
+    };
+    await p.goto(process.argv[2] + '#studio',{waitUntil:'domcontentloaded'});
+    await ready();
+    await c.click({position:{x:700,y:230}});
+    await p.waitForFunction(()=>document.querySelector('#editor').contentDocument.title.includes('Demo conveyor'));
+    await p.waitForTimeout(1000);
+    const original = await save();
+    const bounds = await c.boundingBox();
+    assert.equal(original.info.name,'Demo conveyor');
+    const click = async (x,y) => {await p.mouse.click(x,y); await p.waitForTimeout(850)};
+    await click(125,126);
+    await click(142,159);
+
+    await click(121,514);
+    await click(914,564);
+    await p.keyboard.press('Escape');
+    const inserted = await save();
+    const before = inserted.pages[1].symbols.at(-1);
+    assert.equal(before.sym, 'motor3');
+    assert.equal(inserted.pages[1].symbols.length, original.pages[1].symbols.length+1);
+    assert.deepEqual(await c.boundingBox(),bounds);
+    assert.deepEqual(before.pins,['U1','V1','W1','PE']);
+    await p.mouse.move(917,560);
+    await p.mouse.down();
+    await p.mouse.move(973,603,{steps:10});
+    await p.mouse.up();
+    await p.waitForTimeout(600);
+    const moved = await save();
+    const after = moved.pages[1].symbols.at(-1);
+    assert.notDeepEqual(after.pos,before.pos);
+    assert.deepEqual({...after,pos:before.pos},before);
+    assert.equal(after.id,before.id);
+    await p.reload();
+    await ready();
+    await c.evaluate((target,raw)=>{
+      const transfer = new DataTransfer();
+      transfer.items.add(new File([raw],'Demo conveyor.oec',{type:'application/octet-stream'}));
+      for(const type of ['dragenter','dragover','drop']) target.dispatchEvent(new DragEvent(type,{bubbles:true,cancelable:true,dataTransfer:transfer}));
+    },JSON.stringify(moved));
+    await p.waitForFunction(()=>document.querySelector('#editor').contentDocument.title.includes('Demo conveyor'));
+    await click(700,751);
+    const reopened = await save();
+    assert.deepEqual(reopened.pages,moved.pages);
+    assert.deepEqual(reopened.parts,moved.parts);
+    assert.deepEqual(errors,[]);
+    console.log('PASS motor insertion, drag and fresh .oec reopen');
+  } finally { await b.close(); }
+})().catch(err=>{console.error(err);process.exitCode=1;});
