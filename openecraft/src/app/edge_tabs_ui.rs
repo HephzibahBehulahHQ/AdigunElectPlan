@@ -65,7 +65,10 @@ impl App {
             };
             let shown = match edge { Edge::Left => self.ribbon.chrome[2], Edge::Right => self.ribbon.chrome[3], Edge::Bottom => self.ribbon.chrome[4] };
             let frame = egui::Frame::NONE.fill(if shown { ui.visuals().panel_fill } else { egui::Color32::TRANSPARENT }).inner_margin(1);
-            panel.exact_size(STRIP).resizable(false).frame(frame).show(ui, |ui| {
+            // The icons and margins already fill STRIP. The default separator
+            // adds a point outside the frame, changing the right/bottom cursor
+            // when the controls disappear. Reserve identical bounds both ways.
+            panel.exact_size(STRIP).show_separator_line(false).resizable(false).frame(frame).show(ui, |ui| {
                 if edge != Edge::Bottom && shown {
                     ui.add_space(self.studio_top(ui.ctx()));
                     if edge == Edge::Left {
