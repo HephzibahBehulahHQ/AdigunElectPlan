@@ -239,7 +239,7 @@
     },
     "website/src/seo/tests.rs": {
       "upstreamGitBlob": "8c41ac709e1f88c212193901b0ede5e97477e425",
-      "productSHA256": "96d67e9e982b6e627ea0428cb43251724ad0b84c24d7d28510839ebc245bb748",
+      "productSHA256": "997842dd2e156485a8cec0d4966af2297ed1f6e0d26202352e67f528078a3ad4",
       "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved."
     },
     "crates/openecraft-analysis/tests/it/model_crate/history.rs": {
@@ -289,7 +289,7 @@
     },
     "installer/docker/website.conf": {
       "upstreamGitBlob": "2aaf84fc8d6e934336ad1374827af37cc5f448d9",
-      "productSHA256": "f375ede117c037da8f9554ed087996818b06dfd62a5cfaea8bce50d0365d520e",
+      "productSHA256": "bd321cba400f4cc76a718112cf0e3bdaa55cefa545a9cc71834df0c29d31b9bd",
       "scope": "Native menu-row utilities and four primary product languages; retain actual editor, project formats, language fallback and independent services."
     },
     "openecraft/Cargo.toml": {
@@ -334,7 +334,7 @@
     },
     "website/src/pages/tests.rs": {
       "upstreamGitBlob": "426c39db670fcde752b7dc4fdbccb5cbb2ba2ea9",
-      "productSHA256": "96494746d18d19a5244814be268e509b0a4403108df962e8a55b5dfbfe7f5cf9",
+      "productSHA256": "dcd00bac43d0c945fe32bdf7146c6653b3a7490c2462a4e14ae4b5142ebc2cf1",
       "scope": "Preserve generated native language navigation for Yoruba and three-letter Pidgin alongside all original languages."
     }
   },

@@ -192,7 +192,7 @@ fn the_build_writes_every_page_in_every_language() {
     let folders = PAGES.iter().chain(&WRITTEN).copied().collect::<Vec<_>>().join("|");
     assert!(nginx.contains(&format!("location ~ ^/({folders})(/[a-z0-9_-]+)?$ {{\n        absolute_redirect off;\n        return 301 $uri/;")));
     assert!(nginx.contains(&format!("location ~ ^/({folders})/([a-z0-9_-]+/)?$ {{\n        rewrite ^ ${{uri}}index.html last;")));
-    assert!(nginx.contains(&format!("location ~ ^/(({folders})/([a-z0-9_-]+/)?(index|[a-z]{{2,3}})\\.html)$ {{\n        alias /tmp/openecraft/$1;")));
+    assert!(nginx.contains(&format!("location ~ ^/(({folders})/([a-z0-9_-]+/)?(index|[a-z][a-z][a-z]?)\\.html)$ {{\n        alias /tmp/openecraft/$1;")));
 }
 
 #[test]
