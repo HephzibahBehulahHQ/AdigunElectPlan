@@ -54,8 +54,8 @@
     },
     "openecraft/src/app.rs": {
       "upstreamGitBlob": "df4bc166fa0f62a91caa332234c04b9cec1c155c",
-      "productSHA256": "86f38f21916954050bbda3cc5281cde19cfa605103b662a58c8321b235c3e902",
-      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved. Skip eframe application recovery and persistence in a temporary browser workspace while preserving file downloads."
+      "productSHA256": "9dbcde91d0f4e94af0cf715f4fc8128c9f6bb3a6e1a8a258a46939d1cfe26fdd",
+      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved. Skip eframe application recovery and persistence in a temporary browser workspace while preserving file downloads. Allow owner-qualified storage and delayed editor initialization with the existing context. No project format or model changes. Account source review only."
     },
     "openecraft/src/app/backstage.rs": {
       "upstreamGitBlob": "f684160973c146cba434f5ecb4e876ddf9492375",
@@ -139,8 +139,8 @@
     },
     "openecraft/src/main.rs": {
       "upstreamGitBlob": "30795c4226101982cffa633ec742877115ca64de",
-      "productSHA256": "d63d207f9d59b3a22f401024a716ccc2f10c5458f6be328953023366cc316c0a",
-      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved."
+      "productSHA256": "9a3cfef97e84dfd6b4b329eed1c2a88a7fabf6dee36dddb45d3dfc4d2a33519d",
+      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved. Compile-time managed entry for web and desktop. Existing launch parameters, native editor and unmanaged startup preserved. Account source review only."
     },
     "crates/openecraft-i18n/src/catalog/cli/cs.tsv": {
       "upstreamGitBlob": "5b0ee58e5a5b5c6805d87cf640a953028e6c8913",
@@ -581,6 +581,11 @@
       "upstreamGitBlob": "bf9fc4bbf182e2fe54eaf89736ca38fc4f439f8e",
       "productSHA256": "50f983f22b78478b295e3259a48b8a4898f4e293a5d8bdd9c2e2fc516c4d0edf",
       "scope": "Declare existing locked HTTP stack for desktop redirect-denying account IO and browser Fetch/Abort features. Root source-reviewed under the account rollout only; no owner preview, release or account activation approval."
+    },
+    "crates/openecraft-remote/src/stored.rs": {
+      "upstreamGitBlob": "e695ceeaa6db09b51692b32c035852b269446c5b",
+      "scope": "Scope the original native recovery store by verified product owner during managed editor calls. Restore the previous binding when a call ends. Account source review only.",
+      "productSHA256": "8299a20d34d418848f245eb000a3f913f54fd8cf490d484e8219136ce5beaf46"
     }
   },
   "approval": "Owner approved shipping the reviewed Studio milestone on 2026-12-19. Header utilities remain separate.",
@@ -598,6 +603,11 @@
     ],
     "integratedBase": "dfc1c0acd69cd8507b35ae0223ac682e06420a80",
     "integratedIoSHA256": "add2a097ab99491e37e97d95229b492563aedf5953c36f5d3425d4c3f32f3dd7",
-    "integrationReview": "The combined io.rs differs from the published main revision only by the managed_account module export. Temporary storage behavior preserved. Source review only."
+    "integrationReview": "The combined io.rs differs from the published main revision only by the managed_account module export. Temporary storage behavior preserved. Source review only.",
+    "managedEntryChanges": [
+      "openecraft/src/main.rs",
+      "openecraft/src/app.rs",
+      "crates/openecraft-remote/src/stored.rs"
+    ]
   }
 }

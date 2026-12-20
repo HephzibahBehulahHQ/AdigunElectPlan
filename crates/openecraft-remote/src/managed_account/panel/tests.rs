@@ -40,8 +40,9 @@ fn four_localized_views_render_without_sending_email() {
         client.state=state;
         for lang in ["en","de","yo","pcm"] {
             openecraft_i18n::with_lang(openecraft_i18n::Lang::from_code(lang).unwrap(), || {
-                let out = ctx.run_ui(egui::RawInput::default(), |ui| panel.show(ui,&mut client));
+                let mut out = ctx.run_ui(egui::RawInput::default(), |ui| panel.show(ui,&mut client));
                 assert!(!out.shapes.is_empty());
+                out.textures_delta.clear(); // Headless fixture has no GPU painter.
             });
         }
         assert!(!client.busy());

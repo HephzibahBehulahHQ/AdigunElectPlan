@@ -50,6 +50,7 @@ jobs:
         run: cargo test -p openecraft-panes --locked io::tests::the_web_page_names_itself_to_search_engines_and_link_previews
       - name: Check native language fonts and catalogue grouping before the full suite
         run: |
+          cargo test -p openecraft --bin openecraft --locked managed_entry::tests
           cargo test -p openecraft --bin openecraft --locked glyphs::tests::translations_only_use_characters_of_the_bundled_fonts
           cargo test -p openecraft-i18n --locked translate::tests::texts_are_in_the_file_of_their_area
           cargo test -p openecraft-ui --locked fonts::tests::bundled_and_system_fonts_follow_the_default_fonts

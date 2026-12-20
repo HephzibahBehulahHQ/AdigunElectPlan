@@ -84,3 +84,49 @@ fn remembered_ticket_is_revalidated_without_mail_trial_start_or_guest_claim() {
     assert_eq!(client.owner(), Some(B)); assert_eq!(client.provenance(), Some(Provenance::Revalidated));
     assert!(client.prepare_restore("typed-user-name").is_err());
 }
+
+#[test]
+fn the_native_store_is_chosen_only_for_a_live_verified_owner() {
+    use crate::stored::with_verified_workspace;
+    let mut client = ManagedAccount::default();
+    assert_eq!(with_verified_workspace(&client, || true), None);
+    client.apply(Action::Verify(Mode::SignIn), &member(A), Duration::ZERO).unwrap();
+    let first = client.owner_store_key().unwrap();
+    assert_eq!(with_verified_workspace(&client, || true), Some(true));
+    client.invalidate();
+    assert_eq!(with_verified_workspace(&client, || true), None);
+    client.apply(Action::Verify(Mode::SignIn), &member(B), Duration::ZERO).unwrap();
+    assert_ne!(client.owner_store_key().unwrap(), first);
+    client.invalidate();
+    client.apply(Action::Verify(Mode::SignIn), &member(A), Duration::ZERO).unwrap();
+    assert_eq!(client.owner_store_key().unwrap(), first);
+}
+
+#[test]
+#[cfg(not(target_arch = "wasm32"))]
+fn real_editor_store_roundtrips_only_beneath_the_verified_owner() {
+    use crate::stored::{app_store, with_verified_workspace};
+    let mut client = ManagedAccount::default();
+    let ctx = egui::Context::default();
+    let load = |store: &openecraft_ui::io::Store| {
+        store.load(&ctx, "project");
+        store.poll().unwrap().1
+    };
+    let unclaimed = app_store();
+    unclaimed.store("project", b"legacy".to_vec());
+    client.apply(Action::Verify(Mode::SignIn), &member(A), Duration::ZERO).unwrap();
+    let first = with_verified_workspace(&client, app_store).unwrap();
+    assert_eq!(load(&first), None);
+    first.store("project", b"first native project".to_vec());
+    assert!(first.works());
+    client.invalidate();
+    client.apply(Action::Verify(Mode::SignIn), &member(B), Duration::ZERO).unwrap();
+    let second = with_verified_workspace(&client, app_store).unwrap();
+    assert_eq!(load(&second), None);
+    second.store("project", b"second native project".to_vec());
+    client.invalidate();
+    client.apply(Action::Verify(Mode::SignIn), &member(A), Duration::ZERO).unwrap();
+    assert_eq!(load(&with_verified_workspace(&client, app_store).unwrap()), Some(b"first native project".to_vec()));
+    assert_eq!(load(&second), Some(b"second native project".to_vec()));
+    assert_eq!(load(&unclaimed), Some(b"legacy".to_vec()));
+}

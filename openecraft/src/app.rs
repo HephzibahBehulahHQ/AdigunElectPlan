@@ -438,17 +438,22 @@ impl App {
         }
     }
 
-    #[allow(clippy::too_many_lines)]
     pub fn new(cc: &eframe::CreationContext<'_>) -> App {
+        Self::from_workspace(&cc.egui_ctx, cc.storage)
+    }
+
+    /// The managed host calls this only after the account provider confirms an owner.
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn from_workspace(ctx: &egui::Context, persistence: Option<&dyn eframe::Storage>) -> App {
         // System fonts for scripts the bundled fonts lack, on screen and in PDF exports.
         let system_fonts = openecraft_ui::fonts::system_fallbacks();
-        openecraft_ui::fonts::install(&cc.egui_ctx, &system_fonts);
+        openecraft_ui::fonts::install(ctx, &system_fonts);
         for (_, bytes) in system_fonts {
             if openecraft_pdf::pdf::set_fallback_font(bytes) {
                 break;
             }
         }
-        openecraft_ui::theme::follow_system(&cc.egui_ctx);
+        openecraft_ui::theme::follow_system(ctx);
         let mut prj: Option<Project> = None;
         let mut file_name = None;
         let mut parts_db: Option<PartsDb> = None;
@@ -483,7 +488,7 @@ impl App {
         let mut tracked = None;
         let mut foreign_copy = false;
         let mut refused = None;
-        let local_storage = cc.storage.filter(|_| !openecraft_ui::io::temporary_workspace());
+        let local_storage = persistence.filter(|_| !openecraft_ui::io::temporary_workspace());
         if let Some(storage) = local_storage {
             stored = storage.get_string("file_name").is_some();
             language = stored::get(storage, openecraft_ui::language::STORAGE_KEY);
@@ -551,10 +556,10 @@ impl App {
         shell.migrate_startup();
         openecraft_i18n::init(language.as_deref());
         #[cfg(target_arch = "wasm32")]
-        product_language::init(&cc.egui_ctx);
-        openecraft_ui::fonts::follow_language(&cc.egui_ctx);
+        product_language::init(ctx);
+        openecraft_ui::fonts::follow_language(ctx);
         let parts_db = parts_db.unwrap_or_default();
-        let mut autosave = crate::autosave::Autosave::start(stored::app_store(), &cc.egui_ctx, &parts_db);
+        let mut autosave = crate::autosave::Autosave::start(stored::app_store(), ctx, &parts_db);
         autosave.foreign_copy = foreign_copy;
         autosave.refused = refused.filter(|_| foreign_copy);
         let mut parts_ui = PartsUi::default();
@@ -664,9 +669,9 @@ impl App {
             confirm_remove_layout: None,
             pending_example: None,
             example: None,
-            routing_worker: openecraft_ui::io::RoutingWorker::start(&cc.egui_ctx),
+            routing_worker: openecraft_ui::io::RoutingWorker::start(ctx),
             routing_search: 0,
-            job_worker: openecraft_ui::io::JobWorker::new(&cc.egui_ctx),
+            job_worker: openecraft_ui::io::JobWorker::new(ctx),
             in_dock: false,
             windows_busy: false,
             ribbon_window: false,
@@ -766,11 +771,11 @@ impl App {
             whats_new,
             pending_page: None,
             gone_at_start: None,
-            dark: cc.egui_ctx.theme() == egui::Theme::Dark,
+            dark: ctx.theme() == egui::Theme::Dark,
         };
         app.panel_ui.prefs_3d = app.shell.view_3d;
-        crate::style::apply(&cc.egui_ctx);
-        app.remote.attach(&cc.egui_ctx);
+        crate::style::apply(ctx);
+        app.remote.attach(ctx);
         // A split project: its files as the last run read them tell what another
         // program changed while the app was closed (a `git pull`). Without unsaved
         // changes the project is read again, so that it shows them.
@@ -783,24 +788,24 @@ impl App {
             app.session.mark_unsaved();
             // The folder as it is on disk is what the recovered changes are written against.
             if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f)) && there(f)) {
-                app.reopen_folder(&cc.egui_ctx, path, true);
+                app.reopen_folder(ctx, path, true);
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f) && there(f)) {
             match openecraft_core::store::split_folder::open_tracked(std::path::Path::new(&path)) {
                 Ok((prj, conv, read)) => {
                     let (name, keep) = (path.clone(), files::Keep::Backup(path.clone(), Vec::new()));
                     let open = Box::new(move |app: &mut App, _: &egui::Context| app.session.replace(prj, Some(path), Some(read)));
-                    app.ask_upgrade(&cc.egui_ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, open, decline: App::detach });
+                    app.ask_upgrade(ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, open, decline: App::detach });
                 }
                 // A newer format, say: the copy of the last session is not attached to it.
                 Err(e) => {
                     app.session.file_name = None;
-                    app.notify_failure(&cc.egui_ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
+                    app.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
                 }
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f)) && there(f)) {
             // A project folder is read again, so that it is saved per operation from the start.
-            app.reopen_folder(&cc.egui_ctx, path, false);
+            app.reopen_folder(ctx, path, false);
         }
         // The recovery copy is attached to a project file of an older format, or with unsaved
         // changes to a split project of one (a clean one was read again above): saving
@@ -810,18 +815,18 @@ impl App {
                 Ok(Some((conv, read))) => {
                     let keep = files::Keep::Backup(path.clone(), read);
                     let up = files::Upgrade { name: path, conv, keep, question: String::new(), note: None, handle: None, open: Box::new(|_, _| {}), decline: App::detach };
-                    app.ask_upgrade(&cc.egui_ctx, up);
+                    app.ask_upgrade(ctx, up);
                 }
                 Ok(None) => {}
                 // Its format is not known: the copy is not attached to it.
                 Err(e) => {
                     app.detach();
-                    app.notify_failure(&cc.egui_ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
+                    app.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
                 }
             }
         }
         app.mounting_ui.active = workspace == Workspace::Mounting;
-        app.assistant.load_secrets(&cc.egui_ctx);
+        app.assistant.load_secrets(ctx);
         app.ribbon.follow_workspace(workspace);
         app.shell.windows.tidy(&app.dock);
         app.views.stored = app.shell.page_views.clone();
@@ -833,11 +838,11 @@ impl App {
         // In the background: without a connection nothing waits for it.
         if let Some(policy) = crate::updater::policy_at_start(app.shell.updates) {
             let wish = policy.wish(false, &app.shell.skipped_version);
-            app.updater.start(&cc.egui_ctx, false, wish);
+            app.updater.start(ctx, false, wish);
         }
         // On the desktop the stored values are there at once.
         app.autosave.poll(&mut app.session, &mut app.parts_db);
-        app.tell_refused_copy(&cc.egui_ctx);
+        app.tell_refused_copy(ctx);
         app
     }
 

@@ -23,7 +23,7 @@ Deploy the product-specific function with the existing reviewed `verify_jwt=fals
 
 ## Native integration still required
 
-The new platform IO and managed-account protocol client are not mounted into App. Remaining work includes the actual compact four-language account UI, verified-owner startup gating, session/credential-store restore, browser/cross-window and BFCache revalidation, explicit guest continuity, native document/Undo isolation and owner-qualified persistence.
+The managed host is compiled for desktop and WebAssembly. In an isolated account build it defers native App creation until the service confirms a product owner. The normal public build still uses the original Studio. Do not enable managed startup until guest trials, retained session restoration, pending challenge refresh, cross-tab identity lifecycle and real hosted tests pass.
 
 Namespace all private persisted keys by default. This includes native archives, custom parts, project database, file/tracked/server-project pointers, project-server user, vault name/user, plugin folders, assistant settings, macros/templates and both Recent keys. Only exact nonprivate display preferences may remain shared. eframe's own startup/layout memory is part of this boundary. Async autosave must capture immutable source-owner destinations; an identity switch must never rebind an old write to a new owner. Unknown legacy data must remain quarantined, with no silent preview/adoption/cloud upload.
 
@@ -39,4 +39,4 @@ Do not change release guards to accommodate this candidate. Imported source chan
 
 The account branch now includes the published Studio through dfc1c0ac. Its temporary workspace still suppresses disk recovery. The native account panel uses the product Rust client and the active editor locale. The separate project server does not establish a managed identity. Registration and reset lead back to sign-in. Credentials and codes are cleared on submission or close and are not serialized. A pending challenge is currently in memory only.
 
-The panel is compiled and tested separately from the original application host. Keep managed startup off until the product-specific Edge configuration, owner storage, transitions, pending challenge restoration and live checks are in place. The existing pre-account recovery selector is not a privacy boundary for signed-in accounts.
+The new host scopes the original recovery, remote and assistant stores during native editor calls. A mismatched owner cannot mount a suspended editor. Native file and shared project arguments are forwarded only at initial launch. Keep managed startup off until the product-specific Edge configuration, owner storage, transitions, pending challenge restoration and live checks are in place. The existing pre-account recovery selector is not a privacy boundary for signed-in accounts.

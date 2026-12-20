@@ -7,6 +7,7 @@
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
 mod app;
+mod managed_entry;
 #[cfg(test)]
 mod conventions;
 #[cfg(test)]
@@ -46,7 +47,12 @@ fn main() -> eframe::Result {
     // Kept absolute: the next start may run in another folder (Reopen last project).
     let file = argument.filter(|_| shared.is_none()).map(|f| std::path::absolute(&f).map_or(f, |p| p.display().to_string()));
     // A server project of a link (`#server=…&open=…`) is opened by the web editor only.
-    eframe::run_native("OpenECraft", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, None).start(wiring, system_title_bar, file).open_shared(&cc.egui_ctx, shared.as_deref()).open_workspace_of_command_line(&cc.egui_ctx)))))
+    eframe::run_native("OpenECraft", options, Box::new(move |cc| {
+        if managed_entry::enabled() {
+            return Ok(Box::new(managed_entry::Entry::new(wiring, system_title_bar, file, None, shared)));
+        }
+        Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, None).start(wiring, system_title_bar, file).open_shared(&cc.egui_ctx, shared.as_deref()).open_workspace_of_command_line(&cc.egui_ctx)))
+    }))
 }
 
 /// Window and taskbar icon (`assets/icon.png`, generated with `installer/icon.py`).
@@ -95,7 +101,12 @@ fn main() {
         // The texts of the language before anything is shown or generated in it.
         openecraft_ui::io::fetch_language(openecraft_i18n::chosen_lang()).await;
         let result = eframe::WebRunner::new()
-            .start(canvas, eframe::WebOptions::default(), Box::new(move |cc| Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, linked).start(wiring, false, None).open_shared(&cc.egui_ctx, shared.as_deref()).open_workspace_of_command_line(&cc.egui_ctx)))))
+            .start(canvas, eframe::WebOptions::default(), Box::new(move |cc| {
+                if managed_entry::enabled() {
+                    return Ok(Box::new(managed_entry::Entry::new(wiring, false, None, linked, shared)));
+                }
+                Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, linked).start(wiring, false, None).open_shared(&cc.egui_ctx, shared.as_deref()).open_workspace_of_command_line(&cc.egui_ctx)))
+            }))
             .await;
         if let Some(loading) = document.get_element_by_id("loading") {
             match result {
