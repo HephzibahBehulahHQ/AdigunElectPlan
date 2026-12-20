@@ -1,7 +1,7 @@
 {
   "product": "AdigunElectPlan",
   "authorization": "owner-approved-electplan-native-studio-milestone-20261219-v1",
-  "sourceSHA256": "d14747f910510e3a0cf9eb061b863bca1cf259fac2e7e6f5f5e5977f0d332959",
+  "sourceSHA256": "cc77a1151d6cef534cb3880f3ba9b5b2bce416f725d61a2a59b424a875b000a7",
   "files": [
     ".claude/launch.json",
     ".config/nextest.toml",
@@ -2542,6 +2542,7 @@
     "site/style.css",
     "tests/adigun/cinematic.cjs",
     "tests/adigun/component-roundtrip.cjs",
+    "tests/adigun/edge-panels.cjs",
     "tests/adigun/native-header.cjs",
     "tests/adigun/native-studio.cjs",
     "tests/adigun/site.cjs",

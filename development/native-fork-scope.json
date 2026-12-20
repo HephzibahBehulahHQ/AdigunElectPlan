@@ -34,8 +34,8 @@
     },
     "crates/openecraft-shell/src/dock.rs": {
       "upstreamGitBlob": "4b089a81106e1fa7f488d923dba44ac3880c7f94",
-      "productSHA256": "0b5f236acfbe0b75c5c26720283ab8c4e437d644781c1e232400182df37895b1",
-      "scope": "Owner-approved Studio layout/display identity and native fixture alignment; paired warmed timing samples retain the original performance bound. Native model implementations, technical identifiers, sample authorship and licences preserved."
+      "productSHA256": "dbd35d19d147887033a1189ca21e6e090b443e7bc643d32174f4d1c1d876877d",
+      "scope": "Track an explicit keep-open request without changing dock membership or project data."
     },
     "crates/openecraft-shell/src/dock/tests.rs": {
       "upstreamGitBlob": "5b956619181f7a9f6859d22123b2d2d8d07aa57b",
@@ -64,8 +64,8 @@
     },
     "openecraft/src/app/edge_tabs_ui.rs": {
       "upstreamGitBlob": "8456570c3a7d6f9bde2b9f61bb2a7d78e9a999b9",
-      "productSHA256": "58e73a738a7f7758cbc6150ee1bb7ec06b29daf1bfbe6fbcaf39a66d761cb122",
-      "scope": "Respect hidden toolbar when positioning floating side panels."
+      "productSHA256": "e77f11e22fec0ed0820edffd82b7747a7c2c28a65a67585e52c1ad8ba7c6450a",
+      "scope": "Measure remaining drawing space after the edge strips, remove duplicate Insert center and pin overlays outside the document tree. Respect toolbar visibility and fixed strip sizing when hiding controls."
     },
     "openecraft/src/app/electrical_ui.rs": {
       "upstreamGitBlob": "abfb251d58409221316ffd32cdb13b4ac412b96b",
