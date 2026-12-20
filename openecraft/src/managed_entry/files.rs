@@ -21,6 +21,10 @@ pub(super) struct Files {
     local: bool,
     notice: Option<Text>,
     opening: Option<String>,
+    overwrite: Option<Value>,
+    loaded: bool,
+    #[cfg(target_arch="wasm32")]
+    device: Option<std::sync::mpsc::Receiver<Option<bool>>>,
 }
 
 fn valid(name: &str) -> bool {
@@ -75,7 +79,7 @@ impl Files {
         match self.action {
             "list" => if let Some(items) = result["projects"].as_array() {
                 self.items.clone_from(items);
-                self.notice = self.items.is_empty().then_some(["No projects", "Keine Projekte", "Kò sí iṣẹ́", "No project yet"]);
+                if self.items.is_empty() { self.notice = Some(["No projects", "Keine Projekte", "Kò sí iṣẹ́", "No project yet"]); } else { self.notice = None; }
             },
             "open" => if let Some(data) = result["packed"].as_str() {
                 self.opening = Some(data.to_owned());
@@ -83,6 +87,7 @@ impl Files {
             },
             _ if result["revision"].is_u64() && !result["id"].is_null() => {
                 self.items.clear();
+                self.loaded = false;
                 self.notice = Some(SAVED);
             }
             _ => {}
@@ -123,6 +128,12 @@ impl Files {
                     self.send(ui.ctx(),client,"create",json!({"name":name,"packed":app.account_pack()}));
                 }
                 if ui.button(["Device file","Gerätedatei","Fáìlì ẹ̀rọ","Device file"][lang]).clicked() {
+                    #[cfg(target_arch="wasm32")]
+                    if super::device::available() {
+                        self.device = Some(super::device::write(ui.ctx().clone(), name.clone(), app.account_json()));
+                        self.notice = None;
+                        return;
+                    }
                     self.notice = match app.account_export(&name) {
                         Ok(Some(_)) if cfg!(target_arch="wasm32") => Some(["Download requested. Check Downloads.", "Download angefordert. Downloads prüfen.", "Ṣàyẹ̀wò àwọn àgbàsílẹ̀.", "Check Downloads."]),
                         Ok(Some(_)) => Some(SAVED),
@@ -141,7 +152,7 @@ impl Files {
                 if ui.button(OPEN[lang]).clicked() { action="open";op=json!({"id":item["id"]}); }
                 if ui.add_enabled(valid(&name),egui::Button::new(RENAME[lang])).clicked() { action="rename";op["name"]=json!(name); }
                 if ui.button(["Overwrite","Überschreiben","Kọ sí orí","Overwrite"][lang]).clicked() {
-                    action="save";op["packed"]=json!(app.account_pack());
+                    self.overwrite=Some(item.clone());
                 }
             });
             if !action.is_empty() { self.send(ui.ctx(),client,action,op);break; }
@@ -149,18 +160,49 @@ impl Files {
     }
 
     pub(super) fn show(&mut self, ui: &mut egui::Ui, app: &mut App, client: &mut ManagedAccount, lang: usize) -> bool {
+        #[cfg(target_arch="wasm32")]
+        if let Some(rx) = &self.device {
+            self.notice = match rx.try_recv() {
+                Ok(Some(true)) => Some(SAVED),
+                Ok(None) => None,
+                Err(std::sync::mpsc::TryRecvError::Empty) => { ui.spinner(); return false; }
+                _ => Some(FAILED),
+            };
+            self.device = None;
+        }
         if let Some(reply) = self.cloud.poll(client) {
             match reply {
-                Ok(data) => self.receive(data),
+                Ok(data) => {
+                    let saved = self.notice == Some(SAVED) && self.action == "list";
+                    self.receive(data);
+                    if saved && self.notice.is_none() { self.notice = Some(SAVED); }
+                }
                 Err(_) => self.notice = Some(FAILED),
             }
         }
         if client.owner().is_none() { return false; }
+        if !self.loaded && !self.cloud.busy() {
+            self.loaded = true;
+            let saved = self.notice == Some(SAVED);
+            self.send(ui.ctx(), client, "list", json!({}));
+            if saved && self.notice.is_none() { self.notice = Some(SAVED); }
+        }
         if self.cloud.busy() { ui.spinner();return false; }
+        if let Some(item) = &self.overwrite {
+            ui.label(["Overwrite this saved project?", "Gespeichertes Projekt überschreiben?", "Kọ sí orí iṣẹ́ yìí?", "Replace this saved project?"][lang]);
+            ui.strong(item["name"].as_str().unwrap_or_default());
+            if ui.button(["Overwrite","Überschreiben","Kọ sí orí","Overwrite"][lang]).clicked() {
+                let op = json!({"id":item["id"],"revision":item["revision"],"packed":app.account_pack()});
+                self.overwrite = None;
+                self.send(ui.ctx(),client,"save",op);
+            }
+            if ui.button(["Cancel","Abbrechen","Fagilé","Cancel"][lang]).clicked() { self.overwrite=None; }
+            return false;
+        }
         if let Some(data) = &self.opening {
             ui.label(["Replace the current drawing? Save changes first.","Zeichnung ersetzen? Vorher speichern.","Rọ́pò àwòrán? Fi iṣẹ́ pamọ́ kọ́kọ́.","Replace drawing? Save first."][lang]);
             if ui.button(OPEN[lang]).clicked() {
-                let success = app.account_open(data).is_ok();
+                let success = super::with_verified_workspace(client, || app.account_open(data)).is_some_and(|result| result.is_ok());
                 self.opening = None;
                 self.notice = (!success).then_some(FAILED);
                 return success;

@@ -2098,6 +2098,9 @@ impl App {
         Ok(())
     }
 
+    #[cfg(target_arch="wasm32")]
+    pub(crate) fn account_json(&self) -> String { self.session.prj.to_json() }
+
     pub(crate) fn account_export(&self, name: &str) -> Result<Option<String>, String> {
         self.io.save_as(&format!("{name}.oec"), ("AdigunElectPlan", "oec"), &self.session.prj.to_json())
     }

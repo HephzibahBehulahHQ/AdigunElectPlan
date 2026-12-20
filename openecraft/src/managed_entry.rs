@@ -1,6 +1,8 @@
 //! Account-first application host. Never construct the native editor against the
 //! unqualified recovery store while checking a managed identity.
 mod files;
+#[cfg(target_arch="wasm32")]
+mod device;
 mod picture;
 mod guest;
 #[cfg(target_arch="wasm32")]
