@@ -32,6 +32,7 @@ pub struct ManagedAccount {
     session: Option<String>,
     revoking: Option<String>,
     challenge: Option<String>,
+    challenge_issued: u64,
     trial: Option<String>,
     guest_deadline: Option<Instant>,
     operation: u64,
@@ -54,7 +55,38 @@ fn error_code(value: Option<&Value>) -> String {
         .unwrap_or("account-unavailable").into()
 }
 
+fn now_seconds() -> u64 {
+    web_time::SystemTime::now().duration_since(web_time::UNIX_EPOCH).unwrap_or_default().as_secs()
+}
+
 impl ManagedAccount {
+    /// Browser tab recovery only. This record never grants access to the editor.
+    pub fn pending_code(&self) -> Option<String> {
+        let State::Verify(mode) = self.state else { return None };
+        let ticket = self.challenge.as_ref()?;
+        Some(format!("{}:{}:{ticket}", self.challenge_issued, mode.name()))
+    }
+
+    pub fn resume_code(&mut self, record: &str) -> bool {
+        if record.len() > 2200 || self.busy() || self.state != State::SignedOut || self.revocation_pending() {
+            return false;
+        }
+        let mut fields = record.splitn(3, ':');
+        let Some(issued) = fields.next().and_then(|s| s.parse::<u64>().ok()) else { return false };
+        if !matches!(now_seconds().checked_sub(issued), Some(0..600)) { return false; }
+        let mode = match fields.next() {
+            Some("sign-in") => Mode::SignIn,
+            Some("register") => Mode::Register,
+            Some("reset-password") => Mode::ResetPassword,
+            _ => return false,
+        };
+        let Some(ticket) = fields.next().filter(|s| sealed(s)) else { return false };
+        self.challenge_issued = issued;
+        self.challenge = Some(ticket.to_owned());
+        self.state = State::Verify(mode);
+        true
+    }
+
     pub fn state(&self) -> State { self.state }
     pub fn error(&self) -> Option<&str> { self.error.as_deref() }
     pub fn busy(&self) -> bool { self.pending }
@@ -143,6 +175,7 @@ impl ManagedAccount {
         if self.state == State::SignedIn && self.owner().is_none() { self.invalidate(); }
     }
     fn fail(&mut self, error: String, action: Action) {
+        if error == "email-code-request-required" { self.challenge = None; }
         self.pending = false; self.identity = None; self.error = Some(error);
         self.state = match action { Action::Verify(mode) if self.challenge.is_some() => State::Verify(mode), _ => State::Error };
     }
@@ -161,7 +194,7 @@ impl ManagedAccount {
         }
         let update = |kind: &str| updates.get(kind).and_then(Value::as_str).map(str::to_owned);
         match (action, step) {
-            (Action::Begin(mode), "verify") => { self.challenge = Some(update("challenge").ok_or(())?); self.state = State::Verify(mode); }
+            (Action::Begin(mode), "verify") => { self.challenge = Some(update("challenge").ok_or(())?); self.challenge_issued = now_seconds(); self.state = State::Verify(mode); }
             (Action::Verify(Mode::Register), "registered") => { if updates.get("challenge") != Some(&Value::Null) || update("session").is_some() { return Err(()); } self.challenge = None; self.state = State::Registered; }
             (Action::Verify(Mode::ResetPassword), "password-reset") => { if updates.get("challenge") != Some(&Value::Null) { return Err(()); } self.challenge = None; self.session = None; self.state = State::PasswordReset; }
             (Action::SignOut, "signed-out") => { if updates.get("session") != Some(&Value::Null) { return Err(()); } self.session = None; self.revoking = None; self.state = State::SignedOut; }

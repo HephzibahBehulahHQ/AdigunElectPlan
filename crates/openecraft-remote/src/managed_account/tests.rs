@@ -130,3 +130,38 @@ fn real_editor_store_roundtrips_only_beneath_the_verified_owner() {
     assert_eq!(load(&second), Some(b"second native project".to_vec()));
     assert_eq!(load(&unclaimed), Some(b"legacy".to_vec()));
 }
+
+#[test]
+fn refresh_restores_only_the_pending_step_and_never_renews_its_age() {
+    for mode in [Mode::Register, Mode::ResetPassword, Mode::SignIn] {
+        let mut before = ManagedAccount::default();
+        before.apply(Action::Begin(mode), &json!({"step":"verify","ticketUpdates":{"challenge":ticket()}}), Duration::ZERO).unwrap();
+        let record = before.pending_code().unwrap();
+        let mut after = ManagedAccount::default();
+        assert!(after.resume_code(&record));
+        assert_eq!(after.pending_code().as_deref(), Some(record.as_str()));
+        assert_eq!(after.state(), State::Verify(mode));
+        assert!(!after.busy());
+        assert!(after.owner_store_key().is_none());
+        assert!(after.ticket_for_remembering().is_none());
+        after.fail("email-code-request-required".into(), Action::Verify(mode));
+        assert!(after.pending_code().is_none());
+        after.invalidate();
+        assert!(after.pending_code().is_none());
+    }
+}
+
+#[test]
+fn tampered_or_expired_records_and_active_session_replacement_are_rejected() {
+    let now = now_seconds();
+    let seal = ticket();
+    let mut client = ManagedAccount::default();
+    for invalid in [format!("{}:register:{seal}", now - 601),format!("{}:register:{seal}",now + 60),
+        format!("{now}:admin:{seal}"),format!("{now}:sign-in:123456")] {
+        assert!(!client.resume_code(&invalid));
+        assert_eq!(client.state(), State::SignedOut);
+    }
+    client.apply(Action::Verify(Mode::SignIn), &member(A), Duration::ZERO).unwrap();
+    assert!(!client.resume_code(&format!("{now}:sign-in:{seal}")));
+    assert_eq!(client.owner(), Some(A));
+}

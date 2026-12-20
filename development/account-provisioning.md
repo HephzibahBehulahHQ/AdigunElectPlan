@@ -23,7 +23,7 @@ Deploy the product-specific function with the existing reviewed `verify_jwt=fals
 
 ## Native integration still required
 
-The managed host is compiled for desktop and WebAssembly. In an isolated account build it defers native App creation until the service confirms a product owner. The normal public build still uses the original Studio. Do not enable managed startup until guest trials, retained session restoration, pending challenge refresh, cross-tab identity lifecycle and real hosted tests pass.
+The managed host is compiled for desktop and WebAssembly. In an isolated account build it defers native App creation until the service confirms a product owner. The normal public build still uses the original Studio. Do not enable managed startup until guest trials, retained session restoration, cross-tab identity lifecycle and real hosted tests pass.
 
 Namespace all private persisted keys by default. This includes native archives, custom parts, project database, file/tracked/server-project pointers, project-server user, vault name/user, plugin folders, assistant settings, macros/templates and both Recent keys. Only exact nonprivate display preferences may remain shared. eframe's own startup/layout memory is part of this boundary. Async autosave must capture immutable source-owner destinations; an identity switch must never rebind an old write to a new owner. Unknown legacy data must remain quarantined, with no silent preview/adoption/cloud upload.
 
@@ -37,6 +37,6 @@ Do not change release guards to accommodate this candidate. Imported source chan
 
 ## Integrated native account source
 
-The account branch now includes the published Studio through dfc1c0ac. Its temporary workspace still suppresses disk recovery. The native account panel uses the product Rust client and the active editor locale. The separate project server does not establish a managed identity. Registration and reset lead back to sign-in. Credentials and codes are cleared on submission or close and are not serialized. A pending challenge is currently in memory only.
+The account branch now includes the published Studio through dfc1c0ac. Its temporary workspace still suppresses disk recovery. The native account panel uses the product Rust client and the active editor locale. The separate project server does not establish a managed identity. Registration and reset lead back to sign-in. Credentials and codes are cleared on submission or close and are not serialized. The managed browser build retains only the opaque verification challenge, action and original receipt time in tab session storage. Reload restores the code screen for up to ten minutes. Server expiry still applies. Storage failures leave the active flow in memory. Desktop challenges remain in memory.
 
 The new host scopes the original recovery, remote and assistant stores during native editor calls. A mismatched owner cannot mount a suspended editor. Native file and shared project arguments are forwarded only at initial launch. Keep managed startup off until the product-specific Edge configuration, owner storage, transitions, pending challenge restoration and live checks are in place. The existing pre-account recovery selector is not a privacy boundary for signed-in accounts.

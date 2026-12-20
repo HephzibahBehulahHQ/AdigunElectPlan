@@ -10,6 +10,26 @@ pub fn enabled() -> bool {
     option_env!("ADIGUNELECTPLAN_MANAGED_STUDIO") == Some("enabled")
 }
 
+#[cfg(target_arch = "wasm32")]
+const PENDING: &str = "adigunelectplan.account.pending.v1";
+
+#[cfg(target_arch = "wasm32")]
+fn tab() -> Option<web_sys::Storage> {
+    web_sys::window()?.session_storage().ok().flatten()
+}
+
+fn initial_account() -> ManagedAccount {
+    #[cfg(target_arch = "wasm32")]
+    if let Some(store) = tab()
+        && let Ok(Some(record)) = store.get_item(PENDING)
+    {
+        let mut account = ManagedAccount::default();
+        if account.resume_code(&record) { return account; }
+        let _ = store.remove_item(PENDING);
+    }
+    ManagedAccount::default()
+}
+
 struct PrivateStore<'a> {
     prefix: &'a str,
     base: &'a mut dyn Storage,
@@ -49,11 +69,24 @@ impl Entry {
     pub fn new(wiring: bool, system_title_bar: bool, file: Option<String>, linked: Option<Result<ServerProject,String>>, shared: Option<String>) -> Self {
         Self {
             start: Some(Start { wiring, system_title_bar, file, linked, shared }),
-            account: ManagedAccount::default(),
+            account: initial_account(),
             panel: AccountPanel::default(),
             editor: None,
             account_open: false,
             was_active: false,
+        }
+    }
+
+    #[cfg(target_arch = "wasm32")]
+    fn sync_code(&self) {
+        if self.account.busy() { return; }
+        let Some(store) = tab() else { return };
+        let next = self.account.pending_code();
+        if store.get_item(PENDING).ok().flatten() == next { return; }
+        if let Some(record) = next {
+            let _ = store.set_item(PENDING, &record);
+        } else {
+            let _ = store.remove_item(PENDING);
         }
     }
 
@@ -93,6 +126,8 @@ impl eframe::App for Entry {
 
     fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
         self.account.poll();
+        #[cfg(target_arch = "wasm32")]
+        self.sync_code();
         if self.was_active && self.account.owner().is_none() {
             openecraft_ui::io::set_title(ctx, "AdigunElectPlan");
             self.account_open = false;
@@ -134,6 +169,8 @@ impl eframe::App for Entry {
                     ui.label(["Save changes to a file before signing out.", "Änderungen vor dem Abmelden in einer Datei speichern.", "Fi iṣẹ́ pamọ́ sínú fáìlì kí o tó jáde.", "Save your work for file before you sign out."][lang]);
                 }
                 self.panel.show(ui, &mut self.account);
+                #[cfg(target_arch = "wasm32")]
+                self.sync_code();
             });
             if authenticated && self.account.owner().is_none() {
                 self.account_open = false;
