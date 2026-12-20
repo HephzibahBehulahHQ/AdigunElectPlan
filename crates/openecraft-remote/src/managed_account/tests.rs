@@ -56,3 +56,16 @@ fn guest_deadlines_deduct_latency_and_never_grant_a_private_owner() {
     assert!(client.owner().is_none()); assert!(client.guest_remaining() <= Duration::from_secs(235));
     assert!(client.apply(Action::Trial, &json!({"step":"guest","remainingMs":240001,"ticketUpdates":{}}), Duration::ZERO).is_err());
 }
+
+#[test]
+fn invalidation_cannot_restore_an_old_member_and_revocation_failure_stays_truthful() {
+    let mut client = ManagedAccount::default();
+    client.apply(Action::Verify(Mode::SignIn), &member(A), Duration::ZERO).unwrap();
+    client.revoking = client.session.clone();
+    client.invalidate();
+    assert!(client.owner().is_none()); assert!(client.session.is_none());
+    client.fail("account-unavailable".into(), Action::SignOut);
+    assert!(client.revocation_pending()); assert_eq!(client.state(), State::Error);
+    client.apply(Action::SignOut, &json!({"step":"signed-out","ticketUpdates":{"session":null}}), Duration::ZERO).unwrap();
+    assert!(!client.revocation_pending()); assert!(client.owner().is_none());
+}

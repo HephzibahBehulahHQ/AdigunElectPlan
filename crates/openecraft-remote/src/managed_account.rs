@@ -27,6 +27,7 @@ pub struct ManagedAccount {
     state: State,
     identity: Option<Identity>,
     session: Option<String>,
+    revoking: Option<String>,
     challenge: Option<String>,
     trial: Option<String>,
     guest_deadline: Option<Instant>,
@@ -42,7 +43,7 @@ fn uuid(value: &str) -> bool {
 }
 fn sealed(value: &str) -> bool {
     let Some((nonce, body)) = value.split_once('.') else { return false; };
-    nonce.len() == 24 && (34..=2048).contains(&body.len()) && body.len() % 2 == 0
+    nonce.len() == 24 && (34..=2048).contains(&body.len()) && body.len().is_multiple_of(2)
         && nonce.bytes().chain(body.bytes()).all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 fn error_code(value: Option<&Value>) -> String {
@@ -54,6 +55,7 @@ impl ManagedAccount {
     pub fn state(&self) -> State { self.state }
     pub fn error(&self) -> Option<&str> { self.error.as_deref() }
     pub fn busy(&self) -> bool { self.pending }
+    pub fn revocation_pending(&self) -> bool { self.revoking.is_some() }
     pub fn owner_epoch(&self) -> u64 { self.owner_epoch }
     pub fn owner(&self) -> Option<&str> {
         self.identity.as_ref().filter(|i| self.state == State::SignedIn && i.deadline > Instant::now()).map(|i| i.user.as_str())
@@ -81,9 +83,10 @@ impl ManagedAccount {
     }
     pub fn begin(&mut self, ctx: &egui::Context, mode: Mode, email: &str, password: &str) -> Result<(), &'static str> {
         if self.owner().is_some() { return Err("sign-out-first"); }
+        if self.revoking.is_some() { return Err("sign-out-pending"); }
         if self.pending { return Err("account-busy"); }
         let email = email.trim().to_lowercase();
-        if !email.contains('@') || email.len() > 254 || !(12..=256).contains(&password.chars().count()) { return Err("invalid-request"); }
+        if !email.contains('@') || email.len() > 254 || !(12..=256).contains(&password.encode_utf16().count()) { return Err("invalid-request"); }
         self.invalidate();
         self.launch(ctx, Action::Begin(mode), json!({"step":"begin","mode":mode.name(),"email":email,"password":password,"tickets":{}}))
     }
@@ -109,7 +112,8 @@ impl ManagedAccount {
         self.launch(ctx, Action::Trial, json!({"step":"guest","allowStart":true,"installationId":installation_id,"tickets":tickets}))
     }
     pub fn sign_out(&mut self, ctx: &egui::Context) -> Result<(), &'static str> {
-        let session = self.session.take(); self.invalidate();
+        let session = self.session.take().or_else(|| self.revoking.clone()); self.invalidate();
+        self.revoking = session.clone();
         self.launch(ctx, Action::SignOut, json!({"step":"sign-out","tickets":session.map(|s| json!({"session":s})).unwrap_or_else(|| json!({}))}))
     }
     pub fn poll(&mut self) {
@@ -139,7 +143,7 @@ impl ManagedAccount {
             (Action::Begin(mode), "verify") => { self.challenge = Some(update("challenge").ok_or(())?); self.state = State::Verify(mode); }
             (Action::Verify(Mode::Register), "registered") => { if updates.get("challenge") != Some(&Value::Null) || update("session").is_some() { return Err(()); } self.challenge = None; self.state = State::Registered; }
             (Action::Verify(Mode::ResetPassword), "password-reset") => { if updates.get("challenge") != Some(&Value::Null) { return Err(()); } self.challenge = None; self.session = None; self.state = State::PasswordReset; }
-            (Action::SignOut, "signed-out") => { if updates.get("session") != Some(&Value::Null) { return Err(()); } self.session = None; self.state = State::SignedOut; }
+            (Action::SignOut, "signed-out") => { if updates.get("session") != Some(&Value::Null) { return Err(()); } self.session = None; self.revoking = None; self.state = State::SignedOut; }
             (Action::Verify(Mode::SignIn) | Action::Status | Action::Trial, "signed-in") => {
                 let user = body.get("userId").and_then(Value::as_str).filter(|s| uuid(s)).ok_or(())?.to_lowercase();
                 if body.get("privateIdentityReady") != Some(&Value::Bool(true)) { return Err(()); }
