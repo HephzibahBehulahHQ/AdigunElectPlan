@@ -35,7 +35,25 @@ fn unresolved_account_cannot_invoke_the_editor_or_store() {
     let mut memory=Memory::default();
     entry.save(&mut memory);
     assert!(memory.0.is_empty());
-    assert!(entry.editor.is_none());
+    assert!(entry.editors.by_owner.is_empty());
     assert_eq!(with_verified_workspace(&entry.account,||true),None);
     assert!(!entry.persist_egui_memory());
+}
+
+#[test]
+fn suspended_draft_survives_another_owners_visit_and_explicit_logout() {
+    let mut editors = Workspaces::new();
+    editors.mount("a".into(), || String::from("first draft"));
+    // Expiry hides A without a write to any other scope.
+    assert!(editors.current("b").is_none());
+    editors.mount("b".into(), String::new);
+    let b = editors.current("b").unwrap();
+    assert!(b.is_empty());
+    b.push_str("different draft");
+    editors.forget("b");
+    editors.mount("a".into(), || panic!("existing draft must not be replaced"));
+    assert_eq!(editors.current("a").unwrap().as_str(), "first draft");
+    editors.forget("a");
+    editors.mount("a".into(), String::new);
+    assert!(editors.current("a").unwrap().is_empty());
 }
