@@ -511,6 +511,8 @@ impl Hidden {
 pub struct Peek {
     pane: Option<Pane>,
     pinned: bool,
+    /// A deliberate press of the overlay pin keeps the pane while drawing.
+    keep_open: bool,
     away: Option<f64>,
     /// The tab clicked to hide its pane: hovering it shows the pane again only after
     /// the pointer left it.
@@ -545,7 +547,7 @@ impl Peek {
 
     /// Shows a hidden pane until a click elsewhere or Escape.
     pub fn open(&mut self, pane: Pane) {
-        *self = Peek { pane: Some(pane), pinned: true, away: None, shut: None, raise: true };
+        *self = Peek { pane: Some(pane), pinned: true, keep_open: false, away: None, shut: None, raise: true };
     }
 
     pub fn close(&mut self) {
@@ -556,6 +558,17 @@ impl Peek {
     /// above the windows then, and windows opened from it later come above it.
     pub fn take_raise(&mut self) -> bool {
         std::mem::take(&mut self.raise)
+    }
+
+    pub fn kept_open(&self) -> bool {
+        self.keep_open
+    }
+
+    /// Keep a floating tool open without inserting it into the document tree.
+    pub fn toggle_keep_open(&mut self) {
+        self.keep_open = self.pane.is_some() && !self.keep_open;
+        self.pinned = self.keep_open;
+        self.away = None;
     }
 
     /// Follows the pointer; `true` while the pane waits to hide (repaint to see it go).
@@ -569,12 +582,15 @@ impl Peek {
             }
             return false;
         }
+        if self.keep_open {
+            return false;
+        }
         if input.tab != self.shut {
             self.shut = None;
         }
         if let Some(p) = input.tab.filter(|p| self.shut != Some(*p)) {
             if self.pane != Some(p) {
-                *self = Peek { pane: Some(p), pinned: false, away: None, shut: None, raise: true };
+                *self = Peek { pane: Some(p), pinned: false, keep_open: false, away: None, shut: None, raise: true };
             }
             self.away = None;
             return false;

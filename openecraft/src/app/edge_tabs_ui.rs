@@ -52,10 +52,9 @@ impl App {
         if self.peek.pane().is_some_and(|p| !self.shell.hidden.contains(p)) {
             self.peek.close();
         }
-        let dock_def = crate::commands::def(Cmd::DockPane);
         let mut dock = None;
         for edge in [Edge::Left, Edge::Right, Edge::Bottom] {
-            let panes = self.shell.hidden.on(edge);
+            let mut panes = self.shell.hidden.on(edge);
             if panes.is_empty() {
                 continue;
             }
@@ -71,7 +70,13 @@ impl App {
                     ui.add_space(self.studio_top(ui.ctx()));
                     if edge == Edge::Left {
                         self.icon_cmd(ui, Cmd::NewProject);
-                        self.icon_cmd(ui, Cmd::InsertCenter);
+                        // Keep the Insert center shortcut in the fixed area once.
+                        if self.shell.hidden.edge_of(Pane::Library) == Some(Edge::Left) {
+                            panes.retain(|p| *p != Pane::Library);
+                            self.edge_control(ui, Pane::Library, edge, &mut input, &mut dock);
+                        } else {
+                            self.icon_cmd(ui, Cmd::InsertCenter);
+                        }
                         ui.separator();
                     }
                 }
@@ -84,19 +89,7 @@ impl App {
                 scroll.show(ui, |ui| ui.with_layout(layout, |ui| {
                     for pane in panes {
                         if !shown { continue; }
-                        let r = self.edge_tab(ui, pane, edge);
-                        if r.clicked() {
-                            input.clicked = Some(pane);
-                        } else if r.hovered() {
-                            input.tab = Some(pane);
-                        }
-                        let title = tr(dock_def.title);
-                        r.context_menu(|ui| {
-                            if icons::text_button(ui, dock_def.icon, title).clicked() {
-                                dock = Some(pane);
-                                ui.close();
-                            }
-                        });
+                        self.edge_control(ui, pane, edge, &mut input, &mut dock);
                     }
                 }));
             });
@@ -104,12 +97,29 @@ impl App {
         if let Some(p) = dock {
             self.dock_hidden(p);
         }
-        self.dock_rect = ui.max_rect();
+        // Panel::show advances the parent cursor, leaving max_rect unchanged.
+        // Match the exact remaining region used by the drawing tree.
+        self.dock_rect = ui.available_rect_before_wrap();
         input
     }
 
-    /// The tab of a hidden pane: its icon and its title, written downwards on the left
-    /// and right edges.
+    fn edge_control(&self, ui: &mut egui::Ui, pane: Pane, edge: Edge, input: &mut PeekInput, dock: &mut Option<Pane>) {
+        let dock_def = crate::commands::def(Cmd::DockPane);
+        let r = self.edge_tab(ui, pane, edge);
+        if r.clicked() {
+            input.clicked = Some(pane);
+        } else if r.hovered() {
+            input.tab = Some(pane);
+        }
+        let title = tr(dock_def.title);
+        r.context_menu(|ui| {
+            if icons::text_button(ui, dock_def.icon, title).clicked() {
+                *dock = Some(pane);
+                ui.close();
+            }
+        });
+    }
+
     fn edge_tab(&self, ui: &mut egui::Ui, pane: Pane, edge: Edge) -> egui::Response {
         let title = self.pane_title(pane).text().to_string();
         let size = egui::Vec2::splat(STRIP - 2.0);
@@ -145,32 +155,36 @@ impl App {
         let mut dock = self.dock_rect;
         dock.min.y = dock.min.y.max(ctx.content_rect().top() + self.studio_top(ctx));
         dock.max.y = dock.max.y.min(ctx.content_rect().bottom() - 48.0);
-        if dock.height() < 60.0 { return; }
+        if dock.width() < 100.0 || dock.height() < 60.0 { return; }
         let [w, h] = match pane {
             Pane::Tool(t) => t.window_size(),
             _ => [300.0, 240.0],
         };
+        // At phone widths leave the opposite strip and a canvas target visible.
+        let width = w.min((dock.width() * 0.45).max(260.0).min(dock.width() * 0.85));
         let rect = match edge {
-            Edge::Left => egui::Rect::from_min_size(dock.min, egui::vec2(w.min(dock.width() * 0.45), dock.height())),
-            Edge::Right => egui::Rect::from_min_max(egui::pos2(dock.right() - w.min(dock.width() * 0.45), dock.top()), dock.max),
+            Edge::Left => egui::Rect::from_min_size(dock.min, egui::vec2(width, dock.height())),
+            Edge::Right => egui::Rect::from_min_max(egui::pos2(dock.right() - width, dock.top()), dock.max),
             Edge::Bottom => egui::Rect::from_min_max(egui::pos2(dock.left(), dock.bottom() - h.min(dock.height() * 0.45)), dock.max),
         };
         let frame = egui::Frame::window(&ctx.global_style()).corner_radius(0).shadow(egui::epaint::Shadow::NONE);
         let inner = (rect.size() - frame.total_margin().sum()).max(egui::Vec2::splat(40.0));
-        let mut dock_back = false;
+        let mut close = false;
+        let mut toggle_pin = false;
         let r = egui::Area::new(id).order(egui::Order::Middle).fixed_pos(rect.min).constrain(false).show(ctx, |ui| {
             frame.show(ui, |ui| {
                 ui.set_min_size(inner);
                 ui.set_max_size(inner);
                 ui.shrink_clip_rect(rect);
                 ui.horizontal(|ui| {
-                    icons::show(ui, super::dock_ui::pane_icon(pane), 14.0);
-                    ui.strong(self.pane_title(pane).text());
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        let def = crate::commands::def(Cmd::DockPane);
-                        if icons::button(ui, def.icon, tr(def.title)).clicked() {
-                            dock_back = true;
-                        }
+                        close = icons::button(ui, Icon::Close, tr("Close")).clicked();
+                        toggle_pin = icons::toggle_button(ui, Icon::Pin, tr("Pin"), self.peek.kept_open()).clicked();
+                        ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                            icons::show(ui, super::dock_ui::pane_icon(pane), 14.0);
+                            let name = self.pane_title(pane);
+                            ui.add(egui::Label::new(RichText::new(name.text()).strong()).truncate());
+                        });
                     });
                 });
                 ui.separator();
@@ -184,8 +198,10 @@ impl App {
         if self.peek.take_raise() {
             ctx.move_to_top(r.response.layer_id);
         }
-        if dock_back {
-            self.dock_hidden(pane);
+        if close {
+            self.peek.close();
+        } else if toggle_pin {
+            self.peek.toggle_keep_open();
         }
     }
 }
