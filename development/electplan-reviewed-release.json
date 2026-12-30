@@ -1,7 +1,7 @@
 {
   "product": "AdigunElectPlan",
   "authorization": "owner-authorized-electplan-account-rollout-20261220-v1",
-  "sourceSHA256": "6056d3a85a9f1f488e45706bfdaaa622d9efcc2579ec847ddeff24c9067798e9",
+  "sourceSHA256": "ef9ec3a7abb6ffd7408235b8803afe75ad6662db35953fbf09d0ffa5aa176af3",
   "files": [
     ".claude/launch.json",
     ".config/nextest.toml",
@@ -2557,6 +2557,7 @@
     "services/account-api/tests/provider.test.mjs",
     "services/account-api/tests/sql.test.mjs",
     "site/.well-known/hb-product.json",
+    "site/_headers",
     "site/app.js",
     "site/assets/PROVENANCE.json",
     "site/assets/catalogue.json",
