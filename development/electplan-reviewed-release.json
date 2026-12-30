@@ -1,7 +1,7 @@
 {
   "product": "AdigunElectPlan",
   "authorization": "owner-authorized-electplan-account-rollout-20261220-v1",
-  "sourceSHA256": "ef9ec3a7abb6ffd7408235b8803afe75ad6662db35953fbf09d0ffa5aa176af3",
+  "sourceSHA256": "97c577656cce22304d403820e46eda1255b22e16270cc992b7db14eeb26684be",
   "files": [
     ".claude/launch.json",
     ".config/nextest.toml",
@@ -2580,6 +2580,8 @@
     "site/cinematic.mjs",
     "site/index.html",
     "site/manifest.webmanifest",
+    "site/robots.txt",
+    "site/sitemap.xml",
     "site/style.css",
     "supabase/client/electplan-account.mjs",
     "supabase/config.toml",
